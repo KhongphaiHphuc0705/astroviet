@@ -1,7 +1,7 @@
-import { AuthorizationError, NotFoundError } from '../../../../shared/errors/app-error.js';
-import { ErrorCode } from '../../../../shared/errors/error-codes.js';
+import { NotFoundError } from '../../../../shared/errors/app-error.js';
 import { BirthProfile } from '../../domain/entities/birth-profile.entity.js';
 import { IBirthProfileRepository } from '../../domain/ports/birth-profile-repository.port.js';
+import { assertOwnership } from '../shared/assert-ownership.js';
 
 export interface GetBirthProfileCommand {
   id: string;
@@ -22,12 +22,7 @@ export class GetBirthProfileUseCase {
       throw new NotFoundError('Birth profile not found');
     }
 
-    if (profile.userId !== command.userId) {
-      throw new AuthorizationError(
-        ErrorCode.FORBIDDEN,
-        'You do not have permission to access this birth profile',
-      );
-    }
+    assertOwnership(profile, command.userId);
 
     return { profile };
   }
