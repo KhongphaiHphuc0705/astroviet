@@ -748,6 +748,9 @@ Ba primitive dùng để dựng mọi layout mà **không** viết CSS Flexbox/G
 - **States**: `default`, `scrolled` (thêm `box-shadow` nhẹ + `background` từ trong suốt/blur sang `surface` đặc khi cuộn xuống, dùng `backdrop-filter: blur(8px)` — chi tiết tinh tế phù hợp thẩm mỹ "instrument kính").
 - **Accessibility**: `<nav aria-label="Điều hướng chính">`; trang hiện tại đánh dấu `aria-current="page"`.
 - **Responsive**: đã mô tả ở trên.
+- **Ghi chú triển khai thực tế — As-built (Sprint F6, `D-F6-N1` — deviation có chủ đích)**:
+  - `MarketingLayout` hiện triển khai thanh điều hướng công khai tối giản gồm: Logo (`AstroViet`), các liên kết **`Trang chủ | Giới thiệu | Kiến thức`** (hiện `Trang chủ` và `Giới thiệu` đều tạm trỏ `/`; chỉ `Kiến thức` sử dụng `NavLink` tới `/knowledge` không dùng `end` nên giữ `aria-current="page"` trên cả `/knowledge` và `/knowledge/:slug`), cụm nút xác thực (`Đăng nhập` / `Đăng ký` khi chưa đăng nhập, hoặc `Vào ứng dụng` khi đã đăng nhập), và ngăn kéo di động (`<nav aria-label="Điều hướng chính (Mobile)">`, luôn hiện diện trong DOM và ẩn/hiện bằng CSS).
+  - Các thành phần còn lại trong thiết kế đích ở trên (**Natal Chart / Transit / Synastry**, **Language Switcher**, **Theme Toggle** trên Marketing Navbar, hiệu ứng trạng thái `scrolled` với `backdrop-filter`, và `Drawer` thật có focus trap) được giữ ở trạng thái **BACKLOG** — không triển khai trong Sprint F6. Đây là sai lệch có chủ đích (`D-F6-N1`), không phải triển khai đầy đủ §11.1.
 
 ### 11.2. Footer
 
@@ -755,6 +758,9 @@ Ba primitive dùng để dựng mọi layout mà **không** viết CSS Flexbox/G
 - **Cấu trúc**: 3 cột (desktop) — "Sản phẩm" (link tính năng), "Tài nguyên" (Kiến thức, Blog), "Công ty/Pháp lý" (Điều khoản, Bảo mật, Liên hệ) — xếp dọc trên mobile.
 - **Style**: nền tương phản nhẹ với canvas (`color-bg-surface`), `text-body-sm`, `color-text-secondary`.
 - **Accessibility**: `<footer>` với heading ẩn `aria-label` mỗi cột nếu không có heading hiển thị.
+- **Ghi chú triển khai thực tế — As-built (Sprint F6, `D-F6-N1` — deviation có chủ đích)**:
+  - `<footer>` trong `MarketingLayout` hiện triển khai cấu trúc tối giản gồm `<nav aria-label="Chân trang">` (nhãn ẩn cho screen reader, không hiển thị chữ "Chân trang") chứa **1 liên kết `"Kiến thức"`** (`/knowledge`) và dòng bản quyền `© 2026 AstroViet. All rights reserved.`.
+  - Cấu trúc **Footer 3 cột** (Sản phẩm / Tài nguyên / Công ty–Pháp lý) được giữ ở trạng thái **BACKLOG** — sai lệch có chủ đích (`D-F6-N1`), không phải triển khai đầy đủ §11.2.
 
 ### 11.3. Sidebar
 
@@ -964,9 +970,11 @@ Xem đặc tả chi tiết dùng chung toàn hệ thống ở **mục 18** — m
 | 10 | `/app/charts` | Lá số của tôi (Danh sách) | `AppLayout` | ❌ redirect `/login` | ✅ | Danh sách lá số đã tính, phân trang, lọc | ✅ Đã triển khai (FE-S4.11) |
 | 11 | `/app/charts/:chartId` | Chi tiết lá số sinh | `AppLayout` | ❌ redirect `/login` | ✅ | `ChartViewerShell`: Wheel + 3 Tables + Selection + **Interpretation Panel** | ✅ Đã triển khai (F4 lõi + F5 Interpretation UI) |
 | 12 | `/app/settings` | Cài đặt | `AppLayout` | ❌ redirect `/login` | ✅ | House System mặc định, Theme, Ngôn ngữ | ⏳ Backlog / F5+ |
-| 13 | `/knowledge` | Kiến thức Astrology | `MarketingLayout` | ✅ | ✅ | Danh sách bài viết (`Pagination`) | ⏳ Backlog / F5+ |
-| 14 | `/knowledge/:slug` | Chi tiết bài viết | `MarketingLayout` | ✅ | ✅ | Nội dung markdown-rendered | ⏳ Backlog / F5+ |
+| 13 | `/knowledge` | Kiến thức Astrology | `MarketingLayout` | ✅ | ✅ | Danh sách bài viết + bộ lọc 5 danh mục + đếm + empty state (không `Pagination`/tìm kiếm — `D-F6-08`) | ✅ Đã triển khai (F6.3) |
+| 14 | `/knowledge/:slug` | Chi tiết bài viết | `MarketingLayout` | ✅ | ✅ | Header (danh mục, ngày cập nhật, quay lại) + Markdown (cột đọc ≈65ch), Not Found bài & trạng thái lỗi nạp | ✅ Đã triển khai (F6.4) |
 | 15 | `*` (404) | Không tìm thấy | Layout theo ngữ cảnh | ✅ | ✅ | `NotFoundPage` với thông báo tiếng Việt | ✅ Đã triển khai |
+
+> Các route Knowledge Base (`/knowledge` và `/knowledge/:slug`) thuộc nhóm công khai `MarketingLayout`, cho phép cả Guest và User đã đăng nhập truy cập trực tiếp không redirect, và được **build-time prerender** thành HTML tĩnh (`dist/knowledge.html`, `dist/knowledge/index.html`, `dist/knowledge/<slug>.html`) phục vụ SEO (chi tiết tại `Frontend_Architecture_Specification.md` §5.1.1).
 
 > Các trang cho **Transit / Synastry / Composite / Progression / Solar Return** (Supported Chart, mục 7 Project Summary) dùng chung route pattern `/chart/:chartId` với `chartType` khác nhau trong response — Chart Wheel (12.5) đã hỗ trợ `secondaryChartData` sẵn cho Synastry/Transit overlay, không cần trang riêng biệt về mặt UI.
 
@@ -979,6 +987,8 @@ Xem đặc tả chi tiết dùng chung toàn hệ thống ở **mục 18** — m
 ```
 /                         MarketingLayout (Public)
 ├── /                     LandingPage (HomePage)
+├── /knowledge            KnowledgeListPage (lazy)
+├── /knowledge/:slug      KnowledgeDetailPage (lazy)
 ├── /login                AuthLayout > LoginPage (GuestRoute)
 ├── /register             AuthLayout > RegisterPage (GuestRoute)
 ├── /app                  AppLayout (route cha, bọc ProtectedRoute)
@@ -994,9 +1004,7 @@ Xem đặc tả chi tiết dùng chung toàn hệ thống ở **mục 18** — m
 [Lộ trình tương lai / Backlog F5+]
 ├── /chart/new            Guest BirthFormPage
 ├── /chart/:chartId       Public/Guest ChartDetailPage
-├── /app/settings        SettingsPage
-├── /knowledge            KnowledgeListPage
-└── /knowledge/:slug      KnowledgeDetailPage
+└── /app/settings         SettingsPage
 ```
 
 ### 14.2. Route Guard
@@ -1119,7 +1127,8 @@ Component `EmptyState` dùng chung: `icon`/`illustration` (dùng The Ring làm w
 | Chưa có chart nào đã lưu | "Bạn chưa lưu biểu đồ nào" + CTA "Tạo biểu đồ đầu tiên" |
 | Không có Pattern trong chart | Xem mục 12.7 — giọng điệu trung tính, không tiêu cực |
 | Aspect Table rỗng theo orb hiện tại | Xem mục 12.4 |
-| Kết quả tìm kiếm Knowledge Base rỗng | "Không tìm thấy bài viết phù hợp với '<query>'" + gợi ý xóa filter |
+| Danh mục Knowledge Base không có bài | "Chưa có bài viết trong chủ đề này" + CTA "Xem tất cả bài viết" (reset bộ lọc về "Tất cả", `D-F6-U1`; MVP không có tìm kiếm — `D-F6-08`) |
+| Slug bài viết Knowledge Base không tồn tại | "Không tìm thấy bài viết" + "Bài viết bạn tìm không tồn tại hoặc đã được di chuyển." + link "← Tất cả bài viết" (`ArticleNotFound`, `D-F6-U1`) |
 
 ### 18.4. Error State
 

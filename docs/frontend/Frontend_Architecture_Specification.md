@@ -289,13 +289,40 @@ Ranh giới mô tả ở mục 2.2 và 4.1–4.6 được enforce bằng **ESLin
 
 ## 5. Rendering Strategy
 
-### 5.1. CSR (Client-Side Rendering) — quyết định cho Sprint 1–2 Frontend
+### 5.1. CSR (Client-Side Rendering) — quyết định mặc định cho Frontend
 
-AstroViet Frontend là **CSR thuần túy** (Vite + React, không Next.js/Remix) ở giai đoạn hiện tại. Lý do:
+AstroViet Frontend sử dụng **CSR làm chiến lược mặc định** (Vite + React, không Next.js/Remix). Lý do:
 
 - Sản phẩm yêu cầu tương tác nặng (Chart Wheel, form nhiều bước) — giá trị SSR chủ yếu ở SEO/First Paint, trong khi trang có SEO quan trọng nhất (Landing, Knowledge Base) là nội dung tương đối tĩnh, có thể tối ưu riêng nếu cần mà không cần SSR toàn app.
 - 1 developer duy nhất — độ phức tạp vận hành thêm của SSR (hydration mismatch, data-fetching waterfall phía server) không tương xứng lợi ích ở quy mô MVP.
 - Giữ khả năng chuyển sang SSR sau này (mục 15.5) bằng cách **không khóa kiến trúc vào API chỉ-chạy-được-trên-browser** (ví dụ không dùng `window`/`document` trong logic data-fetching của `features/*/hooks`, chỉ trong `shared/ui` component thực sự cần, có guard).
+
+### 5.1.1. Ngoại lệ có phạm vi hẹp: Build-time Prerender cho Knowledge Base (Sprint F6, `D-F6-K`)
+
+Kể từ Sprint F6, kiến trúc bổ sung một **ngoại lệ có phạm vi hẹp** phục vụ SEO cho riêng phân hệ Knowledge Base mà **không** chuyển đổi toàn bộ ứng dụng sang SSR/SSG:
+
+1. **CSR mặc định vs Prerender phạm vi KB:** Toàn bộ ứng dụng (`/`, `/login`, `/register`, `/app/*`, `*`) vẫn chạy CSR như cũ. Chỉ riêng các route công khai thuộc Knowledge Base (`/knowledge` và 15 route `/knowledge/<slug>`) được prerender tĩnh lúc build.
+2. **Không phải ứng dụng SSR/SSG toàn phần:** Pipeline không dựng server runtime hay framework SSR (không Next.js/Remix); kết quả chỉ gồm **17 file HTML tĩnh** (`dist/knowledge.html`, `dist/knowledge/index.html`, và 15 file `dist/knowledge/<slug>.html`) cùng `dist/sitemap.xml` (16 URL công khai, không bao gồm `/`) và `dist/robots.txt`. Mọi route khác tiếp tục đi qua SPA shell `dist/index.html`.
+3. **Tách biệt hoàn toàn SSR Entry khỏi CSR Entry:** Pipeline sử dụng một **dedicated Knowledge SSR entry** riêng là `src/prerender/entry-server.tsx` (`StaticRouter` + `renderToString`, **không** import `app/router.tsx` hay `app/App.tsx`; output biên dịch nằm tại `dist-ssr/` và **không deploy**), tách biệt với CSR entry `src/main.tsx`.
+4. **Quy trình Build & Conditional Hydration:**
+   - **Build-time (`npm run build`):** `tsc -p tsconfig.app.json --noEmit` → `vite build` (client bundle) → `npm run build:prerender` (`vite build --ssr src/prerender/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs`). Script đọc `dist/index.html` đã build, chèn HTML prerender + metadata vào từng file output, sinh `sitemap.xml` & `robots.txt`, và chạy cổng tự kiểm **`KB-P01..KB-P11`** (làm fail build nếu thiếu `<h1>`/nội dung/metadata hoặc lỗi canonical/sitemap).
+   - **Runtime (`src/main.tsx` → `src/app/hydrate.ts`, `D-F6-A1`):** Trên các route KB có marker `data-prerendered="1"`, sau khi kiểm đủ 7 điều kiện trong `shouldHydrate` (cờ bật, `#root` tồn tại, có marker `data-prerendered="1"`, route là `/knowledge` hoặc `/knowledge/<slug>` hợp lệ, khớp `data-prerender-version` & `data-prerender-route`, có đúng 1 `<h1>`), ứng dụng nạp sẵn dữ liệu bài viết vào `queryClient` rồi mới gọi `hydrateRoot`.
+5. **Route CSR không thay đổi:** Mọi route ngoài Knowledge Base (và slug KB không tồn tại) không thỏa `shouldHydrate` và tiếp tục khởi chạy trực tiếp bằng `createRoot` như trước F6.
+6. **Cơ chế Fallback Hydration (đúng hiện thực `src/app/hydrate.ts`):**
+   - Nếu cờ `VITE_ENABLE_HYDRATION=false` (công tắc tắt / kill-switch tại build-time; mặc định bật sau khi cổng kiểm chứng cục bộ F6.5.8/F6.6.7 đạt PASS) hoặc bất kỳ điều kiện nào của `shouldHydrate` không thỏa ⇒ gọi `createRoot` ngay từ đầu (**không** có teardown/remount, **không** bao giờ khởi tạo hai root trên cùng `#root`).
+   - Nếu `hydrateRoot` đã chạy và gặp sai lệch markup (hydration mismatch) ⇒ callback `onRecoverableError` ghi nhận lỗi qua `reportError` và React tự phục hồi bằng cách render phía client cho boundary bị ảnh hưởng.
+7. **Ranh giới Build-time vs Runtime:**
+   - *Build-time:* Nạp manifest & file `.md` tĩnh trong repo, render HTML đầy đủ (`MarketingLayout` + nội dung trang), chèn `<title>`/`meta description`/`canonical`/OG tối thiểu (không sinh `og:image`, `D-F6-D1`), xuất `sitemap.xml` & `robots.txt`, chạy tự kiểm `KB-P01..KB-P11`.
+   - *Runtime:* Thực hiện conditional hydration, cập nhật và dọn dẹp thẻ metadata khi điều hướng SPA qua `shared/hooks/usePageMeta.ts` (kể cả `robots="noindex"` cho `ArticleNotFound`), và xử lý tương tác client (lọc danh mục, điều hướng SPA giữa các bài).
+8. **Không phụ thuộc Backend hay tính toán chiêm tinh:** Toàn bộ pipeline prerender KB chỉ đọc tài nguyên tĩnh trong repo (`manifest.ts` và `content/**/*.md`), không gọi API Backend và không đụng tới tính toán lá số. *(Lưu ý kỹ thuật: biến `VITE_API_BASE_URL` vẫn cần có lúc build vì SSR bundle nạp layout/store kéo theo `shared/config/env.ts`.)*
+
+- **Layout file & yêu cầu hosting (`D-F6-P5`, `D-F6-P5b`, `D-F6-A3`, `D-F6.5-01`, `D-F6-H`, `KG-F6-20`):** Build xuất **cả hai** file `dist/knowledge.html` (bản chính cho `/knowledge`) và `dist/knowledge/index.html` (nội dung giống hệt, canonical `/knowledge` cho `/knowledge/`) để phục vụ đúng trên `vite preview` (nếu thiếu `knowledge.html`, `/knowledge` bị rơi về SPA shell). Trên Nginx production (chưa có cấu hình kiểm chứng thực tế — không kèm snippet chưa test, xem `KG-F6-20`), cần đáp ứng và kiểm chứng trên staging các yêu cầu sau:
+  - `/knowledge` trả về `dist/knowledge.html` (HTTP 200, không lộ `.html`, không redirect 301 sang `/knowledge/`).
+  - `/knowledge/` trả về `dist/knowledge/index.html` (hoặc redirect 301 về canonical `/knowledge` — chốt khi dựng staging).
+  - `/knowledge/<slug>` (slug hợp lệ) trả về `dist/knowledge/<slug>.html` (HTTP 200, không lộ `.html`, không trả nhầm SPA shell `dist/index.html`).
+  - Slug lạ `/knowledge/<unknown>`: tại MVP rơi về SPA shell `dist/index.html` (soft-404: HTTP 200 kèm `robots="noindex"` từ `ArticleNotFound`); mục tiêu khi thiết lập Nginx staging là trả **HTTP 404 thật** mà vẫn giữ giao diện SPA `ArticleNotFound`.
+- **Chính sách URL & Strict Mode (`D-F6-P4`, `D-F6-P4b`, `D-F6-A2`, `D-F6-A4`):** `VITE_SITE_URL` là nguồn duy nhất cho canonical, OG URL và sitemap. Khi `PRERENDER_STRICT=true` (production), build bắt buộc URL hợp lệ dùng `https:` và từ chối `localhost`, IP nội bộ và tên miền dành riêng theo RFC 2606/6761 (`.example`, `.test`, `.invalid`, `example.com/org/net`). Ở chế độ non-strict mặc định, chỉ trường hợp *thiếu* biến mới fallback về `http://localhost:5173` kèm cảnh báo; URL sai cú pháp hoặc giá trị `PRERENDER_STRICT` không hợp lệ luôn làm build fail.
+- **Quyết định tham chiếu:** `D-F6-K`, `D-F6-P1`–`D-F6-P5b`, `D-F6-S1`, `D-F6-D1`, `D-F6-A1`–`D-F6-A4`, `D-F6.5-01`–`D-F6.5-11`.
 
 ### 5.2. Lazy Loading & Route-level Code Splitting
 
@@ -313,7 +340,7 @@ AstroViet Frontend là **CSR thuần túy** (Vite + React, không Next.js/Remix)
 
 | Rủi ro SSR | Cách kiến trúc hiện tại đã phòng ngừa |
 |---|---|
-| Zustand không tự isomorphic | Store khởi tạo qua factory function thay vì singleton module-level export ngay từ đầu (dễ chuyển sang per-request store nếu cần SSR) |
+| Zustand không tự isomorphic | Nguyên tắc phòng ngừa đề xuất khởi tạo store qua factory function thay vì singleton. *(Ghi chú as-built F6.7, `D-F6.7-05`: hiện thực hiện tại trong `authStore.ts`, `uiStore.ts`, `preferenceStore.ts` vẫn dùng singleton module-level `create(...)`; build-time prerender KB ở mục 5.1.1 hoạt động an toàn vì chỉ đọc trạng thái khởi tạo một lần trong tiến trình Node không chứa phiên người dùng. Nếu chuyển sang dynamic SSR đa request sau này, cần tái cấu trúc sang per-request store factory.)* |
 | `window`/`localStorage` truy cập trực tiếp | Chỉ truy cập trong `shared/hooks` có guard `typeof window !== 'undefined'`, không rải rác trong feature code |
 | Data-fetching gắn chặt `useEffect` client-only | TanStack Query hook trong `features/*/hooks` đã theo pattern có thể prefetch phía server (`queryOptions` factory, mục 8.3) nếu sau này cần |
 
