@@ -7,6 +7,38 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-11-29
+
+Initial release of the AstroViet Knowledge Base (Sprint F6: `F6.0`–`F6.7`, Frontend-only MVP).
+
+**Known Limitations:**
+
+- **`KG-F6-19` (Production Domain & `PRERENDER_STRICT`):** Production domain is not yet configured; production deploy pipelines must set `VITE_SITE_URL=https://<domain>` and `PRERENDER_STRICT=true` so prerendered canonical/sitemap URLs do not fall back to `http://localhost:5173`.
+- **`KG-F6-20` (Hosting / Nginx URL Mapping):** Web server routing for flat prerendered HTML (`/knowledge`, `/knowledge/`, `/knowledge/<slug>`, and true HTTP 404 handling for unknown slugs) has not been verified on a staging Nginx environment yet (`D-F6-H`).
+- **`KG-F6-21` (Hydration Gate Automation):** Local Chromium hydration verification (`npm run verify:hydration`, passed 5/5 across all 15 articles) is not automated in GitHub Actions CI (`D-F6-P2b`).
+- **`KG-F6-14` (Screen Reader Audio & Global Tokens):** Live Windows Narrator/NVDA audio announcements on Knowledge Base routes have not been manually tested yet (`vitest-axe` passed with 0 violations across Listing and all 15 articles); global Design System token contrast (`Button primary` / `--color-text-muted`) remains outside Sprint F6 scope.
+- **`KG-F6-07` / MVP Scope:** Social `og:image`, article search, pagination, and CMS are intentionally excluded from MVP (`D-F6-D1`, `D-F6-OWN-2`).
+
+### Added
+
+- **Knowledge Base (Sprint F6 — MVP, Frontend-only)**:
+  - **Public Routes & UI (`/knowledge`, `/knowledge/:slug`)**:
+    - Trang danh sách `/knowledge` (`KnowledgeListPage` / `KnowledgeListView`): hiển thị danh sách bài viết dạng thẻ (`ArticleCard`), bộ lọc 5 danh mục + `"Tất cả"` (`CategoryFilter`, giữ state cục bộ), đếm số bài đang hiển thị và trạng thái rỗng theo chủ đề (`"Chưa có bài viết trong chủ đề này"` + nút `"Xem tất cả bài viết"` reset filter).
+    - Trang chi tiết `/knowledge/:slug` (`KnowledgeDetailPage` / `KnowledgeArticleView`): cột đọc `max-w-[65ch]`, tiêu đề/metadata, trạng thái không tìm thấy bài (`ArticleNotFound` với `robots="noindex"`) và trạng thái lỗi nạp bài có nút `"Thử lại"`.
+    - Mở rộng `shared/ui/EmptyState` với prop tùy chọn `headingLevel?: "h2" | "h3"` (mặc định `"h3"`) để bảo toàn thứ tự heading.
+  - **Content Bank, Manifest & Markdown Security Pipeline**:
+    - 15 bài viết chiêm tinh tiếng Việt chính thức (5 danh mục × 3 bài: Khái niệm cơ bản, Hành tinh, Cung, Nhà, Góc chiếu) bằng Markdown thuần CommonMark (không dùng `remark-gfm`, không chèn ảnh MVP) đã được Product Owner phê duyệt.
+    - `manifest.ts` tĩnh và `knowledgeContentService` nạp nội dung lazy theo từng bài qua `import.meta.glob` (`?raw`), kèm các bộ kiểm thử toàn vẹn `validateManifest` (`KB-U03b`), parity 2 chiều manifest ↔ file (`KB-U27`), content lint L1–L6 (`KB-U29`), và kiểm thử thuật ngữ (`KB-U22`/`KB-U23` + chuẩn hóa tên hành tinh/nút/điểm góc).
+    - `MarkdownRenderer` sử dụng `react-markdown@10.1.0` (ghim exact), bật `skipHtml`, cấm `dangerouslySetInnerHTML`, chính sách URL chỉ cho phép `https:` (link ngoài với `target="_blank" rel="noopener noreferrer"`) và `/knowledge/*` (link nội bộ), và màu link `text-accent-secondary`.
+  - **Navigation, SEO, Build-time Prerender & Conditional Hydration**:
+    - Tích hợp liên kết `"Kiến thức"` vào Navbar (desktop + mobile drawer, dùng `NavLink`) và Footer (`<nav aria-label="Chân trang">`) của `MarketingLayout` (`D-F6-N1`).
+    - Hook dùng chung `shared/hooks/usePageMeta.ts` quản lý `<title>`, `meta description`, `canonical`, tối thiểu Open Graph (không `og:image`), và `robots` kèm cleanup khi đổi route; bổ sung `seo.ts` và `siteUrl.ts`.
+    - Pipeline prerender tĩnh build-time tích hợp vào `npm run build` (`build:prerender` với `src/prerender/entry-server.tsx` và `scripts/prerender.mjs`) sinh 17 file HTML (`dist/knowledge.html`, `dist/knowledge/index.html`, 15 `dist/knowledge/<slug>.html`), `dist/sitemap.xml` (16 URL công khai, không bao gồm `/`) và `dist/robots.txt`, kèm tự kiểm `KB-P01..KB-P11`.
+    - Conditional client hydration (`src/app/hydrate.ts`, bật mặc định sau cổng kiểm chứng cục bộ; công tắc tắt `VITE_ENABLE_HYDRATION=false` rơi trực tiếp về `createRoot`) và script kiểm chứng cục bộ `npm run verify:hydration` (`scripts/verify-hydration.mjs`).
+    - Biến môi trường mới: `VITE_SITE_URL`, `PRERENDER_STRICT`, và `VITE_ENABLE_HYDRATION`.
+  - **Quality Assurance & Tests**:
+    - Bổ sung unit/integration test (`vitest-axe` cho Listing và toàn bộ 15 bài thật, kiểm thử prerender/validate/hydrate/terminology — tổng 176 files / 1.517 tests) và mở rộng Playwright E2E `e2e/knowledge-base.spec.ts` lên 13 tests (tổng 73 E2E / 10 files).
+
 ### Changed
 
 - **Aspect Type Vietnamese Labels (Sprint F6 / F6.0b)**:
