@@ -4,9 +4,10 @@
 > **Release Version:** `0.5.0` (Frontend — bump `0.4.0 → 0.5.0` theo phê duyệt Owner `D-F6.7-01`, `CHANGELOG.md` `[0.5.0] - 2026-11-29`; Backend giữ nguyên độc lập)  
 > **Closure Date:** 2026-11-29  
 > **Branch:** `dev`  
-> **Latest Commits (`dev`):** `ac3413f` (code/content F6.6), `fdb2299` (hydration 15 bài), `09b6412` (Matrix F6.6), `34a14c1` (UI/Arch Spec), `1c15272` (ảnh đóng `KG-F6-09`), `5150f62` (CHANGELOG/README & bump `0.5.0`)  
+> **Latest Commits (`dev`):** `ac3413f` (code/content F6.6), `fdb2299` (hydration 15 bài), `09b6412` (Matrix F6.6), `34a14c1` (UI/Arch Spec), `1c15272` (ảnh đóng `KG-F6-09`), `5150f62` (CHANGELOG/README & bump `0.5.0`), `9cf4e62` (hồ sơ F6.7 docs-only)  
+> **Evidence CI Link:** [Frontend CI #392](https://github.com/KhongphaiHphuc0705/astroviet/actions/runs/46215051339) (**Success** trên commit bump `5150f62`, xác nhận bởi Owner; tiếp nối [Frontend CI #389](https://github.com/KhongphaiHphuc0705/astroviet/actions/runs/45969922950) trên `ac3413f`; `9cf4e62` chỉ sửa `docs/` nên không chạy CI)  
 > **Evidence Directory:** `docs/implementation/archive/sprint-f6/`  
-> **Proposed Sprint Conclusion:** **`PASS WITH KNOWN GAPS`** *(Chờ Owner xác nhận CI & phê duyệt cuối cùng)*
+> **Proposed Sprint Conclusion:** **`PASS WITH KNOWN GAPS`** *(CI `#392` đã xác nhận Success; chờ Owner ký duyệt cuối cùng)*
 
 ---
 
@@ -40,15 +41,17 @@ Xây dựng tính năng **Knowledge Base** (Thư viện kiến thức chiêm tin
 | **F6.4** | Detail `/knowledge/:slug`, 65ch, `usePageMeta`, Error/NotFound (`6e848aa`, [CI #374](https://github.com/KhongphaiHphuc0705/astroviet/actions/runs/45009478491)) | [Sprint_F6_F6.4_Exit_Criteria_Evidence_Matrix.md](./Sprint_F6_F6.4_Exit_Criteria_Evidence_Matrix.md) + ảnh `f6_4_*.png` | `KB-AC-02`, `04`, `05`, `19`, `21`, `24` | **Completed with Known Gaps** (`KG-F6-14`, `KG-F6-15`) |
 | **F6.5** | Navbar/Footer, `siteUrl`/strict, Prerender P1, Hydration Gate (`cfdbd13`, [CI #383](https://github.com/KhongphaiHphuc0705/astroviet/actions/runs/45356436764)) | [Sprint_F6_F6.5_Exit_Criteria_Evidence_Matrix.md](./Sprint_F6_F6.5_Exit_Criteria_Evidence_Matrix.md) + `f6_5_hydration*.json` | `KB-AC-06`, `26..32`, `KB-P01..P11`, `KB-H01..H05` | **Completed with Known Gaps** (`KG-F6-19`, `20`, `21`) |
 | **F6.6** | 15 bài chính thức, `KB-U22/U23/U03b`, `vitest-axe`, E2E 13 tests, Hydration 15 bài (`ac3413f`/`fdb2299`/`09b6412`, [CI #389](https://github.com/KhongphaiHphuc0705/astroviet/actions/runs/45969922950)) | [Sprint_F6_F6.6_Exit_Criteria_Evidence_Matrix.md](./Sprint_F6_F6.6_Exit_Criteria_Evidence_Matrix.md), [Tracker](./Sprint_F6_Content_Approval_Tracker.md), `f6_6_hydration*.json`, 14 ảnh `f6_6_*.png` | `KB-AC-36..40`, `D-F6-G`, `15/15 Owner Approved` | **Completed with Known Gaps** (`KG-F6-14`, `21`, `23`) |
-| **F6.7** | Đồng bộ UI Spec / Architecture / CHANGELOG / README, đóng `KG-F6-09`, bump `0.5.0`, Registry, Matrix F6.7, Closure Report | [Sprint_F6_F6.7_Exit_Criteria_Evidence_Matrix.md](./Sprint_F6_F6.7_Exit_Criteria_Evidence_Matrix.md), [Registry](./Sprint_F6_Known_Gaps_Registry.md), tài liệu này | `R-01..R-16`, `DoD #16–#19`, `KG-F6-09` (`F6-AC-L5` PASS) | **Completed with Known Gaps** *(Chờ Owner sign-off)* |
+| **F6.7** | Đồng bộ UI Spec / Architecture / CHANGELOG / README, đóng `KG-F6-09` (`1c15272`), bump `0.5.0` (`5150f62`, [CI #392](https://github.com/KhongphaiHphuc0705/astroviet/actions/runs/46215051339)), Registry, Matrix F6.7, Closure Report (`9cf4e62`) | [Sprint_F6_F6.7_Exit_Criteria_Evidence_Matrix.md](./Sprint_F6_F6.7_Exit_Criteria_Evidence_Matrix.md), [Registry](./Sprint_F6_Known_Gaps_Registry.md), tài liệu này | `R-01..R-16`, `DoD #16–#19`, `KG-F6-09` (`F6-AC-L5` PASS), CI `#392` Success | **Completed with Known Gaps** *(Chờ Owner sign-off)* |
 
 ---
 
 ## 4. Deliverables chính đã Bàn giao *(Câu 4)*
 
 1. **Feature Knowledge Base (`frontend/src/features/knowledge-base/`):**
-   - `model/`: `types.ts`, `manifest.ts` (15 bài), `validateManifest.ts`, `contentFiles.ts`, `contentService.ts`, `articleViewState.ts`, `categoryFilter.ts`, `formatDate.ts`, `routes.ts`, `seo.ts`, `siteUrl.ts`, và toàn bộ unit test parity/lint/terminology/SEO/siteUrl.
-   - `ui/` & `hooks/`: `KnowledgeListView`, `ArticleCard`, `CategoryFilter`, `KnowledgeArticleView`, `KnowledgeArticleHeader`, `MarkdownRenderer`, `ArticleNotFound`, `useKnowledgeArticle`, `useKnowledgeSiteUrl`.
+   - `index.ts`: public barrel của feature (không export `MarkdownRenderer`).
+   - `model/`: `articleViewState.ts`, `categoryFilter.ts`, `contentFiles.ts`, `contentIntegrity.ts`, `formatDate.ts`, `knowledgeContentService.ts`, `manifest.ts` (15 bài), `markdownPolicy.ts`, `routes.ts`, `seo.ts`, `siteUrl.ts`, `types.ts`, `validateManifest.ts`, và toàn bộ unit test parity/lint/terminology/SEO/siteUrl.
+   - `ui/`: `ArticleCard.tsx`, `ArticleNotFound.tsx`, `CategoryFilter.tsx`, `KnowledgeArticleHeader.tsx`, `KnowledgeArticleView.tsx`, `KnowledgeListView.tsx`, `MarkdownRenderer.tsx`.
+   - `hooks/`: `query-keys.ts`, `useKnowledgeArticle.ts`, `useKnowledgeSiteUrl.ts`.
    - `content/`: 15 file `.md` (5 danh mục × 3 bài) đã duyệt `15/15 Approved` tại [Sprint_F6_Content_Approval_Tracker.md](./Sprint_F6_Content_Approval_Tracker.md).
 2. **Routing, Layout, Shared Hook & UI:**
    - `src/pages/knowledge/page.tsx`, `src/pages/knowledge/detail/page.tsx`, cập nhật `src/app/router.tsx`.
@@ -77,23 +80,23 @@ Xây dựng tính năng **Knowledge Base** (Thư viện kiến thức chiêm tin
 - **KB-AC-13, 15..18** (Responsive grid 1→2→3, lọc 5 danh mục + Tất cả, EmptyState, không search/pagination): **Completed** (Matrix F6.3, F6.6; `KB-E04/E05/E11`, `KB-U13/U14`).
 - **KB-AC-19, 21, 24** (Single `h1`, cột đọc `65ch`, heading/a11y): **Completed with Known Gaps** (Matrix F6.4, F6.6; `KB-E06/E13`, đo `65ch = 560,6 px`, `vitest-axe` 0 vi phạm; Narrator thực tế giữ ở `KG-F6-14`).
 - **KB-AC-26..32** (Title, description, canonical, sitemap, robots, HTML prerender, không phá route CSR): **Completed with Known Gaps** (Matrix F6.5, F6.6; `KB-P01..P11` 11/11 PASS, hydration 5/5 PASS; domain production & staging Nginx giữ ở `KG-F6-19`/`KG-F6-20`).
-- **KB-AC-36..40** (`vitest-axe` 15 bài, E2E 13 tests, hồi quy F4/F5, CI): **Completed with Known Gaps** (Matrix F6.6; `1.517/1.517` unit tests PASS cục bộ, 13/13 E2E KB PASS cục bộ, [Frontend CI #389](https://github.com/KhongphaiHphuc0705/astroviet/actions/runs/45969922950) do Owner ghi nhận — cần Owner xác nhận cuối; Narrator giữ ở `KG-F6-14`).
+- **KB-AC-36..40** (`vitest-axe` 15 bài, E2E 13 tests, hồi quy F4/F5, CI): **Completed with Known Gaps** (Matrix F6.6/F6.7; `1.517/1.517` unit tests PASS cục bộ, 13/13 E2E KB PASS cục bộ, [Frontend CI #392](https://github.com/KhongphaiHphuc0705/astroviet/actions/runs/46215051339) trên `5150f62` & [CI #389](https://github.com/KhongphaiHphuc0705/astroviet/actions/runs/45969922950) trên `ac3413f` đã xác nhận Success; Narrator giữ ở `KG-F6-14`).
 
 ### 5.2 Bảng đối chiếu từng dòng Definition of Done (`Sprint_F6_Implementation_Plan.md` §15.1 `#1`–`#22`)
 
 | # | Điều kiện DoD (§15.1) | Nguồn Evidence | Trạng thái | Ghi chú / Tồn dư |
 | :-: | --- | --- | :---: | --- |
 | **1–2** | Yêu cầu truy vết được; tôn trọng quyết định đã duyệt | RTM F6.1 (`KB-AC-01..40`), Matrix F6.0–F6.7, Bảng `D-F6-*` (Mục 7) | **Completed** | Toàn bộ quyết định và deviation đều được ghi nhận tường minh |
-| **3** | Route hoạt động cho Guest | `e2e/knowledge-base.spec.ts` (`KB-E01/E02`), Matrix F6.3/F6.4/F6.6, [CI #389](https://github.com/KhongphaiHphuc0705/astroviet/actions/runs/45969922950) | **Completed** *(CI: Owner verify)* | E2E chạy PASS cục bộ; trạng thái CI do Owner xác nhận |
+| **3** | Route hoạt động cho Guest | `e2e/knowledge-base.spec.ts` (`KB-E01/E02`), Matrix F6.3/F6.4/F6.6, [CI #392](https://github.com/KhongphaiHphuc0705/astroviet/actions/runs/46215051339) (`5150f62`) & [CI #389](https://github.com/KhongphaiHphuc0705/astroviet/actions/runs/45969922950) (`ac3413f`) | **Completed** | E2E PASS cục bộ và trên CI `#392` (Success) |
 | **4** | Manifest ↔ file nhất quán | `validateManifest.test.ts` (`KB-U03b`), `contentIntegrity.test.ts` (`KB-U04/U05/U27`) | **Completed** | 15/15 bài khớp 2 chiều, 0 mồ côi |
 | **5** | Render Markdown an toàn | `MarkdownRenderer.test.tsx` (`KB-U10..U12`, `22/22`), E2E `Scenario H` | **Completed** | `skipHtml`, 0 `dangerouslySetInnerHTML`, URL allow-list |
 | **6** | Năm bộ lọc hoạt động | `CategoryFilter.test.tsx`, `KnowledgeListView.test.tsx`, E2E `KB-E04/E05` | **Completed** | 5 danh mục × 3 bài, reset `"Tất cả"` = 15 bài |
 | **7** | Trang bài dễ đọc, responsive | Đo `65ch` (`560,6 px`), 0 tràn ngang 40/40 tổ hợp, 14 ảnh `f6_6_*.png`, E2E `KB-E13` | **Completed with Known Gaps** | 26/40 tổ hợp không chụp ảnh riêng (đều đã kiểm 0 overflow lập trình) — ghi tại `KG-F6-14` |
 | **8** | Điều hướng tích hợp | `MarketingLayout.test.tsx` (`KB-U-nav-1..6`), E2E `KB-E09`, ảnh `f6_5_nav_*.png` | **Completed** | Deviation có chủ đích so với UI Spec §11 đã ghi nhận (`D-F6-N1`) |
 | **9** | Đầu ra SEO sinh theo chiến lược đã duyệt | `npm run build` (`KB-P01..P11` 11/11 PASS, `PRERENDER OK`, 17 HTML + sitemap + robots) | **Completed** | Đã đồng bộ tham chiếu F6 plan §15.1 `#9` từ `P01..P08` → `P01..P11` |
-| **10–11** | Unit/E2E pass | Full Vitest **176/176 files / 1.517/1.517 tests PASS** (`2026-11-29`); 73 E2E / 10 files (29 standalone PASS cục bộ, 73 full trên CI) | **Completed** *(CI: Owner verify)* | E2E kèm Backend/Postgres thật chạy trên CI |
+| **10–11** | Unit/E2E pass | Full Vitest **176/176 files / 1.517/1.517 tests PASS** (`2026-11-29`); 73 E2E / 10 files PASS trên [CI #392](https://github.com/KhongphaiHphuc0705/astroviet/actions/runs/46215051339) (`5150f62`) | **Completed** | E2E kèm Backend/Postgres thật PASS trên CI `#392` |
 | **12** | A11y hoàn tất và ghi lại (phần không kiểm = Known Gap) | `vitest-axe` 0 vi phạm (Listing + 15 bài + NotFound), contrast 2 theme (`7,61:1`/`5,99:1`), bàn phím `KB-AC-24` | **Completed with Known Gaps** | Windows Narrator/NVDA thủ công và token Design System toàn cục ghi tại `KG-F6-14` (`OPEN`) |
-| **13–15** | Hồi quy, production build, CI gates | 0 diff `features/chart`/`auth`/`birth-profile`/`backend`, `npm run build` PASS, `format:check`/`lint`/`typecheck` PASS, [CI #389](https://github.com/KhongphaiHphuc0705/astroviet/actions/runs/45969922950) | **Completed** *(CI: Owner verify)* | Cần Owner xác nhận CI run sau khi push commit đóng F6.7 (`v0.5.0`) |
+| **13–15** | Hồi quy, production build, CI gates | 0 diff `features/chart`/`auth`/`birth-profile`/`backend`, `npm run build` PASS, `format:check`/`lint`/`typecheck` PASS, [CI #392](https://github.com/KhongphaiHphuc0705/astroviet/actions/runs/46215051339) (`5150f62`) **Success** | **Completed** | Commit `9cf4e62` chỉ sửa `docs/` nên không kích hoạt workflow CI |
 | **16** | Tài liệu cập nhật | UI Spec, Architecture Spec, `CHANGELOG.md`, `frontend/README.md` (Matrix F6.7) | **Completed** | 100% đối chiếu trước/sau, `format:check` PASS, 0 link gãy |
 | **17** | Known Gaps / rủi ro dư | [Sprint_F6_Known_Gaps_Registry.md](./Sprint_F6_Known_Gaps_Registry.md) (23 gaps có phân loại) | **Completed** | 1 `OPEN`, 7 `DEFERRED`, 7 `ACCEPTED`, 8 `RESOLVED`, 0 `Bug-defect` |
 | **18–19** | Evidence Matrix + Closure Report | Matrix `F6.0`–`F6.7` + tài liệu này | **Completed** | Đầy đủ truy vết toàn sprint (`D-F6.7-07`) |
@@ -111,10 +114,9 @@ Thực thi cục bộ trên nhánh `dev` (ngày `2026-11-29`, Node `v22.18.0`, n
 - **TypeScript (`npm --prefix frontend run typecheck`):** PASS (`tsc.app` + `tsc.node`, 0 errors).
 - **Unit & Integration (`npm --prefix frontend test`):** **176/176 files — 1.517/1.517 tests PASS** (chạy full suite ở baseline `T1.1`, 0 dòng thay đổi trong `frontend/src/**` ở F6.7; chạy lại xác nhận **32/32 files — 325/325 tests PASS** gồm KB + prerender + hydrate + 47 aspect-label tests ở `T6.3`).
 - **Production Build & Prerender (`npm --prefix frontend run build`):** PASS sau bump `0.5.0` — 2.357 client modules + 64 SSR modules, 0 warning, 17 HTML + `sitemap.xml` (16 URL) + `robots.txt`, **`KB-P01..P11` 11/11 PASS (`PRERENDER OK`)**.
-- **Playwright E2E Suite:** `CI=1 npx playwright test --list` = **73 tests trong 10 files**; 29/29 standalone E2E PASS cục bộ (gồm 13/13 `knowledge-base.spec.ts`); 73/73 full E2E (kèm Backend/Postgres thật) gắn link [Frontend CI #389](https://github.com/KhongphaiHphuc0705/astroviet/actions/runs/45969922950) (`ac3413f`).
+- **Playwright E2E Suite & GitHub Actions CI:** `CI=1 npx playwright test --list` = **73 tests trong 10 files**; 29/29 standalone E2E PASS cục bộ (gồm 13/13 `knowledge-base.spec.ts`); toàn bộ 73 E2E (kèm Backend/Postgres thật) và mọi cổng CI đạt **Success** trên **[Frontend CI #392](https://github.com/KhongphaiHphuc0705/astroviet/actions/runs/46215051339)** (commit bump `5150f62`, xác nhận bởi Owner; tiếp nối [Frontend CI #389](https://github.com/KhongphaiHphuc0705/astroviet/actions/runs/45969922950) trên `ac3413f`). Commit `9cf4e62` chỉ sửa `docs/` nên không kích hoạt workflow CI.
 - **Hydration Gate (`npm run verify:hydration` & `--fallback`, `fdb2299`):** PASS 5/5 trên đủ 15 bài (36 lượt/chế độ, max CLS `0.0021` desktop / `0.0032` mobile, `h1Removed: false`, 0 lỗi).
-- **Visual QA bổ sung `KG-F6-09` (`2026-11-29`):** PASS trên 4 viewport `320`/`375`/`768`/`1280px` (`0` overflow, `0` truncated badges, 6 ảnh `f6_0b_*.png`).
-- **Giới hạn minh bạch về CI:** Agent không truy cập trực tiếp log GitHub Actions; link [Frontend CI #389](https://github.com/KhongphaiHphuc0705/astroviet/actions/runs/45969922950) được trích từ Matrix F6.6 do Owner cung cấp và cần Owner xác nhận trạng thái Success (cũng như kiểm tra CI xanh sau khi push commit bump `0.5.0`).
+- **Visual QA bổ sung `KG-F6-09` (`2026-11-29`, `1c15272`):** PASS trên 4 viewport `320`/`375`/`768`/`1280px` (`0` overflow, `0` truncated badges, 6 ảnh `f6_0b_*.png`; hướng dẫn tái lập ghi tại Matrix F6.7 §6.1).
 
 ---
 
@@ -159,7 +161,7 @@ Chi tiết đầy đủ nằm tại [Sprint_F6_Known_Gaps_Registry.md](./Sprint_
 - **P1 Blocker kỹ thuật:** **0**.
 - **Rủi ro dư cần lưu ý trước khi mở traffic production:**
   1. **Rủi ro canonical `localhost` lọt vào production (`KG-F6-19`):** Build mặc định chạy non-strict; nếu pipeline deploy không đặt `PRERENDER_STRICT=true` và `VITE_SITE_URL=https://<domain>`, artifact sẽ mang canonical `http://localhost:5173`.
-  2. **Rủi ro định tuyến Nginx (`KG-F6-20`):** Nếu thiếu `try_files $uri $uri.html /index.html;` ở Nginx, `/knowledge` hoặc `/knowledge/<slug>` có thể rơi về SPA shell `index.html` làm mất lợi ích prerender SEO, hoặc slug lạ trả Soft-404 (200 kèm `noindex`).
+  2. **Rủi ro định tuyến Nginx (`KG-F6-20`):** Chưa có cấu hình Nginx được kiểm thử trên staging. Nếu máy chủ không ánh xạ đúng `/knowledge` → `dist/knowledge.html`, `/knowledge/` → `dist/knowledge/index.html` (hoặc 301 về canonical `/knowledge`), và `/knowledge/<slug>` → `dist/knowledge/<slug>.html`, các trang đã prerender có thể rơi về SPA shell `index.html`; ngoài ra ở MVP slug lạ rơi về `dist/index.html` dạng soft-404 (HTTP 200 kèm `robots="noindex"`), cần cấu hình trả HTTP 404 thật khi dựng staging.
   3. **Hồi quy hydration không bị CI chặn (`KG-F6-21`):** Cần chạy lại `npm run verify:hydration` cục bộ mỗi khi sửa `MarketingLayout` hoặc kiến trúc KB cho tới khi tự động hóa trong CI.
   4. **Trình đọc màn hình Narrator/NVDA & đa trình duyệt (`KG-F6-14`, `KG-F5-07`, `KG-F5M4-03`):** Chưa kiểm thử trực tiếp âm thanh Narrator và chưa có E2E tự động trên Safari/Firefox.
 
@@ -167,10 +169,10 @@ Chi tiết đầy đủ nằm tại [Sprint_F6_Known_Gaps_Registry.md](./Sprint_
 
 ## 11. Hành động Bắt buộc của Product Owner Trước khi Release / Deploy *(Câu 11)*
 
-1. **Nghiệm thu & Sign-off F6.7:** Review các tài liệu cập nhật, xác nhận trạng thái Success của [Frontend CI #389](https://github.com/KhongphaiHphuc0705/astroviet/actions/runs/45969922950) (và CI run trên commit bump `0.5.0`), và xác nhận chấp nhận 1 gap `OPEN` (`KG-F6-14`) + 7 gap `DEFERRED` để chính thức đóng Sprint F6 ở trạng thái **`PASS WITH KNOWN GAPS`**.
-2. **Commit đóng Sprint (`D-F6.7-08`):** Plan tạm `Sprint_F6.6_*` (đã xoá tại `34a14c1`) và `Sprint_F6.7_*` (đã xoá tại `T6.5`) đã được dọn gọn (giữ nguyên `Sprint_F6_Implementation_Plan.md`); thực hiện commit đóng F6.7 trên `dev`.
-3. **Phát hành phiên bản `v0.5.0`:** Sau khi CI trên `dev` xanh, thực hiện PR/merge `dev` → `main` và gắn Git annotated tag `v0.5.0` trên commit release.
-4. **Deploy Readiness (trước khi public production):** Cung cấp tên miền thật, thiết lập `VITE_SITE_URL=https://<domain>` + `PRERENDER_STRICT=true` trong pipeline deploy production, và kiểm chứng cấu hình Nginx `try_files $uri $uri.html /index.html;` trên staging.
+1. **Nghiệm thu & Sign-off F6.7:** Review các tài liệu hiệu đính cuối (CI **[Frontend CI #392](https://github.com/KhongphaiHphuc0705/astroviet/actions/runs/46215051339)** trên `5150f62` đã xác nhận Success) và ký chấp nhận 1 gap `OPEN` (`KG-F6-14`) + 7 gap `DEFERRED` để chính thức đóng Sprint F6 ở trạng thái **`PASS WITH KNOWN GAPS`**.
+2. **Commit hiệu đính & Dọn gọn (`D-F6.7-08`):** Plan tạm `Sprint_F6.6_*` (đã xoá tại `34a14c1`) và `Sprint_F6.7_*` (thêm tạm tại `34a14c1`, đã xoá tại `9cf4e62`) đã không còn trên `HEAD`, trong khi `Sprint_F6_Implementation_Plan.md` được giữ nguyên; sau khi kiểm tra CI xanh trên commit chạm `frontend/CHANGELOG.md` & `frontend/README.md`, tiến hành merge.
+3. **Phát hành phiên bản `v0.5.0`:** Thực hiện PR/merge `dev` → `main` và gắn Git annotated tag `v0.5.0` trên commit release.
+4. **Deploy Readiness (trước khi public production):** Cung cấp tên miền thật, thiết lập `VITE_SITE_URL=https://<domain>` + `PRERENDER_STRICT=true` trong pipeline deploy production, và kiểm chứng cấu hình Nginx đáp ứng đủ 4 yêu cầu ánh xạ URL & HTTP 404 tại `Frontend_Architecture_Specification.md` §5.1.1 trên staging (`KG-F6-20`).
 
 ---
 
@@ -182,4 +184,4 @@ Chi tiết đầy đủ nằm tại [Sprint_F6_Known_Gaps_Registry.md](./Sprint_
   - [frontend/CHANGELOG.md](../../../../frontend/CHANGELOG.md) (`## [0.5.0] - 2026-11-29` + `## [Unreleased]` trống)
   - Backend giữ nguyên phiên bản độc lập (`0` thay đổi).
 - **Kết luận đề xuất:** **`PASS WITH KNOWN GAPS`** *(Pending Owner Final Sign-off)*.
-  - *Cơ sở:* Toàn bộ mục tiêu MVP, 15/15 bài viết (`Approved`), pipeline prerender `KB-P01..P11`, cổng hydration 15 bài, trực quan `KG-F6-09` (`F6-AC-L5`), và đồng bộ tài liệu authoritative đã hoàn tất với 0 `Bug-defect`; còn 1 `OPEN` (`KG-F6-14`) và 7 `DEFERRED` (hạ tầng deploy/CI/nợ biên tập ngoài scope) cần Owner chính thức chấp nhận kèm xác nhận CI để hoàn tất đóng Sprint F6.
+  - *Cơ sở:* Toàn bộ mục tiêu MVP, 15/15 bài viết (`Approved`), pipeline prerender `KB-P01..P11`, cổng hydration 15 bài, trực quan `KG-F6-09` (`F6-AC-L5`), [Frontend CI #392](https://github.com/KhongphaiHphuc0705/astroviet/actions/runs/46215051339) (`5150f62` — Success) và đồng bộ tài liệu authoritative đã hoàn tất với 0 `Bug-defect`; còn 1 `OPEN` (`KG-F6-14`) và 7 `DEFERRED` (hạ tầng deploy/CI/nợ biên tập ngoài scope) chờ Owner chính thức ký duyệt để đóng Sprint F6.
