@@ -7,7 +7,7 @@ Dự án frontend này đóng vai trò là giao diện người dùng chính (SP
 
 ## 2. Features / Current Scope
 
-**Current Status: Sprint F1–F6 (bao gồm Knowledge Base MVP) — Complete**
+**Current Status: Sprint F1–F5 Complete · Sprint F6 (Knowledge Base MVP) — Chờ Owner sign-off**
 
 - **Sprint F1–F3:** Hạ tầng nền tảng (FSD, Design System, CI/CD, Testing), Authentication Flow (Register, Login, Session Bootstrap, Refresh Token, Logout) và Birth Profile CRUD (form 2 bước, Location search, phân trang).
 - **Sprint F4–F5:** Natal Chart Viewer (SVG Chart Wheel, bảng hành tinh/nhà/góc chiếu, đồng bộ lựa chọn) và Natal Chart Interpretation Experience (diễn giải tiếng Việt, trạng thái suy giảm khi không rõ giờ sinh). _(Ghi chú: tài liệu chi tiết F4–F5 lưu tại các báo cáo đóng sprint trong `../docs/implementation/archive/`.)_
@@ -103,16 +103,18 @@ _Lưu ý: Dự án sử dụng Husky và lint-staged để tự động chạy l
 **Kiểm tra đầu ra build & lưu ý Hosting (Nginx):**
 
 - Trong quá trình `npm run build`, script tự chạy bộ tự kiểm `[prerender] Self-validation (KB-P01..KB-P11)` và kết thúc bằng `PRERENDER OK` (build sẽ fail nếu thiếu `<h1>`, nội dung, metadata, hoặc sai canonical/sitemap). Có thể chạy `npm run preview` và kiểm tra trực tiếp `/knowledge` và `/knowledge/<slug>`.
-- Khi cấu hình production (ví dụ Nginx), cần đặt quy tắc `try_files $uri $uri.html /index.html;` sao cho `/knowledge` trả về `knowledge.html` và `/knowledge/<slug>` trả về `knowledge/<slug>.html` mà **không** lộ đuôi `.html`, không redirect 301 sang có dấu `/` cuối, và không trả nhầm SPA shell `index.html` cho các trang đã prerender. Khi build production, bắt buộc đặt `VITE_SITE_URL=https://<domain>` và `PRERENDER_STRICT=true`.
+- Khi cấu hình hosting/Nginx production _(chưa có snippet kiểm chứng trên staging — theo dõi tại `KG-F6-20`)_, cấu hình cần đáp ứng và được kiểm thử trên staging cho 4 hành vi: (1) `/knowledge` phục vụ `dist/knowledge.html` (không lộ `.html`, không 301 sang `/knowledge/`); (2) `/knowledge/` phục vụ `dist/knowledge/index.html` (hoặc 301 về canonical `/knowledge`); (3) `/knowledge/<slug>` hợp lệ phục vụ `dist/knowledge/<slug>.html` (không trả nhầm SPA shell `dist/index.html`); (4) slug lạ `/knowledge/<unknown>` tại MVP chấp nhận soft-404 qua `dist/index.html` (kèm `robots="noindex"`), mục tiêu nâng cấp khi có Nginx staging là trả HTTP 404 thật nhưng vẫn hiển thị SPA `ArticleNotFound`. Khi build production, bắt buộc đặt `VITE_SITE_URL=https://<domain>` và `PRERENDER_STRICT=true`.
 
 ## 12. Knowledge Base (Content & Prerender Workflow)
 
 - **Phạm vi render:** Chỉ `/knowledge` và `/knowledge/<slug>` được build-time prerender; mọi route còn lại (`/`, `/login`, `/register`, `/app/*`) giữ nguyên CSR. Chi tiết kiến trúc xem tại [Frontend_Architecture_Specification.md](../docs/frontend/Frontend_Architecture_Specification.md) (§5.1.1) và [Frontend_UI_Specification.md](../docs/frontend/Frontend_UI_Specification.md) (§11, §13, §14.1, §18.3).
 - **Không phải CMS:** Toàn bộ nội dung bài viết được quản lý trong Git (`src/features/knowledge-base/`), duyệt qua PR và cập nhật bằng cách build lại.
 - **Cấu trúc mã nguồn KB:**
-  - `src/features/knowledge-base/content/<category>/<slug>.md`: File nội dung Markdown thuần (5 danh mục: `fundamentals`, `planets`, `signs`, `houses`, `aspects`).
-  - `src/features/knowledge-base/model/`: `manifest.ts`, `types.ts`, `validateManifest.ts`, `contentFiles.ts`, `contentService.ts`, `seo.ts`, `siteUrl.ts`, `formatDate.ts` và các bài test parity/lint/terminology.
-  - `src/features/knowledge-base/ui/` & `hooks/`: `KnowledgeListView`, `KnowledgeArticleView`, `ArticleCard`, `CategoryFilter`, `MarkdownRenderer`, `ArticleNotFound`, `useKnowledgeArticle`.
+  - `src/features/knowledge-base/index.ts`: Barrel public của feature (tuyệt đối không export `MarkdownRenderer` để cô lập chunk).
+  - `src/features/knowledge-base/content/<category>/<slug>.md`: 15 file nội dung Markdown thuần (5 danh mục: `fundamentals`, `planets`, `signs`, `houses`, `aspects`).
+  - `src/features/knowledge-base/model/`: `articleViewState.ts`, `categoryFilter.ts`, `contentFiles.ts`, `contentIntegrity.ts`, `formatDate.ts`, `knowledgeContentService.ts`, `manifest.ts`, `markdownPolicy.ts`, `routes.ts`, `seo.ts`, `siteUrl.ts`, `types.ts`, `validateManifest.ts` và các bài test parity/lint/terminology.
+  - `src/features/knowledge-base/ui/`: `ArticleCard.tsx`, `ArticleNotFound.tsx`, `CategoryFilter.tsx`, `KnowledgeArticleHeader.tsx`, `KnowledgeArticleView.tsx`, `KnowledgeListView.tsx`, `MarkdownRenderer.tsx`.
+  - `src/features/knowledge-base/hooks/`: `query-keys.ts`, `useKnowledgeArticle.ts`, `useKnowledgeSiteUrl.ts`.
   - `src/prerender/`: `entry-server.tsx`, `marker.ts`, `validate.ts`.
 - **Quy tắc viết Markdown (được kiểm tự động bởi Content Lint L1–L6 & Terminology Tests):**
   - Chỉ dùng Markdown thuần CommonMark (không dùng bảng GFM, task list, strikethrough; không HTML thô).

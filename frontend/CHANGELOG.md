@@ -11,6 +11,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Initial release of the AstroViet Knowledge Base (Sprint F6: `F6.0`–`F6.7`, Frontend-only MVP).
 
+**Known Limitations:**
+
+- **`KG-F6-19` (Production Domain & `PRERENDER_STRICT`):** Production domain is not yet configured; production deploy pipelines must set `VITE_SITE_URL=https://<domain>` and `PRERENDER_STRICT=true` so prerendered canonical/sitemap URLs do not fall back to `http://localhost:5173`.
+- **`KG-F6-20` (Hosting / Nginx URL Mapping):** Web server routing for flat prerendered HTML (`/knowledge`, `/knowledge/`, `/knowledge/<slug>`, and true HTTP 404 handling for unknown slugs) has not been verified on a staging Nginx environment yet (`D-F6-H`).
+- **`KG-F6-21` (Hydration Gate Automation):** Local Chromium hydration verification (`npm run verify:hydration`, passed 5/5 across all 15 articles) is not automated in GitHub Actions CI (`D-F6-P2b`).
+- **`KG-F6-14` (Screen Reader Audio & Global Tokens):** Live Windows Narrator/NVDA audio announcements on Knowledge Base routes have not been manually tested yet (`vitest-axe` passed with 0 violations across Listing and all 15 articles); global Design System token contrast (`Button primary` / `--color-text-muted`) remains outside Sprint F6 scope.
+- **`KG-F6-07` / MVP Scope:** Social `og:image`, article search, pagination, and CMS are intentionally excluded from MVP (`D-F6-D1`, `D-F6-OWN-2`).
+
 ### Added
 
 - **Knowledge Base (Sprint F6 — MVP, Frontend-only)**:
