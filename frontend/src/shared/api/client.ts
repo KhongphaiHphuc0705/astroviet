@@ -17,6 +17,7 @@ export class ApiError extends Error {
   public title: string;
   public detail?: string;
   public fieldErrors?: Record<string, string[]>;
+  public retryAfter?: number;
 
   constructor(
     message: string,
@@ -25,6 +26,7 @@ export class ApiError extends Error {
     title: string,
     detail?: string,
     fieldErrors?: Record<string, string[]>,
+    retryAfter?: number,
   ) {
     super(message);
     this.status = status;
@@ -32,8 +34,18 @@ export class ApiError extends Error {
     this.title = title;
     this.detail = detail;
     this.fieldErrors = fieldErrors;
+    this.retryAfter = retryAfter;
     this.name = "ApiError";
   }
+}
+
+function parseRetryAfterHeader(headers: unknown): number | undefined {
+  if (!headers || typeof headers !== "object") return undefined;
+  const record = headers as Record<string, unknown>;
+  const raw = record["retry-after"] ?? record["Retry-After"];
+  if (raw === undefined || raw === null) return undefined;
+  const parsed = Number.parseInt(String(raw), 10);
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : undefined;
 }
 
 export const apiClient = axios.create({
@@ -68,6 +80,8 @@ apiClient.interceptors.response.use(
     const fieldErrors = metadata?.fieldErrors as
       Record<string, string[]> | undefined;
 
+    const retryAfter = parseRetryAfterHeader(error.response?.headers);
+
     const apiError = new ApiError(
       title,
       status,
@@ -75,6 +89,7 @@ apiClient.interceptors.response.use(
       title,
       detail,
       fieldErrors,
+      retryAfter,
     );
 
     type ExtendedRequestConfig = typeof error.config & { _retry?: boolean };

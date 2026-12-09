@@ -1,5 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
 
+import { TooManyRequestsError } from '../errors/app-error.js';
 import { mapErrorToProblemDetails } from '../http/index.js';
 import { ILogger } from '../logger/logger.interface.js';
 
@@ -32,6 +33,10 @@ export const createErrorHandlerMiddleware = (logger: ILogger) => {
         `[${problemDetails.errorCode}] ${problemDetails.title}: ${problemDetails.detail}`,
         logCtx,
       );
+    }
+
+    if (err instanceof TooManyRequestsError && err.retryAfterSeconds !== undefined) {
+      res.setHeader('Retry-After', String(err.retryAfterSeconds));
     }
 
     // Set standard Content-Type for Problem Details

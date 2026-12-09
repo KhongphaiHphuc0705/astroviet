@@ -1,4 +1,4 @@
-import { Router } from 'express';
+import { RequestHandler, Router } from 'express';
 
 import { asyncHandler } from '../../../../shared/express/async-handler.js';
 import { authMiddleware } from '../../../../shared/middlewares/auth.middleware.js';
@@ -12,9 +12,16 @@ import { createNatalChartQuerySchema } from '../schemas/create-natal-chart-query
 import { createNatalChartSchema } from '../schemas/create-natal-chart.schema.js';
 import { listChartsQuerySchema } from '../schemas/list-charts-query.schema.js';
 
+export interface ChartRateLimiters {
+  createNatal?: RequestHandler;
+}
+
+const noopMiddleware: RequestHandler = (_req, _res, next) => next();
+
 export const createChartRoutes = (
   controller: ChartController,
   tokenProvider: Parameters<typeof authMiddleware>[0],
+  rateLimiters?: ChartRateLimiters,
 ): Router => {
   const router = Router();
   const chartRouter = Router();
@@ -24,6 +31,7 @@ export const createChartRoutes = (
 
   chartRouter.post(
     '/natal',
+    rateLimiters?.createNatal ?? noopMiddleware,
     validateQuery(createNatalChartQuerySchema),
     validateBody(createNatalChartSchema),
     asyncHandler(controller.createHandler),

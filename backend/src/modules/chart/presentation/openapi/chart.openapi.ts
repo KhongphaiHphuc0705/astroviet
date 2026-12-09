@@ -1,3 +1,5 @@
+import { z } from 'zod';
+
 import { registry } from '../../../../docs/openapi.js';
 import { paginatedResponseSchema } from '../../../../shared/http/paginated-response.mapper.js';
 import { problemDetailsSchema } from '../../../../shared/http/problem-details.js';
@@ -57,6 +59,16 @@ registry.registerPath({
     422: {
       description: 'Unprocessable Entity',
       content: { 'application/json': { schema: problemDetailsSchema } },
+    },
+    429: {
+      description: 'Too Many Requests (Rate limit exceeded)',
+      headers: z.object({
+        'Retry-After': z.string().openapi({
+          description: 'Number of seconds to wait before making a new request',
+          example: '60',
+        }),
+      }),
+      content: { 'application/problem+json': { schema: problemDetailsSchema } },
     },
   },
 });

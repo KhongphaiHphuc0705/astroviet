@@ -6,6 +6,8 @@ const ERROR_MESSAGES: Record<string, string> = {
   TOKEN_EXPIRED: "Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại.",
   UNAUTHORIZED: "Bạn cần đăng nhập để tiếp tục.",
   MALFORMED_REQUEST: "Dữ liệu gửi lên không hợp lệ.",
+  RATE_LIMIT_EXCEEDED:
+    "Bạn đã gửi quá nhiều yêu cầu. Vui lòng thử lại sau ít phút.",
 
   // Birth Profile — Sprint F3 §2.4 (+ INVALID_BIRTH_TIME, xem Decision Log D-03)
   RESOURCE_NOT_FOUND:

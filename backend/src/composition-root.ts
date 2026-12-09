@@ -2,7 +2,7 @@ import { Router } from 'express';
 import SwissEph from 'swisseph-wasm';
 
 import { createApp } from './app.js';
-import { env } from './config/env.config.js';
+import { AppConfig, env, TrustProxyValue } from './config/env.config.js';
 import { createDocsRoutes } from './docs/docs.routes.js';
 import { HealthController, HealthService, createHealthRoutes } from './health/index.js';
 import { CreateBirthProfileUseCase } from './modules/birth-profile/application/use-cases/create-birth-profile.usecase.js';
@@ -48,14 +48,24 @@ import { PrismaUserRepository } from './modules/identity/infrastructure/reposito
 import { AuthController } from './modules/identity/presentation/controllers/auth.controller.js';
 import { createAuthRoutes } from './modules/identity/presentation/routes/auth.routes.js';
 import { defaultLogger } from './shared/logger/pino.logger.js';
+import { createAppRateLimiters } from './shared/middlewares/rate-limit.middleware.js';
 import { prisma } from './shared/prisma/prisma-client.js';
 
 export interface AppOverrides {
   locationSearchProvider?: ILocationSearchProvider;
+  trustProxy?: TrustProxyValue;
+  rateLimitEnabled?: boolean;
+  rateLimitNow?: () => number;
 }
 
 export async function bootstrapApplication(overrides?: AppOverrides) {
-  const config = env;
+  const config: AppConfig = {
+    ...env,
+    ...(overrides?.trustProxy !== undefined && { TRUST_PROXY: overrides.trustProxy }),
+    ...(overrides?.rateLimitEnabled !== undefined && {
+      RATE_LIMIT_ENABLED: overrides.rateLimitEnabled,
+    }),
+  };
   const logger = defaultLogger;
 
   // --- Services ---
@@ -168,13 +178,27 @@ export async function bootstrapApplication(overrides?: AppOverrides) {
     deleteChartUseCase,
   );
 
+  // --- Rate Limiters (S6.1.9 / D-S6-12: in-memory, health endpoints exempt) ---
+  const rateLimiters = createAppRateLimiters({
+    enabled: config.RATE_LIMIT_ENABLED,
+    now: overrides?.rateLimitNow,
+  });
+
   // --- Routers ---
   const routes: Router[] = [
     createHealthRoutes(healthController),
-    createAuthRoutes(authController, tokenProvider),
+    createAuthRoutes(authController, tokenProvider, {
+      register: rateLimiters.register,
+      login: rateLimiters.login,
+      refresh: rateLimiters.refresh,
+    }),
     createBirthProfileRoutes(birthProfileController, tokenProvider),
-    createLocationRoutes(locationSearchController),
-    createChartRoutes(chartController, tokenProvider),
+    createLocationRoutes(locationSearchController, {
+      search: rateLimiters.locationSearch,
+    }),
+    createChartRoutes(chartController, tokenProvider, {
+      createNatal: rateLimiters.createNatalChart,
+    }),
     createDocsRoutes(config),
   ];
 
@@ -183,6 +207,7 @@ export async function bootstrapApplication(overrides?: AppOverrides) {
 
   return {
     app,
+    rateLimiters,
     useCases: {
       createBirthProfileUseCase,
       getBirthProfileUseCase,

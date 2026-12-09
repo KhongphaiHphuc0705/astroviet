@@ -1,9 +1,27 @@
+import { z } from 'zod';
+
 import { registry } from '../../../../docs/openapi.js';
+import { problemDetailsSchema } from '../../../../shared/http/problem-details.js';
 import { authResponseSchema } from '../mappers/auth-response.mapper.js';
 import { registerResponseSchema } from '../mappers/register-response.mapper.js';
 import { loginSchema } from '../schemas/login.schema.js';
 import { refreshSchema } from '../schemas/refresh.schema.js';
 import { registerSchema } from '../schemas/register.schema.js';
+
+const rateLimitResponse = {
+  description: 'Too Many Requests (Rate limit exceeded)',
+  headers: z.object({
+    'Retry-After': z.string().openapi({
+      description: 'Number of seconds to wait before making a new request',
+      example: '60',
+    }),
+  }),
+  content: {
+    'application/problem+json': {
+      schema: problemDetailsSchema,
+    },
+  },
+};
 
 registry.registerPath({
   method: 'post',
@@ -35,6 +53,7 @@ registry.registerPath({
     409: {
       description: 'Conflict (Email already exists)',
     },
+    429: rateLimitResponse,
   },
 });
 
@@ -67,6 +86,7 @@ registry.registerPath({
     401: {
       description: 'Invalid Credentials',
     },
+    429: rateLimitResponse,
   },
 });
 
@@ -101,6 +121,7 @@ registry.registerPath({
     401: {
       description: 'Unauthorized or Token Expired',
     },
+    429: rateLimitResponse,
   },
 });
 
