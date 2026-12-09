@@ -1,6 +1,7 @@
 import { screen, fireEvent, within } from "@testing-library/react";
 import { describe, it, expect, beforeEach } from "vitest";
 
+import { GEONAMES_URL, SOURCE_REPO_URL } from "@shared/config/constants";
 import { useAuthStore } from "@shared/stores/authStore";
 import { useUiStore } from "@shared/stores/uiStore";
 import { renderWithProviders } from "@test/render";
@@ -267,6 +268,18 @@ describe("MarketingLayout", () => {
         "Chân trang",
       ]);
       expect(new Set(labels).size).toBe(3);
+    });
+
+    it("S6.1.3: renders AGPL source link and GeoNames attribution in shared footer", () => {
+      renderWithProviders(<MarketingLayout>Test</MarketingLayout>);
+
+      const footer = screen.getByRole("contentinfo");
+      expect(
+        within(footer).getByRole("link", { name: "Mã nguồn" }),
+      ).toHaveAttribute("href", SOURCE_REPO_URL);
+      expect(
+        within(footer).getByRole("link", { name: "GeoNames" }),
+      ).toHaveAttribute("href", GEONAMES_URL);
     });
   });
 });
