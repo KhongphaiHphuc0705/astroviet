@@ -15,6 +15,7 @@
     }
   },
   "version": "0.4.0",
+  "license": "AGPL-3.0-only",
   "description": "AstroViet Platform — Backend (Sprint 3: Natal Chart Module + Swiss Ephemeris Integration)",
   "private": true,
   "type": "module",
