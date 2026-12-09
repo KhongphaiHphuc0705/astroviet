@@ -12,7 +12,7 @@ export enum Environment {
 }
 
 const envSchema = z.object({
-  NODE_ENV: z.nativeEnum(Environment).default(Environment.DEVELOPMENT),
+  NODE_ENV: z.enum(Environment).default(Environment.DEVELOPMENT),
   PORT: z
     .string()
     .optional()
@@ -39,7 +39,7 @@ const result = envSchema.safeParse(process.env);
 
 if (!result.success) {
   throw new ConfigurationError('Invalid environment configuration', {
-    errors: result.error.format(),
+    errors: z.treeifyError(result.error),
   });
 }
 

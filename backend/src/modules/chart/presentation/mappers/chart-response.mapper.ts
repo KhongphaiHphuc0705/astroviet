@@ -57,7 +57,7 @@ const warningSchema = z.object({
   message: z.string(),
   severity: z.string(),
   field: z.string().optional(),
-  details: z.record(z.unknown()).optional(),
+  details: z.record(z.string(), z.unknown()).optional(),
 });
 
 const interpretationResponseSchema = z
