@@ -1,14 +1,14 @@
 # Sprint 6 · M1 — Exit Criteria & Evidence Matrix
 
-| Trường                    | Giá trị                                                                                                                                                                                                 |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Milestone                 | Sprint 6 · M1 — Licensing, Compliance & Security Hardening                                                                                                                                              |
-| Parent Plan               | `docs/implementation/Sprint_6_Pre_Deploy_Hardening_Implementation_Plan.md` (v1.2)                                                                                                                       |
-| Milestone Plan            | `docs/implementation/Sprint_6_M1_Licensing_Compliance_Security_Hardening_Plan.md` (v1.2)                                                                                                                |
-| Branch / Baseline Git     | `dev@6d0b196` (matching `main@e5de655` / tag `v0.5.0`); `591c341` (`S6.1.0`/`S6.1.7`/FE `S6.1.7b`), `37d99f1` (`S6.1.8`), `45b44af` (docs)                                                              |
-| Last Updated              | 2026-12-09                                                                                                                                                                                              |
-| Environment (Local Agent) | Windows · Node `v22.18.0` · npm `10.9.3` · Docker PostgreSQL `postgres:16-alpine` (`postgres-test` on `:5432`)                                                                                          |
-| Current Milestone Status  | `IN PROGRESS` — Group B security tasks (`S6.1.7`–`S6.1.11`) implemented & verified locally (BE 109/109 tests PASS w/ Postgres; FE 176/176 tests PASS); awaiting Owner review before Group A (`S6.1.1`+) |
+| Trường                    | Giá trị                                                                                                                                                                                                                            |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Milestone                 | Sprint 6 · M1 — Licensing, Compliance & Security Hardening                                                                                                                                                                         |
+| Parent Plan               | `docs/implementation/Sprint_6_Pre_Deploy_Hardening_Implementation_Plan.md` (v1.2)                                                                                                                                                  |
+| Milestone Plan            | `docs/implementation/Sprint_6_M1_Licensing_Compliance_Security_Hardening_Plan.md` (v1.2)                                                                                                                                           |
+| Branch / Baseline Git     | `dev@6d0b196` (matching `main@e5de655` / tag `v0.5.0`); committed on `dev`: `591c341` (`S6.1.0`/`S6.1.7`/FE `S6.1.7b`), `37d99f1` (`S6.1.8`), `1c707e5` (`S6.1.10`), `d4e402b` (`S6.1.9`), `ad0acdd` (`S6.1.11`), `317fe39` (docs) |
+| Last Updated              | 2026-12-09                                                                                                                                                                                                                         |
+| Environment (Local Agent) | Windows · Node `v22.18.0` · npm `10.9.3` · Docker PostgreSQL `postgres:16-alpine` (`postgres-test` on `:5432`)                                                                                                                     |
+| Current Milestone Status  | `IN PROGRESS` — Group B (`S6.1.7`–`S6.1.11`) committed & pushed; Group A (`S6.1.1`, `S6.1.2`, `S6.1.4`) implemented locally; awaiting Owner review before `S6.1.3`/`S6.1.5`/`S6.1.6`                                               |
 
 **Allowed Status Values (per M1 Plan §5):**
 `PASS` · `PASS WITH KNOWN GAPS` · `ACCEPTED GAP` · `NOT VERIFIED — HUMAN CONFIRMATION REQUIRED`
@@ -254,28 +254,52 @@ _(Regenerated `backend/openapi.json` and `backend/openapi.yaml` via `npm run gen
 
 ---
 
-## 7. Milestone Exit Criteria Tracker (`EC-S6-01` .. `EC-S6-05*`)
+## 7. S6.1.1, S6.1.2 & S6.1.4 — Licensing, Provenance Audit & Third-Party Notices
 
-| EC             | Tiêu chí                                                                                  | Lệnh / Bằng chứng                                                                 | Người chạy                              | Trạng thái                                   | Ghi chú tiến độ                                                                                                                                                                                                                         |
-| -------------- | ----------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------- | -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **EC-S6-01**   | `LICENSE` AGPL-3.0; SPDX nhất quán; README đúng; liên kết mã nguồn + attribution trong UI | `ls LICENSE`; `grep license` trong 2 `package.json`; test footer; ảnh chụp footer | Agent + Owner                           | `NOT VERIFIED — HUMAN CONFIRMATION REQUIRED` | Chưa thực hiện (`S6.1.1`, `S6.1.3`, `S6.1.4`, `S6.1.5`)                                                                                                                                                                                 |
-| **EC-S6-02**   | Provenance audit hoàn tất; record hết blocking; kiểm kê giấy phép                         | Nội dung `swisseph-license-record.md`; bảng kiểm kê; `content-license-record.md`  | Agent + Owner                           | `NOT VERIFIED — HUMAN CONFIRMATION REQUIRED` | Chưa thực hiện (`S6.1.2`, `S6.1.6`)                                                                                                                                                                                                     |
-| **EC-S6-03**   | `npm audit --omit=dev` từng package sạch critical/high có bản sửa; OQ-S6-09 giải quyết    | Log audit BE, FE, root; `npm ls`                                                  | Agent (local PASS) · Owner/CI pending   | `NOT VERIFIED — HUMAN CONFIRMATION REQUIRED` | `OQ-S6-09`, `S6.1.7`, `S6.1.7b`, `S6.1.8` đã commit (`591c341`, `37d99f1`) & push `dev`: **BE `npm audit --omit=dev` = 0**, **FE `npm audit` = 0**, BE devDeps triaged (`KG-S6-08`). Chờ CI & Owner sign-off `KG-S6-08`.                |
-| **EC-S6-04**   | Rate limit cho 5 nhóm endpoint, 429 + `Retry-After`; `trust proxy` đúng                   | Kết quả test BE; test FE 429; OpenAPI diff                                        | Agent (local PASS) · CI + Owner pending | `NOT VERIFIED — HUMAN CONFIRMATION REQUIRED` | `S6.1.9`, `S6.1.10`, `S6.1.11` hoàn tất & PASS cục bộ (5 nhóm endpoint 429 + `Retry-After`, `TRUST_PROXY` default `false` + XFF spoofing tests, FE 429 + refresh cooldown, GeoNames TTL cache). Chờ Owner review, commit & CI run xanh. |
-| **EC-S6-05\*** | Toàn bộ lint/typecheck/format/build/test BE+FE không thấp hơn baseline S6.1.0             | Log đầy đủ trước/sau; CI run                                                      | Agent (local PASS) · CI + Owner pending | `NOT VERIFIED — HUMAN CONFIRMATION REQUIRED` | Sau `S6.1.9–11`: BE **109/109 files, 789/789 tests PASS** w/ Postgres; FE **176/176 files, 1,520/1,520 tests PASS** (single run); lint/format/typecheck/build/openapi PASS cả 2 package. Chờ commit & GitHub Actions CI run xanh.       |
+### 7.1 S6.1.1 — `LICENSE` & SPDX Alignment (`D-S6-17`, `D-S6-19`)
+
+- Added verbatim official SPDX/FSF **GNU Affero General Public License v3.0 (`AGPL-3.0-only`)** text to root `LICENSE` (`34,020` bytes, 235 lines).
+- Added `"license": "AGPL-3.0-only"` to both `backend/package.json` and `frontend/package.json` (repo has no root `package.json`).
+- Updated `README.md` License section from MIT to `AGPL-3.0-only` with `Copyright (c) 2026 Hoang Hai Phuc (AstroViet)` (`D-S6-19`) and working links to `LICENSE` and `THIRD_PARTY_NOTICES.md`.
+
+### 7.2 S6.1.2 — Provenance Audit & Production Dependency License Inventory
+
+- Completed `docs/legal/swisseph-license-record.md` (removed blocking status; recorded technical audit disclaimer and Owner confirmation of 100% free/non-commercial MVP `v0.6.0` on 2026-12-09):
+  - Verified `swisseph-wasm@0.1.0` (`GPL-3.0-or-later`, Copyright (C) 2024 prolaxu), tarball `LICENSE`, WASM artifacts (`wasm/swisseph.wasm`, `wasm/swisseph.js`, `wasm/swisseph.data`).
+  - Verified runtime C library version via `swe.version()`: **`2.10.03`**.
+  - Verified bundled ephemeris files in `wasm/swisseph.js`: `/sweph/sepl_18.se1`, `/sweph/semo_18.se1`, `/sweph/seas_18.se1` (`1800–2399 CE`, NASA JPL DE431-derived).
+  - Verified **0 DE441 binary files** in repo (only 5 small JSON golden reference fixtures queried from NASA JPL Horizons API, public domain, test-only).
+- Created `docs/legal/dependency-license-inventory.md` auditing **281/281 production packages** (`153` backend + `128` frontend):
+  - **Backend (153):** `MIT` (127), `BSD-3-Clause` (10), `ISC` (7), `Apache-2.0` (4), `Unlicense` (2), `BSD-2-Clause` (1), `0BSD` (1), `GPL-3.0-or-later` (1: `swisseph-wasm@0.1.0`). **0 incompatible or unknown licenses.**
+  - **Frontend (128):** `MIT` (126), `ISC` (2). **0 flagged licenses.**
+  - **Static asset finding (`NOT VERIFIED — HUMAN CONFIRMATION REQUIRED`):** Flagged `frontend/src/assets/background/pngtree-15731971.jpg` (imported by `AuthLayout`) for Owner license confirmation or replacement in Sprint 6 M3 (UI Redesign) prior to production go-live.
+
+### 7.3 S6.1.4 — Public Corresponding Source Paths & `THIRD_PARTY_NOTICES.md`
+
+- Verified monorepo remote `https://github.com/KhongphaiHphuc0705/astroviet` contains both `backend/` and `frontend/` source trees; added explicit **Source Code & Corresponding Source (AGPL-3.0 §13)** section in `README.md` pointing directly to `backend/` and `frontend/`.
+- Created root `THIRD_PARTY_NOTICES.md` covering `Copyright (c) 2026 Hoang Hai Phuc (AstroViet)`, Swiss Ephemeris (Astrodienst AG), `swisseph-wasm` (`GPL-3.0-or-later`), NASA JPL Horizons test fixtures, GeoNames (`CC-BY-4.0`), `geo-tz` (`MIT`) / `timezone-boundary-builder` (OpenStreetMap `ODbL-1.0`), self-hosted web fonts (`Newsreader`, `Inter`, `IBM Plex Mono` under `OFL-1.1`), notable Apache-2.0/BSD libraries, and the pending `pngtree-15731971.jpg` asset verification notice.
+
+---
+
+## 8. Milestone Exit Criteria Tracker (`EC-S6-01` .. `EC-S6-05*`)
+
+| EC             | Tiêu chí                                                                                  | Lệnh / Bằng chứng                                                                 | Người chạy                              | Trạng thái                                   | Ghi chú tiến độ                                                                                                                                                                                                                               |
+| -------------- | ----------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------- | -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **EC-S6-01**   | `LICENSE` AGPL-3.0; SPDX nhất quán; README đúng; liên kết mã nguồn + attribution trong UI | `ls LICENSE`; `grep license` trong 2 `package.json`; test footer; ảnh chụp footer | Agent (partial) · Owner pending         | `NOT VERIFIED — HUMAN CONFIRMATION REQUIRED` | `S6.1.1` & `S6.1.4` hoàn tất cục bộ (`LICENSE` AGPL-3.0, 2 `package.json` SPDX `AGPL-3.0-only`, `THIRD_PARTY_NOTICES.md`, đường dẫn mã nguồn trong README). Còn `S6.1.3` (footer UI) & `S6.1.5` (đồng bộ roadmap/KG-F6-24 trong README).      |
+| **EC-S6-02**   | Provenance audit hoàn tất; record hết blocking; kiểm kê giấy phép                         | Nội dung `swisseph-license-record.md`; bảng kiểm kê; `content-license-record.md`  | Agent (partial) · Owner pending         | `NOT VERIFIED — HUMAN CONFIRMATION REQUIRED` | `S6.1.2` hoàn tất cục bộ (`swisseph-license-record.md` gỡ blocking, kiểm kê 281/281 prod deps = 0 xung đột, flag `pngtree-15731971.jpg` chờ Owner chốt). Còn `S6.1.6` (`content-license-record.md`) và Owner sign-off.                        |
+| **EC-S6-03**   | `npm audit --omit=dev` từng package sạch critical/high có bản sửa; OQ-S6-09 giải quyết    | Log audit BE, FE, root; `npm ls`                                                  | Agent (local PASS) · Owner/CI pending   | `NOT VERIFIED — HUMAN CONFIRMATION REQUIRED` | `OQ-S6-09`, `S6.1.7`, `S6.1.7b`, `S6.1.8` đã commit (`591c341`, `37d99f1`) & push `dev`: **BE `npm audit --omit=dev` = 0**, **FE `npm audit` = 0**, BE devDeps triaged (`KG-S6-08`). Chờ CI & Owner sign-off `KG-S6-08`.                      |
+| **EC-S6-04**   | Rate limit cho 5 nhóm endpoint, 429 + `Retry-After`; `trust proxy` đúng                   | Kết quả test BE; test FE 429; OpenAPI diff                                        | Agent (local PASS) · CI + Owner pending | `NOT VERIFIED — HUMAN CONFIRMATION REQUIRED` | `S6.1.9` (`d4e402b`), `S6.1.10` (`1c707e5`), `S6.1.11` (`ad0acdd`) đã commit & push `dev`; local tests PASS (BE 109/109, FE 176/176). Chờ GitHub Actions CI run xanh & Owner xác nhận.                                                        |
+| **EC-S6-05\*** | Toàn bộ lint/typecheck/format/build/test BE+FE không thấp hơn baseline S6.1.0             | Log đầy đủ trước/sau; CI run                                                      | Agent (local PASS) · CI + Owner pending | `NOT VERIFIED — HUMAN CONFIRMATION REQUIRED` | BE **109/109 files, 789/789 tests PASS** w/ Postgres; FE **176/176 files, 1,520/1,520 tests PASS**; lint/format/typecheck PASS cả 2 package sau `S6.1.1`/`S6.1.2`/`S6.1.4`. Chờ GitHub Actions CI run xanh sau khi hoàn tất các task còn lại. |
 
 \*Tiêu chí regression chung cấp milestone M1 (không thuộc danh sách `EC-S6` cấp sprint).
 
 ---
 
-## 8. Pending Next Steps (After Owner Review)
+## 9. Pending Next Steps (After Owner Review)
 
-1. Owner reviews `S6.1.9`, `S6.1.10`, and `S6.1.11` changes (uncommitted on `dev`) and commits/pushes them.
-2. Next tasks per M1 Plan §6 (Group A — Licensing & Compliance):
-   - **`S6.1.1` (`[DOC]`):** Add `LICENSE` (`AGPL-3.0-only`, `Copyright (c) 2026 Hoang Hai Phuc (AstroViet)` per `D-S6-17`/`D-S6-19`) and SPDX `"license": "AGPL-3.0-only"` in `backend/package.json` & `frontend/package.json`.
-   - **`S6.1.2` (`[DOC]`):** Complete `docs/legal/swisseph-license-record.md` provenance audit + full production dependency license inventory.
-   - **`S6.1.4` (`[DOC]`):** Verify public repo source paths and add `THIRD_PARTY_NOTICES.md`.
-   - **`S6.1.3` (`[FE]`):** Minimal shared footer with "Mã nguồn" (AGPL §13) and GeoNames (CC-BY) attribution.
-   - **`S6.1.5` (`[DOC]`):** Sync `README.md` (license, frontend status, roadmap per `D-S6-09`, `KG-F6-24`, rate limiting).
+1. Owner reviews `S6.1.1`, `S6.1.2` (incl. `pngtree-15731971.jpg` decision), and `S6.1.4` changes (uncommitted on `dev`) and commits/pushes them.
+2. Next tasks per M1 Plan §6:
+   - **`S6.1.3` (`[FE]`):** Minimal shared footer with "Mã nguồn" (AGPL §13) and GeoNames (CC-BY) attribution + component/a11y tests.
+   - **`S6.1.5` (`[DOC]`):** Sync remaining `README.md` sections (frontend status, roadmap per `D-S6-09`, `KG-F6-24`, remove Rate Limiting from planned roadmap).
    - **`S6.1.6` (`[DOC]`):** Create `docs/legal/content-license-record.md` (`D-S6-10`/`D-S6-16`).
    - **`S6.1.12` & `S6.1.13` (`[OPS][DOC]`):** CI audit warning step (`D-S6-M1-05`) and M1 milestone closure.
