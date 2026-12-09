@@ -44,11 +44,19 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node-version }}
-          cache: 'npm'
+          cache: "npm"
           cache-dependency-path: backend/package-lock.json
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Security Audit (Production Dependencies — Warning Only)
+        continue-on-error: true
+        run: |
+          if ! npm audit --omit=dev --audit-level=high; then
+            echo "::warning::Backend production dependency audit found high/critical vulnerabilities (S6.1.12 / D-S6-M1-05)."
+            exit 1
+          fi
 
       - name: Setup Database
         run: |

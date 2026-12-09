@@ -1,14 +1,14 @@
 # Sprint 6 · M1 — Exit Criteria & Evidence Matrix
 
-| Trường                    | Giá trị                                                                                                                                                                                        |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Milestone                 | Sprint 6 · M1 — Licensing, Compliance & Security Hardening                                                                                                                                     |
-| Parent Plan               | `docs/implementation/Sprint_6_Pre_Deploy_Hardening_Implementation_Plan.md` (v1.2)                                                                                                              |
-| Milestone Plan            | `docs/implementation/Sprint_6_M1_Licensing_Compliance_Security_Hardening_Plan.md` (v1.2)                                                                                                       |
-| Branch / Baseline Git     | `dev@6d0b196` (matching `main@e5de655` / tag `v0.5.0`); committed on `dev`: `591c341`..`317fe39` (Group B), `bbf7002` (`S6.1.1`), `58a8506` (`S6.1.2`), `72959b9` (`S6.1.4`), `2f90715` (docs) |
-| Last Updated              | 2026-12-09                                                                                                                                                                                     |
-| Environment (Local Agent) | Windows · Node `v22.18.0` · npm `10.9.3` · Docker PostgreSQL `postgres:16-alpine` (`postgres-test` on `:5432`)                                                                                 |
-| Current Milestone Status  | `IN PROGRESS` — `S6.1.3`, `S6.1.5`, `S6.1.6` implemented & verified locally; awaiting Owner review before final M1 tasks (`S6.1.12` CI audit warning & `S6.1.13` closure)                      |
+| Trường                    | Giá trị                                                                                                                                                |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Milestone                 | Sprint 6 · M1 — Licensing, Compliance & Security Hardening                                                                                             |
+| Parent Plan               | `docs/implementation/Sprint_6_Pre_Deploy_Hardening_Implementation_Plan.md` (v1.2)                                                                      |
+| Milestone Plan            | `docs/implementation/Sprint_6_M1_Licensing_Compliance_Security_Hardening_Plan.md` (v1.2)                                                               |
+| Branch / Baseline Git     | `dev@6d0b196` (matching `main@e5de655` / tag `v0.5.0`); committed on `dev`: `591c341`..`a16750c` (15 commits across `S6.1.0`–`S6.1.11` & Group A)      |
+| Last Updated              | 2026-12-09                                                                                                                                             |
+| Environment (Local Agent) | Windows · Node `v22.18.0` · npm `10.9.3` · Docker PostgreSQL `postgres:16-alpine` (`postgres-test` on `:5432`)                                         |
+| Current Milestone Status  | `READY FOR OWNER SIGN-OFF` — All M1 tasks (`S6.1.0`–`S6.1.13`) implemented & locally verified; awaiting Owner review, commit/push, CI green & sign-off |
 
 **Allowed Status Values (per M1 Plan §5):**
 `PASS` · `PASS WITH KNOWN GAPS` · `ACCEPTED GAP` · `NOT VERIFIED — HUMAN CONFIRMATION REQUIRED`
@@ -305,25 +305,62 @@ _(Regenerated `backend/openapi.json` and `backend/openapi.yaml` via `npm run gen
   - Default **All Rights Reserved** (`D-S6-10`) and explicit coexistence terms with `AGPL-3.0-only` code in the public monorepo (seed/build distribution permissions vs no unauthorized republication; clean separation for AGPL code forks).
   - Future Creative Commons option notes (`CC-BY-NC-SA-4.0` / `CC-BY-SA-4.0`) and `NOT VERIFIED — HUMAN CONFIRMATION REQUIRED` flags for independent legal enforcement review.
 
+### 7.7 S6.1.12 — CI Production Dependency Audit Warning Gate & Dependabot (`D-S6-M1-05`)
+
+- `.github/workflows/backend-ci.yml`: added non-blocking warning-only step `Security Audit (Production Dependencies — Warning Only)` (`continue-on-error: true`, running `npm audit --omit=dev --audit-level=high` and emitting `::warning::` annotation on findings).
+- `.github/workflows/frontend-ci.yml`:
+  - Added matching non-blocking warning-only step `Security Audit (Production Dependencies — Warning Only)` (`working-directory: frontend`, `continue-on-error: true`).
+  - Added explicit `TRUST_PROXY=false` and `RATE_LIMIT_ENABLED=false` to the real-backend E2E `.env` block so sequential Playwright E2E specs registering users from `127.0.0.1` do not hit the 5 req/hour IP registration rate limit.
+- `.github/dependabot.yml`: added grouped weekly minor/patch Dependabot updates for `/backend` and `/frontend` (plus monthly `github-actions`), targeting `dev` with `[chore]` commit prefix matching `commitlint`.
+- Local validation: all 3 YAML files parsed cleanly with `yaml`; both `backend/` and `frontend/` `npm audit --omit=dev --audit-level=high` exited `0` (`found 0 vulnerabilities`).
+
+### 7.8 S6.1.13 — Milestone M1 Closure Deliverables
+
+- Created Sprint 6 Known Gaps Registry: `docs/implementation/archive/sprint-6/Sprint_6_Known_Gaps_Registry.md` (tracking `KG-S6-07`, `KG-S6-08`, `KG-S6-09`, upcoming `KG-S6-01..06`, and closing `KG-F6-24` & `KG-F6-08`).
+- Removed temporary milestone plan file `docs/implementation/Sprint_6_M1_Licensing_Compliance_Security_Hardening_Plan.md` per Parent Plan §10 DoD #5 (only permanent archive artifacts retained in `docs/implementation/archive/sprint-6/`).
+
+### 7.9 Complete M1 Commit Index (`dev` Branch)
+
+| Commit      | Task(s)                              | Description                                                                         |
+| ----------- | ------------------------------------ | ----------------------------------------------------------------------------------- |
+| `591c341`   | Pre-`S6.1.0`, `S6.1.7`, FE `S6.1.7b` | Remove empty root lockfile and upgrade non-breaking deps                            |
+| `37d99f1`   | `S6.1.8`                             | Atomic backend upgrade `zod` v3→v4 (`4.6.7`) & `zod-to-openapi` v7→v9 (`9.1.0`)     |
+| `45b44af`   | Docs                                 | Add Sprint 6 plans and M1 Evidence Matrix (`S6.1.7b`, `S6.1.8`)                     |
+| `1c707e5`   | `S6.1.10`                            | Make Express `trust proxy` configurable via `TRUST_PROXY` env (default `false`)     |
+| `d4e402b`   | `S6.1.9`                             | Add in-memory rate limiting (5 endpoint groups, OpenAPI 429) & FE 429 refresh guard |
+| `ad0acdd`   | `S6.1.11`                            | Add short-lived LRU + TTL cache for GeoNames location search                        |
+| `317fe39`   | Docs                                 | Update M1 Evidence Matrix for `S6.1.9`–`S6.1.11`                                    |
+| `bbf7002`   | `S6.1.1`                             | Add verbatim AGPL-3.0-only `LICENSE` and package SPDX fields                        |
+| `58a8506`   | `S6.1.2`                             | Complete Swiss Ephemeris provenance audit and 281-pkg production license inventory  |
+| `72959b9`   | `S6.1.4`                             | Add `THIRD_PARTY_NOTICES.md` and monorepo Corresponding Source paths in `README.md` |
+| `2f90715`   | Docs                                 | Update M1 Evidence Matrix for `S6.1.1`, `S6.1.2`, `S6.1.4`                          |
+| `310105f`   | `S6.1.3`                             | Add shared `SiteFooter` (AGPL §13 "Mã nguồn" + GeoNames CC-BY) across 3 layouts     |
+| `df7c0ef`   | `S6.1.5`                             | Sync root `README.md` with MVP architecture, rate limiting, `D-S6-09` & `KG-F6-24`  |
+| `d85146b`   | `S6.1.6`                             | Add `docs/legal/content-license-record.md` (`D-S6-10`, `D-S6-16`, `D-S6-19`)        |
+| `a16750c`   | Docs                                 | Update M1 Evidence Matrix for `S6.1.3`, `S6.1.5`, `S6.1.6`                          |
+| _(pending)_ | `S6.1.12`                            | CI warning-only `npm audit` gate, E2E rate-limit env & `.github/dependabot.yml`     |
+| _(pending)_ | `S6.1.13`                            | Sprint 6 Known Gaps Registry, finalized M1 Matrix & removal of temporary M1 plan    |
+
 ---
 
 ## 8. Milestone Exit Criteria Tracker (`EC-S6-01` .. `EC-S6-05*`)
 
-| EC             | Tiêu chí                                                                                  | Lệnh / Bằng chứng                                                                 | Người chạy                              | Trạng thái                                   | Ghi chú tiến độ                                                                                                                                                                                                                            |
-| -------------- | ----------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **EC-S6-01**   | `LICENSE` AGPL-3.0; SPDX nhất quán; README đúng; liên kết mã nguồn + attribution trong UI | `ls LICENSE`; `grep license` trong 2 `package.json`; test footer; ảnh chụp footer | Agent (local PASS) · Owner pending      | `NOT VERIFIED — HUMAN CONFIRMATION REQUIRED` | `S6.1.1`, `S6.1.3`, `S6.1.4`, `S6.1.5` hoàn tất & PASS cục bộ (`LICENSE`, 2 `package.json`, `README.md` + `KG-F6-24`, `SiteFooter` trên cả 3 layout + `vitest-axe` + prerender OK). Chờ Owner review, chụp ảnh footer & xác nhận.          |
-| **EC-S6-02**   | Provenance audit hoàn tất; record hết blocking; kiểm kê giấy phép                         | Nội dung `swisseph-license-record.md`; bảng kiểm kê; `content-license-record.md`  | Agent (local PASS) · Owner pending      | `NOT VERIFIED — HUMAN CONFIRMATION REQUIRED` | `S6.1.2` & `S6.1.6` hoàn tất cục bộ (`swisseph-license-record.md` gỡ blocking, kiểm kê 281/281 prod deps = 0 xung đột, `content-license-record.md` hoàn chỉnh). Chờ Owner sign-off (và quyết định `pngtree-15731971.jpg`).                 |
-| **EC-S6-03**   | `npm audit --omit=dev` từng package sạch critical/high có bản sửa; OQ-S6-09 giải quyết    | Log audit BE, FE, root; `npm ls`                                                  | Agent (local PASS) · Owner/CI pending   | `NOT VERIFIED — HUMAN CONFIRMATION REQUIRED` | `OQ-S6-09`, `S6.1.7`, `S6.1.7b`, `S6.1.8` đã commit (`591c341`, `37d99f1`) & push `dev`: **BE `npm audit --omit=dev` = 0**, **FE `npm audit` = 0**, BE devDeps triaged (`KG-S6-08`). Chờ CI & Owner sign-off `KG-S6-08`.                   |
-| **EC-S6-04**   | Rate limit cho 5 nhóm endpoint, 429 + `Retry-After`; `trust proxy` đúng                   | Kết quả test BE; test FE 429; OpenAPI diff                                        | Agent (local PASS) · CI + Owner pending | `NOT VERIFIED — HUMAN CONFIRMATION REQUIRED` | `S6.1.9` (`d4e402b`), `S6.1.10` (`1c707e5`), `S6.1.11` (`ad0acdd`) đã commit & push `dev`; local tests PASS (BE 109/109, FE 176/176). Chờ GitHub Actions CI run xanh & Owner xác nhận.                                                     |
-| **EC-S6-05\*** | Toàn bộ lint/typecheck/format/build/test BE+FE không thấp hơn baseline S6.1.0             | Log đầy đủ trước/sau; CI run                                                      | Agent (local PASS) · CI + Owner pending | `NOT VERIFIED — HUMAN CONFIRMATION REQUIRED` | Sau `S6.1.3`/`S6.1.5`/`S6.1.6`: FE targeted 5/5 (44/44) + `typecheck`/`lint`/`format:check`/`build` (11/11 prerender) PASS; BE `lint`/`format:check` PASS (109/109 tests xanh từ `317fe39`). Chờ commit, CI run xanh & E2E/Owner xác nhận. |
+| EC             | Tiêu chí                                                                                  | Lệnh / Bằng chứng                                                                 | Người chạy                              | Trạng thái                                   | Ghi chú tiến độ                                                                                                                                                                                                                                                                   |
+| -------------- | ----------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------- | -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **EC-S6-01**   | `LICENSE` AGPL-3.0; SPDX nhất quán; README đúng; liên kết mã nguồn + attribution trong UI | `ls LICENSE`; `grep license` trong 2 `package.json`; test footer; ảnh chụp footer | Agent (local PASS) · Owner pending      | `NOT VERIFIED — HUMAN CONFIRMATION REQUIRED` | `S6.1.1`, `S6.1.3`, `S6.1.4`, `S6.1.5` hoàn tất & PASS cục bộ. Chờ Owner chụp ảnh xác nhận thị giác footer & xác nhận repo GitHub công khai.                                                                                                                                      |
+| **EC-S6-02**   | Provenance audit hoàn tất; record hết blocking; kiểm kê giấy phép                         | Nội dung `swisseph-license-record.md`; bảng kiểm kê; `content-license-record.md`  | Agent (local PASS) · Owner pending      | `NOT VERIFIED — HUMAN CONFIRMATION REQUIRED` | `S6.1.2` & `S6.1.6` hoàn tất cục bộ (281/281 prod deps = 0 xung đột). Chờ Owner sign-off `swisseph-license-record.md`, `content-license-record.md`, và quyết định `KG-S6-09` (`pngtree-15731971.jpg`).                                                                            |
+| **EC-S6-03**   | `npm audit --omit=dev` từng package sạch critical/high có bản sửa; OQ-S6-09 giải quyết    | Log audit BE, FE, root; `npm ls`                                                  | Agent (local PASS) · Owner/CI pending   | `NOT VERIFIED — HUMAN CONFIRMATION REQUIRED` | BE `npm audit --omit=dev` = **0**, FE `npm audit` = **0**, CI warning audit step đã thêm (`S6.1.12`). Chờ GitHub Actions CI run xanh & Owner sign-off `KG-S6-08`.                                                                                                                 |
+| **EC-S6-04**   | Rate limit cho 5 nhóm endpoint, 429 + `Retry-After`; `trust proxy` đúng                   | Kết quả test BE; test FE 429; OpenAPI diff                                        | Agent (local PASS) · CI + Owner pending | `NOT VERIFIED — HUMAN CONFIRMATION REQUIRED` | `S6.1.9`–`S6.1.11` hoàn tất & PASS cục bộ (5 nhóm endpoint 429 + `Retry-After`, `TRUST_PROXY` default `false`, FE 429 + refresh cooldown, GeoNames TTL cache). Chờ CI run xanh & Owner sign-off.                                                                                  |
+| **EC-S6-05\*** | Toàn bộ lint/typecheck/format/build/test BE+FE không thấp hơn baseline S6.1.0             | Log đầy đủ trước/sau; CI run                                                      | Agent (local PASS) · CI + Owner pending | `NOT VERIFIED — HUMAN CONFIRMATION REQUIRED` | BE **109/109 files, 789/789 tests PASS** w/ Postgres (`317fe39`); FE **176/176 files, 1,520/1,520 tests** (`317fe39`) + **5/5 targeted (44/44)** sau `S6.1.3` + `build`/prerender 11/11 PASS; lint/format/typecheck PASS cả 2 package. Chờ CI run xanh (gồm full FE suite & E2E). |
 
 \*Tiêu chí regression chung cấp milestone M1 (không thuộc danh sách `EC-S6` cấp sprint).
 
 ---
 
-## 9. Pending Next Steps (After Owner Review)
+## 9. Owner Sign-Off & Closure Checklist (Before Merging `dev` → `main` & Starting M2)
 
-1. Owner reviews `S6.1.3`, `S6.1.5`, and `S6.1.6` changes (uncommitted on `dev`) and commits/pushes them.
-2. Final M1 tasks per M1 Plan §6:
-   - **`S6.1.12` (`[OPS]`):** Add non-blocking warning-only `npm audit --omit=dev --audit-level=high` step in GitHub Actions CI (`D-S6-M1-05`).
-   - **`S6.1.13` (`[DOC]`):** Finalize M1 Evidence Matrix with CI run URLs & Owner sign-offs, delete temporary M1 milestone plan, and merge `dev` → `main` after Owner sign-off.
+- [ ] Review & commit `S6.1.12` (`.github/workflows/*`, `.github/dependabot.yml`) và `S6.1.13` (`Sprint_6_Known_Gaps_Registry.md`, Matrix, xoá plan tạm M1) lên `dev` và push `origin/dev`.
+- [ ] Ghi lại GitHub Actions CI run URLs xanh (`backend-ci.yml` & `frontend-ci.yml` bao gồm full FE test suite, Playwright E2E real-backend và bước audit cảnh báo `S6.1.12`) vào bảng §8.
+- [ ] Xác nhận thị giác (ảnh chụp footer có `"Mã nguồn"` & `"GeoNames"`), xác nhận repo GitHub ở chế độ Public (hoặc lên lịch bật Public trước go-live).
+- [ ] Owner sign-off cho `KG-S6-08` (14 devDeps backend `ACCEPTED GAP`), `KG-S6-09` (`pngtree-15731971.jpg` xử lý ở M3), `swisseph-license-record.md`, và `content-license-record.md`.
+- [ ] Chốt kết luận đóng M1 (`PASS WITH KNOWN GAPS`) và merge `dev` → `main` theo quy ước trước khi mở **Sprint 6 · M2 (Privacy & Legal Minimum)**.
