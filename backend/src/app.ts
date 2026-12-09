@@ -16,8 +16,8 @@ import {
 export const createApp = (config: AppConfig, logger: PinoLogger, routers: Router[]): Express => {
   const app = express();
 
-  // 1. Trust proxy for secure cookies / rate limiting behind load balancers
-  app.set('trust proxy', 1);
+  // 1. Trust proxy (configurable via TRUST_PROXY env; defaults to false to prevent X-Forwarded-For spoofing)
+  app.set('trust proxy', config.TRUST_PROXY);
 
   // 2. Request ID (Must be first to trace the full lifecycle)
   app.use(requestIdMiddleware);

@@ -10,6 +10,8 @@ process.env.LOG_LEVEL = 'silent';
 process.env.JWT_ACCESS_SECRET = 'test-access-secret-key-must-be-32-chars';
 process.env.JWT_REFRESH_SECRET = 'test-refresh-secret-key-must-be-32-chars';
 process.env.GEONAMES_USERNAME = 'test_user';
+process.env.TRUST_PROXY = 'false';
+process.env.RATE_LIMIT_ENABLED = 'false';
 process.env.TZ = 'UTC';
 
 export default defineConfig({
