@@ -1,150 +1,144 @@
 # AstroViet
 
-> A modern, scalable astrology platform built with Clean Architecture, designed to generate accurate Western Astrology charts and Vietnamese interpretations.
+> A modern, scalable Western Astrology platform built with Clean Architecture (Backend) and Feature-Sliced Design (Frontend), designed to generate accurate natal charts via Swiss Ephemeris and Vietnamese interpretations.
 
 ![Node.js](https://img.shields.io/badge/Node.js-22.x-green)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue)
-![Express](https://img.shields.io/badge/Express-5.x-lightgrey)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-blue)
+![Express](https://img.shields.io/badge/Express-4.x-lightgrey)
+![React](https://img.shields.io/badge/React-18.x-61DAFB)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16%2F17-blue)
 ![Prisma](https://img.shields.io/badge/Prisma-ORM-2D3748)
+![License](https://img.shields.io/badge/License-AGPL--3.0--only-blue)
 ![Docker](https://img.shields.io/badge/Docker-Ready-2496ED)
 
 ---
 
 ## Overview
 
-AstroViet is an astrology platform focused on **Western Astrology**.
+AstroViet is an astrology platform focused on **Western Astrology** for Vietnamese users.
 
-The project aims to provide:
+The project provides:
 
-- Accurate natal chart calculations using Swiss Ephemeris
-- Rich Vietnamese interpretations
-- Clean and extensible REST API
-- Modern developer experience
-- Modular Clean Architecture
+- Accurate natal chart calculations using Swiss Ephemeris (`swisseph-wasm`)
+- Vietnamese chart interpretations (252 curated subjects)
+- Static prerendered Vietnamese Knowledge Base for SEO (15 core articles)
+- Clean, OpenAPI-documented REST API with in-memory rate limiting
+- Modular Clean Architecture backend + Feature-Sliced Design frontend
 
-The backend is designed as a **Modular Monolith**, allowing future migration toward microservices if necessary.
+The backend is designed as a **Modular Monolith**, allowing future evolution if necessary.
 
 ---
 
 ## Features
 
-### Astrology
+### Implemented (MVP)
 
-- Natal Chart
-- Synastry Chart
-- Composite Chart
-- Transit Chart
-- Progression Chart
-- Solar Return
+- **Natal Chart Calculation & Viewer**
+  - Swiss Ephemeris (`swisseph-wasm@0.1.0`, C core `2.10.03`, `1800–2399 CE`)
+  - Placidus & Whole Sign House Systems (with 66.5° high-latitude policy)
+  - Major Aspects, Chart Patterns, Chiron, Lilith (optional), Lunar Nodes (optional)
+  - Unknown birth time support (no houses/angles) & interactive SVG Chart Wheel
+- **Vietnamese Interpretation Engine**
+  - 252 published Vietnamese interpretations (`PlanetInSign`, `AngleInSign`, `PlanetInHouse`)
+  - Version-pinned chart snapshots with idempotent content seeding
+- **User & Birth Profile Management**
+  - Registration, Login, Logout, JWT Access Token + HTTP-only Refresh Token Rotation
+  - Birth Profile CRUD with GeoNames location autocomplete (with short-lived TTL cache) and historical timezone resolution (`geo-tz`)
+- **Knowledge Base (MVP)**
+  - 15 Vietnamese astrology articles across 5 categories (`fundamentals`, `planets`, `signs`, `houses`, `aspects`)
+  - Build-time Static Prerender SSR (`17` HTML files + `sitemap.xml` + `robots.txt`) with hydration verification
+- **Security & API Hardening**
+  - In-memory rate limiting across sensitive endpoints (`HTTP 429` + `RATE_LIMIT_EXCEEDED` + `Retry-After`)
+  - Environment-configurable Express `TRUST_PROXY` (defaults to `false`)
+  - Helmet headers, strict CORS, RFC 7807 `application/problem+json` errors, OpenAPI 3.1 + Swagger UI
 
-### Chart Calculation
+### Planned (Post-MVP / v1.1+)
 
-- Swiss Ephemeris
-- Placidus House System
-- Whole Sign House System
-- Major Aspects
-- Chiron
-- Lilith (optional)
-- Lunar Nodes (optional)
-
-### User Management
-
-- User Registration
-- Login
-- JWT Authentication
-- Refresh Token Rotation
-- Birth Profile Management
-
-### Knowledge Base
-
-- Astrology Articles
-- Learning Resources & Category Filtering
-- Static Prerender for SEO
+- Guest Chart Flow (`/chart/new`, `/chart/:id`)
+- Aspect Interpretations & Summary Reports
+- Synastry, Composite, Transit, Progression & Solar Return Charts
+- Automated Password Reset, Email Verification & Google OAuth
+- AI-Assisted Interpretations & Chart Sharing
+- Multi-language Support
+- Shared Rate-Limit Store (Redis) & Observability
 
 ---
 
 ## Technology Stack
 
-### Backend
+### Backend (`backend/`)
 
-- Node.js
-- TypeScript
-- Express.js
-- PostgreSQL
-- Prisma ORM
-- Zod
-- Pino
-- JWT
-- bcrypt
-- Vitest
-- Docker
+- Node.js 22 LTS · TypeScript 5
+- Express 4 · Helmet · CORS · Compression
+- PostgreSQL 16/17 · Prisma ORM (multi-schema: `identity`, `astrology`, `content`)
+- `swisseph-wasm` · `geo-tz` · GeoNames API
+- Zod 4 · `@asteasolutions/zod-to-openapi` 9 · Swagger UI
+- Pino · JWT · bcrypt · Vitest · Supertest · Docker
 
-### Frontend (Planned)
+### Frontend (`frontend/`)
 
-- React
-- TypeScript
-- Vite
-- Tailwind CSS
-- React Router
-- TanStack Query
-- React Hook Form
-- Zod
-- shadcn/ui
+- React 18 · TypeScript 5 · Vite 6
+- Tailwind CSS 3 · Lucide React
+- React Router 7 · TanStack Query 5 · Zustand 5
+- React Hook Form · Zod 4 · `react-markdown`
+- Static Prerender SSR (`entry-server.tsx`, `scripts/prerender.mjs`, `scripts/verify-hydration.mjs`)
+- Vitest · Testing Library · `vitest-axe` · MSW · Playwright E2E
 
 ### Infrastructure
 
-- Docker
-- Docker Compose
-- GitHub Actions
-- OpenAPI
-- Swagger UI
+- Docker & Docker Compose
+- GitHub Actions (`backend-ci.yml`, `frontend-ci.yml`)
+- OpenAPI 3.1 & Swagger UI (`/docs`)
 
 ---
 
 ## Project Architecture
 
-The project follows **Clean Architecture** with a modular structure.
+This repository is a monorepo with two independent npm packages (`backend/` and `frontend/` — there is no root `package.json`; run `npm` commands inside each package directory):
 
+```text
+astroviet/
+├── backend/                     # Modular Monolith (Clean Architecture: domain / application / infrastructure / presentation)
+│   ├── prisma/                  # Multi-schema Prisma models, migrations, 252 Vietnamese interpretations
+│   └── src/
+│       ├── config/              # Env validation (Zod 4), TRUST_PROXY, RATE_LIMIT_ENABLED
+│       ├── docs/                # OpenAPI 3.1 generator & Swagger UI routes
+│       ├── health/              # /live, /ready, /health
+│       ├── shared/              # RFC 7807 errors, Pino logger, validation & rate-limit middlewares
+│       └── modules/
+│           ├── identity/        # Auth, JWT, Refresh Token rotation
+│           ├── birth-profile/   # Birth profiles, GeoNames (cached) & geo-tz
+│           └── chart/           # Swiss Ephemeris engine, natal charts & interpretation lookup
+├── frontend/                    # Feature-Sliced Design (FSD)
+│   ├── scripts/                 # Static prerender & hydration verification scripts
+│   └── src/
+│       ├── app/                 # Routing, providers, styles
+│       ├── features/            # auth, birth-profile, chart, knowledge-base (15 MD articles)
+│       ├── pages/               # Home, auth, app/profiles, app/charts, knowledge
+│       ├── widgets/             # AppLayout, AuthLayout, MarketingLayout, UserMenu
+│       ├── shared/              # API client + 429-safe refresh coordinator, stores, UI primitives
+│       └── prerender/           # SSR entry & validation (KB-P01..P11)
+└── docs/                        # Product, API, architecture, database, frontend, legal & sprint specs
 ```
-src
-│
-├── config
-├── shared
-├── modules
-│   ├── health
-│   ├── identity
-│   ├── birth-profile
-│   ├── chart
-│   └── interpretation
-│
-├── app.ts
-└── server.ts
-```
-
-Each module follows four layers:
-
-- Domain
-- Application
-- Infrastructure
-- Presentation
 
 ---
 
-## Documentation
+## Security & Rate Limiting Behavior
 
-Project specifications are maintained before implementation.
+Backend applies an in-memory fixed-window rate limiter (single-process MVP store; counters reset on restart and are not shared across multiple replicas — tracked as `KG-S6-07`):
 
-Main documents include:
+| Group           | Endpoint                       | Key                           | Limit           |
+| --------------- | ------------------------------ | ----------------------------- | --------------- |
+| Sensitive Auth  | `POST /api/v1/auth/login`      | Client IP + normalized email  | 10 req / 15 min |
+| Registration    | `POST /api/v1/auth/register`   | Client IP                     | 5 req / 1 hour  |
+| Token Refresh   | `POST /api/v1/auth/refresh`    | Client IP                     | 60 req / 15 min |
+| Natal Chart     | `POST /api/v1/charts/natal`    | Client IP (+ user ID if auth) | 30 req / 1 min  |
+| Location Search | `GET /api/v1/locations/search` | Client IP                     | 30 req / 1 min  |
 
-- Product Requirement Document (PRD)
-- Astrology Domain Specification
-- Astrology Engine Specification
-- REST API Specification
-- Database Design Specification
-- Project Architecture Specification
-- Backend Implementation Guide
-- Coding Standards
+- Exceeding a limit returns **HTTP `429 Too Many Requests`** (`application/problem+json`, `errorCode: "RATE_LIMIT_EXCEEDED"`) with a **`Retry-After`** header (seconds).
+- Health probes (`/live`, `/ready`, `/health`) are exempt.
+- Express `trust proxy` is controlled by `TRUST_PROXY` and defaults to `false` (ignoring untrusted `X-Forwarded-For` headers when directly exposed; set `TRUST_PROXY=1` behind a single reverse proxy).
+- GeoNames search queries are cached in-memory with a short TTL (`10` minutes, bounded `500` entries) while still resolving historical timezones per requested birth date.
 
 ---
 
@@ -152,157 +146,71 @@ Main documents include:
 
 ### Prerequisites
 
-- Node.js 22 LTS
-- Docker
-- Docker Compose
-- PostgreSQL (optional when using Docker)
+- Node.js 22 LTS (`>=22.18.0`)
+- Docker & Docker Compose (for PostgreSQL)
 
----
-
-### Installation
-
-Clone the repository
+### Backend Setup (`backend/`)
 
 ```bash
-git clone https://github.com/KhongphaiHphuc0705/astroviet.git
-
-cd astroviet
-```
-
-Install dependencies
-
-```bash
+cd backend
 npm install
-```
-
-Copy environment variables
-
-```bash
 cp .env.example .env
-```
-
-Generate Prisma Client
-
-```bash
+docker compose up -d postgres
 npm run prisma:generate
-```
-
-Run database migrations
-
-```bash
 npm run prisma:migrate
-```
-
-Seed development database
-
-```bash
 npm run prisma:seed
-```
-
----
-
-## Running the Project
-
-Development
-
-```bash
+npm run prisma:seed:content
+npm run generate:openapi
 npm run dev
 ```
 
-Production
+Swagger UI is available at `http://localhost:3000/docs`.
+
+### Frontend Setup (`frontend/`)
 
 ```bash
-npm run build
-
-npm start
+cd frontend
+npm install
+cp .env.example .env
+npm run dev
 ```
 
-Using Docker
+### Testing, Linting & Auditing
+
+Always run commands inside `backend/` or `frontend/` separately:
 
 ```bash
-docker compose up --build
-```
-
----
-
-## API Documentation
-
-Generate OpenAPI
-
-```bash
-npm run generate:openapi
-```
-
-Swagger UI
-
-```
-http://localhost:3000/docs
-```
-
----
-
-## Testing
-
-Run all tests
-
-```bash
-npm test
-```
-
-Coverage
-
-```bash
-npm run coverage
-```
-
-Lint
-
-```bash
+# Inside backend/ or frontend/
 npm run lint
-```
-
-Type Checking
-
-```bash
+npm run format:check
 npm run typecheck
+npm test
+npm run build
+npm audit --omit=dev
 ```
 
 ---
 
 ## Development Workflow
 
-Current implementation roadmap
+Current implementation roadmap:
 
 - ✅ Sprint 0 — Infrastructure
 - ✅ Sprint 1 — Identity Module
 - ✅ Sprint 2 — Birth Profile
-- ✅ Sprint 3 — Chart Engine
-- ✅ Sprint 4 — Interpretation Engine
-- 🚧 Sprint 5 — Knowledge Base
-- ⏳ Sprint 6 — Production Readiness
-
----
-
-## Roadmap
-
-Planned features
-
-- Google OAuth
-- Email Verification
-- AI-generated Interpretation
-- Chart Sharing
-- Multi-language Support
-- Mobile-friendly UI
-- Redis Cache
-- Monitoring
-- Rate Limiting
+- ✅ Sprint 3 — Chart Engine (Swiss Ephemeris)
+- ✅ Sprint 4 — Interpretation Engine (252 Vietnamese entries)
+- ✅ Frontend Sprints F1–F6 — Core App, Birth Profiles, Chart Viewer, Interpretations & Knowledge Base
+  - **Knowledge Base MVP đã hoàn tất ở Frontend Sprint F6. Backend/CMS không thuộc phạm vi MVP.**
+- 🚧 Sprint 6 — Pre-Deploy Hardening & Production Readiness (`v0.6.0` target)
 
 ---
 
 ## Known Issues & Notes
 
-- **House Calculation**: The house calculation explicitly uses a pre-check latitude threshold of 66.5° instead of reading a library signal, as extreme latitudes degenerate silently in `swisseph-wasm`. See code comments in `high-latitude-policy.ts`.
-- **Swiss Ephemeris License**: The underlying `swisseph-wasm` wrapper is `GPL-3.0-or-later`. Commercial vs. Non-commercial usage requires careful evaluation during the M10 Audit. See `docs/legal/swisseph-license-record.md` for full details.
+- **House Calculation (High Latitude):** The house calculation uses an explicit pre-check latitude threshold of `66.5°` instead of reading a library signal, as extreme latitudes degenerate silently in `swisseph-wasm`. See `high-latitude-policy.ts`.
+- **Swiss Ephemeris Licensing & Non-Commercial MVP:** `swisseph-wasm@0.1.0` (`GPL-3.0-or-later`, wrapping Swiss Ephemeris C `2.10.03`) is compatible with AstroViet's `AGPL-3.0-only` source license for the free, non-commercial MVP `v0.6.0`. Any future commercial monetization requires obtaining a Swiss Ephemeris Commercial License from Astrodienst AG. See [docs/legal/swisseph-license-record.md](./docs/legal/swisseph-license-record.md).
+- **In-Memory Rate Limit (`KG-S6-07`):** Suitable for single-instance MVP deployment; if multi-replica backend scaling is chosen at hosting decision (M5/M6), migrate to a shared store (e.g., Redis).
 
 ---
 
@@ -321,15 +229,13 @@ The complete Corresponding Source for AstroViet is maintained in this monorepo:
 Copyright (c) 2026 Hoang Hai Phuc (AstroViet).
 
 - **Source Code:** Licensed under the **GNU Affero General Public License v3.0 (`AGPL-3.0-only`)**. See [LICENSE](./LICENSE) for the full license text.
+- **Editorial Content:** Vietnamese chart interpretations (252 entries) and Knowledge Base articles (15 articles) are **All Rights Reserved** by default, separated from source code licensing. See [docs/legal/content-license-record.md](./docs/legal/content-license-record.md).
 - **Third-Party Software, Data & Fonts:** See [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md), [docs/legal/swisseph-license-record.md](./docs/legal/swisseph-license-record.md), and [docs/legal/dependency-license-inventory.md](./docs/legal/dependency-license-inventory.md).
-- **Editorial Content:** Vietnamese chart interpretations and Knowledge Base articles are separated from source code licensing (All Rights Reserved by default; full record documented in `S6.1.6`).
 
 ---
 
 ## Author
 
-Developed by **Phuc Hoang**
+Developed by **Hoang Hai Phuc**
 
-GitHub:
-
-https://github.com/KhongphaiHphuc0705
+GitHub: https://github.com/KhongphaiHphuc0705
