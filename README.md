@@ -306,11 +306,23 @@ Planned features
 
 ---
 
+## Source Code & Corresponding Source (AGPL-3.0 §13)
+
+The complete Corresponding Source for AstroViet is maintained in this monorepo:
+
+- **Repository:** https://github.com/KhongphaiHphuc0705/astroviet
+- **Backend source:** [`backend/`](./backend) (Node.js / TypeScript API, Prisma schema & migrations, Swiss Ephemeris integration)
+- **Frontend source:** [`frontend/`](./frontend) (React / TypeScript web application & Knowledge Base prerender pipeline)
+
+---
+
 ## License
 
-This project is licensed under the **MIT License**.
+Copyright (c) 2026 Hoang Hai Phuc (AstroViet).
 
-See the LICENSE file for details.
+- **Source Code:** Licensed under the **GNU Affero General Public License v3.0 (`AGPL-3.0-only`)**. See [LICENSE](./LICENSE) for the full license text.
+- **Third-Party Software, Data & Fonts:** See [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md), [docs/legal/swisseph-license-record.md](./docs/legal/swisseph-license-record.md), and [docs/legal/dependency-license-inventory.md](./docs/legal/dependency-license-inventory.md).
+- **Editorial Content:** Vietnamese chart interpretations and Knowledge Base articles are separated from source code licensing (All Rights Reserved by default; full record documented in `S6.1.6`).
 
 ---
 
