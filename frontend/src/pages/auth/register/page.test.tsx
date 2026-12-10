@@ -54,6 +54,25 @@ describe("RegisterPage - Tests", () => {
     vi.restoreAllMocks();
   });
 
+  it("links to both legal drafts from the registration form", () => {
+    render(<RegisterPage />, { wrapper });
+    const form = screen
+      .getByRole("button", { name: "Đăng ký" })
+      .closest("form");
+    expect(form).toContainElement(
+      screen.getByRole("link", { name: "Chính sách riêng tư" }),
+    );
+    expect(
+      screen.getByRole("link", { name: "Chính sách riêng tư" }),
+    ).toHaveAttribute("href", "/privacy");
+    expect(form).toContainElement(
+      screen.getByRole("link", { name: "Điều khoản sử dụng" }),
+    );
+    expect(
+      screen.getByRole("link", { name: "Điều khoản sử dụng" }),
+    ).toHaveAttribute("href", "/terms");
+  });
+
   // M6-T01
   it("M6-T01: shows Zod error on password mismatch and blocks submit", async () => {
     const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });

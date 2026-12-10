@@ -5,6 +5,7 @@ import {
   registerSchema,
   type RegisterFormValues,
 } from "@features/auth/model/schema";
+import { PRIVACY_PATH, TERMS_PATH } from "@shared/config/constants";
 import { useZodForm } from "@shared/hooks/useZodForm";
 import { getErrorMessage } from "@shared/lib/error-messages";
 import { getInputFieldProps } from "@shared/lib/formFields";
@@ -104,6 +105,18 @@ export default function RegisterPage() {
               setValueAs: (v: unknown) => (v === "" ? undefined : v),
             })}
           />
+
+          <p className="text-body-sm text-secondary">
+            Xem bản nháp{" "}
+            <Link to={PRIVACY_PATH} className="text-accent-primary underline">
+              Chính sách riêng tư
+            </Link>{" "}
+            và{" "}
+            <Link to={TERMS_PATH} className="text-accent-primary underline">
+              Điều khoản sử dụng
+            </Link>
+            .
+          </p>
 
           <Button
             type="submit"

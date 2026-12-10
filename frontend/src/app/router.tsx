@@ -8,6 +8,7 @@ import {
 
 import { GuestRoute } from "@app/routing/GuestRoute";
 import { ProtectedRoute } from "@app/routing/ProtectedRoute";
+import { PRIVACY_PATH, TERMS_PATH } from "@shared/config/constants";
 import { Spinner } from "@shared/ui/Spinner";
 import { AppLayout } from "@widgets/app-layout";
 import { AuthLayout } from "@widgets/auth-layout";
@@ -22,6 +23,8 @@ const HomePage = lazy(() => import("@pages/home/page"));
 const VerifyPage = lazy(() => import("@pages/verify/page"));
 const KnowledgeListPage = lazy(() => import("@pages/knowledge/page"));
 const KnowledgeDetailPage = lazy(() => import("@pages/knowledge/detail/page"));
+const PrivacyPage = lazy(() => import("@pages/legal/privacy/page"));
+const TermsPage = lazy(() => import("@pages/legal/terms/page"));
 
 // Auth Pages
 const LoginPage = lazy(() => import("@pages/auth/login/page"));
@@ -89,6 +92,8 @@ export const routesConfig = [
             path: "knowledge/:slug",
             element: <KnowledgeDetailPage />,
           },
+          { path: PRIVACY_PATH, element: <PrivacyPage /> },
+          { path: TERMS_PATH, element: <TermsPage /> },
         ],
       },
       // 2. Auth Layout (Guest Only)
