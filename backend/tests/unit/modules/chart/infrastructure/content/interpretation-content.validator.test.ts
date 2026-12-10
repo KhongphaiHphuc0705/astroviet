@@ -81,6 +81,26 @@ describe('InterpretationContentValidator', () => {
     expect(result.issues.some((i) => i.code === 'SCHEMA_ERROR')).toBe(true);
   });
 
+  it('should accept optional _license metadata string and reject empty _license', () => {
+    const withLicense = {
+      _license: 'All Rights Reserved. See CONTENT_LICENSE.md.',
+      ...getValidFullContent(),
+    };
+    const validResult = validateInterpretationContent(withLicense);
+    expect(validResult.ok).toBe(true);
+    expect(validResult.file?._license).toBe('All Rights Reserved. See CONTENT_LICENSE.md.');
+
+    const emptyLicense = {
+      _license: '   ',
+      ...getValidFullContent(),
+    };
+    const invalidResult = validateInterpretationContent(emptyLicense);
+    expect(invalidResult.ok).toBe(false);
+    expect(invalidResult.issues).toContainEqual(
+      expect.objectContaining({ code: 'SCHEMA_ERROR', path: '_license' }),
+    );
+  });
+
   it('should return SCHEMA_ERROR for unknown fields (strict)', () => {
     const content = getValidFullContent() as any;
     content.unknownField = 'test';

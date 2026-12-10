@@ -1,3 +1,5 @@
+[//]: # "Copyright (c) 2026 Hoang Hai Phuc (AstroViet) — All Rights Reserved. Editorial content governed by CONTENT_LICENSE.md, separate from AGPL-3.0-only source code."
+
 Ngoài việc đọc từng lĩnh vực riêng lẻ từ Nhà 1 đến Nhà 12, chiêm tinh học phương Tây còn phân nhóm mười hai nhà thành ba bộ bốn nhà dựa trên mối liên hệ với bốn điểm góc của bản đồ sao: **Nhà Angular (nhà góc), Nhà Succedent (nhà kế tiếp) và Nhà Cadent (nhà chuyển tiếp)**. Cách phân loại này giúp bạn nhanh chóng nhận ra đâu là những khu vực có tính chủ động, duy trì hoặc thích nghi nổi bật trong đời sống, cũng như cách các hành tinh thể hiện năng lượng khi nằm ở những vị trí khác nhau trên lá số.
 
 ## Ba nhóm nhà theo cấu trúc trục lá số

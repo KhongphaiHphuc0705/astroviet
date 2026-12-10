@@ -1,3 +1,5 @@
+[//]: # "Copyright (c) 2026 Hoang Hai Phuc (AstroViet) — All Rights Reserved. Editorial content governed by CONTENT_LICENSE.md, separate from AGPL-3.0-only source code."
+
 Lần đầu mở một bản đồ sao cá nhân, nhiều người dễ choáng ngợp trước vòng tròn dày đặc ký hiệu, số độ và đường nối. Bạn không cần ghi nhớ mọi thứ ngay từ đầu: chỉ cần nắm dữ liệu đầu vào, các thành phần hiển thị và một trình tự đọc mạch lạc, bức tranh lá số sẽ dần rõ ràng hơn.
 
 ## Các dữ liệu đầu vào để lập bản đồ sao

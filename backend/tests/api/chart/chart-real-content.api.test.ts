@@ -8,6 +8,7 @@ import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 
 import { bootstrapApplication } from '../../../src/composition-root.js';
 import { env } from '../../../src/config/env.config.js';
+import { resolveInterpretationContentPath } from '../../../src/modules/chart/infrastructure/content/content-path.resolver.js';
 import { seedInterpretationContent } from '../../../src/modules/chart/infrastructure/content/interpretation-content.seeder.js';
 import { JwtTokenAdapter } from '../../../src/modules/identity/infrastructure/adapters/jwt-token.adapter.js';
 import { prisma } from '../../../src/shared/prisma/prisma-client.js';
@@ -58,8 +59,12 @@ describe('Chart Interpretation API with Real Content (O-M6-2)', () => {
       role: 'user',
     });
 
-    // Seed real content
-    const contentPath = path.resolve(__dirname, '../../../prisma/content/interpretations.vi.json');
+    // Seed real content (respects CONTENT_DIR when configured)
+    const backendRoot = path.resolve(__dirname, '../../..');
+    const contentPath = resolveInterpretationContentPath({
+      contentDir: process.env.CONTENT_DIR,
+      cwd: backendRoot,
+    });
     const rawData = JSON.parse(fs.readFileSync(contentPath, 'utf-8'));
     await seedInterpretationContent(prisma, rawData);
 

@@ -29,6 +29,7 @@ interface ContentJsonItem {
 }
 
 interface ContentJsonFile {
+  _license?: string;
   language: string;
   version: string;
   status: string;
@@ -37,10 +38,10 @@ interface ContentJsonFile {
 }
 
 const currentDir = dirname(fileURLToPath(import.meta.url));
-const jsonPath = resolve(
-  currentDir,
-  "../../../../../backend/prisma/content/interpretations.vi.json",
-);
+const contentDir = process.env.CONTENT_DIR?.trim()
+  ? resolve(process.env.CONTENT_DIR.trim())
+  : resolve(currentDir, "../../../../../backend/prisma/content");
+const jsonPath = resolve(contentDir, "interpretations.vi.json");
 const rawJsonText = readFileSync(jsonPath, "utf-8");
 const jsonContent = JSON.parse(rawJsonText) as ContentJsonFile;
 
@@ -49,6 +50,8 @@ const moduleSource = readFileSync(modulePath, "utf-8");
 
 describe("interpretation contract tests - backend content bank verification", () => {
   it("C-01: verifies top-level shape, metadata, and item contracts of interpretations.vi.json", () => {
+    expect(jsonContent._license).toContain("All Rights Reserved");
+    expect(jsonContent._license).toContain("CONTENT_LICENSE.md");
     expect(jsonContent.language).toBe("vi");
     expect(jsonContent.version).toBe("1.0");
     expect(jsonContent.status).toBe("Published");

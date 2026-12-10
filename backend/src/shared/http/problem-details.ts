@@ -13,11 +13,11 @@ export const problemDetailsSchema = z
     status: z.number(),
     detail: z.string(),
     instance: z.string(),
-    errorCode: z.nativeEnum(ErrorCode),
+    errorCode: z.enum(ErrorCode),
     requestId: z.string().optional(),
     timestamp: z.string().datetime(),
     errors: z.any().optional(),
-    metadata: z.record(z.any()).optional(),
+    metadata: z.record(z.string(), z.any()).optional(),
   })
   .openapi('ProblemDetails');
 

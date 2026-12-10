@@ -1,3 +1,5 @@
+[//]: # "Copyright (c) 2026 Hoang Hai Phuc (AstroViet) — All Rights Reserved. Editorial content governed by CONTENT_LICENSE.md, separate from AGPL-3.0-only source code."
+
 Chiêm tinh học phương Tây (Western Astrology) là một hệ thống ngôn ngữ biểu tượng lâu đời nghiên cứu mối tương quan giữa vị trí, chuyển động của các thiên thể trong Hệ Mặt Trời và trải nghiệm nội tâm của con người. Trọng tâm của hệ thống này là bản đồ sao cá nhân (Natal Chart) — một biểu đồ thể hiện vị trí của các thiên thể và những điểm chiêm tinh trên vòng tròn hoàng đạo tại thời điểm và địa điểm một người chào đời.
 
 Thông qua việc kết hợp các yếu tố trong bản đồ sao, chiêm tinh học cung cấp một hệ quy chiếu để khám phá xu hướng tính cách, động lực tâm lý, các mối quan hệ và những chủ đề nổi bật trong hành trình phát triển cá nhân.

@@ -3,14 +3,14 @@ name: Frontend CI
 on:
   push:
     paths:
-      - 'frontend/**'
-      - 'backend/**'
-      - '.github/workflows/frontend-ci.yml'
+      - "frontend/**"
+      - "backend/**"
+      - ".github/workflows/frontend-ci.yml"
   pull_request:
     paths:
-      - 'frontend/**'
-      - 'backend/**'
-      - '.github/workflows/frontend-ci.yml'
+      - "frontend/**"
+      - "backend/**"
+      - ".github/workflows/frontend-ci.yml"
 
 jobs:
   build:
@@ -32,122 +32,133 @@ jobs:
           - 5432:5432
 
     steps:
-    - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-    - name: Use Node.js 22.x
-      uses: actions/setup-node@v4
-      with:
-        node-version: '22'
-        cache: 'npm'
-        cache-dependency-path: 'frontend/package-lock.json'
+      - name: Use Node.js 22.x
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: "frontend/package-lock.json"
 
-    # ---------- Frontend: static checks (unchanged from before G-05) ----------
-    - name: Install frontend dependencies
-      working-directory: frontend
-      run: npm ci
+      # ---------- Frontend: static checks (unchanged from before G-05) ----------
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
 
-    - name: Setup frontend environment
-      working-directory: frontend
-      run: cp .env.example .env
-
-    - name: Check Formatting
-      working-directory: frontend
-      run: npm run format:check
-
-    - name: Lint
-      working-directory: frontend
-      run: npm run lint
-
-    - name: Typecheck
-      working-directory: frontend
-      run: npm run typecheck
-
-    - name: Test
-      working-directory: frontend
-      run: npm run test:coverage
-
-    - name: Build
-      working-directory: frontend
-      run: npm run build
-
-    # ---------- Backend: boot a real instance so E2E has something to talk to (G-05) ----------
-    - name: Install backend dependencies
-      working-directory: backend
-      run: npm ci
-
-    - name: Setup backend environment
-      working-directory: backend
-      run: |
-        cat <<EOF > .env
-        NODE_ENV=test
-        PORT=3000
-        CORS_ORIGIN=http://localhost:5173
-        DATABASE_URL=postgresql://postgres:postgres@localhost:5432/astroviet_e2e
-        LOG_LEVEL=warn
-        JWT_ACCESS_SECRET=ci-e2e-access-secret-minimum-32-characters
-        JWT_REFRESH_SECRET=ci-e2e-refresh-secret-minimum-32-characters
-        JWT_ACCESS_EXPIRY_MINUTES=15
-        JWT_REFRESH_EXPIRY_DAYS=30
-        GEONAMES_USERNAME=ci-e2e-placeholder
-        EOF
-
-    - name: Migrate database
-      working-directory: backend
-      run: |
-        npm run prisma:generate
-        npm run prisma:deploy
-
-    - name: Seed interpretation content
-      working-directory: backend
-      run: npm run prisma:seed:content
-
-    - name: Build backend
-      working-directory: backend
-      run: npm run build
-
-    - name: Start backend server
-      working-directory: backend
-      run: |
-        # Lưu ý: KHÔNG dùng `npm run start` — script đó tự set NODE_ENV=production
-        # (qua cross-env), khiến refresh-cookie bật secure:true và trình duyệt
-        # sẽ không set cookie qua http://localhost thường (E2E sẽ fail âm thầm ở
-        # bước login). Chạy thẳng dist/server.js để NODE_ENV=test trong .env ở
-        # trên có hiệu lực.
-        nohup node dist/server.js > backend.log 2>&1 &
-        for i in $(seq 1 30); do
-          if curl -sf http://localhost:3000/live > /dev/null; then
-            echo "Backend is up."
-            exit 0
+      - name: Security Audit (Production Dependencies — Warning Only)
+        working-directory: frontend
+        continue-on-error: true
+        run: |
+          if ! npm audit --omit=dev --audit-level=high; then
+            echo "::warning::Frontend production dependency audit found high/critical vulnerabilities (S6.1.12 / D-S6-M1-05)."
+            exit 1
           fi
-          echo "Waiting for backend... ($i/30)"
-          sleep 2
-        done
-        echo "Backend failed to become healthy in time."
-        cat backend.log
-        exit 1
 
-    # ---------- E2E against the real backend ----------
-    - name: Install Playwright Browsers
-      working-directory: frontend
-      run: npx playwright install --with-deps chromium
+      - name: Setup frontend environment
+        working-directory: frontend
+        run: cp .env.example .env
 
-    - name: Run E2E Tests
-      working-directory: frontend
-      run: npm run test:e2e
+      - name: Check Formatting
+        working-directory: frontend
+        run: npm run format:check
 
-    - name: Upload backend log on failure
-      if: failure()
-      uses: actions/upload-artifact@v4
-      with:
-        name: backend-log
-        path: backend/backend.log
+      - name: Lint
+        working-directory: frontend
+        run: npm run lint
 
-    - name: Upload Playwright report on failure
-      if: failure()
-      uses: actions/upload-artifact@v4
-      with:
-        name: playwright-report-${{ github.run_id }}
-        path: |
-          frontend/playwright-report
-          frontend/test-results
-        if-no-files-found: warn
+      - name: Typecheck
+        working-directory: frontend
+        run: npm run typecheck
+
+      - name: Test
+        working-directory: frontend
+        run: npm run test:coverage
+
+      - name: Build
+        working-directory: frontend
+        run: npm run build
+
+      # ---------- Backend: boot a real instance so E2E has something to talk to (G-05) ----------
+      - name: Install backend dependencies
+        working-directory: backend
+        run: npm ci
+
+      - name: Setup backend environment
+        working-directory: backend
+        run: |
+          cat <<EOF > .env
+          NODE_ENV=test
+          PORT=3000
+          CORS_ORIGIN=http://localhost:5173
+          DATABASE_URL=postgresql://postgres:postgres@localhost:5432/astroviet_e2e
+          LOG_LEVEL=warn
+          TRUST_PROXY=false
+          RATE_LIMIT_ENABLED=false
+          JWT_ACCESS_SECRET=ci-e2e-access-secret-minimum-32-characters
+          JWT_REFRESH_SECRET=ci-e2e-refresh-secret-minimum-32-characters
+          JWT_ACCESS_EXPIRY_MINUTES=15
+          JWT_REFRESH_EXPIRY_DAYS=30
+          GEONAMES_USERNAME=ci-e2e-placeholder
+          EOF
+
+      - name: Migrate database
+        working-directory: backend
+        run: |
+          npm run prisma:generate
+          npm run prisma:deploy
+
+      - name: Seed interpretation content
+        working-directory: backend
+        run: npm run prisma:seed:content
+
+      - name: Build backend
+        working-directory: backend
+        run: npm run build
+
+      - name: Start backend server
+        working-directory: backend
+        run: |
+          # Lưu ý: KHÔNG dùng `npm run start` — script đó tự set NODE_ENV=production
+          # (qua cross-env), khiến refresh-cookie bật secure:true và trình duyệt
+          # sẽ không set cookie qua http://localhost thường (E2E sẽ fail âm thầm ở
+          # bước login). Chạy thẳng dist/server.js để NODE_ENV=test trong .env ở
+          # trên có hiệu lực.
+          nohup node dist/server.js > backend.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -sf http://localhost:3000/live > /dev/null; then
+              echo "Backend is up."
+              exit 0
+            fi
+            echo "Waiting for backend... ($i/30)"
+            sleep 2
+          done
+          echo "Backend failed to become healthy in time."
+          cat backend.log
+          exit 1
+
+      # ---------- E2E against the real backend ----------
+      - name: Install Playwright Browsers
+        working-directory: frontend
+        run: npx playwright install --with-deps chromium
+
+      - name: Run E2E Tests
+        working-directory: frontend
+        run: npm run test:e2e
+
+      - name: Upload backend log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-log
+          path: backend/backend.log
+
+      - name: Upload Playwright report on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-${{ github.run_id }}
+          path: |
+            frontend/playwright-report
+            frontend/test-results
+          if-no-files-found: warn

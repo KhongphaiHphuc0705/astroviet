@@ -258,6 +258,89 @@ describe("apiClient", () => {
         // The spy should not be called because it bypasses the 401 interceptor retry logic
         expect(handlerSpy).not.toHaveBeenCalled();
       });
+
+      it("S6.1.9: rejects immediately with 429 and does not loop when /auth/refresh is rate limited", async () => {
+        server.use(
+          http.post(`http://localhost:5173${AUTH_REFRESH_ENDPOINT}`, () => {
+            return HttpResponse.json(
+              {
+                errorCode: "RATE_LIMIT_EXCEEDED",
+                title: "Rate Limit Exceeded",
+                detail: "Too many requests, please try again later",
+              },
+              { status: 429, headers: { "Retry-After": "60" } },
+            );
+          }),
+        );
+
+        const handlerSpy = vi.fn();
+        setRefreshHandler(handlerSpy);
+
+        try {
+          await apiClient.post(
+            AUTH_REFRESH_ENDPOINT,
+            {},
+            {
+              baseURL: "http://localhost:5173",
+            },
+          );
+          expect.fail("Should have thrown");
+        } catch (error) {
+          expect(error).toBeInstanceOf(ApiError);
+          const apiError = error as ApiError;
+          expect(apiError.status).toBe(429);
+          expect(apiError.errorCode).toBe("RATE_LIMIT_EXCEEDED");
+          expect(apiError.retryAfter).toBe(60);
+        }
+
+        expect(handlerSpy).not.toHaveBeenCalled();
+      });
+
+      it("S6.1.9: enforces refresh cooldown after /auth/refresh returns 429 so subsequent 401s do not loop", async () => {
+        let refreshCalls = 0;
+
+        server.use(
+          http.get("http://localhost:5173/api/protected", () => {
+            return HttpResponse.json(
+              { errorCode: "TOKEN_EXPIRED" },
+              { status: 401 },
+            );
+          }),
+          http.post(`http://localhost:5173${AUTH_REFRESH_ENDPOINT}`, () => {
+            refreshCalls++;
+            return HttpResponse.json(
+              {
+                errorCode: "RATE_LIMIT_EXCEEDED",
+                title: "Rate Limit Exceeded",
+              },
+              { status: 429, headers: { "Retry-After": "60" } },
+            );
+          }),
+        );
+
+        const handlerSpy = vi.fn().mockImplementation(async () => {
+          const res = await apiClient.post(
+            AUTH_REFRESH_ENDPOINT,
+            {},
+            { baseURL: "http://localhost:5173" },
+          );
+          return res.data.accessToken as string;
+        });
+        setRefreshHandler(handlerSpy);
+
+        // First 401 triggers refresh -> 429 -> enters cooldown
+        await expect(
+          apiClient.get("/protected", { baseURL: "http://localhost:5173/api" }),
+        ).rejects.toMatchObject({ status: 401, errorCode: "TOKEN_EXPIRED" });
+
+        // Second 401 during cooldown must NOT hit /auth/refresh again
+        await expect(
+          apiClient.get("/protected", { baseURL: "http://localhost:5173/api" }),
+        ).rejects.toMatchObject({ status: 401, errorCode: "TOKEN_EXPIRED" });
+
+        expect(refreshCalls).toBe(1);
+        expect(handlerSpy).toHaveBeenCalledTimes(1);
+      });
     });
 
     // 3. metadata.fieldErrors 1 field, nhiều message.

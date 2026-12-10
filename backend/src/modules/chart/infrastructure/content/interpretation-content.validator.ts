@@ -57,7 +57,7 @@ export function validateInterpretationContent(input: unknown): ValidationResult 
   const parseResult = InterpretationContentFileSchema.safeParse(input);
 
   if (!parseResult.success) {
-    for (const error of parseResult.error.errors) {
+    for (const error of parseResult.error.issues) {
       const pathStr = error.path.join('.');
       let code = 'SCHEMA_ERROR';
       if (
@@ -66,7 +66,7 @@ export function validateInterpretationContent(input: unknown): ValidationResult 
         error.message === 'Body text must not be empty or whitespace only'
       ) {
         code = 'EMPTY_BODY_TEXT';
-      } else if (pathStr === 'status' && error.code === 'invalid_enum_value') {
+      } else if (pathStr === 'status' && error.code === 'invalid_value') {
         code = 'INVALID_STATUS';
       }
       issues.push({

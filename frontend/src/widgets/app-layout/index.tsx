@@ -11,6 +11,7 @@ import { Link, NavLink } from "react-router-dom";
 
 import { useUiStore } from "@shared/stores/uiStore";
 import { Container } from "@shared/ui/Container";
+import { SiteFooter } from "@shared/ui/SiteFooter";
 import { SkipLink } from "@shared/ui/SkipLink";
 import { Stack } from "@shared/ui/Stack";
 
@@ -197,15 +198,18 @@ export function AppLayout({ children, headerActions }: AppLayoutProps) {
           </div>
         </div>
 
-        {/* Page Content */}
-        <Container
-          as="main"
-          id="main-content"
-          tabIndex={-1}
-          className="max-w-full flex-1 px-4 py-8 focus:outline-none md:px-8"
-        >
-          {children}
-        </Container>
+        {/* Page Content + Footer */}
+        <div className="flex min-w-0 flex-1 flex-col">
+          <Container
+            as="main"
+            id="main-content"
+            tabIndex={-1}
+            className="max-w-full flex-1 px-4 py-8 focus:outline-none md:px-8"
+          >
+            {children}
+          </Container>
+          <SiteFooter />
+        </div>
       </Stack>
     </Stack>
   );

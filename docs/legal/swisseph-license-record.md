@@ -1,7 +1,8 @@
-# Swiss Ephemeris License Record
+# Swiss Ephemeris License & Provenance Record
 
-> **Audit Status:** Updated M10 (2026-09-13) — T-LIC-01 completed (8 fields explicit). T-LIC-02: Field 8 **RESOLVED** — xác nhận tường minh nhận được từ chủ dự án trong conversation 2026-09-13.
-> **Trạng thái G-11:** ✅ **RESOLVED** — Exit Criterion #8 PASS. (xem Field 8)
+> **Audit Status (Sprint 6 · M1 — 2026-12-09):** ✅ **TECHNICAL PROVENANCE AUDIT COMPLETED** (không còn trạng thái blocking go-live về mặt kiểm kê kỹ thuật). Chờ Owner ký xác nhận cuối trong M1 Evidence Matrix (`EC-S6-02`).
+>
+> **Lưu ý:** Tài liệu này là **rà soát kỹ thuật** về nguồn gốc mã nguồn, gói phần mềm, dữ liệu thiên văn và tương thích giấy phép — **không phải tư vấn pháp lý**.
 
 ---
 
@@ -9,162 +10,121 @@
 
 - **Package name (npm):** `swisseph-wasm`
 - **npm registry:** https://www.npmjs.com/package/swisseph-wasm
+- **Source repository:** https://github.com/prolaxu/swisseph-wasm
 
 ## Field 2 — Exact Version Pinned
 
 - **Version:** `0.1.0`
-- **Pin strategy:** Exact pin (không dùng `^` hay `~`) — đảm bảo tính tất định (determinism) cho `engineVersion` constant `chart-engine-v0.2.0+swisseph-wasm-0.1.0`.
-- **Source:** `backend/package.json` → `"swisseph-wasm": "0.1.0"`.
+- **Pin strategy:** Exact pin (`"swisseph-wasm": "0.1.0"`, không dùng `^` hay `~`) — đảm bảo tính tất định (determinism) cho `engineVersion` constant `chart-engine-v0.2.0+swisseph-wasm-0.1.0`.
+- **Source:** `backend/package.json` & `backend/package-lock.json`.
 
 ## Field 3 — Package License (npm wrapper)
 
-- **License declared:** `GPL-3.0-or-later`
-- **Copyright holder:** Copyright (C) 2024 prolaxu
-- **Source repository:** https://github.com/prolaxu/swisseph-wasm
-- **Maintainer:** prolaxu
-- **Evidence:** `LICENSE` file trong npm tarball (trích nguyên văn ở Mục 4 bên dưới).
+- **SPDX License declared in `package.json`:** `GPL-3.0-or-later`
+- **Copyright holder:** `Copyright (C) 2024 prolaxu`
+- **Maintainer:** `prolaxu` (https://github.com/prolaxu)
+- **Tarball `LICENSE` file:** Có mặt trực tiếp trong `backend/node_modules/swisseph-wasm/LICENSE` (1,498 bytes — trích nguyên văn ở Field 4).
 
 ## Field 4 — Upstream Swiss Ephemeris License (Astrodienst AG)
 
-**License Extract (from tarball `LICENSE`):**
+**License Extract (verified verbatim from `backend/node_modules/swisseph-wasm/LICENSE`):**
 
-> GNU GENERAL PUBLIC LICENSE, Version 3 — Copyright (C) 2024 prolaxu
+> GNU GENERAL PUBLIC LICENSE
+> Version 3, 29 June 2007
 >
-> ADDITIONAL TERMS FOR SWISS EPHEMERIS:
+> Copyright (C) 2024 prolaxu
+>
+> ADDITIONAL TERMS FOR SWISS EPHEMERIS
+>
+> This software is a JavaScript wrapper around the Swiss Ephemeris library.
+> The Swiss Ephemeris is subject to the following license terms:
+>
 > Swiss Ephemeris License:
-> - Non-commercial use: Free under GNU General Public License
-> - Commercial use: Requires a commercial license from Astrodienst AG
->   (Astrodienst AG, Dammstrasse 23, CH-8702 Zollikon, Switzerland,
->    swisseph@astro.com, https://www.astro.com/swisseph/)
+>
+> - For non-commercial use: Free under GNU General Public License
+> - For commercial use: Requires a commercial license from Astrodienst AG
+>
+> Astrodienst AG, Dammstrasse 23, CH-8702 Zollikon, Switzerland
+> Email: swisseph@astro.com · Website: https://www.astro.com/swisseph/
 >
 > "This wrapper library (swisseph-wasm) is provided under GPL-3.0-or-later,
 > but commercial use may require additional licensing for the underlying
 > Swiss Ephemeris calculations."
 
-**Kết luận kỹ thuật từ văn bản license:** Wrapper `swisseph-wasm` là `GPL-3.0-or-later`. Đây **không phải** AGPL-3.0 — không có Affero clause (Section 13 network-use trigger). Upstream Swiss Ephemeris (Astrodienst AG) là Dual-License: GPL cho phi thương mại, thương mại cần mua license riêng.
+**Upstream Swiss Ephemeris Dual-License (Astrodienst AG):**
 
-## Field 5 — WASM/Core Provenance
+Theo văn bản cấp phép chính thức của Astrodienst AG, Swiss Ephemeris áp dụng mô hình **dual licensing** giữa hai lựa chọn:
 
-- **WASM Core:** `swisseph-wasm` là WebAssembly build của thư viện Swiss Ephemeris C/C++ gốc (Astrodienst AG).
-- **Wrapper author:** prolaxu (GitHub: https://github.com/prolaxu/swisseph-wasm) biên dịch thư viện C/C++ sang WASM bằng Emscripten.
-- **Relationship:** AstroViet gọi `swisseph-wasm` npm package — không link trực tiếp C library hay gọi WASM binary raw; toàn bộ thông qua `SwissEphemerisAdapter` (Infrastructure layer, file `backend/src/modules/chart/infrastructure/adapters/swiss-ephemeris.adapter.ts`).
-- **Single point of import:** Trong toàn bộ codebase AstroViet, chỉ có 2 file `import SwissEph from 'swisseph-wasm'`:
-  - `swiss-ephemeris.adapter.ts` (Infrastructure — hợp lệ)
-  - `initialize-ephemeris-provider.ts` (Infrastructure — hợp lệ)
-  - (Confirmed bằng grep audit M10 — T-ENG-01)
+- **AGPL (Open-source):** Dự án phải phát hành **toàn bộ dự án dưới AGPL hoặc giấy phép tương thích** và cung cấp mã nguồn công khai (Corresponding Source) cho người dùng dịch vụ mạng theo AGPL §13. **Chọn AGPL không cấm mục đích thương mại** — việc thu phí hay gắn quảng cáo (monetization) **không tự động kích hoạt** yêu cầu mua giấy phép trả phí, miễn là dự án giữ nguyên giấy phép AGPL và công khai toàn bộ mã nguồn tương ứng.
+- **Professional License (Trả phí từ Astrodienst AG):** Chỉ cần khi dự án muốn **đóng mã nguồn** (proprietary / closed-source, không phát hành dưới AGPL).
+- **Yêu cầu chọn mô hình trước go-live:** Astrodienst AG yêu cầu dự án **chốt lựa chọn mô hình cấp phép trước khi bật dịch vụ công khai**.
+- _Ghi chú đối chiếu văn bản wrapper:_ File `LICENSE` trong tarball `swisseph-wasm@0.1.0` dùng cách diễn đạt rút gọn _"non-commercial / commercial"_, tuy nhiên điều khoản có giá trị quyết định của upstream Astrodienst AG là cặp **AGPL vs Professional License** (mở mã nguồn vs đóng mã nguồn). _(Đây là rà soát kỹ thuật, không phải tư vấn pháp lý.)_
 
-## Field 6 — Ephemeris Data Provenance
+## Field 5 — WASM / Core Provenance (Verified 2026-12-09)
 
-- **Data source:** Swiss Ephemeris DE431 ephemeris data bundled bên trong package `swisseph-wasm` 0.1.0.
-- **Original data provider:** Jet Propulsion Laboratory (JPL), NASA — DE431 dataset.
-- **Bundled vs external:** AstroViet **không** tạo thư mục `backend/ephemeris-data/` riêng (OQ-9 RESOLVED trong Swiss Ephemeris Integration Spec) — dùng hoàn toàn data bundled sẵn trong package.
-- **Coverage:** DE431 covers years `−13,000` to `+17,000` — vượt trội biên mục tiêu AstroViet `1800–2399 CE` (RESOLVED Swiss Ephemeris Integration Spec OQ-6).
-- **Usage:** Data chỉ được dùng tại runtime trong `SwissEphemerisAdapter`, không được copy ra file riêng.
+- **Underlying Swiss Ephemeris C Library Version:** **`2.10.03`** (xác minh trực tiếp tại runtime bằng `swe.version()` từ `swisseph-wasm@0.1.0`).
+- **Build Artifacts trong npm tarball (`backend/node_modules/swisseph-wasm/wasm/`):**
+  - `swisseph.wasm` (`561,871` bytes) — WebAssembly binary biên dịch từ Swiss Ephemeris C `2.10.03` bằng Emscripten bởi tác giả wrapper (`prolaxu`).
+  - `swisseph.js` (`74,272` bytes) — Emscripten glue & virtual filesystem loader.
+  - `swisseph.data` (`2,151,204` bytes) — Emscripten preloaded ephemeris data bundle.
+- **Integration Boundary trong AstroViet:** Toàn bộ gọi `swisseph-wasm` được cô lập tại Infrastructure Layer của module `chart` (`backend/src/modules/chart/infrastructure/adapters/swiss-ephemeris.adapter.ts` và `initialize-ephemeris-provider.ts`). Không có file nào ở Domain, Application hay Presentation import trực tiếp `swisseph-wasm`.
 
-## Field 7 — Notices / Attributions
+## Field 6 — Ephemeris Data Provenance (Verified 2026-12-09)
 
-Theo điều khoản AGPL-3.0 (intended direction — xem Field 8):
+### 6.1 Runtime Ephemeris Data (Bundled trong `swisseph-wasm`)
 
-1. **Copyright Notice phải giữ nguyên:** Copyright (C) 2024 prolaxu (cho wrapper), Copyright Astrodienst AG (cho Swiss Ephemeris C library gốc).
-2. **License text phải đính kèm:** File `LICENSE` phải được bao gồm trong mọi distribution.
-3. **Network-use trigger (AGPL Section 13):** Khi cung cấp dịch vụ qua network, source code phải được cung cấp cho người dùng. Áp dụng **trước** khi go-live public.
-4. **No additional restrictions:** Không được thêm các điều khoản hạn chế vượt quá AGPL-3.0.
+Kiểm tra trực tiếp preloader trong `backend/node_modules/swisseph-wasm/wasm/swisseph.js` xác nhận `wasm/swisseph.data` đóng gói chính xác 3 file Swiss Ephemeris chuẩn:
 
-> **Lưu ý kỹ thuật:** Wrapper `swisseph-wasm` tarball ghi `GPL-3.0-or-later` (không có Affero clause). AstroViet chọn **AGPL-3.0** cho project license (xác nhận bởi chủ dự án 2026-09-13, xem Field 8). AGPL-3.0 ⊇ GPL-3.0-or-later — không có xung đột compliance với dependency.
+- `/sweph/sepl_18.se1` — Main planets (`1800–2399 CE`)
+- `/sweph/semo_18.se1` — Moon (`1800–2399 CE`)
+- `/sweph/seas_18.se1` — Main asteroids / Chiron (`1800–2399 CE`)
 
-## Field 8 — Production Licensing Strategy / Status (T-LIC-02 — ✅ RESOLVED)
+- **Nguồn gốc dữ liệu:** Các file `.se1` được Astrodienst AG tạo từ dữ liệu thiên văn **NASA JPL DE431** và phân phối kèm Swiss Ephemeris theo cùng điều khoản giấy phép Swiss Ephemeris.
+- **Phạm vi thời gian:** `1800–2399 CE` — khớp chính xác biên thiết kế của AstroViet (`1800–2399 CE`).
+- **Phân phối trong repo AstroViet:** AstroViet **không** lưu hay copy file `.se1` rời vào git repository (không có thư mục `ephemeris-data/`); runtime nạp hoàn toàn từ npm package `swisseph-wasm@0.1.0`.
 
-### Trạng thái (T-LIC-02): ✅ RESOLVED
+### 6.2 Golden Test Reference Data (NASA JPL DE441)
 
-> **[G-11 — RESOLVED]**
-> Xác nhận tường minh nhận được từ chủ dự án trong conversation 2026-09-13:
-> **"AGPL-3.0 là intended project direction"**
->
-> Sign-off này là xác nhận độc lập: "Xác nhận trực tiếp bởi Phuc Hoang (chủ dự án) trong phiên review với Claude, 2026-09-13" — không phải dòng tự viết trong cùng commit audit. Exit Criterion #8: ✅ **PASS**.
+- **Phân phối file nhị phân DE441:** **KHÔNG.** Kiểm tra toàn bộ repo xác nhận không có bất kỳ file nhị phân ephemeris DE441 nào trong git.
+- **Dữ liệu hiện có:** Chỉ gồm 5 file JSON tham chiếu nhỏ (`backend/tests/fixtures/golden/fixture-001.json`..`fixture-005.json`, mỗi file ~2.5–3.5 KB) chứa tọa độ hoàng đạo tham chiếu tra cứu từ NASA JPL Horizons API (`https://ssd.jpl.nasa.gov/api/horizons.api`) ngày 2026-09-05.
+- **Điều khoản:** Dữ liệu thiên văn do NASA/JPL (cơ quan chính phủ Hoa Kỳ) công bố thuộc phạm vi công cộng (Public Domain — U.S. government work) và chỉ phục vụ test tự động (`tests/golden/`), không đưa vào bản build production.
 
-### Quyết định đã xác nhận:
+## Field 7 — License Compatibility & Production Compliance Conclusion
 
-- **Intended direction:** AGPL-3.0 (open-source)
-- **Sign-off:** Xác nhận trực tiếp bởi Phuc Hoang (chủ dự án) trong phiên review với Claude, 2026-09-13
-- **Final compliance decision:** Pending provenance audit (không blocking Sprint 3 closure — blocking production go-live)
+### 7.1 Tương thích giữa `swisseph-wasm` (`GPL-3.0-or-later`) và AstroViet (`AGPL-3.0-only`)
 
-### Đồng bộ hóa 3 nguồn (G-11 — RESOLVED):
+- **Giấy phép dự án AstroViet (đã chốt `D-S6-17`, `D-S6-19`):** **`AGPL-3.0-only`**, chủ sở hữu bản quyền `Copyright (c) 2026 Hoang Hai Phuc (AstroViet)`, văn bản chuẩn đặt tại `LICENSE` ở gốc repo và SPDX `"license": "AGPL-3.0-only"` đồng bộ trong `backend/package.json` và `frontend/package.json`.
+- **Kết luận tương thích kỹ thuật:** Theo điều khoản **GPLv3 §13** và **AGPLv3 §13** ("Remote Network Interaction; Use with the GNU General Public License"), mã nguồn phát hành dưới `GPL-3.0-or-later` được phép kết hợp (link/combine) với tác phẩm phát hành dưới `AGPL-3.0-only`, với điều kiện toàn bộ Combined Work tuân thủ nghĩa vụ cung cấp Corresponding Source qua mạng của AGPLv3 §13.
+- **Kiểm kê toàn bộ dependency production (BE + FE):** Đã kiểm kê **281/281** production packages (`153` backend + `128` frontend) — **0 gói không tương thích với `AGPL-3.0-only`** (xem chi tiết tại [dependency-license-inventory.md](./dependency-license-inventory.md)).
 
-| Nguồn | Trạng thái trước | Trạng thái sau xác nhận |
-|---|---|---|
-| `Sprint_3_Natal_Chart_Module_Implementation_Plan.md` §13 | "AGPL/open-source" đã RESOLVED | ✅ Consistent — khớp với intended direction |
-| File này — bằng chứng kỹ thuật từ tarball | `GPL-3.0-or-later` (wrapper) | ✅ Documented — wrapper là GPL-3.0; intended direction của Project là AGPL-3.0; hai điều này coexist (AGPL ⊇ GPL — không conflict) |
-| `backend/README.md` | "Proprietary — Internal project" | ✅ Đã cập nhật → "AGPL-3.0 (intended; pending provenance audit)" |
+### 7.2 Lựa chọn Mô hình Cấp phép trước Go-Live & Ý nghĩa với Monetization
 
-### Phân tích coexistence (kỹ thuật — đã xác nhận):
+- **AGPL (`AGPL-3.0-only`) đã được chọn trước go-live** (xác nhận bởi Owner và chốt trên toàn bộ repo công khai trước khi mở dịch vụ cho người dùng bên ngoài).
+- **Về thương mại hoá / monetization:** Dưới mô hình AGPL của Astrodienst AG, **monetization (thu phí, gói tính năng, quảng cáo) không tự động kích hoạt nghĩa vụ mua Professional License**; điều kiện bắt buộc là **giữ toàn bộ dự án dưới AGPL (hoặc giấy phép tương thích) và công khai Corresponding Source** theo AGPL §13.
+- **Khi nào cần Professional License:** Chỉ khi AstroViet muốn chuyển sang **đóng mã nguồn** (không phát hành mã nguồn dưới AGPL), khi đó cần mua Swiss Ephemeris Professional License từ Astrodienst AG trước khi chuyển đổi.
+- **Lưu ý phạm vi toàn bộ dự án & file nội dung (`content-license-record.md`):** Vì Astrodienst yêu cầu toàn bộ dự án đặt dưới AGPL (hoặc tương thích), việc đặt file dữ liệu seed JSON (`backend/prisma/content/interpretations.vi.json` — cần thiết để chạy hệ thống) dưới điều khoản `All Rights Reserved` trong cùng repo AGPL cần được **tư vấn pháp lý độc lập trước go-live** (hoặc tách sang repo nội dung riêng — xem `docs/legal/content-license-record.md` §5).
+- _Tuyên bố phạm vi:_ Đây là **rà soát kỹ thuật, không phải tư vấn pháp lý**.
 
-Wrapper `swisseph-wasm` là `GPL-3.0-or-later`. AstroViet chọn **AGPL-3.0** cho project license:
+### 7.3 Nghĩa vụ bắt buộc trước Production Go-Live
 
-- AGPL-3.0 ⊇ GPL-3.0-or-later: AstroViet áp dụng nghĩa vụ nghiêm ngặt hơn — không có xung đột compliance với dependency.
-- Network-use trigger (AGPL Section 13): Source phải public trước go-live (khi có người dùng qua network).
-- Upstream Swiss Ephemeris (Astrodienst AG) Dual-License: phi thương mại → OK với GPL; thương mại → cần Commercial License từ Astrodienst AG.
+1. **Giữ nguyên Copyright & License Notice:** Đã ghi nhận đầy đủ trong `LICENSE` và `THIRD_PARTY_NOTICES.md` (`S6.1.1`, `S6.1.4`).
+2. **Công khai Corresponding Source (AGPL §13):** Toàn bộ mã nguồn monorepo (gồm cả `backend/` và `frontend/`) nằm tại `https://github.com/KhongphaiHphuc0705/astroviet` và phải ở chế độ **Public** trước khi mở dịch vụ cho người dùng bên ngoài.
+3. **Liên kết "Mã nguồn" trong giao diện người dùng (AGPL §13):** Được triển khai trong footer dùng chung ở task `S6.1.3`.
 
-### Pending Actions (before final compliance decision — không blocking Sprint closure):
+## Field 8 — Source Publication Scope
 
-1. **Provenance Audit** — Xác nhận compatibility AGPL-3.0 vs upstream license chain.
-2. **Commercial boundary clarification** — Xác định monetization plan.
-3. **Publication** — Publish `backend/` source code trên GitHub public repo trước go-live.
+Theo AGPLv3 §13 (Network-use trigger), toàn bộ Corresponding Source cần thiết để build và vận hành dịch vụ mạng phải được cung cấp công khai trước khi go-live:
 
-### Trạng thái hiện tại:
-
-- **Intended direction:** AGPL-3.0 (confirmed by project owner, 2026-09-13)
-- **Exit Criterion #8:** ✅ **PASS**
-- **Final compliance decision:** Pending provenance audit (blocking production go-live, không blocking Sprint 3 closure)
-- **AstroViet chưa go-live public** → chưa kích hoạt nghĩa vụ AGPL Section 13.
-
+- Toàn bộ thư mục **`backend/`** (TypeScript source, Prisma schema/migrations, cấu hình build/Docker)
+- Toàn bộ thư mục **`frontend/`** (React/TypeScript source, cấu hình build/prerender)
+- Lưu ý tách biệt giấy phép nội dung biên tập (252 đoạn diễn giải tiếng Việt & 15 bài Knowledge Base) được quy định riêng tại `docs/legal/content-license-record.md` (`D-S6-10`, `D-S6-16`, task `S6.1.6`).
 
 ---
 
-## Field 9 — Source Publication Scope (T-LIC-03)
+## Lịch sử cập nhật & Xác nhận
 
-> Mục này xác định phạm vi mã nguồn cần công khai — chỉ **xác định phạm vi**, không **thực thi** publish. Publish là hành động riêng trước go-live. (Theo T-LIC-03 của M10 Implementation Plan)
-
-### Phân tích phạm vi theo từng hướng license:
-
-#### Nếu license xác nhận là **GPL-3.0-or-later** (T-LIC-02 Option A):
-
-Trigger: **Distribution** (phân phối binary/Docker image)
-
-**Phạm vi áp dụng:** Theo GPL Section 6 ("Conveying Non-Source Forms"), khi distribute binary/object/Docker image chứa `swisseph-wasm`:
-
-- **Bắt buộc:** Toàn bộ "Corresponding Source" — tức là source code cần thiết để generate + install + run binary đó.
-- **Trong thực tế cho AstroViet:** Toàn bộ `backend/` repository (TypeScript source), vì `backend/dist/` (compiled output) + Docker image đều được build từ toàn bộ source backend.
-- **Không phải** chỉ các file liên quan trực tiếp đến `swisseph-wasm` — GPL propagates to the complete work.
-- **Cơ chế:** Có thể (a) attach source cùng binary distribution, (b) offer written offer 3 năm, hoặc (c) point to network source (nếu có).
-
-**Kết luận phạm vi (GPL-3.0):** Toàn bộ `backend/` repository source code cần public khi distribute Docker image/binary.
-
-#### Nếu license xác nhận là **AGPL-3.0** (T-LIC-02 Option B):
-
-Trigger: **Network use** (cung cấp dịch vụ qua network, không cần distribute binary)
-
-**Phạm vi áp dụng:** Theo AGPL Section 13, khi users interact with the program over a network:
-
-- **Bắt buộc:** Toàn bộ Corresponding Source — tương tự GPL, nhưng trigger sớm hơn (ngay khi có user interact qua network, chưa cần distribute binary).
-- **Trong thực tế cho AstroViet:** Toàn bộ `backend/` repository phải được public **trước** go-live, không phải sau khi distribute Docker image.
-
-**Kết luận phạm vi (AGPL-3.0):** Toàn bộ `backend/` repository source code cần public **trước** khi go-live (network-use trigger).
-
-### Kết luận chung về phạm vi (bất kể hướng nào):
-
-**Dù là GPL-3.0-or-later hay AGPL-3.0**, phạm vi source cần công khai đều là **toàn bộ `backend/` repository** — không có cách nào giới hạn chỉ publish `swiss-ephemeris.adapter.ts` hoặc chỉ phần Infrastructure của module chart, vì GPL/AGPL yêu cầu "Corresponding Source" cho toàn bộ Combined Work.
-
-- **Sự khác biệt không phải về phạm vi (scope)** mà là về **trigger** (khi nào bắt đầu nghĩa vụ):
-  - GPL: khi distribute binary/Docker image
-  - AGPL: khi có người dùng interact qua network
-
-> **Hành động trước go-live:** Publish `backend/` source code trên GitHub (hoặc equivalent public repo) là bắt buộc theo cả 2 hướng, chỉ khác về timing. Sprint 3 chỉ cần **xác định phạm vi** (đây), không phải **thực thi publish** ngay.
-
----
-
-## Lịch sử cập nhật
-
-| Ngày | Cập nhật |
-|---|---|
-| M2 (Sprint 3) | Khởi tạo record — 5 mục ban đầu |
-| M10 (2026-09-13) | Mở rộng lên đủ 8+1 field tường minh; ghi nhận mâu thuẫn G-11 cần xác nhận; xác định source publication scope (Field 9) |
+| Ngày        | Người thực hiện | Nội dung cập nhật                                                                                                                                                                                                                                                   |
+| ----------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Sprint 3 M2 | Agent           | Khởi tạo record — 5 mục ban đầu                                                                                                                                                                                                                                     |
+| 2026-09-13  | Owner + Agent   | Chốt hướng AGPL-3.0 (G-11 RESOLVED) và xác định phạm vi công khai mã nguồn                                                                                                                                                                                          |
+| 2026-12-09  | Agent (S6.1.2)  | Hoàn tất provenance audit thực tế: xác minh `swe.version() = 2.10.03`, 3 file `.se1` (`1800–2399 CE`), kiểm kê 281 prod deps, rà soát mô hình dual-license AGPL vs Professional License của Astrodienst AG (chọn AGPL trước go-live; chờ Owner sign-off `EC-S6-02`) |

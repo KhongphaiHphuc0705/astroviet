@@ -91,6 +91,21 @@ export class ConflictError extends AppError {
   }
 }
 
+export class TooManyRequestsError extends AppError {
+  readonly statusCode = 429;
+  readonly errorCode = ErrorCode.RATE_LIMIT_EXCEEDED;
+  readonly retryAfterSeconds?: number;
+
+  constructor(
+    message = 'Too many requests, please try again later',
+    retryAfterSeconds?: number,
+    details?: ErrorMetadata,
+  ) {
+    super(message, details);
+    this.retryAfterSeconds = retryAfterSeconds;
+  }
+}
+
 export class InfrastructureError extends AppError {
   readonly statusCode = 500;
   readonly errorCode = ErrorCode.INTERNAL_SERVER_ERROR;

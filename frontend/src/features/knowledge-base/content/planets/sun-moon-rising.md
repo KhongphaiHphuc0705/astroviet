@@ -1,3 +1,5 @@
+[//]: # "Copyright (c) 2026 Hoang Hai Phuc (AstroViet) — All Rights Reserved. Editorial content governed by CONTENT_LICENSE.md, separate from AGPL-3.0-only source code."
+
 Phần lớn người mới đến với chiêm tinh học chỉ biết cung Mặt Trời theo ngày sinh dương lịch. Tuy nhiên, trong thực hành đọc bản đồ sao cá nhân, cung Mặt Trời chỉ là một phần của "bộ ba nền tảng" (Big Three) gồm Mặt Trời (Sun), Mặt Trăng (Moon) và Cung Mọc (Ascendant) — ba yếu tố quan trọng giúp phác họa những khía cạnh khác nhau trong bản sắc, đời sống nội tâm và cách một người tương tác với thế giới xung quanh.
 
 ## Mặt Trời (Sun): Bản sắc cốt lõi và hướng phát triển

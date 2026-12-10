@@ -1,3 +1,5 @@
+[//]: # "Copyright (c) 2026 Hoang Hai Phuc (AstroViet) — All Rights Reserved. Editorial content governed by CONTENT_LICENSE.md, separate from AGPL-3.0-only source code."
+
 Nếu mười hai cung hoàng đạo giống như mười hai sắc màu khác nhau, thì bốn nguyên tố (_Elements_) và ba tính chất (_Modalities_) chính là công thức pha màu đứng đằng sau. Hiểu hai hệ phân loại này giúp bạn suy luận bản chất của bất kỳ cung nào mà không cần học vẹt, đồng thời nhìn thấy bức tranh cân bằng năng lượng trên toàn bộ bản đồ sao cá nhân.
 
 ## Bốn nguyên tố: Chất liệu năng lượng cơ bản

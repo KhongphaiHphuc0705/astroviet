@@ -33,6 +33,10 @@ describe("error-messages", () => {
       expect(getErrorMessage("MALFORMED_REQUEST")).toBe(
         "Dữ liệu gửi lên không hợp lệ.",
       );
+      expect(getErrorMessage("RATE_LIMIT_EXCEEDED")).toBe(
+        "Bạn đã gửi quá nhiều yêu cầu. Vui lòng thử lại sau ít phút.",
+      );
+      expect(isKnownBusinessError("RATE_LIMIT_EXCEEDED")).toBe(true);
 
       expect(reportErrorSpy).not.toHaveBeenCalled();
     });

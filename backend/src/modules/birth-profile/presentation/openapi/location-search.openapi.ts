@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 import { registry } from '../../../../docs/openapi.js';
+import { problemDetailsSchema } from '../../../../shared/http/problem-details.js';
 import { searchLocationsQuerySchema } from '../schemas/location-search.schema.js';
 
 export const locationSuggestionSchema = z
@@ -36,6 +37,20 @@ registry.registerPath({
     },
     400: {
       description: 'Validation error.',
+    },
+    429: {
+      description: 'Too Many Requests (Rate limit exceeded)',
+      headers: z.object({
+        'Retry-After': z.string().openapi({
+          description: 'Number of seconds to wait before making a new request',
+          example: '60',
+        }),
+      }),
+      content: {
+        'application/problem+json': {
+          schema: problemDetailsSchema,
+        },
+      },
     },
     500: {
       description: 'External geocoding service error.',

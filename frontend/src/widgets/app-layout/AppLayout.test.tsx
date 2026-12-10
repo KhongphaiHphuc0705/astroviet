@@ -1,7 +1,8 @@
-import { fireEvent, screen } from "@testing-library/react";
+import { fireEvent, screen, within } from "@testing-library/react";
 import { Route, Routes } from "react-router-dom";
 import { describe, it, expect, beforeEach } from "vitest";
 
+import { GEONAMES_URL, SOURCE_REPO_URL } from "@shared/config/constants";
 import { useUiStore } from "@shared/stores/uiStore";
 import { renderWithProviders } from "@test/render";
 
@@ -244,5 +245,17 @@ describe("AppLayout", () => {
     const link = desktopNav.querySelector('a[href="/app/charts"]')!;
     expect(link).not.toHaveAttribute("aria-current");
     expect(link).not.toHaveClass("font-medium");
+  });
+
+  it("S6.1.3: renders shared footer with AGPL source link and GeoNames attribution", () => {
+    renderWithProviders(<AppLayout>Dashboard Content</AppLayout>);
+
+    const footer = screen.getByRole("contentinfo");
+    expect(
+      within(footer).getByRole("link", { name: "Mã nguồn" }),
+    ).toHaveAttribute("href", SOURCE_REPO_URL);
+    expect(
+      within(footer).getByRole("link", { name: "GeoNames" }),
+    ).toHaveAttribute("href", GEONAMES_URL);
   });
 });

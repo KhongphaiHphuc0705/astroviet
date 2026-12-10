@@ -1,3 +1,5 @@
+[//]: # "Copyright (c) 2026 Hoang Hai Phuc (AstroViet) — All Rights Reserved. Editorial content governed by CONTENT_LICENSE.md, separate from AGPL-3.0-only source code."
+
 Năm góc chiếu chính (Major Aspects) — gồm Trùng tụ, Lục hợp, Vuông góc, Tam hợp và Đối đỉnh — là bộ khung hình học cốt lõi giúp bạn đọc sự tương tác giữa các hành tinh trên bản đồ sao cá nhân. Thông qua khoảng cách góc giữa hai hành tinh trên vòng tròn hoàng đạo 360°, các góc chiếu cho biết những chức năng tâm lý và nguồn năng lượng khác nhau có xu hướng phối hợp, hỗ trợ hay tạo ra sự căng thẳng với nhau như thế nào. Trên AstroViet, biểu đồ và bảng góc chiếu đều được tính toán và chuẩn hóa hiển thị thống nhất theo năm nhãn chuẩn này.
 
 ## Tóm tắt nhanh năm góc chiếu chính

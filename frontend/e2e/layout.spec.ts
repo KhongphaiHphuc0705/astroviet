@@ -57,4 +57,25 @@ test.describe("Layout Foundations (M4)", () => {
     await page.keyboard.press("Enter");
     await expect(page.locator("main#main-content")).toBeFocused();
   });
+
+  test("S6.1.3: shared footer exposes AGPL source link and GeoNames attribution", async ({
+    page,
+  }) => {
+    await page.goto("/");
+
+    const footer = page.locator("footer");
+    await expect(footer).toBeVisible();
+
+    const sourceLink = footer.getByRole("link", { name: "Mã nguồn" });
+    await expect(sourceLink).toHaveAttribute(
+      "href",
+      "https://github.com/KhongphaiHphuc0705/astroviet",
+    );
+
+    const geoNamesLink = footer.getByRole("link", { name: "GeoNames" });
+    await expect(geoNamesLink).toHaveAttribute(
+      "href",
+      "https://www.geonames.org/",
+    );
+  });
 });

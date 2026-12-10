@@ -6,6 +6,7 @@ import { useAuthStore } from "@shared/stores/authStore";
 import { useUiStore } from "@shared/stores/uiStore";
 import { Button } from "@shared/ui/Button";
 import { Container } from "@shared/ui/Container";
+import { SiteFooter } from "@shared/ui/SiteFooter";
 import { SkipLink } from "@shared/ui/SkipLink";
 import { Stack } from "@shared/ui/Stack";
 // Design System Spec: widgets được phép import shared, không import features.
@@ -217,24 +218,16 @@ export function MarketingLayout({ children }: { children: ReactNode }) {
       </Container>
 
       {/* Footer */}
-      <Stack
-        as="footer"
-        className="mt-auto border-t border-subtle py-8"
-        align="center"
-        gap="3"
-      >
-        <nav aria-label="Chân trang">
+      <SiteFooter
+        leadingNavLink={
           <Link
             to="/knowledge"
-            className="text-body-sm text-secondary transition-colors hover:text-primary"
+            className="rounded-sm text-body-sm text-secondary underline-offset-4 transition-colors hover:text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-2"
           >
             Kiến thức
           </Link>
-        </nav>
-        <p className="text-body-sm text-muted">
-          © 2026 AstroViet. All rights reserved.
-        </p>
-      </Stack>
+        }
+      />
     </Stack>
   );
 }

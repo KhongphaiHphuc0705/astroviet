@@ -1,6 +1,7 @@
 import { QueryClientProvider } from "@tanstack/react-query";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { http, HttpResponse } from "msw";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
@@ -124,6 +125,39 @@ describe("LoginPage - Mutation & Navigation", () => {
       expect(screen.getByRole("alert")).toBeInTheDocument();
       expect(
         screen.getByText("Email hoặc mật khẩu không đúng."),
+      ).toBeInTheDocument();
+    });
+  });
+
+  // S6.1.9: Login failure (429) shows clear Vietnamese rate-limit Alert
+  it("S6.1.9: login failure 429 RATE_LIMIT_EXCEEDED shows Vietnamese Alert", async () => {
+    server.use(
+      http.post("*/api/v1/auth/login", () => {
+        return HttpResponse.json(
+          {
+            errorCode: "RATE_LIMIT_EXCEEDED",
+            title: "Rate Limit Exceeded",
+            detail: "Too many requests, please try again later",
+            status: 429,
+          },
+          { status: 429, headers: { "Retry-After": "900" } },
+        );
+      }),
+    );
+
+    const user = userEvent.setup();
+    render(<LoginPage />, { wrapper });
+
+    await user.type(screen.getByLabelText("Email"), "test@example.com");
+    await user.type(screen.getByLabelText("Mật khẩu"), "password123");
+    await user.click(screen.getByRole("button", { name: "Đăng nhập" }));
+
+    await waitFor(() => {
+      expect(screen.getByRole("alert")).toBeInTheDocument();
+      expect(
+        screen.getByText(
+          "Bạn đã gửi quá nhiều yêu cầu. Vui lòng thử lại sau ít phút.",
+        ),
       ).toBeInTheDocument();
     });
   });
