@@ -1,3 +1,5 @@
+[//]: # "Copyright (c) 2026 Hoang Hai Phuc (AstroViet) — All Rights Reserved. Editorial content governed by CONTENT_LICENSE.md, separate from AGPL-3.0-only source code."
+
 Sau bộ ba nền tảng Mặt Trời, Mặt Trăng và Cung Mọc, nhóm hành tinh cá nhân gồm Sao Thủy, Sao Kim và Sao Hỏa là lớp thông tin giúp bạn hiểu rõ hơn cách mình suy nghĩ, kết nối và hành động trong đời sống thường ngày. Do có chu kỳ quỹ đạo ngắn hơn các hành tinh bên ngoài, vị trí của chúng thay đổi tương đối nhanh, góp phần tạo nên những sắc thái riêng trong mỗi bản đồ sao cá nhân.
 
 ## Sao Thủy (Mercury): Tư duy, ngôn ngữ và cách học hỏi

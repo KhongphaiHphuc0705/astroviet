@@ -55,6 +55,13 @@ const envSchema = z.object({
     .string()
     .optional()
     .transform((val) => val?.trim().toLowerCase() !== 'false'),
+  CONTENT_DIR: z
+    .string()
+    .optional()
+    .transform((val) => {
+      const trimmed = val?.trim();
+      return trimmed && trimmed.length > 0 ? trimmed : 'prisma/content';
+    }),
   JWT_ACCESS_SECRET: z.string().min(32),
   JWT_REFRESH_SECRET: z.string().min(32),
   JWT_ACCESS_EXPIRY_MINUTES: z

@@ -53,8 +53,12 @@
 
 **Upstream Swiss Ephemeris Dual-License (Astrodienst AG):**
 
-- **Open-source / Non-commercial:** Miễn phí theo giấy phép GPL/AGPL (từ Swiss Ephemeris 2.10+, Astrodienst AG chuyển nhánh open-source sang AGPL-3.0-or-later).
-- **Commercial / Closed-source:** Yêu cầu mua Swiss Ephemeris Commercial License trực tiếp từ Astrodienst AG.
+Theo văn bản cấp phép chính thức của Astrodienst AG, Swiss Ephemeris áp dụng mô hình **dual licensing** giữa hai lựa chọn:
+
+- **AGPL (Open-source):** Dự án phải phát hành **toàn bộ dự án dưới AGPL hoặc giấy phép tương thích** và cung cấp mã nguồn công khai (Corresponding Source) cho người dùng dịch vụ mạng theo AGPL §13. **Chọn AGPL không cấm mục đích thương mại** — việc thu phí hay gắn quảng cáo (monetization) **không tự động kích hoạt** yêu cầu mua giấy phép trả phí, miễn là dự án giữ nguyên giấy phép AGPL và công khai toàn bộ mã nguồn tương ứng.
+- **Professional License (Trả phí từ Astrodienst AG):** Chỉ cần khi dự án muốn **đóng mã nguồn** (proprietary / closed-source, không phát hành dưới AGPL).
+- **Yêu cầu chọn mô hình trước go-live:** Astrodienst AG yêu cầu dự án **chốt lựa chọn mô hình cấp phép trước khi bật dịch vụ công khai**.
+- _Ghi chú đối chiếu văn bản wrapper:_ File `LICENSE` trong tarball `swisseph-wasm@0.1.0` dùng cách diễn đạt rút gọn _"non-commercial / commercial"_, tuy nhiên điều khoản có giá trị quyết định của upstream Astrodienst AG là cặp **AGPL vs Professional License** (mở mã nguồn vs đóng mã nguồn). _(Đây là rà soát kỹ thuật, không phải tư vấn pháp lý.)_
 
 ## Field 5 — WASM / Core Provenance (Verified 2026-12-09)
 
@@ -93,10 +97,13 @@ Kiểm tra trực tiếp preloader trong `backend/node_modules/swisseph-wasm/was
 - **Kết luận tương thích kỹ thuật:** Theo điều khoản **GPLv3 §13** và **AGPLv3 §13** ("Remote Network Interaction; Use with the GNU General Public License"), mã nguồn phát hành dưới `GPL-3.0-or-later` được phép kết hợp (link/combine) với tác phẩm phát hành dưới `AGPL-3.0-only`, với điều kiện toàn bộ Combined Work tuân thủ nghĩa vụ cung cấp Corresponding Source qua mạng của AGPLv3 §13.
 - **Kiểm kê toàn bộ dependency production (BE + FE):** Đã kiểm kê **281/281** production packages (`153` backend + `128` frontend) — **0 gói không tương thích với `AGPL-3.0-only`** (xem chi tiết tại [dependency-license-inventory.md](./dependency-license-inventory.md)).
 
-### 7.2 Ranh giới Thương mại (Commercial Boundary) cho MVP `v0.6.0`
+### 7.2 Lựa chọn Mô hình Cấp phép trước Go-Live & Ý nghĩa với Monetization
 
-- **Xác nhận của Owner (2026-12-09):** Phiên bản MVP `v0.6.0` vận hành **100% miễn phí và phi thương mại** (không thu phí người dùng, không bán gói trả phí, không gắn quảng cáo).
-- **Điều kiện khi thương mại hóa sau MVP:** Nếu AstroViet triển khai thu phí (freemium/subscription/quảng cáo) trong các phiên bản sau, Owner **bắt buộc** rà soát lại và mua **Swiss Ephemeris Commercial License** từ Astrodienst AG (hoặc đánh giá tư vấn pháp lý về điều kiện AGPL của Astrodienst AG) trước khi bật tính năng thương mại.
+- **AGPL (`AGPL-3.0-only`) đã được chọn trước go-live** (xác nhận bởi Owner và chốt trên toàn bộ repo công khai trước khi mở dịch vụ cho người dùng bên ngoài).
+- **Về thương mại hoá / monetization:** Dưới mô hình AGPL của Astrodienst AG, **monetization (thu phí, gói tính năng, quảng cáo) không tự động kích hoạt nghĩa vụ mua Professional License**; điều kiện bắt buộc là **giữ toàn bộ dự án dưới AGPL (hoặc giấy phép tương thích) và công khai Corresponding Source** theo AGPL §13.
+- **Khi nào cần Professional License:** Chỉ khi AstroViet muốn chuyển sang **đóng mã nguồn** (không phát hành mã nguồn dưới AGPL), khi đó cần mua Swiss Ephemeris Professional License từ Astrodienst AG trước khi chuyển đổi.
+- **Lưu ý phạm vi toàn bộ dự án & file nội dung (`content-license-record.md`):** Vì Astrodienst yêu cầu toàn bộ dự án đặt dưới AGPL (hoặc tương thích), việc đặt file dữ liệu seed JSON (`backend/prisma/content/interpretations.vi.json` — cần thiết để chạy hệ thống) dưới điều khoản `All Rights Reserved` trong cùng repo AGPL cần được **tư vấn pháp lý độc lập trước go-live** (hoặc tách sang repo nội dung riêng — xem `docs/legal/content-license-record.md` §5).
+- _Tuyên bố phạm vi:_ Đây là **rà soát kỹ thuật, không phải tư vấn pháp lý**.
 
 ### 7.3 Nghĩa vụ bắt buộc trước Production Go-Live
 
@@ -116,8 +123,8 @@ Theo AGPLv3 §13 (Network-use trigger), toàn bộ Corresponding Source cần th
 
 ## Lịch sử cập nhật & Xác nhận
 
-| Ngày        | Người thực hiện | Nội dung cập nhật                                                                                                                                                                                            |
-| ----------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Sprint 3 M2 | Agent           | Khởi tạo record — 5 mục ban đầu                                                                                                                                                                              |
-| 2026-09-13  | Owner + Agent   | Chốt hướng AGPL-3.0 (G-11 RESOLVED) và xác định phạm vi công khai mã nguồn                                                                                                                                   |
-| 2026-12-09  | Agent (S6.1.2)  | Hoàn tất provenance audit thực tế: xác minh `swe.version() = 2.10.03`, 3 file `.se1` (`1800–2399 CE`), kiểm kê 281 prod deps, cập nhật ranh giới phi thương mại MVP `v0.6.0` (chờ Owner sign-off `EC-S6-02`) |
+| Ngày        | Người thực hiện | Nội dung cập nhật                                                                                                                                                                                                                                                   |
+| ----------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Sprint 3 M2 | Agent           | Khởi tạo record — 5 mục ban đầu                                                                                                                                                                                                                                     |
+| 2026-09-13  | Owner + Agent   | Chốt hướng AGPL-3.0 (G-11 RESOLVED) và xác định phạm vi công khai mã nguồn                                                                                                                                                                                          |
+| 2026-12-09  | Agent (S6.1.2)  | Hoàn tất provenance audit thực tế: xác minh `swe.version() = 2.10.03`, 3 file `.se1` (`1800–2399 CE`), kiểm kê 281 prod deps, rà soát mô hình dual-license AGPL vs Professional License của Astrodienst AG (chọn AGPL trước go-live; chờ Owner sign-off `EC-S6-02`) |

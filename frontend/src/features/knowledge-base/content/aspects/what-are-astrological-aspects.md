@@ -1,3 +1,5 @@
+[//]: # "Copyright (c) 2026 Hoang Hai Phuc (AstroViet) — All Rights Reserved. Editorial content governed by CONTENT_LICENSE.md, separate from AGPL-3.0-only source code."
+
 Khi quan sát một bản đồ sao cá nhân, bạn sẽ thấy những đường kẻ màu nối giữa các hành tinh ở phần tâm vòng tròn. Đó chính là các góc chiếu (Aspects) — yếu tố biến danh sách vị trí rời rạc của từng hành tinh thành một mạng lưới đối thoại sống động, cho thấy các động lực bên trong bạn đang phối hợp, bổ trợ hay tạo lực căng với nhau.
 
 ## Góc chiếu trong chiêm tinh là gì?

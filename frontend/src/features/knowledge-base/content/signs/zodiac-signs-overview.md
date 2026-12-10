@@ -1,3 +1,5 @@
+[//]: # "Copyright (c) 2026 Hoang Hai Phuc (AstroViet) — All Rights Reserved. Editorial content governed by CONTENT_LICENSE.md, separate from AGPL-3.0-only source code."
+
 Mười hai cung hoàng đạo là hệ tọa độ định tính quen thuộc nhất trong chiêm tinh học phương Tây. Thay vì chỉ dùng để gọi tên "cung sinh" theo ngày dương lịch, mỗi cung đại diện cho một sắc thái khí chất và phương thức biểu đạt riêng. Đây là nền tảng giúp bạn hiểu cách các hành tinh và điểm góc thể hiện năng lượng trên bản đồ sao cá nhân.
 
 ## Vòng tròn 12 cung trong chiêm tinh nhiệt đới

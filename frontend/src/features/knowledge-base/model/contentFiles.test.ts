@@ -115,5 +115,19 @@ describe("Content Files & Registry (KB-U27, KB-AC-33)", () => {
         expect(result.markdown).not.toContain("\r\n");
       }
     });
+
+    it("should include a non-rendering editorial license notice at the top of every KB article", async () => {
+      expect(KNOWLEDGE_MANIFEST).toHaveLength(15);
+      for (const entry of KNOWLEDGE_MANIFEST) {
+        const result = await contentRegistry.load(entry.category, entry.slug);
+        expect(result.status).toBe("ok");
+        if (result.status === "ok") {
+          const firstLine = result.markdown.split("\n")[0] ?? "";
+          expect(firstLine).toMatch(/^\[\/\/\]: # "/);
+          expect(firstLine).toContain("All Rights Reserved");
+          expect(firstLine).toContain("CONTENT_LICENSE.md");
+        }
+      }
+    });
   });
 });

@@ -52,23 +52,28 @@ Không thuộc sở hữu của AstroViet; tuân theo điều khoản gốc củ
 - Dữ liệu địa danh: GeoNames (`CC-BY-4.0`).
 - Dữ liệu ranh giới múi giờ trong `geo-tz`: `timezone-boundary-builder` / OpenStreetMap (`ODbL-1.0`).
 - Web fonts tự host (`Newsreader`, `Inter`, `IBM Plex Mono`): `OFL-1.1`.
-- Ảnh nền `frontend/src/assets/background/pngtree-15731971.jpg`: **`NOT VERIFIED — HUMAN CONFIRMATION REQUIRED`** (cần Owner xác nhận giấy phép Pngtree hoặc thay thế ở M3 trước go-live).
+- Ảnh nền `frontend/src/assets/background/pngtree-15731971.jpg`: **Đã đóng (`KG-S6-09` RESOLVED)** — đã thay bằng nền CSS thuần tự viết trong `AuthLayout` và xoá sạch khỏi toàn bộ lịch sử git (`main`, `dev`, tags `v0.3.0`/`v0.4.0`/`v0.5.0`) bằng `git filter-repo --invert-paths` (do cả Pngtree Free và Premium đều cấm tái phân phối file ảnh thô trong repo public).
 
 ---
 
 ## 3. Cơ chế Cùng tồn tại giữa `AGPL-3.0-only` (Mã) và `All Rights Reserved` (Nội dung) trong Repo Công khai
 
-Do `backend/prisma/content/interpretations.vi.json` (dữ liệu seed) và 15 file Markdown của Knowledge Base nằm trực tiếp trong monorepo công khai phát hành dưới `AGPL-3.0-only`, tài liệu này phân định rõ ranh giới để tránh xung đột với nghĩa vụ phân phối mã nguồn và build/seed:
+Do `backend/prisma/content/interpretations.vi.json` (dữ liệu seed) và 15 file Markdown của Knowledge Base nằm trực tiếp trong monorepo công khai phát hành dưới `AGPL-3.0-only`, dự án đã triển khai lớp phân tách kỹ thuật & thông báo bản quyền rõ ràng (phần giảm thiểu chi phí thấp ngay ở M1, chưa cần trả phí private repo ở giai đoạn MVP):
 
-1. **Phạm vi `AGPL-3.0-only` (Mã nguồn & Hạ tầng):**
+1. **Thông báo bản quyền nội dung độc lập ở cấp repo & từng file:**
+   - File [`CONTENT_LICENSE.md`](../../CONTENT_LICENSE.md) ở thư mục gốc repo (song song với `LICENSE` và `THIRD_PARTY_NOTICES.md`) nêu rõ phạm vi `All Rights Reserved` tách biệt khỏi `AGPL-3.0-only`.
+   - Trường top-level `_license` trong `backend/prisma/content/interpretations.vi.json` (được phép rõ ràng trong Zod schema `InterpretationContentFileSchema` với `.strict()` vẫn bảo vệ trước trường lạ).
+   - Ghi chú bản quyền CommonMark không render ra DOM (`[//]: # "..."`) ở dòng đầu tiên của toàn bộ **15/15** file Markdown trong `frontend/src/features/knowledge-base/content/**/*.md` (vượt qua mọi luật lint KB L1–L6 và giữ HTML prerender sạch).
+2. **Tách đường dẫn dữ liệu seed qua biến cấu hình `CONTENT_DIR`:**
+   - Script `backend/prisma/seed-content.ts` (và các bài test đọc nội dung) phân giải đường dẫn qua `resolveInterpretationContentPath` theo thứ tự ưu tiên: `--file` CLI flag → biến môi trường **`CONTENT_DIR`** + `interpretations.vi.json` → mặc định `prisma/content/interpretations.vi.json`.
+   - Khi cần tách nội dung sang private repository hoặc volume mount riêng trước go-live, chỉ cần cấu hình `CONTENT_DIR` trong môi trường deploy/CI mà **không phải sửa lại kiến trúc mã nguồn**.
+3. **Phạm vi `AGPL-3.0-only` (Mã nguồn & Hạ tầng):**
    - Bao phủ toàn bộ mã nguồn ứng dụng, engine tính lá số, schema DB, migrations, script seed (`backend/prisma/seed.ts`, `seed-content.ts`), pipeline prerender và các thành phần giao diện (`backend/src/**`, `frontend/src/**` ngoại trừ thư mục nội dung biên tập nêu tại §2.1–§2.2).
-2. **Phạm vi `All Rights Reserved` (Dữ liệu Nội dung Biên tập):**
-   - Áp dụng riêng cho `backend/prisma/content/interpretations.vi.json` và `frontend/src/features/knowledge-base/content/**/*.md`.
-3. **Quyền phân phối cần thiết cho Seed & Build của AstroViet:**
+4. **Quyền phân phối cần thiết cho Seed & Build của AstroViet:**
    - Chủ sở hữu (`Hoang Hai Phuc / AstroViet`) cho phép lưu trữ hai bộ nội dung này trong repo để phục vụ quy trình CI/CD, build production (`vite build` + static prerender) và seed cơ sở dữ liệu (`npm run prisma:seed:content`) cho hệ thống AstroViet chính thức, cũng như cho phép đọc/chạy thử cục bộ khi kiểm chứng mã nguồn từ repo.
    - **Không cấp quyền cho bên thứ ba** sao chép, tái xuất bản, phân phối thương mại, hoặc khai thác bộ 252 đoạn diễn giải và 15 bài KB sang sản phẩm/trang web khác khi chưa có chấp thuận bằng văn bản của chủ sở hữu.
-4. **Tính độc lập khi Fork mã nguồn `AGPL-3.0-only`:**
-   - Kiến trúc AstroViet tách biệt hoàn toàn engine phần mềm khỏi dữ liệu nội dung (nạp qua JSON seed và Markdown manifest). Bất kỳ bên thứ ba nào fork/sử dụng lại mã nguồn AstroViet theo `AGPL-3.0-only` đều có thể thay thế `interpretations.vi.json` và thư mục `knowledge-base/content/` bằng bộ nội dung riêng của họ mà không bị cản trở quyền theo AGPL-3.0.
+5. **Tính độc lập khi Fork mã nguồn `AGPL-3.0-only`:**
+   - Kiến trúc AstroViet tách biệt hoàn toàn engine phần mềm khỏi dữ liệu nội dung (nạp qua `CONTENT_DIR` / JSON seed và Markdown manifest). Bất kỳ bên thứ ba nào fork/sử dụng lại mã nguồn AstroViet theo `AGPL-3.0-only` đều có thể thay thế `interpretations.vi.json` (bằng `CONTENT_DIR`) và thư mục `knowledge-base/content/` bằng bộ nội dung riêng của họ mà không bị cản trở quyền theo AGPL-3.0.
 
 ---
 
@@ -82,9 +87,11 @@ Hiện tại dự án giữ mặc định **All Rights Reserved**. Nếu trong t
 
 ---
 
-## 5. Điểm Chưa Xác Minh Pháp lý (`NOT VERIFIED — HUMAN CONFIRMATION REQUIRED`)
+## 5. Điểm Chưa Xác Minh & Rủi ro Pháp lý Cần Tư vấn trước Go-Live (`NOT VERIFIED — HUMAN CONFIRMATION REQUIRED`)
 
-| Hạng mục                                                                                                          | Trạng thái                                   | Ghi chú                                                                                                                                                                    |
-| ----------------------------------------------------------------------------------------------------------------- | -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Mức độ bảo hộ bản quyền theo pháp luật Việt Nam đối với nội dung `Hybrid` (có hỗ trợ công cụ tạo sinh)            | `NOT VERIFIED — HUMAN CONFIRMATION REQUIRED` | Hồ sơ đã áp dụng hướng thận trọng (`D-S6-16`: chỉ bảo lưu quyền cho phần biên tập/tuyển chọn); cần tư vấn pháp lý độc lập nếu muốn khởi kiện/đăng ký bản quyền chính thức. |
-| Hiệu lực pháp lý của việc đặt file nội dung `All Rights Reserved` chung trong cùng git repository `AGPL-3.0-only` | `NOT VERIFIED — HUMAN CONFIRMATION REQUIRED` | Về mặt kỹ thuật đã phân tách ranh giới file và quyền seed/build rõ ràng (§3); cân nhắc tách repo content riêng nếu sau này thương mại hóa quy mô lớn.                      |
+> **Cảnh báo trọng yếu trước Go-Live:** Theo mô hình dual-licensing AGPL của Astrodienst AG (Swiss Ephemeris), điều kiện để dùng Swiss Ephemeris dưới AGPL là **toàn bộ dự án phải ở dưới AGPL hoặc giấy phép tương thích**. Trong kiến trúc hiện tại, file seed **`backend/prisma/content/interpretations.vi.json`** (252 đoạn diễn giải) là **dữ liệu bắt buộc để hệ thống vận hành đầy đủ** và đang nằm trực tiếp trong cùng git repository `AGPL-3.0-only`, nhưng lại được gắn điều khoản **`All Rights Reserved`**. Sự giao thoa này tạo ra rủi ro pháp lý thực sự về phạm vi "toàn bộ dự án / Corresponding Source" theo AGPL và điều khoản của Astrodienst — **cần tư vấn pháp lý độc lập trước khi bật dịch vụ công khai (go-live)**.
+
+| Hạng mục                                                                                                                                    | Trạng thái                                   | Rủi ro & Phương án giảm thiểu                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| ------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Đặt nội dung `All Rights Reserved` (đặc biệt file seed `interpretations.vi.json` cần để chạy hệ thống) chung trong repo `AGPL-3.0-only`** | `NOT VERIFIED — HUMAN CONFIRMATION REQUIRED` | **Bắt buộc tư vấn pháp lý trước go-live.** Phương án kiến trúc đề xuất nếu muốn giữ `All Rights Reserved` tách bạch hoàn toàn khỏi AGPL: **tách repo nội dung riêng (private content repository)** cho `interpretations.vi.json` (và tuỳ chọn 15 bài KB), nạp vào quy trình deploy/seed/build như dữ liệu runtime ngoài repo mã nguồn công khai; trong repo AGPL công khai chỉ giữ schema + file fixture/template mẫu để bất kỳ ai tự host đều chạy được code. |
+| Mức độ bảo hộ bản quyền theo pháp luật Việt Nam đối với nội dung `Hybrid` (có hỗ trợ công cụ tạo sinh)                                      | `NOT VERIFIED — HUMAN CONFIRMATION REQUIRED` | Hồ sơ đã áp dụng hướng thận trọng (`D-S6-16`: chỉ bảo lưu quyền cho phần biên tập/tuyển chọn); cần tư vấn pháp lý độc lập nếu muốn đăng ký bản quyền hoặc thực thi pháp lý chính thức.                                                                                                                                                                                                                                                                         |

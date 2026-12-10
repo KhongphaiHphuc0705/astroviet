@@ -15,7 +15,7 @@ This project incorporates or interacts with the following third-party software, 
 
 - **Website:** https://www.astro.com/swisseph/
 - **Copyright:** Copyright Astrodienst AG, Dammstrasse 23, CH-8702 Zollikon, Switzerland
-- **License:** Swiss Ephemeris Dual License — Free under GNU General Public License / AGPL for open-source non-commercial use; commercial license required from Astrodienst AG for commercial/closed-source use.
+- **License:** Swiss Ephemeris Dual License — **AGPL** (open-source: requires the entire project under AGPL or a compatible license with public Corresponding Source; monetization is permitted under AGPL) or **Professional License** from Astrodienst AG (for closed-source/proprietary distribution). AstroViet has selected **AGPL (`AGPL-3.0-only`)** prior to public go-live.
 - **Usage in AstroViet:** Underlying C library (`2.10.03`) and bundled JPL DE431-derived ephemeris files (`sepl_18.se1`, `semo_18.se1`, `seas_18.se1`, covering `1800–2399 CE`) accessed via `swisseph-wasm`. See [docs/legal/swisseph-license-record.md](./docs/legal/swisseph-license-record.md).
 
 ### `swisseph-wasm` (`0.1.0`)
@@ -68,6 +68,6 @@ A complete inventory of all 281 production packages (`backend/` + `frontend/`) i
 
 ---
 
-## 5. Pending Asset Verification Notice
+## 5. Removed Third-Party Asset Notice (`KG-S6-09` — Resolved)
 
-- `frontend/src/assets/background/pngtree-15731971.jpg` (currently referenced by `AuthLayout`): Status **`NOT VERIFIED — HUMAN CONFIRMATION REQUIRED`**. Must either have its Pngtree license/attribution verified by the project owner or be replaced with an original / clearly licensed asset during **Sprint 6 · M3 (UI Redesign)** prior to public production launch.
+- `frontend/src/assets/background/pngtree-15731971.jpg` has been **removed from `HEAD`**, replaced in `AuthLayout` with an original pure-CSS gradient backdrop, and **purged from full git history** across `main`, `dev`, and release tags (`v0.3.0`, `v0.4.0`, `v0.5.0`) via `git filter-repo --invert-paths` (0 matching objects across all branches and tags). No third-party stock image is shipped or redistributed by this repository.

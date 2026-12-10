@@ -8,10 +8,10 @@ test.describe.configure({ mode: "serial" });
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const seedPath = path.resolve(
-  __dirname,
-  "../../backend/prisma/content/interpretations.vi.json",
-);
+const contentDir = process.env.CONTENT_DIR?.trim()
+  ? path.resolve(process.env.CONTENT_DIR.trim())
+  : path.resolve(__dirname, "../../backend/prisma/content");
+const seedPath = path.resolve(contentDir, "interpretations.vi.json");
 
 interface SeedItem {
   subjectType: string;

@@ -1,3 +1,5 @@
+[//]: # "Copyright (c) 2026 Hoang Hai Phuc (AstroViet) — All Rights Reserved. Editorial content governed by CONTENT_LICENSE.md, separate from AGPL-3.0-only source code."
+
 Trên bầu trời thực tế, hai hành tinh hiếm khi tạo thành đúng chẵn 0°, 60°, 90°, 120° hay 180° đến từng phút cung. Để xác định một góc chiếu có hiệu lực hay không, mức độ sắc nét mạnh đến đâu và xu hướng vận động đang tiến gần hay rời xa mốc chính xác, chiêm tinh học sử dụng ba khái niệm kỹ thuật: **Orb (độ lệch cho phép)**, **Applying (góc chiếu hội tụ)** và **Separating (góc chiếu phân ly)**.
 
 ## Orb (độ lệch cho phép) là gì?

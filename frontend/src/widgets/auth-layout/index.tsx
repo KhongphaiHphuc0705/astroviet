@@ -4,23 +4,22 @@ import { Container } from "@shared/ui/Container";
 import { SiteFooter } from "@shared/ui/SiteFooter";
 import { Stack } from "@shared/ui/Stack";
 
-import bgImage from "../../assets/background/pngtree-15731971.jpg";
-
 export function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
     <Stack
-      className="relative min-h-screen overflow-hidden bg-canvas text-primary"
+      className="relative min-h-screen overflow-hidden bg-[#0b1021] text-primary"
       align="center"
       justify="between"
     >
-      {/* Background Image */}
+      {/* Original pure-CSS celestial backdrop (replaces removed third-party raster asset — KG-S6-09) */}
       <div
-        className="z-0 absolute inset-0 bg-cover bg-center bg-no-repeat opacity-30"
-        style={{ backgroundImage: `url(${bgImage})` }}
-      >
-        {/* Optional overlay to darken/lighten the background slightly for better contrast */}
-        <div className="bg-black/50 dark:bg-black/75 absolute inset-0" />
-      </div>
+        aria-hidden="true"
+        className="z-0 pointer-events-none absolute inset-0"
+        style={{
+          backgroundImage:
+            "radial-gradient(ellipse 80% 55% at 50% 0%, rgba(99, 102, 241, 0.28), transparent 70%), radial-gradient(circle at 85% 85%, rgba(212, 168, 83, 0.16), transparent 45%), radial-gradient(circle at 15% 75%, rgba(56, 189, 248, 0.14), transparent 50%), linear-gradient(180deg, #0b1021 0%, #111834 55%, #090d1a 100%)",
+        }}
+      />
 
       <Container
         size="narrow"

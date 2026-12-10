@@ -1,3 +1,5 @@
+[//]: # "Copyright (c) 2026 Hoang Hai Phuc (AstroViet) — All Rights Reserved. Editorial content governed by CONTENT_LICENSE.md, separate from AGPL-3.0-only source code."
+
 Trong chiêm tinh học phương Tây, mỗi cung hoàng đạo được gắn với một hành tinh chủ quản, gọi là **Chủ tinh của cung (Sign Ruler)**. Đây là một trong những khái niệm nền tảng giúp chúng ta hiểu mối liên hệ giữa hành tinh và cung hoàng đạo, đồng thời khám phá cách các thành phần trong bản đồ sao kết nối với nhau.
 
 Hiểu về chủ tinh không chỉ giúp bạn nhận biết hành tinh nào quản lý một cung, mà còn cung cấp thêm manh mối để diễn giải vị trí và vai trò của hành tinh đó trong Natal Chart.

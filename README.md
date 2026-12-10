@@ -209,7 +209,7 @@ Current implementation roadmap:
 ## Known Issues & Notes
 
 - **House Calculation (High Latitude):** The house calculation uses an explicit pre-check latitude threshold of `66.5°` instead of reading a library signal, as extreme latitudes degenerate silently in `swisseph-wasm`. See `high-latitude-policy.ts`.
-- **Swiss Ephemeris Licensing & Non-Commercial MVP:** `swisseph-wasm@0.1.0` (`GPL-3.0-or-later`, wrapping Swiss Ephemeris C `2.10.03`) is compatible with AstroViet's `AGPL-3.0-only` source license for the free, non-commercial MVP `v0.6.0`. Any future commercial monetization requires obtaining a Swiss Ephemeris Commercial License from Astrodienst AG. See [docs/legal/swisseph-license-record.md](./docs/legal/swisseph-license-record.md).
+- **Swiss Ephemeris Licensing (AGPL Dual-License):** `swisseph-wasm@0.1.0` (`GPL-3.0-or-later`, wrapping Swiss Ephemeris C `2.10.03`) is used under Astrodienst AG's dual-licensing model (**AGPL** vs **Professional License**). **AGPL (`AGPL-3.0-only`) has been chosen prior to go-live**: monetization does not automatically trigger a paid license, provided the entire project remains under AGPL (or a compatible license) with public Corresponding Source. A Professional License from Astrodienst AG is only required if closing the source code. _(Technical review, not legal advice.)_ See [docs/legal/swisseph-license-record.md](./docs/legal/swisseph-license-record.md).
 - **In-Memory Rate Limit (`KG-S6-07`):** Suitable for single-instance MVP deployment; if multi-replica backend scaling is chosen at hosting decision (M5/M6), migrate to a shared store (e.g., Redis).
 
 ---
@@ -229,7 +229,7 @@ The complete Corresponding Source for AstroViet is maintained in this monorepo:
 Copyright (c) 2026 Hoang Hai Phuc (AstroViet).
 
 - **Source Code:** Licensed under the **GNU Affero General Public License v3.0 (`AGPL-3.0-only`)**. See [LICENSE](./LICENSE) for the full license text.
-- **Editorial Content:** Vietnamese chart interpretations (252 entries) and Knowledge Base articles (15 articles) are **All Rights Reserved** by default, separated from source code licensing. See [docs/legal/content-license-record.md](./docs/legal/content-license-record.md).
+- **Editorial Content:** Vietnamese chart interpretations (252 entries, configurable via `CONTENT_DIR`) and Knowledge Base articles (15 articles) are **All Rights Reserved** by default, separated from source code licensing. See [CONTENT_LICENSE.md](./CONTENT_LICENSE.md) and [docs/legal/content-license-record.md](./docs/legal/content-license-record.md).
 - **Third-Party Software, Data & Fonts:** See [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md), [docs/legal/swisseph-license-record.md](./docs/legal/swisseph-license-record.md), and [docs/legal/dependency-license-inventory.md](./docs/legal/dependency-license-inventory.md).
 
 ---

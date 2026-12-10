@@ -41,8 +41,9 @@ If you run `npx prisma migrate dev` in the future, Prisma might try to generate 
 
 Astrology interpretation content (prose) is managed outside the regular Prisma schema workflow.
 
-- **Content**: The interpretation content is maintained in `prisma/content/interpretations.vi.json` and is checked into the repository.
+- **Content**: The interpretation content defaults to `prisma/content/interpretations.vi.json` and can be externalized via the `CONTENT_DIR` environment variable (resolution precedence: `--file` CLI flag > `CONTENT_DIR` + `interpretations.vi.json` > `prisma/content/interpretations.vi.json`). Editorial content licensing is governed separately by root `CONTENT_LICENSE.md`.
 - **Seeding**: The `npm run prisma:seed:content` script validates the JSON file strictly against domain grammar and seeds it into the database via atomic transactions.
   - It handles Conflict errors (e.g. attempting to downgrade a `Published` version to `Draft`).
   - To test validity without seeding: `npm run prisma:seed:content -- --validate-only`
+  - To seed from an external content directory (e.g., separate content repository or mounted volume): `CONTENT_DIR=/path/to/content npm run prisma:seed:content`
 - **Clean Database**: Running `npm run db:reset` will run pending migrations and recreate the admin user. To seed interpretation content, you must manually run `npm run prisma:seed:content`.

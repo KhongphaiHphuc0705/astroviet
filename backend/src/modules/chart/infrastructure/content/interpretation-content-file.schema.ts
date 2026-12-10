@@ -12,6 +12,7 @@ export const InterpretationContentItemSchema = z
 
 export const InterpretationContentFileSchema = z
   .object({
+    _license: z.string().trim().min(1).optional(),
     language: z.string(),
     version: z.string(),
     status: z.enum(['Draft', 'Published']),

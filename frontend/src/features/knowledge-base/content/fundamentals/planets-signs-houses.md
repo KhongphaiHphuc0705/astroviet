@@ -1,3 +1,5 @@
+[//]: # "Copyright (c) 2026 Hoang Hai Phuc (AstroViet) — All Rights Reserved. Editorial content governed by CONTENT_LICENSE.md, separate from AGPL-3.0-only source code."
+
 Người mới học chiêm tinh rất dễ nhầm lẫn giữa cung hoàng đạo với nhà chiêm tinh, hoặc đọc hành tinh tách rời khỏi bối cảnh lá số. Cách nhanh nhất để phân biệt ba thành phần cốt lõi là gắn chúng với ba câu hỏi riêng: **hành tinh trả lời "cái gì"**, **cung hoàng đạo trả lời "như thế nào"**, và **nhà trả lời "ở đâu"**.
 
 Ba thành phần này phối hợp với nhau để tạo nên ý nghĩa của một vị trí trong bản đồ sao. Hiểu được mối quan hệ đó là bước nền tảng trước khi tìm hiểu các góc chiếu và những kỹ thuật diễn giải phức tạp hơn.

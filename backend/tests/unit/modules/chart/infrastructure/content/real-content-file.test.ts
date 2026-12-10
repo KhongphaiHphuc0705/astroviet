@@ -4,6 +4,7 @@ import { fileURLToPath } from 'url';
 
 import { describe, it, expect } from 'vitest';
 
+import { resolveInterpretationContentPath } from '../../../../../../src/modules/chart/infrastructure/content/content-path.resolver.js';
 import { validateInterpretationContent } from '../../../../../../src/modules/chart/infrastructure/content/interpretation-content.validator.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -11,11 +12,12 @@ const __dirname = path.dirname(__filename);
 
 describe('Real Interpretation Content File (O-M6-2)', () => {
   it('should be 100% valid, have 252 items, Published status, and vi language', () => {
-    // Navigate from tests/unit/modules/chart/infrastructure/content to backend/prisma/content
-    const contentPath = path.resolve(
-      __dirname,
-      '../../../../../../prisma/content/interpretations.vi.json',
-    );
+    // Resolve from backend root (respects CONTENT_DIR when configured)
+    const backendRoot = path.resolve(__dirname, '../../../../../..');
+    const contentPath = resolveInterpretationContentPath({
+      contentDir: process.env.CONTENT_DIR,
+      cwd: backendRoot,
+    });
     expect(fs.existsSync(contentPath)).toBe(true);
 
     const rawData = JSON.parse(fs.readFileSync(contentPath, 'utf-8'));
@@ -31,6 +33,8 @@ describe('Real Interpretation Content File (O-M6-2)', () => {
     expect(result.coverage?.unexpected).toEqual([]);
 
     // Check specific file metadata
+    expect(result.file?._license).toContain('All Rights Reserved');
+    expect(result.file?._license).toContain('CONTENT_LICENSE.md');
     expect(result.file?.language).toBe('vi');
     expect(result.file?.status).toBe('Published');
     expect(result.file?.version).toBe('1.0');

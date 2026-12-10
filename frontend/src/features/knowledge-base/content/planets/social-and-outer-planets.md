@@ -1,3 +1,5 @@
+[//]: # "Copyright (c) 2026 Hoang Hai Phuc (AstroViet) — All Rights Reserved. Editorial content governed by CONTENT_LICENSE.md, separate from AGPL-3.0-only source code."
+
 Nếu các hành tinh cá nhân phản ánh nhịp suy nghĩ, cảm xúc và hành động hằng ngày, thì hai hành tinh xã hội (Sao Mộc, Sao Thổ) cùng ba hành tinh thế hệ (Sao Thiên Vương, Sao Hải Vương, Sao Diêm Vương) chuyển động chậm hơn nhiều. Chúng mở rộng góc nhìn bản đồ sao từ phạm vi cá nhân sang mối liên hệ giữa bạn với cộng đồng, chuẩn mực xã hội và dòng chảy thời đại.
 
 ## Nhóm hành tinh xã hội: Cầu nối cá nhân và cộng đồng

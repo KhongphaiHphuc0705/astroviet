@@ -1,3 +1,5 @@
+[//]: # "Copyright (c) 2026 Hoang Hai Phuc (AstroViet) — All Rights Reserved. Editorial content governed by CONTENT_LICENSE.md, separate from AGPL-3.0-only source code."
+
 Khi mở bản đồ sao cá nhân, bạn gần như chắc chắn sẽ bắt gặp vài "nhà trống" không có hành tinh nào nằm bên trong. Vậy làm thế nào để đọc ý nghĩa của một lĩnh vực đời sống khi nhà tương ứng không có hành tinh cư trú? Câu trả lời nằm ở khái niệm **Chủ tinh của nhà (House Ruler)** — một kỹ thuật đọc lá số giúp nối các lĩnh vực đời sống lại thành một mạng lưới mạch lạc.
 
 ## Chủ tinh của nhà (House Ruler) là gì?

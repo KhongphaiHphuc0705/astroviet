@@ -1,3 +1,5 @@
+[//]: # "Copyright (c) 2026 Hoang Hai Phuc (AstroViet) — All Rights Reserved. Editorial content governed by CONTENT_LICENSE.md, separate from AGPL-3.0-only source code."
+
 Nếu hành tinh trả lời "cái gì" đang vận hành và cung hoàng đạo mô tả "như thế nào", thì mười hai nhà chiêm tinh cho biết câu chuyện đó diễn ra ở **lĩnh vực nào** trong đời sống thực tế. Trên vòng tròn bản đồ sao, mười hai nhà tạo nên một khung bối cảnh hoàn chỉnh đi từ bản thân, gia đình, giao tiếp, đối tác đến sự nghiệp và đời sống tinh thần.
 
 ## Nhà chiêm tinh khác gì với cung hoàng đạo?

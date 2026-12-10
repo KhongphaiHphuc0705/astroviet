@@ -1,11 +1,11 @@
 /* eslint-disable no-console */
 import 'dotenv/config';
 import * as fs from 'fs';
-import * as path from 'path';
 import { parseArgs } from 'util';
 
 import { PrismaClient } from '@prisma/client';
 
+import { resolveInterpretationContentPath } from '../src/modules/chart/infrastructure/content/content-path.resolver.js';
 import { seedInterpretationContent } from '../src/modules/chart/infrastructure/content/interpretation-content.seeder.js';
 import { validateInterpretationContentText } from '../src/modules/chart/infrastructure/content/interpretation-content.validator.js';
 
@@ -14,7 +14,6 @@ async function main() {
     options: {
       file: {
         type: 'string',
-        default: 'prisma/content/interpretations.vi.json',
       },
       'validate-only': {
         type: 'boolean',
@@ -23,11 +22,17 @@ async function main() {
     },
   });
 
-  const filePath = path.resolve(process.cwd(), values.file as string);
+  const filePath = resolveInterpretationContentPath({
+    cliFile: values.file,
+    contentDir: process.env.CONTENT_DIR,
+    cwd: process.cwd(),
+  });
 
   if (!fs.existsSync(filePath)) {
     console.error(`Error: File not found at ${filePath}`);
-    console.error('Make sure the interpretations file exists before running the seed.');
+    console.error(
+      'Make sure the interpretations file exists before running the seed (configure CONTENT_DIR or pass --file).',
+    );
     process.exit(1);
   }
 
