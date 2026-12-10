@@ -58,10 +58,9 @@ export class RegisterUserUseCase {
 
     try {
       await this.emailVerificationService.sendVerification(user);
-    } catch (error) {
+    } catch {
       this.logger.warn('Failed to send email verification placeholder', {
         userId: user.id,
-        error: error instanceof Error ? error.message : error,
       });
     }
 

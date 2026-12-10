@@ -21,18 +21,16 @@ export const createErrorHandlerMiddleware = (logger: ILogger) => {
 
     // Logging logic as per decision:
     // "Chỉ nên logger.error khi error code là 5xx, không log 400, 401, 403, 404, 422 ở mức error. Thay vào đó có thể debug hoặc warn"
-    const logCtx = { err, requestId: req.id, errorCode: problemDetails.errorCode };
+    const logCtx = {
+      requestId: req.id,
+      errorCode: problemDetails.errorCode,
+      statusCode: problemDetails.status,
+    };
 
     if (problemDetails.status >= 500) {
-      logger.error(
-        `[${problemDetails.errorCode}] ${problemDetails.title}: ${problemDetails.detail}`,
-        logCtx,
-      );
+      logger.error('HTTP request failed', logCtx);
     } else {
-      logger.warn(
-        `[${problemDetails.errorCode}] ${problemDetails.title}: ${problemDetails.detail}`,
-        logCtx,
-      );
+      logger.warn('HTTP request rejected', logCtx);
     }
 
     if (err instanceof TooManyRequestsError && err.retryAfterSeconds !== undefined) {

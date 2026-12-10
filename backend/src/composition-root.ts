@@ -2,7 +2,7 @@ import { Router } from 'express';
 import SwissEph from 'swisseph-wasm';
 
 import { createApp } from './app.js';
-import { AppConfig, env, TrustProxyValue } from './config/env.config.js';
+import { AppConfig, env, Environment, TrustProxyValue } from './config/env.config.js';
 import { createDocsRoutes } from './docs/docs.routes.js';
 import { HealthController, HealthService, createHealthRoutes } from './health/index.js';
 import { CreateBirthProfileUseCase } from './modules/birth-profile/application/use-cases/create-birth-profile.usecase.js';
@@ -47,11 +47,12 @@ import { PrismaRefreshTokenRepository } from './modules/identity/infrastructure/
 import { PrismaUserRepository } from './modules/identity/infrastructure/repositories/prisma-user.repository.js';
 import { AuthController } from './modules/identity/presentation/controllers/auth.controller.js';
 import { createAuthRoutes } from './modules/identity/presentation/routes/auth.routes.js';
-import { defaultLogger } from './shared/logger/pino.logger.js';
+import { defaultLogger, PinoLogger } from './shared/logger/pino.logger.js';
 import { createAppRateLimiters } from './shared/middlewares/rate-limit.middleware.js';
 import { prisma } from './shared/prisma/prisma-client.js';
 
 export interface AppOverrides {
+  logger?: PinoLogger;
   locationSearchProvider?: ILocationSearchProvider;
   trustProxy?: TrustProxyValue;
   rateLimitEnabled?: boolean;
@@ -66,7 +67,7 @@ export async function bootstrapApplication(overrides?: AppOverrides) {
       RATE_LIMIT_ENABLED: overrides.rateLimitEnabled,
     }),
   };
-  const logger = defaultLogger;
+  const logger = overrides?.logger ?? defaultLogger;
 
   // --- Services ---
   const healthService = new HealthService(prisma, config, logger);
@@ -78,7 +79,10 @@ export async function bootstrapApplication(overrides?: AppOverrides) {
   const userRepository = new PrismaUserRepository(prisma);
   const refreshTokenRepository = new PrismaRefreshTokenRepository(prisma);
   const passwordHasher = new BcryptPasswordHasherAdapter();
-  const emailVerificationService = new ConsoleEmailVerificationAdapter(logger);
+  const emailVerificationService =
+    config.NODE_ENV === Environment.PRODUCTION
+      ? { sendVerification: async () => {} }
+      : new ConsoleEmailVerificationAdapter(logger);
   const tokenProvider = new JwtTokenAdapter({
     accessSecret: config.JWT_ACCESS_SECRET,
     refreshSecret: config.JWT_REFRESH_SECRET,

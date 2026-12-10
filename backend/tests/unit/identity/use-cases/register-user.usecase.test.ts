@@ -129,13 +129,9 @@ describe('RegisterUserUseCase', () => {
     const result = await useCase.execute(command);
 
     expect(result.user.email).toBe('test@example.com');
-    expect(logger.warn).toHaveBeenCalledWith(
-      'Failed to send email verification placeholder',
-      expect.objectContaining({
-        userId: result.user.id,
-        error: 'SMTP Error',
-      }),
-    );
+    expect(logger.warn).toHaveBeenCalledWith('Failed to send email verification placeholder', {
+      userId: result.user.id,
+    });
   });
 
   it('should let generic InfrastructureError bubble up', async () => {
