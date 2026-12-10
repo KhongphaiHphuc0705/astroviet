@@ -731,9 +731,9 @@ Ba primitive dùng để dựng mọi layout mà **không** viết CSS Flexbox/G
 
 | | Guest | Authenticated |
 |---|---|---|
-| Xem Natal Chart | ✅ (không lưu được) | ✅ |
-| Lưu chart | ❌ (CTA "Đăng nhập để lưu" thay cho nút Save) | ✅ |
-| Xem Interpretation đầy đủ | ❌ (giới hạn preview + CTA đăng nhập) | ✅ |
+| Xem Natal Chart | Backlog v1.1 | ✅ |
+| Lưu chart | Yêu cầu đăng nhập | ✅ |
+| Xem Interpretation đầy đủ | Yêu cầu đăng nhập | ✅ |
 | Navbar | Hiện "Đăng nhập" / "Đăng ký" | Hiện `Avatar` + Dropdown |
 
 ---
@@ -961,8 +961,8 @@ Xem đặc tả chi tiết dùng chung toàn hệ thống ở **mục 18** — m
 | 1 | `/` | Landing Page | `MarketingLayout` (Navbar + Footer, không Sidebar) | ✅ | ✅ | Header điều hướng, Hero, "AstroViet — Coming soon" | ✅ Đã triển khai |
 | 2 | `/register` | Đăng ký | `AuthLayout` | ✅ | redirect `/app` nếu đã đăng nhập | Register Form (Zod validation, error handling) | ✅ Đã triển khai |
 | 3 | `/login` | Đăng nhập | `AuthLayout` | ✅ | redirect `/app` | Login Form (Session bootstrap, refresh) | ✅ Đã triển khai |
-| 4 | `/chart/new` | Tạo biểu đồ (Guest hoặc User) | `MarketingLayout` | ✅ (không lưu) | ✅ (có lưu) | `Birth Form` | ⏳ Backlog / F5+ |
-| 5 | `/chart/:chartId` | Chart Detail (Guest/Public) | `MarketingLayout` | ✅ (session-based) | ✅ | Chart Detail công khai | ⏳ Backlog / F5+ |
+| 4 | `/chart/new` | Tạo biểu đồ (Guest hoặc User) | `MarketingLayout` | Dự kiến v1.1 | Dự kiến v1.1 | `Birth Form` | ⏳ Backlog / v1.1 (guest) |
+| 5 | `/chart/:chartId` | Chart Detail (Guest/Public) | `MarketingLayout` | Dự kiến v1.1 | Dự kiến v1.1 | Chart Detail công khai | ⏳ Backlog / v1.1 (guest) |
 | 6 | `/app` | Dashboard | `AppLayout` (Navbar + Sidebar) | ❌ redirect `/login` | ✅ | Dashboard tổng quan người dùng | ✅ Đã triển khai |
 | 7 | `/app/profiles` | Hồ sơ sinh đã lưu | `AppLayout` | ❌ redirect `/login` | ✅ | Danh sách `BirthProfile` CRUD, nút "Tính lá số" | ✅ Đã triển khai |
 | 8 | `/app/profiles/new` | Tạo hồ sơ sinh | `AppLayout` | ❌ redirect `/login` | ✅ | Form tạo hồ sơ sinh 2 bước | ✅ Đã triển khai |
@@ -1002,8 +1002,8 @@ Xem đặc tả chi tiết dùng chung toàn hệ thống ở **mục 18** — m
 └── *                     NotFoundPage
 
 [Lộ trình tương lai / Backlog F5+]
-├── /chart/new            Guest BirthFormPage
-├── /chart/:chartId       Public/Guest ChartDetailPage
+├── /chart/new            Guest BirthFormPage (backlog v1.1)
+├── /chart/:chartId       Public/Guest ChartDetailPage (backlog v1.1)
 └── /app/settings         SettingsPage
 ```
 
@@ -1259,7 +1259,7 @@ frontend/
 | **Component Test** | Vitest + React Testing Library | Từng component Phase 1/2/3 độc lập — test theo **behavior**, không test chi tiết implementation (query bằng role/label, không query bằng class CSS) |
 | **API Mocking** | **MSW** (đã chốt trong roadmap mục 18 Project Summary) | Mock response theo đúng OpenAPI contract của Backend cho mọi Component/Integration Test |
 | **Accessibility Test** | `axe-core` (`vitest-axe` hoặc tương đương), chạy trong CI | Bắt buộc cho mọi component mới trong `components/ui` và `components/astrology` |
-| **E2E Test** | Playwright | Luồng chính: Register → Login, Tạo Birth Form → Xem Chart, Lưu Chart, Guest → Login redirect flow |
+| **E2E Test** | Playwright | Luồng MVP: Register → Login → Tạo hồ sơ sinh → Tính, lưu và xem lá số. Kiểm thử luồng lá số guest thuộc v1.1. |
 
 ### 23.2. Ưu tiên test theo rủi ro
 

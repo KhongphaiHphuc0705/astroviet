@@ -73,7 +73,7 @@ Với nguồn lực 1 developer và deadline 3–4 tháng, việc giới hạn p
 
 | Nhóm | Tính năng |
 |---|---|
-| **Lõi** | Lập & giải mã Lá số cá nhân (Natal Chart) — đầy đủ hành tinh, nhà, góc chiếu |
+| **Lõi** | Lập và xem lá số Natal sau khi đăng nhập, gồm hành tinh, nhà, góc chiếu và diễn giải cho nội dung đã phát hành |
 | **Lõi** | Tài khoản người dùng (đăng ký/đăng nhập, lưu lá số) |
 | **Lõi** | Thư viện kiến thức chiêm tinh (dạng bài viết tĩnh/CMS đơn giản) |
 | **Mở rộng có điều kiện** | Phân tích tương hợp (Synastry) — bản rút gọn |
@@ -89,6 +89,7 @@ Với nguồn lực 1 developer và deadline 3–4 tháng, việc giới hạn p
 | Cộng đồng / bình luận / forum | Không phải giá trị lõi ban đầu; có thể dùng mạng xã hội có sẵn thay thế |
 | Chatbot AI tư vấn chiêm tinh real-time | Rủi ro kỹ thuật cao, chi phí AI API lớn, chưa cần thiết cho MVP |
 | Đa ngôn ngữ (tiếng Anh) | Sản phẩm định vị "cho người Việt" — không phải ưu tiên launch |
+| Lập và xem lá số khi chưa đăng nhập | Backlog v1.1 theo D-S6-01. Route dự kiến: `/chart/new` và `/chart/:chartId` |
 
 > ⚠️ **Khuyến nghị PM:** Nên cân nhắc đưa Synastry sang giai đoạn v1.1 (ngay sau MVP) thay vì launch cùng lúc, để đảm bảo Natal Chart — tính năng lõi quyết định uy tín sản phẩm — đạt chất lượng cao nhất trước khi mở rộng.
 
@@ -98,24 +99,19 @@ Với nguồn lực 1 developer và deadline 3–4 tháng, việc giới hạn p
 
 ### 4.1 Luồng chính: Lập lá số cá nhân
 
+MVP yêu cầu đăng ký trước khi lập lá số. Người dùng đã có tài khoản có thể đăng nhập trực tiếp.
+
 ```
-[Trang chủ] 
-   → Người dùng bấm "Lập lá số của bạn"
-   → [Form nhập thông tin]
-       - Họ tên (không bắt buộc, dùng để cá nhân hóa)
-       - Ngày / Tháng / Năm sinh
-       - Giờ sinh (có toggle "Không rõ giờ sinh" → dùng lá số Solar/không có nhà)
-       - Nơi sinh (autocomplete địa danh → lấy tọa độ + múi giờ tự động)
-   → Bấm "Xem lá số"
-   → [Màn hình xử lý] (loading — tính toán thiên văn)
-   → [Trang kết quả lá số]
-       - Bản đồ sao dạng vòng tròn (visual chart wheel)
-       - Bảng tóm tắt: vị trí các hành tinh theo cung hoàng đạo & nhà
-       - Bảng góc chiếu (aspects)
-   → Người dùng bấm vào từng hành tinh/góc chiếu
-   → [Panel giải mã chi tiết] mở ra (accordion hoặc modal), nội dung tiếng Việt
-   → [CTA]: "Lưu lá số này vào tài khoản" (nếu chưa đăng nhập → mời đăng ký)
+[Trang chủ] → [Đăng ký / Đăng nhập]
+   → [Hồ sơ sinh] Tạo hồ sơ hoặc chọn hồ sơ đã có
+       - Họ tên (không bắt buộc), ngày sinh, giờ sinh hoặc "Không rõ giờ sinh"
+       - Nơi sinh (gợi ý địa danh để lấy tọa độ và múi giờ)
+   → Bấm "Tính lá số" → Backend tính và lưu kết quả vào tài khoản
+   → [Trang lá số] Xem biểu đồ và bảng hành tinh, nhà, góc chiếu theo dữ liệu khả dụng
+   → [Diễn giải] Đọc các mục tiếng Việt đã phát hành cho lá số
 ```
+
+Luồng guest dùng `/chart/new` và `/chart/:chartId` thuộc backlog v1.1.
 
 ### 4.2 Luồng phụ: Tài khoản & lưu trữ
 ```
@@ -202,12 +198,13 @@ Với nguồn lực 1 developer và deadline 3–4 tháng, việc giới hạn p
 |---|---|---|
 | **Số lá số được tạo** | Chỉ số Bắc Sao (North Star) chính | Đo lường mức độ người dùng thực sự dùng tính năng lõi |
 | **Tỷ lệ hoàn tất form nhập liệu** | > 70% | Đánh giá UX của form nhập ngày/giờ/nơi sinh có đủ dễ dùng không |
-| **Tỷ lệ chuyển đổi Guest → Đăng ký tài khoản** | Theo dõi & tối ưu dần | Đo giá trị cảm nhận đủ lớn để người dùng muốn lưu lại |
 | **DAU/MAU** | Theo dõi xu hướng tăng trưởng | Đo mức độ giữ chân & tần suất quay lại |
 | **Thời gian trung bình trên trang kết quả lá số** | Càng cao càng tốt (trong ngưỡng hợp lý) | Đo mức độ người dùng thực sự đọc nội dung giải mã, không chỉ xem lướt |
 | **Tỷ lệ quay lại sau 7 ngày (D7 Retention)** | Theo dõi & tối ưu dần | Đo giá trị lâu dài, không chỉ tò mò một lần |
 
 ### 7.2 Lưu ý về đo lường
+
+- Chỉ số chuyển đổi Guest → Đăng ký tài khoản thuộc v1.1, khi có luồng lập và xem lá số trước đăng nhập.
 Vì đây là dự án cá nhân với 1 dev, không cần đầu tư hệ thống phân tích phức tạp ngay từ đầu — công cụ analytics cơ bản (ví dụ Google Analytics/Plausible) kết hợp theo dõi số liệu database (số lá số tạo mới, số tài khoản mới) là đủ cho giai đoạn MVP.
 
 ---
