@@ -17,7 +17,7 @@ export const INTERPRETATION_COPY = {
   coverage:
     "Diễn giải góc chiếu và nhận định tổng hợp toàn lá số hiện chưa có nội dung.",
   disclaimer:
-    "Chiêm tinh là một góc nhìn để bạn khám phá và suy ngẫm về bản thân, không phải kết luận tuyệt đối về con người hay tương lai. Hãy đón nhận những nội dung phù hợp với trải nghiệm của chính bạn.",
+    "Nội dung diễn giải chiêm tinh chỉ mang tính tham khảo và giúp bạn suy ngẫm về bản thân. Nội dung này không dự đoán chắc chắn tương lai và không thay thế tư vấn y tế, tài chính hoặc pháp lý từ người có chuyên môn.",
   unpublished: "Nội dung diễn giải chưa được phát hành",
   itemMissing: "Chưa có nội dung cho mục này",
   ascendantUnavailable: "Cung Mọc chưa khả dụng cho lá số này.",
