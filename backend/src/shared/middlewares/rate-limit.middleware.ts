@@ -145,6 +145,7 @@ export interface AppRateLimiters {
   refresh: RateLimitMiddleware;
   createNatalChart: RateLimitMiddleware;
   locationSearch: RateLimitMiddleware;
+  deleteAccount: RateLimitMiddleware;
   resetAll: () => void;
 }
 
@@ -154,7 +155,7 @@ export interface AppRateLimitersConfig {
 }
 
 /**
- * Creates the 5 MVP endpoint rate limiters per Sprint 6 M1 Plan §3 S6.1.9 (D-S6-M1-01, D-S6-M1-02).
+ * Creates the MVP endpoint rate limiters for Sprint 6.
  * Health endpoints (/live, /ready, /health) are intentionally excluded.
  */
 export function createAppRateLimiters(config: AppRateLimitersConfig = {}): AppRateLimiters {
@@ -226,18 +227,29 @@ export function createAppRateLimiters(config: AppRateLimitersConfig = {}): AppRa
     keyGenerator: (req) => `ip:${getClientIp(req)}`,
   });
 
+  const deleteAccount = createRateLimitMiddleware({
+    name: 'user-delete-account',
+    windowMs: 15 * 60 * 1000,
+    maxRequests: 5,
+    enabled,
+    now,
+    keyGenerator: (req) => [`ip:${getClientIp(req)}`, `user:${req.user!.sub}`],
+  });
+
   return {
     login,
     register,
     refresh,
     createNatalChart,
     locationSearch,
+    deleteAccount,
     resetAll: () => {
       login.reset();
       register.reset();
       refresh.reset();
       createNatalChart.reset();
       locationSearch.reset();
+      deleteAccount.reset();
     },
   };
 }

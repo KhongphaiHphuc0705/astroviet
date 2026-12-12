@@ -72,6 +72,25 @@ export class PrismaUserRepository implements IUserRepository {
     }
   }
 
+  async existsActiveById(id: string): Promise<boolean> {
+    try {
+      return (await this.prisma.user.count({ where: { id, deleted_at: null } })) > 0;
+    } catch (error: unknown) {
+      throw new InfrastructureError('Failed to check active user', undefined, error);
+    }
+  }
+
+  async deleteById(id: string, passwordHash: string): Promise<boolean> {
+    try {
+      const result = await this.prisma.user.deleteMany({
+        where: { id, deleted_at: null, password_hash: passwordHash },
+      });
+      return result.count === 1;
+    } catch (error: unknown) {
+      throw new InfrastructureError('Failed to delete account', undefined, error);
+    }
+  }
+
   async update(user: User): Promise<void> {
     try {
       const data = PrismaUserMapper.toUpdatePersistence(user);

@@ -17,6 +17,8 @@ describe('RegisterUserUseCase', () => {
 
   beforeEach(() => {
     userRepo = {
+      existsActiveById: vi.fn(),
+      deleteById: vi.fn(),
       create: vi.fn(),
       findById: vi.fn(),
       findByEmail: vi.fn(),

@@ -140,6 +140,7 @@ Theo đúng phạm vi MVP đã chốt ở PRD Mục 3.1 (In-scope) và 8.3 (MoSC
 | `POST /auth/logout` | ✘ | ✔ | ✔ |
 | `GET /users/me` | ✘ | ✔ | ✔ |
 | `PATCH /users/me` | ✘ | ✔ | ✔ |
+| `DELETE /users/me` | ✘ | ✔ (tài khoản hiện tại) | ✔ (tài khoản hiện tại) |
 | `GET /users/me/preferences` | ✘ | ✔ | ✔ |
 | `PUT /users/me/preferences` | ✘ | ✔ | ✔ |
 | `POST /birth-profiles` | ✘ | ✔ | ✔ |
@@ -259,6 +260,14 @@ Theo đúng phạm vi MVP đã chốt ở PRD Mục 3.1 (In-scope) và 8.3 (MoSC
 | **Validation** | `displayName` 1–100 ký tự nếu có |
 | **Success Response** | `200 OK` — `UserResponse` |
 | **Error Response** | `400`, `401` |
+
+#### `DELETE /api/v1/users/me`
+
+- **Xác thực:** Bearer access token của tài khoản hiện tại.
+- **JSON body:** `{ "password": "mật khẩu hiện tại" }`. Mật khẩu là chuỗi không rỗng, tối đa 72 byte UTF-8.
+- **Thành công:** `204 No Content`. Xóa cứng tài khoản, phiên làm mới, hồ sơ sinh, lá số và dữ liệu con, gồm bản ghi đã soft-delete. Response gửi `Set-Cookie` hết hạn cho `refreshToken` với path `/api/v1/auth`.
+- **Lỗi:** `400 MALFORMED_REQUEST` khi body thiếu hoặc sai định dạng, với `metadata.fieldErrors.password` khi hợp lệ hóa trường mật khẩu thất bại. `401 UNAUTHORIZED` khi thiếu, sai hoặc tài khoản của token đã bị xóa, và `401 TOKEN_EXPIRED` khi access token hết hạn. `403 PASSWORD_CONFIRMATION_FAILED` khi mật khẩu sai. `429 RATE_LIMIT_EXCEEDED` kèm `Retry-After` theo giây khi quá 5 lần trong 15 phút theo bất kỳ bộ đếm nào, IP hoặc tài khoản.
+- Sau khi xóa, refresh token cũ và access token cũ bị từ chối. Điều này áp dụng cả cho `POST /api/v1/charts/natal` khi gửi access token cũ. Yêu cầu guest hợp lệ với `save=false` vẫn được phép khi không gửi token.
 
 #### `GET /api/v1/users/me/preferences`
 
