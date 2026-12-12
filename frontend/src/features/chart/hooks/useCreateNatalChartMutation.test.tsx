@@ -7,6 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ApiError } from "@shared/api/client";
 import { createQueryClient } from "@shared/api/queryClient";
 import * as reportErrorModule from "@shared/lib/report-error";
+import { useAuthStore } from "@shared/stores/authStore";
 import { server } from "@test/msw-server";
 
 import {
@@ -94,6 +95,53 @@ describe("useCreateNatalChartMutation (Sprint F4 M1 Section 18)", () => {
     expect(
       queryClient.getQueryState(chartKeys.list({ page: 1 }))?.isInvalidated,
     ).toBe(true);
+  });
+
+  it("does not repopulate a cleared cache when a previous account's mutation completes", async () => {
+    let finishRequest!: () => void;
+    const gate = new Promise<void>((resolve) => {
+      finishRequest = resolve;
+    });
+    const started = vi.fn();
+    server.use(
+      mockCreateNatalChart(async () => {
+        started();
+        await gate;
+        return HttpResponse.json(chartFull, { status: 201 });
+      }),
+    );
+    const session = useAuthStore.getState();
+    session.setSession(
+      {
+        id: "deleted-account",
+        email: "test@example.test",
+        displayName: null,
+        role: "user",
+        createdAt: "2026-01-01T00:00:00Z",
+      },
+      "test-token",
+    );
+    const { Wrapper, queryClient } = createWrapper();
+    try {
+      const { result } = renderHook(() => useCreateNatalChartMutation(), {
+        wrapper: Wrapper,
+      });
+      result.current.mutate({
+        profileId: "profile-1",
+        houseSystem: "Placidus",
+      });
+      await waitFor(() => expect(started).toHaveBeenCalled());
+      session.clearSession();
+      queryClient.clear();
+      finishRequest();
+      await waitFor(() => expect(result.current.isSuccess).toBe(true));
+      expect(
+        queryClient.getQueryData(chartKeys.detail(chartFull.id)),
+      ).toBeUndefined();
+    } finally {
+      finishRequest();
+      useAuthStore.setState(session);
+    }
   });
 
   it("refetches active mounted list queries on mutation success", async () => {

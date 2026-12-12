@@ -3,6 +3,7 @@ import { reportError } from "./report-error";
 const ERROR_MESSAGES: Record<string, string> = {
   INVALID_CREDENTIALS: "Email hoặc mật khẩu không đúng.",
   EMAIL_ALREADY_EXISTS: "Email này đã được đăng ký.",
+  PASSWORD_CONFIRMATION_FAILED: "Mật khẩu hiện tại không đúng.",
   TOKEN_EXPIRED: "Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại.",
   UNAUTHORIZED: "Bạn cần đăng nhập để tiếp tục.",
   MALFORMED_REQUEST: "Dữ liệu gửi lên không hợp lệ.",

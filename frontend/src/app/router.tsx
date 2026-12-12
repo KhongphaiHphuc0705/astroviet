@@ -32,6 +32,7 @@ const RegisterPage = lazy(() => import("@pages/auth/register/page"));
 
 // App Pages
 const AppPage = lazy(() => import("@pages/app/page"));
+const SettingsPage = lazy(() => import("@pages/app/settings/page"));
 const BirthProfilesPage = lazy(() => import("@pages/app/profiles/page"));
 const BirthProfileCreatePage = lazy(
   () => import("@pages/app/profiles/new/page"),
@@ -140,6 +141,7 @@ export const routesConfig = [
                 index: true,
                 element: <AppPage />,
               },
+              { path: "settings", element: <SettingsPage /> },
               {
                 path: "profiles",
                 element: <BirthProfilesPage />,

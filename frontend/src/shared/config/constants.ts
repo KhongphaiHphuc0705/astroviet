@@ -17,3 +17,4 @@ export const GEONAMES_URL = "https://www.geonames.org/";
 
 export const PRIVACY_PATH = "/privacy";
 export const TERMS_PATH = "/terms";
+export const SETTINGS_PATH = "/app/settings";

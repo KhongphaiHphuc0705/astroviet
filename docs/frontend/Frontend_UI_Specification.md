@@ -969,7 +969,7 @@ Xem đặc tả chi tiết dùng chung toàn hệ thống ở **mục 18** — m
 | 9 | `/app/profiles/:id/edit` | Sửa hồ sơ sinh | `AppLayout` | ❌ redirect `/login` | ✅ | Form chỉnh sửa hồ sơ sinh | ✅ Đã triển khai |
 | 10 | `/app/charts` | Lá số của tôi (Danh sách) | `AppLayout` | ❌ redirect `/login` | ✅ | Danh sách lá số đã tính, phân trang, lọc | ✅ Đã triển khai (FE-S4.11) |
 | 11 | `/app/charts/:chartId` | Chi tiết lá số sinh | `AppLayout` | ❌ redirect `/login` | ✅ | `ChartViewerShell`: Wheel + 3 Tables + Selection + **Interpretation Panel** | ✅ Đã triển khai (F4 lõi + F5 Interpretation UI) |
-| 12 | `/app/settings` | Cài đặt | `AppLayout` | ❌ redirect `/login` | ✅ | House System mặc định, Theme, Ngôn ngữ | ⏳ Backlog / F5+ |
+| 12 | `/app/settings` | Cài đặt | `AppLayout` | ❌ redirect `/login` | ✅ | Xoá tài khoản qua xác nhận inline. Các tuỳ chọn House System, Theme và Ngôn ngữ trong Settings thuộc backlog. | ✅ MVP / S6.2.6 |
 | 13 | `/knowledge` | Kiến thức Astrology | `MarketingLayout` | ✅ | ✅ | Danh sách bài viết + bộ lọc 5 danh mục + đếm + empty state (không `Pagination`/tìm kiếm — `D-F6-08`) | ✅ Đã triển khai (F6.3) |
 | 14 | `/knowledge/:slug` | Chi tiết bài viết | `MarketingLayout` | ✅ | ✅ | Header (danh mục, ngày cập nhật, quay lại) + Markdown (cột đọc ≈65ch), Not Found bài & trạng thái lỗi nạp | ✅ Đã triển khai (F6.4) |
 | 15 | `*` (404) | Không tìm thấy | Layout theo ngữ cảnh | ✅ | ✅ | `NotFoundPage` với thông báo tiếng Việt | ✅ Đã triển khai |

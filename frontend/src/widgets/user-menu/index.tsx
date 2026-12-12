@@ -1,6 +1,7 @@
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 import { useLogoutMutation } from "@features/auth/hooks/useLogoutMutation";
+import { SETTINGS_PATH } from "@shared/config/constants";
 import { useAuthStore } from "@shared/stores/authStore";
 import { Button } from "@shared/ui/Button";
 import { Stack } from "@shared/ui/Stack";
@@ -23,6 +24,9 @@ export function UserMenu() {
       <span className="hidden text-body-sm text-muted sm:inline">
         {user?.displayName ?? user?.email ?? ""}
       </span>
+      <Button as={Link} to={SETTINGS_PATH} variant="ghost">
+        Cài đặt
+      </Button>
       <Button
         type="button"
         variant="ghost"
