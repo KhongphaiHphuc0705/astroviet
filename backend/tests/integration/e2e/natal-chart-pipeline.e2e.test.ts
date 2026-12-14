@@ -84,7 +84,6 @@ describe('E2E Natal Chart Pipeline', () => {
     expect(listRes.status).toBe(200);
     expect(Array.isArray(listRes.body.items)).toBe(true);
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const foundInList = listRes.body.items.find((c: any) => c.id === chartId);
     expect(foundInList).toBeDefined();
     expect(foundInList.birthProfileId).toBe(birthProfile.id);

@@ -61,20 +61,9 @@ export function convertLocalTimeToUtc(
   const month = birthDate.getUTCMonth();
   const day = birthDate.getUTCDate();
 
-  let hour = 0;
-  let minute = 0;
-  let second = 0;
-
-  if (isBirthTimeKnown && birthTime) {
-    hour = birthTime.hour;
-    minute = birthTime.minute;
-    second = birthTime.second;
-  } else {
-    // Sourced from Swiss Ephemeris Integration Spec §9.3 and Decision M3-5
-    hour = ANCHOR_TIME_FOR_UNKNOWN_BIRTH_TIME.hour;
-    minute = ANCHOR_TIME_FOR_UNKNOWN_BIRTH_TIME.minute;
-    second = ANCHOR_TIME_FOR_UNKNOWN_BIRTH_TIME.second;
-  }
+  // Sourced from Swiss Ephemeris Integration Spec §9.3 and Decision M3-5
+  const { hour, minute, second } =
+    isBirthTimeKnown && birthTime ? birthTime : ANCHOR_TIME_FOR_UNKNOWN_BIRTH_TIME;
 
   // 1. Create a naive date assuming the local components are UTC
   const naiveDate = new Date(Date.UTC(year, month, day, hour, minute, second));
