@@ -20,7 +20,7 @@ export function UserMenu() {
   };
 
   return (
-    <Stack direction="horizontal" align="center" gap={{ base: "1", sm: "3" }}>
+    <Stack direction="horizontal" align="center" gap={{ xs: "1", sm: "3" }}>
       <ThemeToggle />
       <span className="hidden text-body-sm text-muted sm:inline">
         {user?.displayName ?? user?.email ?? ""}
