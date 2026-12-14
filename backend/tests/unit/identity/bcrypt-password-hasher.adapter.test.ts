@@ -1,4 +1,3 @@
-// eslint-disable-next-line import/no-named-as-default-member
 import bcrypt from 'bcrypt';
 import { describe, it, expect, vi } from 'vitest';
 

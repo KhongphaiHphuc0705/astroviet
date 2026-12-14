@@ -1,4 +1,4 @@
-import { useId } from "react";
+import { useId, type JSX } from "react";
 
 import { cn } from "@shared/lib/cn";
 import { Button } from "@shared/ui/Button";
