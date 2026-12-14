@@ -45,6 +45,10 @@ export class AuthController {
       email: body.email,
       password: body.password,
       displayName: body.displayName,
+      termsAccepted: body.termsAccepted,
+      termsVersion: body.termsVersion,
+      birthDataConsent: body.birthDataConsent,
+      privacyVersion: body.privacyVersion,
     };
 
     const result = await this.registerUserUseCase.execute(command);

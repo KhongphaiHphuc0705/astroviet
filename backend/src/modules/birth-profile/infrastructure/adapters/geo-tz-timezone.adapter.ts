@@ -19,8 +19,7 @@ export class GeoTzTimezoneAdapter implements ITimezoneProvider {
 
     if (timezones.length > 1) {
       defaultLogger.warn('Multiple timezones found for coordinates, using the first one', {
-        coordinates: { latitude: coordinates.latitude, longitude: coordinates.longitude },
-        timezones,
+        candidateCount: timezones.length,
       });
     }
 

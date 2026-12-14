@@ -17,6 +17,8 @@ describe('RegisterUserUseCase', () => {
 
   beforeEach(() => {
     userRepo = {
+      existsActiveById: vi.fn(),
+      deleteById: vi.fn(),
       create: vi.fn(),
       findById: vi.fn(),
       findByEmail: vi.fn(),
@@ -69,6 +71,46 @@ describe('RegisterUserUseCase', () => {
 
     expect(emailVerificationService.sendVerification).toHaveBeenCalledWith(createdUser);
     expect(result.user).toEqual(createdUser);
+  });
+
+  it('writes separate versioned evidence only after validating both preview choices', async () => {
+    const preview = new RegisterUserUseCase(
+      userRepo,
+      passwordHasher,
+      emailVerificationService,
+      logger,
+      true,
+    );
+    const credentials = { email: 'fake@example.test', password: 'Password123!' };
+    const choices = {
+      termsAccepted: true,
+      birthDataConsent: true,
+      termsVersion: '2026-12-14-draft',
+      privacyVersion: '2026-12-14-draft',
+    };
+    await expect(preview.execute(credentials)).rejects.toMatchObject({
+      errorCode: ErrorCode.MALFORMED_REQUEST,
+      details: {
+        fieldErrors: expect.objectContaining({
+          termsAccepted: expect.any(Array),
+          birthDataConsent: expect.any(Array),
+        }),
+      },
+    });
+    await expect(
+      preview.execute({ ...credentials, ...choices, privacyVersion: 'old' }),
+    ).rejects.toMatchObject({ errorCode: ErrorCode.POLICY_VERSION_MISMATCH });
+    await expect(useCase.execute({ ...credentials, ...choices })).rejects.toMatchObject({
+      errorCode: ErrorCode.POLICY_VERSION_MISMATCH,
+    });
+    expect(userRepo.create).not.toHaveBeenCalled();
+    expect(passwordHasher.hash).not.toHaveBeenCalled();
+    passwordHasher.hash.mockResolvedValue('fake-hash');
+    await preview.execute({ ...credentials, ...choices });
+    expect(userRepo.create).toHaveBeenCalledWith(expect.any(Object), [
+      { purpose: 'terms', action: 'accepted', policy_version: choices.termsVersion },
+      { purpose: 'birth_data', action: 'granted', policy_version: choices.privacyVersion },
+    ]);
   });
 
   it('should throw ConflictError if email already exists (pre-check)', async () => {
@@ -129,13 +171,9 @@ describe('RegisterUserUseCase', () => {
     const result = await useCase.execute(command);
 
     expect(result.user.email).toBe('test@example.com');
-    expect(logger.warn).toHaveBeenCalledWith(
-      'Failed to send email verification placeholder',
-      expect.objectContaining({
-        userId: result.user.id,
-        error: 'SMTP Error',
-      }),
-    );
+    expect(logger.warn).toHaveBeenCalledWith('Failed to send email verification placeholder', {
+      userId: result.user.id,
+    });
   });
 
   it('should let generic InfrastructureError bubble up', async () => {

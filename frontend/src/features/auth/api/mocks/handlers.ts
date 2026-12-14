@@ -18,6 +18,7 @@ export const AUTH_ENDPOINTS = {
   login: "*/api/v1/auth/login",
   refresh: `*${AUTH_REFRESH_ENDPOINT}`,
   logout: "*/api/v1/auth/logout",
+  deleteAccount: "*/api/v1/users/me",
 } as const;
 
 // ---------- Fixture mặc định ----------
@@ -60,6 +61,8 @@ export const mockRefresh = (resolver: Resolver) =>
   http.post(AUTH_ENDPOINTS.refresh, resolver);
 export const mockLogout = (resolver: Resolver) =>
   http.post(AUTH_ENDPOINTS.logout, resolver);
+export const mockDeleteAccount = (resolver: Resolver) =>
+  http.delete(AUTH_ENDPOINTS.deleteAccount, resolver);
 
 // ---------- Kịch bản chuẩn (dùng lại nguyên vẹn ở đa số test UI-level) ----------
 export const registerSuccess = () =>

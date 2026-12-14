@@ -1,4 +1,9 @@
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import {
+  Link,
+  useLocation,
+  useNavigate,
+  useSearchParams,
+} from "react-router-dom";
 
 import { useLoginMutation } from "@features/auth/hooks/useLoginMutation";
 import { loginSchema, type LoginFormValues } from "@features/auth/model/schema";
@@ -15,6 +20,9 @@ export default function LoginPage() {
   const form = useZodForm<LoginFormValues>(loginSchema);
   const loginMutation = useLoginMutation();
   const navigate = useNavigate();
+  const { state } = useLocation();
+  const accountDeleted =
+    (state as { accountDeleted?: boolean } | null)?.accountDeleted === true;
   const [searchParams] = useSearchParams();
 
   const destination = getSafeRedirectDestination(searchParams.get("redirect"));
@@ -35,6 +43,9 @@ export default function LoginPage() {
 
       <form onSubmit={onSubmit} noValidate>
         <Stack gap="4">
+          {accountDeleted && (
+            <Alert variant="success" title="Tài khoản đã được xoá" />
+          )}
           {loginMutation.isError && loginMutation.error && (
             <Alert
               variant="danger"

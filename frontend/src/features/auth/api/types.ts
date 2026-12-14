@@ -10,6 +10,10 @@ export interface RegisterRequest {
   email: string;
   password: string;
   displayName?: string;
+  termsAccepted?: boolean;
+  termsVersion?: string;
+  birthDataConsent?: boolean;
+  privacyVersion?: string;
 }
 
 export interface RegisterResponse {

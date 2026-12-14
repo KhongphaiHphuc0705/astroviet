@@ -32,6 +32,8 @@ for (const item of seedData.items) {
 }
 
 const password = "Password123!";
+const disclaimer =
+  "Nội dung diễn giải chiêm tinh chỉ mang tính tham khảo và giúp bạn suy ngẫm về bản thân. Nội dung này không dự đoán chắc chắn tương lai và không thay thế tư vấn y tế, tài chính hoặc pháp lý từ người có chuyên môn.";
 
 /**
  * Minimal helper to register a new user and log in to reach /app.
@@ -348,6 +350,9 @@ test.describe("Real Backend Scenario A: Successful Natal Chart Interpretation Jo
     const panelId = await marsHeaderBtn.getAttribute("aria-controls");
     expect(panelId).toBeTruthy();
     const marsDisclosure = page.locator(`[id="${panelId}"]`);
+    await expect(
+      marsDisclosure.getByText(disclaimer, { exact: true }),
+    ).toBeVisible();
 
     const signDd = marsDisclosure.locator('dt:text("Theo cung") + dd');
     await expect(signDd).toBeVisible();
@@ -627,6 +632,13 @@ test.describe("Real Backend Scenario B: Degraded / Unknown Birth Time Journey", 
 
     const panel = page.getByRole("region", { name: "Diễn giải" });
     await expect(panel).toBeVisible({ timeout: 15000 });
+
+    await expect(
+      panel
+        .getByText(disclaimer, { exact: true })
+        .filter({ visible: true })
+        .first(),
+    ).toBeVisible();
 
     // Neutral house notice displayed exactly once inside the panel
     const houseNotice = panel.getByText(

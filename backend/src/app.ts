@@ -1,3 +1,5 @@
+import type { IncomingMessage, ServerResponse } from 'node:http';
+
 import compression from 'compression';
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
@@ -6,7 +8,7 @@ import helmet from 'helmet';
 import { pinoHttp } from 'pino-http';
 
 import { AppConfig } from './config/env.config.js';
-import { PinoLogger } from './shared/logger/pino.logger.js';
+import { PinoLogger, summarizeLogError } from './shared/logger/pino.logger.js';
 import {
   requestIdMiddleware,
   notFoundMiddleware,
@@ -30,8 +32,17 @@ export const createApp = (config: AppConfig, logger: PinoLogger, routers: Router
       customProps: (req, _res) => ({
         requestId: req.id,
       }),
-      // Redact sensitive headers/body if we were to log them
-      redact: ['req.headers.authorization', 'req.headers.cookie'],
+      wrapSerializers: false,
+      serializers: {
+        req: (req: IncomingMessage) => ({
+          id: req.id,
+          method: req.method,
+          url: req.url?.split('?', 1)[0],
+          remoteAddress: req.socket.remoteAddress,
+        }),
+        res: (res: ServerResponse) => ({ statusCode: res.statusCode }),
+        err: summarizeLogError,
+      },
       // Only log request start/end as per decision
       autoLogging: true,
     }),

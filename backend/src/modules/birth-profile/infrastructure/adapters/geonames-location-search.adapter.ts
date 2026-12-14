@@ -139,10 +139,9 @@ export class GeoNamesLocationSearchAdapter implements ILocationSearchProvider {
           coordinates,
           dateContext,
         );
-      } catch (err) {
+      } catch {
         defaultLogger.warn(
           'Skipping location suggestion due to invalid coordinates or timezone resolution failure',
-          { err, placeName: item.name },
         );
         continue;
       }
@@ -223,13 +222,11 @@ export class GeoNamesLocationSearchAdapter implements ILocationSearchProvider {
         errorObj.type === 'system'
       ) {
         if (retriesLeft > 0) {
-          defaultLogger.warn('Network error communicating with GeoNames, retrying', {
-            error: error.message,
-          });
+          defaultLogger.warn('Network error communicating with GeoNames, retrying');
           return this.fetchGeoNameItemsWithRetry(query, retriesLeft - 1);
         }
 
-        defaultLogger.error('Failed to fetch from GeoNames after retries', { query });
+        defaultLogger.error('Failed to fetch from GeoNames after retries');
         throw new ExternalServiceError(
           ErrorCode.EXTERNAL_SERVICE_ERROR,
           'Network error communicating with GeoNames',
