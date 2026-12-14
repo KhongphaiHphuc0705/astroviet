@@ -1,8 +1,8 @@
-import { Prisma } from '@prisma/client';
 import { describe, expect, it } from 'vitest';
 
 import { BirthProfile } from '../../../../../../src/modules/birth-profile/domain/entities/birth-profile.entity.js';
 import { PrismaBirthProfileMapper } from '../../../../../../src/modules/birth-profile/infrastructure/mappers/prisma-birth-profile.mapper.js';
+import { Prisma } from '../../../../../../src/shared/prisma/generated/client.js';
 
 describe('PrismaBirthProfileMapper', () => {
   it('1. should correctly map persistence record to domain entity and back', () => {

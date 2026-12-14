@@ -1,8 +1,9 @@
-import { PrismaClient } from '@prisma/client';
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { bootstrapApplication } from '../../../src/composition-root.js';
+import { createPrismaClient } from '../../../src/shared/prisma/create-prisma-client.js';
+import { type PrismaClient } from '../../../src/shared/prisma/generated/client.js';
 import { DatabaseTestHelper } from '../../helpers/database.helper.js';
 
 describe('POST /api/v1/auth/refresh', () => {
@@ -14,7 +15,7 @@ describe('POST /api/v1/auth/refresh', () => {
   beforeAll(async () => {
     const bootstrap = await bootstrapApplication();
     app = bootstrap.app;
-    prisma = new PrismaClient();
+    prisma = createPrismaClient();
     dbHelper = new DatabaseTestHelper(prisma);
     await dbHelper.clearDatabase();
 

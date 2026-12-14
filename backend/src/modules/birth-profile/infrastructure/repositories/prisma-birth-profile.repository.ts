@@ -1,6 +1,5 @@
-import { PrismaClient, Prisma } from '@prisma/client';
-
 import { InfrastructureError, OptimisticLockError } from '../../../../shared/errors/app-error.js';
+import { PrismaClient, Prisma } from '../../../../shared/prisma/generated/client.js';
 import { BirthProfile } from '../../domain/entities/birth-profile.entity.js';
 import {
   IBirthProfileRepository,

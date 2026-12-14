@@ -175,6 +175,7 @@ module.exports = {
         'no-restricted-imports': [
           'error',
           {
+            patterns: ['**/prisma/generated/**'],
             paths: [
               {
                 name: '@prisma/client',
@@ -192,5 +193,11 @@ module.exports = {
       },
     },
   ],
-  ignorePatterns: ['dist', 'node_modules', 'coverage', 'docs/openapi/*.json'],
+  ignorePatterns: [
+    'dist',
+    'node_modules',
+    'coverage',
+    'docs/openapi/*.json',
+    'src/shared/prisma/generated/**',
+  ],
 };

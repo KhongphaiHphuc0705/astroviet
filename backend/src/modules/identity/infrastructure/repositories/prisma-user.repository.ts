@@ -1,10 +1,9 @@
-import { PrismaClient } from '@prisma/client';
-
 import {
   UniqueConstraintError,
   InfrastructureError,
   OptimisticLockError,
 } from '../../../../shared/errors/app-error.js';
+import { PrismaClient } from '../../../../shared/prisma/generated/client.js';
 import { User } from '../../domain/entities/user.entity.js';
 import { IUserRepository, RegistrationConsent } from '../../domain/ports/user-repository.port.js';
 import { PrismaUserMapper } from '../mappers/prisma-user.mapper.js';
