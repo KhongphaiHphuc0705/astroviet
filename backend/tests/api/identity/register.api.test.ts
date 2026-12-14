@@ -9,6 +9,73 @@ import { DatabaseTestHelper } from '../../helpers/database.helper.js';
 
 const ENDPOINT = '/api/v1/auth/register';
 
+it('requires versioned consent in preview, stores both events, and removes them on account deletion', async () => {
+  const { app: preview } = await bootstrapApplication({ registrationConsentPreview: true });
+  const email = `consent-${crypto.randomUUID()}@example.test`;
+  const credentials = { email, password: 'StrongPassword1' };
+  const version = '2026-12-14-draft';
+  const choices = {
+    termsAccepted: true,
+    birthDataConsent: true,
+    termsVersion: version,
+    privacyVersion: version,
+  };
+  const client = request(preview);
+  const missing = await client.post(ENDPOINT).send(credentials).expect(400);
+  expect(missing.body.metadata.fieldErrors).toEqual(
+    expect.objectContaining({
+      termsAccepted: expect.any(Array),
+      birthDataConsent: expect.any(Array),
+    }),
+  );
+  const declined = await client
+    .post(ENDPOINT)
+    .send({ ...credentials, ...choices, birthDataConsent: false })
+    .expect(400);
+  expect(declined.body.metadata.fieldErrors.birthDataConsent).toHaveLength(1);
+  await client
+    .post(ENDPOINT)
+    .send({ ...credentials, ...choices, termsAccepted: 'true' })
+    .expect(400);
+  const outdated = await client
+    .post(ENDPOINT)
+    .send({ ...credentials, ...choices, privacyVersion: 'old' })
+    .expect(422);
+  expect(outdated.body.errorCode).toBe('POLICY_VERSION_MISMATCH');
+  expect(await prisma.user.findFirst({ where: { email } })).toBeNull();
+
+  const registered = await client
+    .post(ENDPOINT)
+    .send({ ...credentials, ...choices })
+    .expect(201);
+  const user_id = registered.body.user.id as string;
+  const events = await prisma.userConsent.findMany({ where: { user_id } });
+  expect(events).toHaveLength(2);
+  expect(events).toEqual(
+    expect.arrayContaining([
+      expect.objectContaining({
+        purpose: 'terms',
+        action: 'accepted',
+        policy_version: version,
+        recorded_at: expect.any(Date),
+      }),
+      expect.objectContaining({
+        purpose: 'birth_data',
+        action: 'granted',
+        policy_version: version,
+        recorded_at: expect.any(Date),
+      }),
+    ]),
+  );
+  const login = await client.post('/api/v1/auth/login').send(credentials).expect(200);
+  await client
+    .delete('/api/v1/users/me')
+    .set('Authorization', `Bearer ${login.body.accessToken}`)
+    .send({ password: credentials.password })
+    .expect(204);
+  expect(await prisma.userConsent.count({ where: { user_id } })).toBe(0);
+});
+
 describe('POST /api/v1/auth/register API', () => {
   let app: Express;
   let dbHelper: DatabaseTestHelper;

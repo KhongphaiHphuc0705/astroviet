@@ -189,6 +189,8 @@ Theo đúng phạm vi MVP đã chốt ở PRD Mục 3.1 (In-scope) và 8.3 (MoSC
 
 #### `POST /api/v1/auth/register`
 
+**S6.2.3 · Preview nội bộ dùng dữ liệu giả.** Khi bật đồng thời cờ preview của Backend và Frontend, request cần `termsAccepted: true`, `birthDataConsent: true`, `termsVersion` và `privacyVersion` theo bản hiển thị. Thiếu hoặc sai trường trả `400 MALFORMED_REQUEST` kèm `metadata.fieldErrors`. Phiên bản không khớp trả `422 POLICY_VERSION_MISMATCH`. Bản nháp `2026-12-14-draft` chỉ dùng trong preview. Production chưa kích hoạt consent bắt buộc.
+
 | Field | Value |
 |---|---|
 | **Purpose** | Tạo tài khoản người dùng mới |

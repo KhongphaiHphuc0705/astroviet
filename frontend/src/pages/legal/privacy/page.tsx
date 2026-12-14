@@ -1,12 +1,21 @@
 import { Link } from "react-router-dom";
 
 import { TERMS_PATH } from "@shared/config/constants";
+import {
+  registrationConsentPreview,
+  registrationDraftVersion,
+} from "@shared/config/registrationPolicy";
 
 import { LegalDraft } from "../LegalDraft";
 
 export default function PrivacyPage() {
   return (
-    <LegalDraft title="Chính sách riêng tư" draftVersion="2026-12-10">
+    <LegalDraft
+      title="Chính sách riêng tư"
+      draftVersion={
+        registrationConsentPreview ? registrationDraftVersion : "2026-12-10"
+      }
+    >
       <section>
         <h2>Đơn vị xử lý và liên hệ</h2>
         <p>

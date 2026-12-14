@@ -7,6 +7,8 @@ const ERROR_MESSAGES: Record<string, string> = {
   TOKEN_EXPIRED: "Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại.",
   UNAUTHORIZED: "Bạn cần đăng nhập để tiếp tục.",
   MALFORMED_REQUEST: "Dữ liệu gửi lên không hợp lệ.",
+  POLICY_VERSION_MISMATCH:
+    "Nội dung đăng ký đã thay đổi. Vui lòng tải lại trang để xem bản mới trước khi tiếp tục.",
   RATE_LIMIT_EXCEEDED:
     "Bạn đã gửi quá nhiều yêu cầu. Vui lòng thử lại sau ít phút.",
 

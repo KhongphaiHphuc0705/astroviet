@@ -62,6 +62,7 @@ export interface AppOverrides {
   trustProxy?: TrustProxyValue;
   rateLimitEnabled?: boolean;
   rateLimitNow?: () => number;
+  registrationConsentPreview?: boolean;
 }
 
 export async function bootstrapApplication(overrides?: AppOverrides) {
@@ -107,6 +108,8 @@ export async function bootstrapApplication(overrides?: AppOverrides) {
     passwordHasher,
     emailVerificationService,
     logger,
+    config.NODE_ENV !== Environment.PRODUCTION &&
+      (overrides?.registrationConsentPreview ?? config.REGISTRATION_CONSENT_PREVIEW),
   );
 
   const loginUserUseCase = new LoginUserUseCase(

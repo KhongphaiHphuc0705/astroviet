@@ -41,6 +41,24 @@ Các trường của bảng kết quả, gồm cả khóa liên kết, được 
 | Tìm địa danh và vận hành       | Rà nội dung gửi GeoNames, bên nhận, lưu trữ/chuyển dữ liệu, mức log cần giữ và thời hạn. Owner xác nhận bên xử lý thực tế trước khi hoàn thiện Privacy/Terms.                                                                                                                                                                      |
 | Xuất, sửa, xoá và rút consent  | Xác minh người yêu cầu và phạm vi được cung cấp theo Điều 15 Luật cùng D-M2-10. Làm rõ cách rút consent, xử lý bản sao, dữ liệu của người khác và trường hợp cần phối hợp bên thứ ba.                                                                                                                                              |
 
+## Kết quả rà soát S6.2.3
+
+- Tách chấp nhận Điều khoản (`terms/accepted`) khỏi đồng ý xử lý dữ liệu sinh (`birth_data/granted`). C3 thêm `identity.user_consents` với `user_id`, `purpose`, `action`, `policy_version`, `recorded_at` do DB ghi. Hai sự kiện được lưu cùng giao dịch tạo tài khoản. Tài khoản cũ giữ nguyên và không backfill. Xoá cứng tài khoản hiện cascade các sự kiện. Việc lưu bằng chứng sau xoá, kể cả phương án tách định danh, chờ luật sư xác nhận.
+- C6 kiểm tra luồng thử nghiệm bằng phiên bản bản nháp riêng. Hai lựa chọn để trống mặc định. Thông báo cạnh lựa chọn nêu loại dữ liệu, mục đích, bên vận hành và quyền/nghĩa vụ. Họ tên pháp lý và kênh hỗ trợ đang chờ xác nhận. Bản nháp dùng cho diễn tập với dữ liệu giả. Khi công bố, chốt bản bất biến của Điều khoản, Privacy và câu chữ đã hiển thị theo phiên bản.
+- Phạm vi MVP là hồ sơ sinh của chính chủ tài khoản. Chỉ dẫn hiện tại ở UI. Truy vấn GeoNames chỉ nên chứa đơn vị hành chính, tránh nhập họ tên và địa chỉ nhà riêng. Kiểm tra bên nhận và nơi xử lý thực tế ở M5/M6.
+- **CHỜ LUẬT SƯ XÁC NHẬN TRƯỚC GO-LIVE:** căn cứ từng mục đích, văn bản cuối và ngày hiệu lực sau khi có họ tên pháp lý, email và thông tin nhà cung cấp. Xác nhận DPIA theo Điều 21, CTIA theo Điều 20 dựa trên luồng xuyên biên giới thực tế (gồm hosting hoặc bên nhận khác nếu áp dụng) và mốc phát sinh nghĩa vụ đối với dữ liệu thật đã xử lý ở dev. Rà việc giữ bằng chứng consent sau xoá. [Luật 91/2025/QH15](https://congbao.chinhphu.vn/van-ban/luat-so-91-2025-qh15-45578/57730.htm) · [Nghị định 356/2025/NĐ-CP](https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-356-2025-nd-cp-468371/61065.htm)
+
+### Retention đề xuất, chờ duyệt
+
+| Nhóm                                 | Mốc đề xuất                             | Bàn giao                                                         |
+| ------------------------------------ | --------------------------------------- | ---------------------------------------------------------------- |
+| Log vận hành                         | 14–30 ngày                              | Owner/pháp lý duyệt mục đích, M6 cấu hình và kiểm tra.           |
+| Refresh token hết hạn và IP kèm theo | Xoá trong 30 ngày kể từ khi hết hạn     | M6 thêm lịch purge sau khi duyệt.                                |
+| Bản ghi hồ sơ và lá số soft-delete   | Xoá trong 15 ngày kể từ khi soft-delete | M6 rà quan hệ và kiểm tra purge. Xoá cứng tài khoản theo S6.2.4. |
+| Backup                               | 7–30 ngày                               | M5 chọn nhà cung cấp, M6 kiểm tra hết hạn và restore.            |
+
+Đây là mục tiêu vận hành dự kiến. Mốc phản hồi và thực hiện quyền dữ liệu ở bảng bên dưới được theo dõi riêng.
+
 ## Thời hạn tiếp nhận và xử lý
 
 Áp dụng bảng này để soạn runbook S6.2.5/S6.2.11. Mốc bắt đầu theo Điều 5 là khi nhận yêu cầu theo đúng thủ tục. Pháp lý xác nhận cách tính ngày và ngoại lệ áp dụng. Owner chỉ định người tiếp nhận, người xử lý và cách ghi nhận thời điểm. Các mốc phản hồi tính bằng ngày làm việc.

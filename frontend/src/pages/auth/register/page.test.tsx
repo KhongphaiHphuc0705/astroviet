@@ -149,6 +149,66 @@ describe("RegisterPage - Tests", () => {
     expect(genericAlert).not.toBeInTheDocument();
   });
 
+  it.each([
+    {
+      status: 400,
+      errorCode: "MALFORMED_REQUEST",
+      fieldErrors: {
+        displayName: ["Tên hiển thị không được vượt quá 100 ký tự."],
+      },
+      message: "Tên hiển thị không được vượt quá 100 ký tự.",
+      field: "Tên hiển thị",
+    },
+    {
+      status: 400,
+      errorCode: "MALFORMED_REQUEST",
+      fieldErrors: { unknownField: ["Unknown field error"] },
+      message: "Dữ liệu gửi lên không hợp lệ.",
+      field: undefined,
+    },
+    {
+      status: 422,
+      errorCode: "POLICY_VERSION_MISMATCH",
+      fieldErrors: undefined,
+      message:
+        "Nội dung đăng ký đã thay đổi. Vui lòng tải lại trang để xem bản mới trước khi tiếp tục.",
+      field: undefined,
+    },
+  ])(
+    "shows the relevant message for $errorCode ($message)",
+    async ({ status, errorCode, fieldErrors, message, field }) => {
+      server.use(
+        mockRegister(() =>
+          HttpResponse.json(
+            { status, errorCode, metadata: { fieldErrors } },
+            { status, headers: { "Content-Type": "application/problem+json" } },
+          ),
+        ),
+      );
+
+      const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+      render(<RegisterPage />, { wrapper });
+      await user.type(screen.getByLabelText("Email"), "test@example.com");
+      await user.type(screen.getByLabelText("Mật khẩu"), "password123");
+      await user.type(
+        screen.getByLabelText("Xác nhận mật khẩu"),
+        "password123",
+      );
+      await user.click(screen.getByRole("button", { name: "Đăng ký" }));
+
+      expect(await screen.findByText(message)).toBeVisible();
+      if (field) {
+        expect(screen.getByLabelText(field)).toHaveAccessibleDescription(
+          message,
+        );
+        expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+      } else {
+        expect(screen.getByRole("alert")).toHaveTextContent(message);
+      }
+      expect(screen.queryByTestId("login-page")).not.toBeInTheDocument();
+    },
+  );
+
   // M6-T04
   it("M6-T04: successful registration shows success alert and navigates after 2000ms", async () => {
     server.use(registerSuccess());

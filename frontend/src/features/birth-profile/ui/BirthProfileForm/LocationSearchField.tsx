@@ -148,6 +148,7 @@ export function LocationSearchField({
             }
             disabled={!isBirthDateValid}
             error={error?.message}
+            helperText="Chỉ nhập tỉnh/thành phố hoặc quận/huyện, không nhập địa chỉ nhà riêng/họ tên."
             autoComplete="off"
             role="combobox"
             aria-expanded={isOpen}

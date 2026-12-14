@@ -28,7 +28,8 @@ registry.registerPath({
   path: '/api/v1/auth/register',
   tags: ['Authentication'],
   summary: 'Register a new user',
-  description: 'Creates a new user account and triggers an email verification process.',
+  description:
+    'Creates a user account. In the non-production consent preview, both affirmative choices and both displayed policy versions are required.',
   request: {
     body: {
       content: {
@@ -52,6 +53,11 @@ registry.registerPath({
     },
     409: {
       description: 'Conflict (Email already exists)',
+    },
+    422: {
+      description:
+        'POLICY_VERSION_MISMATCH: reload the registration form to view the current version.',
+      content: { 'application/problem+json': { schema: problemDetailsSchema } },
     },
     429: rateLimitResponse,
   },

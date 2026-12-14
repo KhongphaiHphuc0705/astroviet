@@ -6,16 +6,19 @@ import {
   OptimisticLockError,
 } from '../../../../shared/errors/app-error.js';
 import { User } from '../../domain/entities/user.entity.js';
-import { IUserRepository } from '../../domain/ports/user-repository.port.js';
+import { IUserRepository, RegistrationConsent } from '../../domain/ports/user-repository.port.js';
 import { PrismaUserMapper } from '../mappers/prisma-user.mapper.js';
 
 export class PrismaUserRepository implements IUserRepository {
   constructor(private readonly prisma: PrismaClient) {}
 
-  async create(user: User): Promise<void> {
+  async create(user: User, consents?: RegistrationConsent[]): Promise<void> {
     try {
       await this.prisma.user.create({
-        data: PrismaUserMapper.toPersistence(user),
+        data: {
+          ...PrismaUserMapper.toPersistence(user),
+          ...(consents?.length && { consents: { create: consents } }),
+        },
       });
     } catch (error: unknown) {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
