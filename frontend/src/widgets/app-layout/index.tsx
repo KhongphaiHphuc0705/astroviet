@@ -39,7 +39,11 @@ export function AppLayout({ children, headerActions }: AppLayoutProps) {
         justify="between"
         className="sticky top-0 z-sticky h-[64px] border-b border-subtle bg-surface px-4 md:px-8"
       >
-        <Stack direction="horizontal" align="center" gap="4">
+        <Stack
+          direction="horizontal"
+          align="center"
+          gap={{ base: "2", sm: "4" }}
+        >
           {/* Mobile Hamburger */}
           <button
             className="-ml-2 p-2 text-primary lg:hidden"
