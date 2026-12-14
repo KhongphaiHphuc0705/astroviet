@@ -1,3 +1,4 @@
+import { Settings } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 
 import { useLogoutMutation } from "@features/auth/hooks/useLogoutMutation";
@@ -19,13 +20,19 @@ export function UserMenu() {
   };
 
   return (
-    <Stack direction="horizontal" align="center" gap="3">
+    <Stack direction="horizontal" align="center" gap={{ base: "1", sm: "3" }}>
       <ThemeToggle />
       <span className="hidden text-body-sm text-muted sm:inline">
         {user?.displayName ?? user?.email ?? ""}
       </span>
-      <Button as={Link} to={SETTINGS_PATH} variant="ghost">
-        Cài đặt
+      <Button
+        as={Link}
+        to={SETTINGS_PATH}
+        variant="ghost"
+        className="w-11 shrink-0 px-0 sm:w-auto sm:px-4"
+      >
+        <Settings size={18} aria-hidden="true" className="sm:hidden" />
+        <span className="sr-only sm:not-sr-only">Cài đặt</span>
       </Button>
       <Button
         type="button"
@@ -33,6 +40,7 @@ export function UserMenu() {
         onClick={handleLogout}
         isLoading={logoutMutation.isPending}
         disabled={logoutMutation.isPending}
+        className="px-2 sm:px-4"
       >
         Đăng xuất
       </Button>
