@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useRef, useState, type JSX } from "react";
 
 import { cn } from "@shared/lib/cn";
 import { Button } from "@shared/ui/Button";
