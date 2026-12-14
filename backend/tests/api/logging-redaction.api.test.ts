@@ -1,6 +1,5 @@
 import { randomUUID } from 'node:crypto';
 
-import { Prisma } from '@prisma/client';
 import { Router } from 'express';
 import request from 'supertest';
 import { describe, expect, it } from 'vitest';
@@ -13,6 +12,7 @@ import { BadRequestError } from '../../src/shared/errors/app-error.js';
 import { ErrorCode } from '../../src/shared/errors/error-codes.js';
 import { asyncHandler } from '../../src/shared/express/async-handler.js';
 import { PinoLogger } from '../../src/shared/logger/pino.logger.js';
+import { Prisma } from '../../src/shared/prisma/generated/client.js';
 import { prisma } from '../../src/shared/prisma/prisma-client.js';
 
 function captureLogs() {

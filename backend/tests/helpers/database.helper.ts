@@ -1,4 +1,4 @@
-import { PrismaClient } from '@prisma/client';
+import { PrismaClient } from '../../src/shared/prisma/generated/client.js';
 
 export class DatabaseTestHelper {
   constructor(private prisma: PrismaClient) {}

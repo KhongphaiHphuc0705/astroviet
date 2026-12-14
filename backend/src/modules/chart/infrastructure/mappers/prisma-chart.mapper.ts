@@ -7,8 +7,7 @@ import {
   ChartAspect,
   ChartPattern,
   ChartPatternPlanet,
-} from '@prisma/client';
-
+} from '../../../../shared/prisma/generated/client.js';
 import { Angle } from '../../domain/entities/angle.entity.js';
 import { Aspect } from '../../domain/entities/aspect.entity.js';
 import { Chart } from '../../domain/entities/chart.entity.js';

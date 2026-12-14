@@ -1,4 +1,3 @@
-import { PrismaClient } from '@prisma/client';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 import { User } from '../../../../../src/modules/identity/domain/entities/user.entity.js';
@@ -8,6 +7,7 @@ import {
   UniqueConstraintError,
   OptimisticLockError,
 } from '../../../../../src/shared/errors/app-error.js';
+import { PrismaClient } from '../../../../../src/shared/prisma/generated/client.js';
 
 describe('PrismaUserRepository', () => {
   let mockPrisma: any;

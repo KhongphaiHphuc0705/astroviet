@@ -1,6 +1,5 @@
-import { PrismaClient, Prisma } from '@prisma/client';
-
 import { InfrastructureError } from '../../../../shared/errors/app-error.js';
+import { PrismaClient, Prisma } from '../../../../shared/prisma/generated/client.js';
 import { Chart } from '../../domain/entities/chart.entity.js';
 import { IChartRepository, ListChartsOptions } from '../../domain/ports/chart-repository.port.js';
 import { PrismaChartMapper } from '../mappers/prisma-chart.mapper.js';
