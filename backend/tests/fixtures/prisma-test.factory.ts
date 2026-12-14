@@ -1,7 +1,6 @@
-import { PrismaClient } from '@prisma/client';
-
 import { enumerateMvpInterpretationSubjects } from '../../src/modules/chart/domain/interpretation/enumerate-mvp-subjects.js';
 import { User, RefreshToken } from '../../src/modules/identity/domain/entities/index.js';
+import { PrismaClient } from '../../src/shared/prisma/generated/client.js';
 
 // Using random UUIDs to simulate database values
 const generateUuid = () => crypto.randomUUID();

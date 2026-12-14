@@ -1,4 +1,3 @@
-import { PrismaClient } from '@prisma/client';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 import { RefreshToken } from '../../../../../src/modules/identity/domain/entities/refresh-token.entity.js';
@@ -7,6 +6,7 @@ import {
   InfrastructureError,
   UniqueConstraintError,
 } from '../../../../../src/shared/errors/app-error.js';
+import { PrismaClient } from '../../../../../src/shared/prisma/generated/client.js';
 
 describe('PrismaRefreshTokenRepository', () => {
   let mockPrisma: any;

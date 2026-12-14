@@ -7,7 +7,15 @@ import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescrip
 import prettier from 'eslint-config-prettier';
 
 export default [
-  { ignores: ['**/dist/**', '**/node_modules/**', '**/coverage/**', 'docs/openapi/*.json'] },
+  {
+    ignores: [
+      '**/dist/**',
+      '**/node_modules/**',
+      '**/coverage/**',
+      'docs/openapi/*.json',
+      'src/shared/prisma/generated/**',
+    ],
+  },
   {
     files: ['**/*.ts'],
     languageOptions: {

@@ -1,4 +1,3 @@
-import { PrismaClient } from '@prisma/client';
 import { describe, it, expect, beforeEach, beforeAll, afterAll } from 'vitest';
 
 import { User } from '../../../../src/modules/identity/domain/entities/user.entity.js';
@@ -7,6 +6,8 @@ import {
   UniqueConstraintError,
   OptimisticLockError,
 } from '../../../../src/shared/errors/app-error.js';
+import { createPrismaClient } from '../../../../src/shared/prisma/create-prisma-client.js';
+import { type PrismaClient } from '../../../../src/shared/prisma/generated/client.js';
 import { PrismaTestFactory } from '../../../fixtures/prisma-test.factory.js';
 import { DatabaseTestHelper } from '../../../helpers/database.helper.js';
 
@@ -17,7 +18,7 @@ describe('PrismaUserRepository Integration', () => {
   let repository: PrismaUserRepository;
 
   beforeAll(() => {
-    prisma = new PrismaClient();
+    prisma = createPrismaClient();
     dbHelper = new DatabaseTestHelper(prisma);
     factory = new PrismaTestFactory(prisma);
     repository = new PrismaUserRepository(prisma);

@@ -26,7 +26,7 @@ scripts/*.js
 scripts/*.js.map
 
 # Prisma
-prisma/generated/
+src/shared/prisma/generated/
 
 # IDE
 .vscode/*

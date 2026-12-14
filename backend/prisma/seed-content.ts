@@ -3,11 +3,10 @@ import 'dotenv/config';
 import * as fs from 'fs';
 import { parseArgs } from 'util';
 
-import { PrismaClient } from '@prisma/client';
-
 import { resolveInterpretationContentPath } from '../src/modules/chart/infrastructure/content/content-path.resolver.js';
 import { seedInterpretationContent } from '../src/modules/chart/infrastructure/content/interpretation-content.seeder.js';
 import { validateInterpretationContentText } from '../src/modules/chart/infrastructure/content/interpretation-content.validator.js';
+import { createPrismaClient } from '../src/shared/prisma/create-prisma-client.js';
 
 async function main() {
   const { values } = parseArgs({
@@ -107,7 +106,7 @@ async function main() {
   }
 
   console.log('Connecting to database...');
-  const prisma = new PrismaClient();
+  const prisma = createPrismaClient();
 
   try {
     await prisma.$connect();
