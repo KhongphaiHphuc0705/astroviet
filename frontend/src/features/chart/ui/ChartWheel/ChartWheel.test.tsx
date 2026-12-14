@@ -314,7 +314,7 @@ describe("ChartWheel (M4.3 & M4.4: C1 - C16)", () => {
       const svg = copy.querySelector("svg")!;
       for (const attribute of ["aria-labelledby", "aria-describedby"]) {
         const id = svg.getAttribute(attribute)!;
-        const target = [...svg.querySelectorAll("[id]")].find(
+        const target = Array.from(svg.querySelectorAll("[id]")).find(
           (element) => element.id === id,
         );
         expect(target).toBeDefined();
