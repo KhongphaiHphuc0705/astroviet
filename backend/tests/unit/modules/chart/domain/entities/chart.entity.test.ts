@@ -211,9 +211,9 @@ describe('Chart Entity', () => {
 
   it('TR-14: Chart entity does not expose any update/mutation method', () => {
     const chart = Chart.create(validProps);
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     expect((chart as any).update).toBeUndefined();
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     expect((chart as any).set).toBeUndefined();
   });
 });

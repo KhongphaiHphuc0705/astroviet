@@ -132,7 +132,7 @@ export class GeoNamesLocationSearchAdapter implements ILocationSearchProvider {
       const latitude = parseFloat(item.lat);
       const longitude = parseFloat(item.lng);
 
-      let historicalTimezoneId = '';
+      let historicalTimezoneId: string;
       try {
         const coordinates = Coordinates.create(latitude, longitude);
         historicalTimezoneId = await this.timezoneProvider.resolveHistorical(
