@@ -32,6 +32,17 @@
 
 ---
 
+### Bàn giao từ M2
+
+- **Retention M6 · đề xuất chờ Owner/pháp lý** · Log 14–30 ngày, purge refresh token hết hạn và IP trong 30 ngày, purge hồ sơ/lá số soft-delete trong 15 ngày, backup 7–30 ngày tùy hạ tầng M5. M6 bổ sung lịch purge và kiểm tra backup/restore sau khi các mốc được duyệt.
+
+- **KG-S6-01** · Privacy/Terms vẫn là bản nháp. M5 chốt nhà cung cấp và nơi lưu dự kiến. M6 đối chiếu dịch vụ thực tế và luồng dữ liệu trước khi công bố.
+- **KG-S6-02** · Xóa cứng đã kiểm chứng trên PostgreSQL. Owner và pháp lý chốt vòng đời bản sao và việc giữ định danh nếu chọn nhật ký xóa. M6 kiểm chứng restore cô lập và đối chiếu dữ liệu đã xóa trước khi mở lưu lượng.
+- **KG-S6-03** · Owner đã review runbook tiếp nhận và chuyển xử lý. Khả năng reset thật chờ quyết định go-live D-M2-11. M5 chốt địa chỉ hỗ trợ, M6 thử gửi nhận.
+- **KG-S6-10** · Giữ yêu cầu review pháp lý trước công bố như §1. Các tài liệu và điều kiện M2 xem Evidence Matrix.
+
+[Evidence Matrix M2](Sprint_6_M2_Exit_Criteria_Evidence_Matrix.md)
+
 ## 3. Known Gaps Kế thừa Đã Đóng trong Sprint 6 · M1
 
 | ID           | Nguồn gốc | Nội dung                                                                                                     | Trạng thái   | Bằng chứng đóng                                                                                                 |
