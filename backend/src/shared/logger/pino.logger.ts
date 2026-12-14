@@ -26,7 +26,16 @@ export const REDACT_PATHS = [
   'rawToken',
   '*.rawToken',
   '*.*.rawToken',
+  'req.headers.authorization',
+  'req.headers.cookie',
+  'res.headers["set-cookie"]',
 ];
+
+// Error messages, stacks and metadata can include raw input or SQL parameters.
+export function summarizeLogError(error: unknown): { type: string } | undefined {
+  if (error === undefined) return undefined;
+  return { type: error instanceof Error ? 'Error' : 'UnknownError' };
+}
 
 export class PinoLogger implements ILogger {
   private logger: Logger;
@@ -37,6 +46,7 @@ export class PinoLogger implements ILogger {
       name,
       level: env.LOG_LEVEL,
       redact: REDACT_PATHS,
+      serializers: { err: summarizeLogError },
       transport:
         isProd || customStream
           ? undefined

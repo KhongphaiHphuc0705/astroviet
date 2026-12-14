@@ -1,7 +1,6 @@
-import { Router } from 'express';
+import { RequestHandler, Router } from 'express';
 
 import { asyncHandler } from '../../../../shared/express/async-handler.js';
-import { authMiddleware } from '../../../../shared/middlewares/auth.middleware.js';
 import { requireAuth } from '../../../../shared/middlewares/require-auth.middleware.js';
 import { validateBody } from '../../../../shared/middlewares/validate-body.middleware.js';
 import { validateParams } from '../../../../shared/middlewares/validate-params.middleware.js';
@@ -14,13 +13,13 @@ import { updateBirthProfileSchema } from '../schemas/update-birth-profile.schema
 
 export const createBirthProfileRoutes = (
   controller: BirthProfileController,
-  tokenProvider: Parameters<typeof authMiddleware>[0],
+  authenticate: RequestHandler,
 ): Router => {
   const router = Router();
   const bpRouter = Router();
 
   // All endpoints require authentication
-  bpRouter.use(authMiddleware(tokenProvider), requireAuth());
+  bpRouter.use(authenticate, requireAuth());
 
   bpRouter.post(
     '/',

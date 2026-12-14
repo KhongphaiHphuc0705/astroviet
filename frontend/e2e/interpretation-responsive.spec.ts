@@ -1,4 +1,5 @@
 import * as fs from "node:fs";
+import { createRequire } from "node:module";
 import * as path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -66,6 +67,115 @@ async function setupChartMocks(
     });
   });
 }
+
+test("S6.2.10: disclaimer precedes detail content on mobile and desktop", async ({
+  page,
+}, testInfo) => {
+  const disclaimer =
+    "Nội dung diễn giải chiêm tinh chỉ mang tính tham khảo và giúp bạn suy ngẫm về bản thân. Nội dung này không dự đoán chắc chắn tương lai và không thay thế tư vấn y tế, tài chính hoặc pháp lý từ người có chuyên môn.";
+  const seedPath = path.resolve(
+    process.env.CONTENT_DIR?.trim() ||
+      path.join(__dirname, "../../backend/prisma/content"),
+    "interpretations.vi.json",
+  );
+  const seed = JSON.parse(fs.readFileSync(seedPath, "utf8")) as {
+    items: Array<{ subjectKey: string; bodyText: string }>;
+  };
+  const marsInHouse = seed.items.find(
+    (item) => item.subjectKey === "Mars_in_House_2",
+  );
+  expect(marsInHouse?.bodyText).toContain("tài chính");
+  const bodyText = marsInHouse!.bodyText;
+  const chart = {
+    ...chartFull,
+    planets: chartFull.planets.map((planet: { name: string }) =>
+      planet.name === "Mars" ? { ...planet, house: 2 } : planet,
+    ),
+    interpretations: chartFull.interpretations.map(
+      (item: { subjectKey: string; bodyText: string }) =>
+        item.subjectKey === "Mars_in_House_8"
+          ? { ...item, ...marsInHouse }
+          : item,
+    ),
+  };
+  await setupChartMocks(page, { chart });
+  await page.goto(`/app/charts/${chart.id}`);
+  await page.addScriptTag({
+    path: createRequire(import.meta.url).resolve("axe-core/axe.min.js"),
+  });
+
+  const panel = page.getByRole("region", { name: "Diễn giải" });
+  const overviewNotice = panel
+    .getByText(disclaimer, { exact: true })
+    .filter({ visible: true })
+    .first();
+  const detail = panel.locator('[id="planet:Mars"]');
+  const trigger = detail.getByRole("button", { name: /^Sao Hỏa/ });
+  const detailNotice = detail.getByText(disclaimer, { exact: true });
+  const houseText = detail.getByText(bodyText, { exact: true });
+
+  await expect(overviewNotice).toBeVisible();
+  await expect(detailNotice).toBeHidden();
+  await trigger.focus();
+  await page.keyboard.press("Enter");
+  await expect(trigger).toHaveAttribute("aria-expanded", "true");
+  await expect(detailNotice).toBeVisible();
+  await expect(houseText).toBeVisible();
+
+  for (const [width, theme] of [
+    [375, "light"],
+    [1280, "dark"],
+  ] as const) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.evaluate((value) => {
+      document.documentElement.setAttribute("data-theme", value);
+    }, theme);
+    await panel
+      .getByRole("heading", { name: "Diễn giải" })
+      .scrollIntoViewIfNeeded();
+    await expect(overviewNotice).toBeInViewport();
+    await trigger.scrollIntoViewIfNeeded();
+    await expect(detailNotice).toBeInViewport();
+    const noticeBox = await detailNotice.boundingBox();
+    const textBox = await houseText.boundingBox();
+    expect(noticeBox!.y + noticeBox!.height).toBeLessThanOrEqual(textBox!.y);
+    expect(await detail.ariaSnapshot()).toContain(disclaimer);
+    const contrast = await page.evaluate(async () => {
+      const { axe } = window as unknown as {
+        axe: typeof import("axe-core");
+      };
+      const panel = document.getElementById(
+        "interpretation-panel-title",
+      )?.parentElement;
+      const notices = Array.from(panel?.querySelectorAll("p") ?? []).filter(
+        (paragraph) =>
+          paragraph.checkVisibility() &&
+          paragraph.textContent?.startsWith("Nội dung diễn giải chiêm tinh"),
+      );
+      const { passes, violations, incomplete } = await axe.run(notices, {
+        runOnly: ["color-contrast"],
+      });
+      return {
+        count: notices.length,
+        passed: passes.flatMap((rule) => rule.nodes).length,
+        violations,
+        incomplete,
+      };
+    });
+    expect(contrast.count).toBeGreaterThanOrEqual(2);
+    expect(contrast.passed).toBe(contrast.count);
+    expect(contrast.violations).toEqual([]);
+    expect(contrast.incomplete).toEqual([]);
+    await detail.screenshot({
+      path: testInfo.outputPath(`disclaimer-${width}-${theme}.png`),
+    });
+  }
+
+  await trigger.focus();
+  await page.keyboard.press("Enter");
+  await expect(detailNotice).toBeHidden();
+  await expect(overviewNotice).toBeVisible();
+});
 
 test.describe("M6.1: Responsive Viewport Measurements and Overflow Checks", () => {
   test.describe.configure({ mode: "serial" });

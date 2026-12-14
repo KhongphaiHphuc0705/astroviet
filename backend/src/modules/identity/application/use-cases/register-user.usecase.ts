@@ -1,18 +1,29 @@
 import crypto from 'node:crypto';
 
-import { ConflictError, UniqueConstraintError } from '../../../../shared/errors/app-error.js';
+import {
+  BadRequestError,
+  ConflictError,
+  UniqueConstraintError,
+  ValidationError,
+} from '../../../../shared/errors/app-error.js';
 import { ErrorCode } from '../../../../shared/errors/error-codes.js';
 import { ILogger } from '../../../../shared/logger/logger.interface.js';
 import { User } from '../../domain/entities/user.entity.js';
 import { IEmailVerificationService } from '../../domain/ports/email-verification.port.js';
 import { IPasswordHasher } from '../../domain/ports/password-hasher.port.js';
-import { IUserRepository } from '../../domain/ports/user-repository.port.js';
+import { IUserRepository, RegistrationConsent } from '../../domain/ports/user-repository.port.js';
 
 export interface RegisterCommand {
   email: string;
   password: string;
   displayName?: string;
+  termsAccepted?: boolean;
+  termsVersion?: string;
+  birthDataConsent?: boolean;
+  privacyVersion?: string;
 }
+
+export const REGISTRATION_PREVIEW_VERSION = '2026-12-14-draft';
 
 export interface RegisterUserOutput {
   user: User;
@@ -24,9 +35,17 @@ export class RegisterUserUseCase {
     private readonly passwordHasher: IPasswordHasher,
     private readonly emailVerificationService: IEmailVerificationService,
     private readonly logger: ILogger,
+    private readonly requirePreviewConsent = false,
   ) {}
 
   async execute(command: RegisterCommand): Promise<RegisterUserOutput> {
+    if (!this.requirePreviewConsent && (command.termsVersion || command.privacyVersion)) {
+      throw new ValidationError(
+        ErrorCode.POLICY_VERSION_MISMATCH,
+        'Registration preview is unavailable',
+      );
+    }
+    const consents = this.requirePreviewConsent ? this.validatePreviewConsent(command) : undefined;
     const isDuplicate = await this.userRepo.existsByEmail(command.email);
     if (isDuplicate) {
       throw new ConflictError(ErrorCode.EMAIL_ALREADY_EXISTS, 'Email đã được sử dụng');
@@ -48,7 +67,8 @@ export class RegisterUserUseCase {
     };
 
     try {
-      await this.userRepo.create(user);
+      if (consents) await this.userRepo.create(user, consents);
+      else await this.userRepo.create(user);
     } catch (error) {
       if (error instanceof UniqueConstraintError) {
         throw new ConflictError(ErrorCode.EMAIL_ALREADY_EXISTS, 'Email đã được sử dụng');
@@ -58,13 +78,40 @@ export class RegisterUserUseCase {
 
     try {
       await this.emailVerificationService.sendVerification(user);
-    } catch (error) {
+    } catch {
       this.logger.warn('Failed to send email verification placeholder', {
         userId: user.id,
-        error: error instanceof Error ? error.message : error,
       });
     }
 
     return { user };
+  }
+
+  private validatePreviewConsent(command: RegisterCommand): RegistrationConsent[] {
+    const fieldErrors: Record<string, string[]> = {};
+    if (command.termsAccepted !== true) fieldErrors.termsAccepted = ['Cần chấp nhận Điều khoản.'];
+    if (command.birthDataConsent !== true)
+      fieldErrors.birthDataConsent = ['Cần xác nhận lựa chọn xử lý dữ liệu sinh.'];
+    if (!command.termsVersion) fieldErrors.termsVersion = ['Thiếu phiên bản Điều khoản.'];
+    if (!command.privacyVersion)
+      fieldErrors.privacyVersion = ['Thiếu phiên bản Chính sách riêng tư.'];
+    if (Object.keys(fieldErrors).length) {
+      throw new BadRequestError(ErrorCode.MALFORMED_REQUEST, 'Missing consent fields', {
+        fieldErrors,
+      });
+    }
+    if (
+      command.termsVersion !== REGISTRATION_PREVIEW_VERSION ||
+      command.privacyVersion !== REGISTRATION_PREVIEW_VERSION
+    ) {
+      throw new ValidationError(
+        ErrorCode.POLICY_VERSION_MISMATCH,
+        'Registration policy version changed',
+      );
+    }
+    return [
+      { purpose: 'terms', action: 'accepted', policy_version: REGISTRATION_PREVIEW_VERSION },
+      { purpose: 'birth_data', action: 'granted', policy_version: REGISTRATION_PREVIEW_VERSION },
+    ];
   }
 }

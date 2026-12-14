@@ -8,11 +8,8 @@ const globalForPrisma = global as unknown as { prisma: PrismaClient };
 
 const isProd = env.NODE_ENV === Environment.PRODUCTION;
 
-export const prisma =
-  globalForPrisma.prisma ||
-  new PrismaClient({
-    log: isProd ? ['warn', 'error'] : ['query', 'info', 'warn', 'error'],
-  });
+// Route failures through application logging. Prisma stdout can include SQL and input values.
+export const prisma = globalForPrisma.prisma || new PrismaClient();
 
 if (!isProd) {
   globalForPrisma.prisma = prisma;

@@ -117,7 +117,7 @@ describe('GeoNamesLocationSearchAdapter', () => {
   });
 
   it('should throw ExternalServiceError if network request rejects', async () => {
-    const networkError = new Error('fetch failed');
+    const networkError = new Error('fetch failed for private-location-query');
     (networkError as any).cause = { code: 'ECONNREFUSED' };
 
     globalFetchMock.mockRejectedValue(networkError);
@@ -132,7 +132,10 @@ describe('GeoNamesLocationSearchAdapter', () => {
     expect(error).toBeInstanceOf(ExternalServiceError);
     expect(error.errorCode).toBe(ErrorCode.EXTERNAL_SERVICE_ERROR);
     expect(globalFetchMock).toHaveBeenCalledTimes(2); // Initial + 1 retry
-    expect(defaultLogger.error).toHaveBeenCalled();
+    expect(defaultLogger.warn).toHaveBeenCalledWith(
+      'Network error communicating with GeoNames, retrying',
+    );
+    expect(defaultLogger.error).toHaveBeenCalledWith('Failed to fetch from GeoNames after retries');
   });
 
   it('should throw GeocodingProviderError if response shape is invalid', async () => {
@@ -183,7 +186,6 @@ describe('GeoNamesLocationSearchAdapter', () => {
 
     expect(defaultLogger.warn).toHaveBeenCalledWith(
       'Skipping location suggestion due to invalid coordinates or timezone resolution failure',
-      expect.objectContaining({ placeName: 'Invalid Place' }),
     );
   });
 

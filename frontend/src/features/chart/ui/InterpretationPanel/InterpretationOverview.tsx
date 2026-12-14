@@ -39,6 +39,9 @@ export function InterpretationOverview({
 
   return (
     <div className="grid gap-3">
+      <p className="max-w-[65ch] text-body-sm leading-relaxed text-primary">
+        {INTERPRETATION_COPY.disclaimer}
+      </p>
       <p>{formatCount(availableCount)}</p>
       {groups.length > 0 && (
         <nav aria-label={INTERPRETATION_COPY.navigationLabel}>
@@ -60,7 +63,6 @@ export function InterpretationOverview({
       )}
       {!houseDataAvailable && <p>{INTERPRETATION_COPY.houseDataUnavailable}</p>}
       <p>{INTERPRETATION_COPY.coverage}</p>
-      <p>{INTERPRETATION_COPY.disclaimer}</p>
     </div>
   );
 }

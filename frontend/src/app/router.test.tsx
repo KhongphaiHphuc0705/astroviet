@@ -89,6 +89,25 @@ describe("Router Integration Tests", () => {
     ).toBeInTheDocument();
   });
 
+  it.each([
+    ["/privacy", "Chính sách riêng tư", "unauthenticated"],
+    ["/terms", "Điều khoản sử dụng", "unauthenticated"],
+    ["/privacy", "Chính sách riêng tư", "authenticated"],
+    ["/terms", "Điều khoản sử dụng", "authenticated"],
+  ] as const)(
+    "renders %s as a public draft for %s (%s)",
+    async (path, title, status) => {
+      useAuthStore.setState({ status });
+      renderRouter(path);
+
+      expect(
+        await screen.findByRole("heading", { level: 1, name: title }),
+      ).toBeVisible();
+      expect(screen.getByText("Bản nháp chờ duyệt pháp lý.")).toBeVisible();
+      expect(screen.getByRole("main")).toHaveAttribute("id", "main-content");
+    },
+  );
+
   it("Protected route (/app) redirect /login khi unauthenticated", async () => {
     useAuthStore.setState({ status: "unauthenticated" });
     renderRouter("/app");

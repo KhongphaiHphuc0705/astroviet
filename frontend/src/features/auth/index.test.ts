@@ -1,8 +1,11 @@
+import { HttpResponse } from "msw";
 import { describe, it, expect, beforeEach } from "vitest";
 
 import {
   refreshSuccess,
   refreshUnauthorized,
+  mockRefresh,
+  mockUser,
 } from "@features/auth/api/mocks/handlers";
 import {
   coordinateRefresh,
@@ -78,6 +81,32 @@ describe("registerAuthInfrastructure", () => {
     expect(state.status).toBe("unauthenticated");
     expect(state.accessToken).toBeNull();
     expect(state.user).toBeNull();
+  });
+
+  it("does not restore a session cleared while refresh is in flight", async () => {
+    let finishRefresh!: () => void;
+    const gate = new Promise<void>((resolve) => {
+      finishRefresh = resolve;
+    });
+    server.use(
+      mockRefresh(async () => {
+        await gate;
+        return HttpResponse.json({
+          user: mockUser(),
+          accessToken: "stale-token",
+        });
+      }),
+    );
+    registerAuthInfrastructure();
+    const pending = coordinateRefresh();
+    useAuthStore.getState().clearSession();
+    finishRefresh();
+    await expect(pending).rejects.toMatchObject({ errorCode: "UNAUTHORIZED" });
+    expect(useAuthStore.getState()).toMatchObject({
+      status: "unauthenticated",
+      accessToken: null,
+      user: null,
+    });
   });
 });
 

@@ -2,7 +2,7 @@ import { Router } from 'express';
 import SwissEph from 'swisseph-wasm';
 
 import { createApp } from './app.js';
-import { AppConfig, env, TrustProxyValue } from './config/env.config.js';
+import { AppConfig, env, Environment, TrustProxyValue } from './config/env.config.js';
 import { createDocsRoutes } from './docs/docs.routes.js';
 import { HealthController, HealthService, createHealthRoutes } from './health/index.js';
 import { CreateBirthProfileUseCase } from './modules/birth-profile/application/use-cases/create-birth-profile.usecase.js';
@@ -36,6 +36,7 @@ import { PrismaChartRepository } from './modules/chart/infrastructure/repositori
 import { PrismaInterpretationContentProvider } from './modules/chart/infrastructure/repositories/prisma-interpretation-content.provider.js';
 import { ChartController } from './modules/chart/presentation/controllers/chart.controller.js';
 import { createChartRoutes } from './modules/chart/presentation/routes/chart.routes.js';
+import { DeleteAccountUseCase } from './modules/identity/application/use-cases/delete-account.usecase.js';
 import { LoginUserUseCase } from './modules/identity/application/use-cases/login-user.usecase.js';
 import { LogoutUserUseCase } from './modules/identity/application/use-cases/logout-user.usecase.js';
 import { RefreshTokenUseCase } from './modules/identity/application/use-cases/refresh-token.usecase.js';
@@ -46,16 +47,22 @@ import { JwtTokenAdapter } from './modules/identity/infrastructure/adapters/jwt-
 import { PrismaRefreshTokenRepository } from './modules/identity/infrastructure/repositories/prisma-refresh-token.repository.js';
 import { PrismaUserRepository } from './modules/identity/infrastructure/repositories/prisma-user.repository.js';
 import { AuthController } from './modules/identity/presentation/controllers/auth.controller.js';
+import { UserController } from './modules/identity/presentation/controllers/user.controller.js';
 import { createAuthRoutes } from './modules/identity/presentation/routes/auth.routes.js';
-import { defaultLogger } from './shared/logger/pino.logger.js';
+import { createUserRoutes } from './modules/identity/presentation/routes/user.routes.js';
+import { asyncHandler } from './shared/express/async-handler.js';
+import { defaultLogger, PinoLogger } from './shared/logger/pino.logger.js';
+import { authMiddleware } from './shared/middlewares/auth.middleware.js';
 import { createAppRateLimiters } from './shared/middlewares/rate-limit.middleware.js';
 import { prisma } from './shared/prisma/prisma-client.js';
 
 export interface AppOverrides {
+  logger?: PinoLogger;
   locationSearchProvider?: ILocationSearchProvider;
   trustProxy?: TrustProxyValue;
   rateLimitEnabled?: boolean;
   rateLimitNow?: () => number;
+  registrationConsentPreview?: boolean;
 }
 
 export async function bootstrapApplication(overrides?: AppOverrides) {
@@ -66,7 +73,7 @@ export async function bootstrapApplication(overrides?: AppOverrides) {
       RATE_LIMIT_ENABLED: overrides.rateLimitEnabled,
     }),
   };
-  const logger = defaultLogger;
+  const logger = overrides?.logger ?? defaultLogger;
 
   // --- Services ---
   const healthService = new HealthService(prisma, config, logger);
@@ -78,19 +85,31 @@ export async function bootstrapApplication(overrides?: AppOverrides) {
   const userRepository = new PrismaUserRepository(prisma);
   const refreshTokenRepository = new PrismaRefreshTokenRepository(prisma);
   const passwordHasher = new BcryptPasswordHasherAdapter();
-  const emailVerificationService = new ConsoleEmailVerificationAdapter(logger);
+  const emailVerificationService =
+    config.NODE_ENV === Environment.PRODUCTION
+      ? { sendVerification: async () => {} }
+      : new ConsoleEmailVerificationAdapter(logger);
   const tokenProvider = new JwtTokenAdapter({
     accessSecret: config.JWT_ACCESS_SECRET,
     refreshSecret: config.JWT_REFRESH_SECRET,
     accessExpiryMinutes: config.JWT_ACCESS_EXPIRY_MINUTES,
     refreshExpiryDays: config.JWT_REFRESH_EXPIRY_DAYS,
   });
+  const authenticate = asyncHandler(
+    authMiddleware(tokenProvider, (id) => userRepository.existsActiveById(id)),
+  );
+  const userController = new UserController(
+    new DeleteAccountUseCase(userRepository, passwordHasher),
+    config,
+  );
 
   const registerUserUseCase = new RegisterUserUseCase(
     userRepository,
     passwordHasher,
     emailVerificationService,
     logger,
+    config.NODE_ENV !== Environment.PRODUCTION &&
+      (overrides?.registrationConsentPreview ?? config.REGISTRATION_CONSENT_PREVIEW),
   );
 
   const loginUserUseCase = new LoginUserUseCase(
@@ -187,16 +206,17 @@ export async function bootstrapApplication(overrides?: AppOverrides) {
   // --- Routers ---
   const routes: Router[] = [
     createHealthRoutes(healthController),
-    createAuthRoutes(authController, tokenProvider, {
+    createAuthRoutes(authController, authenticate, {
       register: rateLimiters.register,
       login: rateLimiters.login,
       refresh: rateLimiters.refresh,
     }),
-    createBirthProfileRoutes(birthProfileController, tokenProvider),
+    createUserRoutes(userController, authenticate, rateLimiters.deleteAccount),
+    createBirthProfileRoutes(birthProfileController, authenticate),
     createLocationRoutes(locationSearchController, {
       search: rateLimiters.locationSearch,
     }),
-    createChartRoutes(chartController, tokenProvider, {
+    createChartRoutes(chartController, authenticate, {
       createNatal: rateLimiters.createNatalChart,
     }),
     createDocsRoutes(config),

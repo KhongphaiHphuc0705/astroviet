@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { registrationConsentPreview } from "@shared/config/registrationPolicy";
+
 export const registerSchema = z
   .object({
     email: z
@@ -20,10 +22,27 @@ export const registerSchema = z
       .min(1, "Tên hiển thị không được để trống.")
       .max(100, "Tên hiển thị tối đa 100 ký tự.")
       .optional(),
+    termsAccepted: z.boolean().optional(),
+    birthDataConsent: z.boolean().optional(),
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: "Mật khẩu không khớp.",
     path: ["confirmPassword"],
+  })
+  .superRefine((data, ctx) => {
+    if (!registrationConsentPreview) return;
+    if (data.termsAccepted !== true)
+      ctx.addIssue({
+        code: "custom",
+        path: ["termsAccepted"],
+        message: "Cần chấp nhận Điều khoản.",
+      });
+    if (data.birthDataConsent !== true)
+      ctx.addIssue({
+        code: "custom",
+        path: ["birthDataConsent"],
+        message: "Cần xác nhận lựa chọn xử lý dữ liệu sinh.",
+      });
   });
 
 export type RegisterFormValues = z.infer<typeof registerSchema>;

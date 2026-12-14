@@ -1,10 +1,8 @@
 import { RequestHandler, Router } from 'express';
 
 import { asyncHandler } from '../../../../shared/express/async-handler.js';
-import { authMiddleware } from '../../../../shared/middlewares/auth.middleware.js';
 import { requireAuth } from '../../../../shared/middlewares/require-auth.middleware.js';
 import { validateBody } from '../../../../shared/middlewares/validate-body.middleware.js';
-import { ITokenProvider } from '../../domain/ports/token-provider.port.js';
 import { AuthController } from '../controllers/auth.controller.js';
 import { loginSchema } from '../schemas/login.schema.js';
 import { refreshSchema } from '../schemas/refresh.schema.js';
@@ -20,7 +18,7 @@ const noopMiddleware: RequestHandler = (_req, _res, next) => next();
 
 export const createAuthRoutes = (
   authController: AuthController,
-  tokenProvider: ITokenProvider,
+  authenticate: RequestHandler,
   rateLimiters?: AuthRateLimiters,
 ): Router => {
   const router = Router();
@@ -49,7 +47,7 @@ export const createAuthRoutes = (
 
   authRouter.post(
     '/logout',
-    authMiddleware(tokenProvider),
+    authenticate,
     requireAuth(),
     asyncHandler(authController.logoutHandler),
   );

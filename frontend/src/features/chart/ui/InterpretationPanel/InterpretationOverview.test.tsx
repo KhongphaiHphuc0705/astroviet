@@ -60,7 +60,7 @@ it("OV-04: should show scope copy and the approved disclaimer once", () => {
   ).toBeInTheDocument();
   expect(
     screen.getByText(
-      "Chiêm tinh là một góc nhìn để bạn khám phá và suy ngẫm về bản thân, không phải kết luận tuyệt đối về con người hay tương lai. Hãy đón nhận những nội dung phù hợp với trải nghiệm của chính bạn.",
+      "Nội dung diễn giải chiêm tinh chỉ mang tính tham khảo và giúp bạn suy ngẫm về bản thân. Nội dung này không dự đoán chắc chắn tương lai và không thay thế tư vấn y tế, tài chính hoặc pháp lý từ người có chuyên môn.",
     ),
   ).toBeInTheDocument();
 });

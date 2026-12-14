@@ -36,10 +36,10 @@ describe("ChartViewerShell interpretation integration", () => {
       screen.getByRole("heading", { name: "Biểu đồ lá số" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByText(
-        "Chiêm tinh là một góc nhìn để bạn khám phá và suy ngẫm về bản thân, không phải kết luận tuyệt đối về con người hay tương lai. Hãy đón nhận những nội dung phù hợp với trải nghiệm của chính bạn.",
-      ),
-    ).toBeInTheDocument();
+      within(panel)
+        .getAllByText(/^Nội dung diễn giải chiêm tinh chỉ mang tính tham khảo/)
+        .find((notice) => !notice.closest("article")),
+    ).toBeVisible();
   });
 
   it("SH-03: selecting a planet in chart does not change interpretation panel state", () => {

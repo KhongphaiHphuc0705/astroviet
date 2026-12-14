@@ -731,9 +731,9 @@ Ba primitive dùng để dựng mọi layout mà **không** viết CSS Flexbox/G
 
 | | Guest | Authenticated |
 |---|---|---|
-| Xem Natal Chart | ✅ (không lưu được) | ✅ |
-| Lưu chart | ❌ (CTA "Đăng nhập để lưu" thay cho nút Save) | ✅ |
-| Xem Interpretation đầy đủ | ❌ (giới hạn preview + CTA đăng nhập) | ✅ |
+| Xem Natal Chart | Backlog v1.1 | ✅ |
+| Lưu chart | Yêu cầu đăng nhập | ✅ |
+| Xem Interpretation đầy đủ | Yêu cầu đăng nhập | ✅ |
 | Navbar | Hiện "Đăng nhập" / "Đăng ký" | Hiện `Avatar` + Dropdown |
 
 ---
@@ -961,15 +961,15 @@ Xem đặc tả chi tiết dùng chung toàn hệ thống ở **mục 18** — m
 | 1 | `/` | Landing Page | `MarketingLayout` (Navbar + Footer, không Sidebar) | ✅ | ✅ | Header điều hướng, Hero, "AstroViet — Coming soon" | ✅ Đã triển khai |
 | 2 | `/register` | Đăng ký | `AuthLayout` | ✅ | redirect `/app` nếu đã đăng nhập | Register Form (Zod validation, error handling) | ✅ Đã triển khai |
 | 3 | `/login` | Đăng nhập | `AuthLayout` | ✅ | redirect `/app` | Login Form (Session bootstrap, refresh) | ✅ Đã triển khai |
-| 4 | `/chart/new` | Tạo biểu đồ (Guest hoặc User) | `MarketingLayout` | ✅ (không lưu) | ✅ (có lưu) | `Birth Form` | ⏳ Backlog / F5+ |
-| 5 | `/chart/:chartId` | Chart Detail (Guest/Public) | `MarketingLayout` | ✅ (session-based) | ✅ | Chart Detail công khai | ⏳ Backlog / F5+ |
+| 4 | `/chart/new` | Tạo biểu đồ (Guest hoặc User) | `MarketingLayout` | Dự kiến v1.1 | Dự kiến v1.1 | `Birth Form` | ⏳ Backlog / v1.1 (guest) |
+| 5 | `/chart/:chartId` | Chart Detail (Guest/Public) | `MarketingLayout` | Dự kiến v1.1 | Dự kiến v1.1 | Chart Detail công khai | ⏳ Backlog / v1.1 (guest) |
 | 6 | `/app` | Dashboard | `AppLayout` (Navbar + Sidebar) | ❌ redirect `/login` | ✅ | Dashboard tổng quan người dùng | ✅ Đã triển khai |
 | 7 | `/app/profiles` | Hồ sơ sinh đã lưu | `AppLayout` | ❌ redirect `/login` | ✅ | Danh sách `BirthProfile` CRUD, nút "Tính lá số" | ✅ Đã triển khai |
 | 8 | `/app/profiles/new` | Tạo hồ sơ sinh | `AppLayout` | ❌ redirect `/login` | ✅ | Form tạo hồ sơ sinh 2 bước | ✅ Đã triển khai |
 | 9 | `/app/profiles/:id/edit` | Sửa hồ sơ sinh | `AppLayout` | ❌ redirect `/login` | ✅ | Form chỉnh sửa hồ sơ sinh | ✅ Đã triển khai |
 | 10 | `/app/charts` | Lá số của tôi (Danh sách) | `AppLayout` | ❌ redirect `/login` | ✅ | Danh sách lá số đã tính, phân trang, lọc | ✅ Đã triển khai (FE-S4.11) |
 | 11 | `/app/charts/:chartId` | Chi tiết lá số sinh | `AppLayout` | ❌ redirect `/login` | ✅ | `ChartViewerShell`: Wheel + 3 Tables + Selection + **Interpretation Panel** | ✅ Đã triển khai (F4 lõi + F5 Interpretation UI) |
-| 12 | `/app/settings` | Cài đặt | `AppLayout` | ❌ redirect `/login` | ✅ | House System mặc định, Theme, Ngôn ngữ | ⏳ Backlog / F5+ |
+| 12 | `/app/settings` | Cài đặt | `AppLayout` | ❌ redirect `/login` | ✅ | Xoá tài khoản qua xác nhận inline. Các tuỳ chọn House System, Theme và Ngôn ngữ trong Settings thuộc backlog. | ✅ MVP / S6.2.6 |
 | 13 | `/knowledge` | Kiến thức Astrology | `MarketingLayout` | ✅ | ✅ | Danh sách bài viết + bộ lọc 5 danh mục + đếm + empty state (không `Pagination`/tìm kiếm — `D-F6-08`) | ✅ Đã triển khai (F6.3) |
 | 14 | `/knowledge/:slug` | Chi tiết bài viết | `MarketingLayout` | ✅ | ✅ | Header (danh mục, ngày cập nhật, quay lại) + Markdown (cột đọc ≈65ch), Not Found bài & trạng thái lỗi nạp | ✅ Đã triển khai (F6.4) |
 | 15 | `*` (404) | Không tìm thấy | Layout theo ngữ cảnh | ✅ | ✅ | `NotFoundPage` với thông báo tiếng Việt | ✅ Đã triển khai |
@@ -1002,8 +1002,8 @@ Xem đặc tả chi tiết dùng chung toàn hệ thống ở **mục 18** — m
 └── *                     NotFoundPage
 
 [Lộ trình tương lai / Backlog F5+]
-├── /chart/new            Guest BirthFormPage
-├── /chart/:chartId       Public/Guest ChartDetailPage
+├── /chart/new            Guest BirthFormPage (backlog v1.1)
+├── /chart/:chartId       Public/Guest ChartDetailPage (backlog v1.1)
 └── /app/settings         SettingsPage
 ```
 
@@ -1259,7 +1259,7 @@ frontend/
 | **Component Test** | Vitest + React Testing Library | Từng component Phase 1/2/3 độc lập — test theo **behavior**, không test chi tiết implementation (query bằng role/label, không query bằng class CSS) |
 | **API Mocking** | **MSW** (đã chốt trong roadmap mục 18 Project Summary) | Mock response theo đúng OpenAPI contract của Backend cho mọi Component/Integration Test |
 | **Accessibility Test** | `axe-core` (`vitest-axe` hoặc tương đương), chạy trong CI | Bắt buộc cho mọi component mới trong `components/ui` và `components/astrology` |
-| **E2E Test** | Playwright | Luồng chính: Register → Login, Tạo Birth Form → Xem Chart, Lưu Chart, Guest → Login redirect flow |
+| **E2E Test** | Playwright | Luồng MVP: Register → Login → Tạo hồ sơ sinh → Tính, lưu và xem lá số. Kiểm thử luồng lá số guest thuộc v1.1. |
 
 ### 23.2. Ưu tiên test theo rủi ro
 

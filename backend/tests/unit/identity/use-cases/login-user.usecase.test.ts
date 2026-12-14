@@ -40,6 +40,8 @@ describe('LoginUserUseCase', () => {
 
   beforeEach(() => {
     userRepo = {
+      existsActiveById: vi.fn(),
+      deleteById: vi.fn(),
       findByEmail: vi.fn(),
       findById: vi.fn(),
       existsByEmail: vi.fn(),

@@ -9,6 +9,7 @@ import {
 import React from "react";
 import { Link, NavLink } from "react-router-dom";
 
+import { SETTINGS_PATH } from "@shared/config/constants";
 import { useUiStore } from "@shared/stores/uiStore";
 import { Container } from "@shared/ui/Container";
 import { SiteFooter } from "@shared/ui/SiteFooter";
@@ -102,13 +103,14 @@ export function AppLayout({ children, headerActions }: AppLayoutProps) {
               <Orbit size={20} className="shrink-0" />
               {!sidebarCollapsed && <span>Lá số của tôi</span>}
             </NavLink>
-            <a
-              href="/"
+            <NavLink
+              to={SETTINGS_PATH}
+              aria-label="Cài đặt"
               className="flex items-center gap-3 rounded-md px-3 py-2 hover:bg-surface-raised"
             >
               <Settings size={20} className="shrink-0" />
               {!sidebarCollapsed && <span>Cài đặt</span>}
-            </a>
+            </NavLink>
           </nav>
 
           <div className="flex justify-center border-t border-subtle p-4 lg:justify-start">
@@ -163,6 +165,7 @@ export function AppLayout({ children, headerActions }: AppLayoutProps) {
               <a
                 href="/"
                 className="flex items-center gap-3 rounded-md px-3 py-2 hover:bg-surface-raised"
+                onClick={() => setMobileDrawerOpen(false)}
               >
                 <LayoutDashboard size={20} />
                 <span>Bảng điều khiển</span>
@@ -187,13 +190,14 @@ export function AppLayout({ children, headerActions }: AppLayoutProps) {
                 <Orbit size={20} />
                 <span>Lá số của tôi</span>
               </NavLink>
-              <a
-                href="/"
+              <NavLink
+                to={SETTINGS_PATH}
                 className="flex items-center gap-3 rounded-md px-3 py-2 hover:bg-surface-raised"
+                onClick={() => setMobileDrawerOpen(false)}
               >
                 <Settings size={20} />
                 <span>Cài đặt</span>
-              </a>
+              </NavLink>
             </nav>
           </div>
         </div>

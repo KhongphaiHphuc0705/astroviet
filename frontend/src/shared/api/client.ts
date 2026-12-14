@@ -95,7 +95,12 @@ apiClient.interceptors.response.use(
     type ExtendedRequestConfig = typeof error.config & { _retry?: boolean };
     const originalRequest = error.config as ExtendedRequestConfig | undefined;
 
-    if (status === 401 && originalRequest && !originalRequest._retry) {
+    if (
+      status === 401 &&
+      originalRequest &&
+      !originalRequest._retry &&
+      useAuthStore.getState().status !== "unauthenticated"
+    ) {
       if (isRefreshRequest(originalRequest)) {
         return Promise.reject(apiError);
       }

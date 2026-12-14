@@ -1,6 +1,11 @@
 import type { ReactNode } from "react";
 
-import { GEONAMES_URL, SOURCE_REPO_URL } from "@shared/config/constants";
+import {
+  GEONAMES_URL,
+  PRIVACY_PATH,
+  SOURCE_REPO_URL,
+  TERMS_PATH,
+} from "@shared/config/constants";
 import { cn } from "@shared/lib/cn";
 import { Stack } from "@shared/ui/Stack";
 
@@ -47,6 +52,12 @@ export function SiteFooter({
         className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2"
       >
         {leadingNavLink}
+        <a href={PRIVACY_PATH} className={linkClass}>
+          Chính sách riêng tư
+        </a>
+        <a href={TERMS_PATH} className={linkClass}>
+          Điều khoản sử dụng
+        </a>
         <a
           href={SOURCE_REPO_URL}
           target="_blank"
