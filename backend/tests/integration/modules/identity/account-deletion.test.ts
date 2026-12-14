@@ -20,6 +20,7 @@ it('hard-deletes the account data graph on PostgreSQL and leaves the other accou
     'astrology.birth_profiles',
     'astrology.charts',
     'identity.refresh_tokens',
+    'identity.user_consents',
   ]);
   const userA = await factory.createUser();
   const userB = await factory.createUser();
