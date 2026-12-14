@@ -5,7 +5,7 @@ const useIsomorphicLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 export function usePosition(
-  triggerRef: RefObject<HTMLElement>,
+  triggerRef: RefObject<HTMLElement | null>,
   isOpen: boolean,
 ) {
   const [styles, setStyles] = useState<{

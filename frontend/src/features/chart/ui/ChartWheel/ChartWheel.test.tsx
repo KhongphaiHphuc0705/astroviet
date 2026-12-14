@@ -309,12 +309,22 @@ describe("ChartWheel (M4.3 & M4.4: C1 - C16)", () => {
     const { container: firstRender } = render(<ChartWheel vm={fullVM} />);
     const { container: secondRender } = render(<ChartWheel vm={fullVM} />);
 
-    // Compare SVG structural markup (ignoring unique useId prefixes)
-    const normalizeIds = (html: string) =>
-      html.replace(/:r[0-9a-z]+:/g, ":id:");
-    expect(normalizeIds(firstRender.innerHTML)).toBe(
-      normalizeIds(secondRender.innerHTML),
-    );
+    const normalizeIds = (container: HTMLElement) => {
+      const copy = container.cloneNode(true) as HTMLElement;
+      const svg = copy.querySelector("svg")!;
+      for (const attribute of ["aria-labelledby", "aria-describedby"]) {
+        const id = svg.getAttribute(attribute)!;
+        const target = Array.from(svg.querySelectorAll("[id]")).find(
+          (element) => element.id === id,
+        );
+        expect(target).toBeDefined();
+        if (target) target.id = attribute;
+        svg.setAttribute(attribute, attribute);
+      }
+      return copy.innerHTML;
+    };
+
+    expect(normalizeIds(firstRender)).toBe(normalizeIds(secondRender));
   });
 
   it("C17: renders svg with role='group', desc with planet count, and PlanetLayer with tier attribute", () => {
