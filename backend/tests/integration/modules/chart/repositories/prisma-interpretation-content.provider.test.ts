@@ -233,7 +233,10 @@ describe('PrismaInterpretationContentProvider', () => {
         prisma.$executeRawUnsafe(
           `INSERT INTO "astrology"."languages" ("code","display_name","is_default") VALUES ('en','English',true);`,
         ),
-      ).rejects.toThrowError(/Key \(is_default\)=\(t\) already exists/);
+      ).rejects.toMatchObject({
+        code: 'P2010',
+        message: expect.stringContaining('languages_single_default_key'),
+      });
     });
 
     it('should reject duplicate PK', async () => {
@@ -241,7 +244,10 @@ describe('PrismaInterpretationContentProvider', () => {
         prisma.$executeRawUnsafe(
           `INSERT INTO "astrology"."languages" ("code","display_name","is_default") VALUES ('vi','Vietnamese',false);`,
         ),
-      ).rejects.toThrowError(/Key \(code\)=\(vi\) already exists/);
+      ).rejects.toMatchObject({
+        code: 'P2010',
+        message: expect.stringContaining('languages_pkey'),
+      });
     });
   });
 
