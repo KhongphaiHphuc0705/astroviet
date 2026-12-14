@@ -1,4 +1,4 @@
-import { Prisma, PrismaClient } from '@prisma/client';
+import { Prisma, PrismaClient } from '../../src/shared/prisma/generated/client.js';
 
 import { PrismaTestFactory } from './prisma-test.factory.js';
 

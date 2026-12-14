@@ -40,10 +40,6 @@ COPY --chown=node:node package.json package-lock.json ./
 # Install only production dependencies
 RUN npm ci --omit=dev
 
-# Copy generated Prisma Client
-COPY --chown=node:node --from=builder /usr/src/app/node_modules/@prisma/client ./node_modules/@prisma/client
-COPY --chown=node:node --from=builder /usr/src/app/node_modules/.prisma ./node_modules/.prisma
-
 # Copy built artifacts
 COPY --chown=node:node --from=builder /usr/src/app/dist ./dist
 

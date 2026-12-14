@@ -1,4 +1,3 @@
-import { Prisma, PrismaClient } from '@prisma/client';
 import { describe, it, expect, beforeEach, beforeAll, afterAll } from 'vitest';
 
 import { PrismaBirthProfileMapper } from '../../../../../src/modules/birth-profile/infrastructure/mappers/prisma-birth-profile.mapper.js';
@@ -7,6 +6,8 @@ import {
   InfrastructureError,
   OptimisticLockError,
 } from '../../../../../src/shared/errors/app-error.js';
+import { createPrismaClient } from '../../../../../src/shared/prisma/create-prisma-client.js';
+import { Prisma, PrismaClient } from '../../../../../src/shared/prisma/generated/client.js';
 import { PrismaTestFactory } from '../../../../fixtures/prisma-test.factory.js';
 import { DatabaseTestHelper } from '../../../../helpers/database.helper.js';
 
@@ -17,7 +18,7 @@ describe('PrismaBirthProfileRepository Integration', () => {
   let repository: PrismaBirthProfileRepository;
 
   beforeAll(() => {
-    prisma = new PrismaClient();
+    prisma = createPrismaClient();
     dbHelper = new DatabaseTestHelper(prisma);
     factory = new PrismaTestFactory(prisma);
     repository = new PrismaBirthProfileRepository(prisma);

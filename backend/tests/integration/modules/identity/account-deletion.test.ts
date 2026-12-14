@@ -1,11 +1,11 @@
-import { PrismaClient } from '@prisma/client';
 import { afterAll, expect, it } from 'vitest';
 
 import { PrismaUserRepository } from '../../../../src/modules/identity/infrastructure/repositories/prisma-user.repository.js';
+import { createPrismaClient } from '../../../../src/shared/prisma/create-prisma-client.js';
 import { createAccountData, readAccountData } from '../../../fixtures/account-deletion.fixture.js';
 import { PrismaTestFactory } from '../../../fixtures/prisma-test.factory.js';
 
-const prisma = new PrismaClient();
+const prisma = createPrismaClient();
 const factory = new PrismaTestFactory(prisma);
 afterAll(() => prisma.$disconnect());
 

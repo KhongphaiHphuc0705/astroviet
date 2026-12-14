@@ -1,8 +1,9 @@
-import { PrismaClient } from '@prisma/client';
 import { describe, it, expect, beforeEach, beforeAll, afterAll } from 'vitest';
 
 import { RefreshToken } from '../../../../src/modules/identity/domain/entities/refresh-token.entity.js';
 import { PrismaRefreshTokenRepository } from '../../../../src/modules/identity/infrastructure/repositories/prisma-refresh-token.repository.js';
+import { createPrismaClient } from '../../../../src/shared/prisma/create-prisma-client.js';
+import { type PrismaClient } from '../../../../src/shared/prisma/generated/client.js';
 import { PrismaTestFactory } from '../../../fixtures/prisma-test.factory.js';
 import { DatabaseTestHelper } from '../../../helpers/database.helper.js';
 
@@ -13,7 +14,7 @@ describe('PrismaRefreshTokenRepository Integration', () => {
   let repository: PrismaRefreshTokenRepository;
 
   beforeAll(() => {
-    prisma = new PrismaClient();
+    prisma = createPrismaClient();
     dbHelper = new DatabaseTestHelper(prisma);
     factory = new PrismaTestFactory(prisma);
     repository = new PrismaRefreshTokenRepository(prisma);

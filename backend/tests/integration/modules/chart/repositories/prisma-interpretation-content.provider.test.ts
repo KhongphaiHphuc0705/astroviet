@@ -1,13 +1,14 @@
-import { PrismaClient } from '@prisma/client';
 import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { InterpretationContentRecord } from '../../../../../src/modules/chart/domain/types/interpretation.types.js';
 import { PrismaInterpretationContentProvider } from '../../../../../src/modules/chart/infrastructure/repositories/prisma-interpretation-content.provider.js';
 import { InfrastructureError } from '../../../../../src/shared/errors/app-error.js';
+import { createPrismaClient } from '../../../../../src/shared/prisma/create-prisma-client.js';
+import { type PrismaClient } from '../../../../../src/shared/prisma/generated/client.js';
 import { DatabaseTestHelper } from '../../../../helpers/database.helper.js';
 
 describe('PrismaInterpretationContentProvider', () => {
-  const prisma = new PrismaClient();
+  const prisma = createPrismaClient();
   const dbHelper = new DatabaseTestHelper(prisma);
   const provider = new PrismaInterpretationContentProvider(prisma);
 
@@ -232,7 +233,10 @@ describe('PrismaInterpretationContentProvider', () => {
         prisma.$executeRawUnsafe(
           `INSERT INTO "astrology"."languages" ("code","display_name","is_default") VALUES ('en','English',true);`,
         ),
-      ).rejects.toThrowError(/Key \(is_default\)=\(t\) already exists/);
+      ).rejects.toMatchObject({
+        code: 'P2010',
+        message: expect.stringContaining('languages_single_default_key'),
+      });
     });
 
     it('should reject duplicate PK', async () => {
@@ -240,7 +244,10 @@ describe('PrismaInterpretationContentProvider', () => {
         prisma.$executeRawUnsafe(
           `INSERT INTO "astrology"."languages" ("code","display_name","is_default") VALUES ('vi','Vietnamese',false);`,
         ),
-      ).rejects.toThrowError(/Key \(code\)=\(vi\) already exists/);
+      ).rejects.toMatchObject({
+        code: 'P2010',
+        message: expect.stringContaining('languages_pkey'),
+      });
     });
   });
 

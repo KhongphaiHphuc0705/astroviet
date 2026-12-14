@@ -1,5 +1,4 @@
-import { Prisma } from '@prisma/client';
-
+import { Prisma } from '../../../../shared/prisma/generated/client.js';
 import { BirthProfile } from '../../domain/entities/birth-profile.entity.js';
 import { BirthDate } from '../../domain/value-objects/birth-date.vo.js';
 import { BirthLocation } from '../../domain/value-objects/birth-location.vo.js';

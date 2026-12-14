@@ -1,6 +1,5 @@
-import { User as PrismaUser, Prisma } from '@prisma/client';
-
 import { InfrastructureError } from '../../../../shared/errors/app-error.js';
+import { User as PrismaUser, Prisma } from '../../../../shared/prisma/generated/client.js';
 import { User, Role } from '../../domain/entities/user.entity.js';
 
 export class PrismaUserMapper {
