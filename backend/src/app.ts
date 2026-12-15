@@ -34,11 +34,11 @@ export const createApp = (config: AppConfig, logger: PinoLogger, routers: Router
       }),
       wrapSerializers: false,
       serializers: {
-        req: (req: IncomingMessage) => ({
+        req: (req: IncomingMessage & { ip?: string }) => ({
           id: req.id,
           method: req.method,
           url: req.url?.split('?', 1)[0],
-          remoteAddress: req.socket.remoteAddress,
+          remoteAddress: req.ip ?? req.socket.remoteAddress,
         }),
         res: (res: ServerResponse) => ({ statusCode: res.statusCode }),
         err: summarizeLogError,

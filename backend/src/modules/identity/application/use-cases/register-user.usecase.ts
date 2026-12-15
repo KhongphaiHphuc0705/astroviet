@@ -3,6 +3,7 @@ import crypto from 'node:crypto';
 import {
   BadRequestError,
   ConflictError,
+  ServiceUnavailableError,
   UniqueConstraintError,
   ValidationError,
 } from '../../../../shared/errors/app-error.js';
@@ -40,9 +41,9 @@ export class RegisterUserUseCase {
 
   async execute(command: RegisterCommand): Promise<RegisterUserOutput> {
     if (!this.requirePreviewConsent && (command.termsVersion || command.privacyVersion)) {
-      throw new ValidationError(
-        ErrorCode.POLICY_VERSION_MISMATCH,
-        'Registration preview is unavailable',
+      throw new ServiceUnavailableError(
+        ErrorCode.REGISTRATION_CONSENT_PREVIEW_UNAVAILABLE,
+        'Registration consent preview is disabled on the server',
       );
     }
     const consents = this.requirePreviewConsent ? this.validatePreviewConsent(command) : undefined;

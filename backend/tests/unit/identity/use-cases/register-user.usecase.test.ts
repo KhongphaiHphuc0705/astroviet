@@ -101,7 +101,8 @@ describe('RegisterUserUseCase', () => {
       preview.execute({ ...credentials, ...choices, privacyVersion: 'old' }),
     ).rejects.toMatchObject({ errorCode: ErrorCode.POLICY_VERSION_MISMATCH });
     await expect(useCase.execute({ ...credentials, ...choices })).rejects.toMatchObject({
-      errorCode: ErrorCode.POLICY_VERSION_MISMATCH,
+      statusCode: 503,
+      errorCode: ErrorCode.REGISTRATION_CONSENT_PREVIEW_UNAVAILABLE,
     });
     expect(userRepo.create).not.toHaveBeenCalled();
     expect(passwordHasher.hash).not.toHaveBeenCalled();

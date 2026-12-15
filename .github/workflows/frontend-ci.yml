@@ -125,6 +125,7 @@ jobs:
           # bước login). Chạy thẳng dist/server.js để NODE_ENV=test trong .env ở
           # trên có hiệu lực.
           nohup node dist/server.js > backend.log 2>&1 &
+          echo $! > backend.pid
           for i in $(seq 1 30); do
             if curl -sf http://localhost:3000/live > /dev/null; then
               echo "Backend is up."
@@ -142,16 +143,45 @@ jobs:
         working-directory: frontend
         run: npx playwright install --with-deps chromium
 
-      - name: Run E2E Tests
+      - name: Run E2E Tests (Default Contract)
         working-directory: frontend
         run: npm run test:e2e
+
+      - name: Restart backend with registration consent preview enabled
+        working-directory: backend
+        run: |
+          if [ -f backend.pid ]; then
+            kill "$(cat backend.pid)" || true
+            sleep 2
+          fi
+          REGISTRATION_CONSENT_PREVIEW=true nohup node dist/server.js > backend-consent.log 2>&1 &
+          echo $! > backend.pid
+          for i in $(seq 1 30); do
+            if curl -sf http://localhost:3000/live > /dev/null; then
+              echo "Backend (consent preview) is up."
+              exit 0
+            fi
+            echo "Waiting for backend (consent preview)... ($i/30)"
+            sleep 2
+          done
+          echo "Backend (consent preview) failed to become healthy in time."
+          cat backend-consent.log
+          exit 1
+
+      - name: Run E2E Tests (Registration Consent Preview)
+        working-directory: frontend
+        env:
+          VITE_REGISTRATION_CONSENT_PREVIEW: "true"
+        run: npx playwright test e2e/registration-consent.spec.ts
 
       - name: Upload backend log on failure
         if: failure()
         uses: actions/upload-artifact@v7
         with:
           name: backend-log
-          path: backend/backend.log
+          path: |
+            backend/backend.log
+            backend/backend-consent.log
 
       - name: Upload Playwright report on failure
         if: failure()

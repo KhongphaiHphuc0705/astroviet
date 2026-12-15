@@ -28,7 +28,11 @@ export const createErrorHandlerMiddleware = (logger: ILogger) => {
     };
 
     if (problemDetails.status >= 500) {
-      logger.error('HTTP request failed', logCtx);
+      if (err instanceof Error) {
+        logger.error('HTTP request failed', logCtx, err);
+      } else {
+        logger.error('HTTP request failed', { ...logCtx, err });
+      }
     } else {
       logger.warn('HTTP request rejected', logCtx);
     }

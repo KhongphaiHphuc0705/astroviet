@@ -44,6 +44,14 @@ it('requires versioned consent in preview, stores both events, and removes them 
   expect(outdated.body.errorCode).toBe('POLICY_VERSION_MISMATCH');
   expect(await prisma.user.findFirst({ where: { email } })).toBeNull();
 
+  const { app: defaultApp } = await bootstrapApplication({ registrationConsentPreview: false });
+  const mismatch = await request(defaultApp)
+    .post(ENDPOINT)
+    .send({ ...credentials, ...choices })
+    .expect(503);
+  expect(mismatch.body.errorCode).toBe('REGISTRATION_CONSENT_PREVIEW_UNAVAILABLE');
+  expect(await prisma.user.findFirst({ where: { email } })).toBeNull();
+
   const registered = await client
     .post(ENDPOINT)
     .send({ ...credentials, ...choices })
@@ -67,6 +75,28 @@ it('requires versioned consent in preview, stores both events, and removes them 
       }),
     ]),
   );
+
+  // Verify DB CHECK constraints reject invalid purpose/action combinations
+  await expect(
+    prisma.userConsent.create({
+      data: {
+        user_id,
+        purpose: 'marketing',
+        action: 'granted',
+        policy_version: version,
+      },
+    }),
+  ).rejects.toThrow();
+  await expect(
+    prisma.userConsent.create({
+      data: {
+        user_id,
+        purpose: 'terms',
+        action: 'granted',
+        policy_version: version,
+      },
+    }),
+  ).rejects.toThrow();
   const login = await client.post('/api/v1/auth/login').send(credentials).expect(200);
   await client
     .delete('/api/v1/users/me')

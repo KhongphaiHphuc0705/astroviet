@@ -2,7 +2,7 @@
 
 **S6.2.7 · Bản nội bộ chờ review**
 
-Owner tiếp nhận và xử lý yêu cầu qua hộp thư hỗ trợ chính thức sau khi địa chỉ được chốt ở M5 và thử gửi nhận ở M6. D-M2-11 hiện chỉ cho phép quy trình tiếp nhận và chuyển xử lý. Khả năng đặt lại mật khẩu thật đang chờ quyết định go-live. [Quyết định vận hành S6.2.11](support-and-data-rights-decisions.md) · [Plan M2 v1.1](../implementation/Sprint_6_M2_Privacy_Legal_Minimum_Plan.md)
+Owner tiếp nhận và xử lý yêu cầu qua hộp thư hỗ trợ chính thức sau khi địa chỉ được chốt ở M5 và thử gửi nhận ở M6. D-M2-11 hiện chỉ cho phép quy trình tiếp nhận và chuyển xử lý. Khả năng đặt lại mật khẩu thật đang chờ quyết định go-live. [Quyết định vận hành S6.2.11](support-and-data-rights-decisions.md) · [Evidence Matrix M2](../implementation/archive/sprint-6/Sprint_6_M2_Exit_Criteria_Evidence_Matrix.md) · [Plan Sprint 6](../implementation/Sprint_6_Pre_Deploy_Hardening_Implementation_Plan.md)
 
 ## 1. Tiếp nhận
 
@@ -28,6 +28,15 @@ Ghi mã yêu cầu, thời điểm nhận, phân loại, trạng thái và kết
 
 - **Quên mật khẩu:** SLA phản hồi và xử lý riêng `[CHỜ OWNER]` theo D-M2-11/13.
 - **Yêu cầu quyền dữ liệu đi kèm:** ghi riêng thời điểm đủ thủ tục và hạn phản hồi/thực hiện theo từng loại quyền. Cách áp dụng và ngoại lệ chờ pháp lý xác nhận. [Bảng thời hạn S6.2.11](support-and-data-rights-decisions.md#thời-hạn-thực-hiện-quyền-dữ-liệu)
+
+### 3.1 Yêu cầu xoá tài khoản khi người dùng quên mật khẩu (xoá hộ qua hỗ trợ)
+
+Vì chức năng tự xoá tại `/app/settings` yêu cầu mật khẩu hiện tại trong khi luồng đặt lại mật khẩu tự động chưa mở ở MVP (`KG-S6-03`), người dùng quên mật khẩu vẫn có quyền yêu cầu **xoá tài khoản hộ qua hỗ trợ**:
+
+1. Phân luồng nhánh yêu cầu xoá theo mốc **Điều 5 khoản 4 Nghị định 356/2025/NĐ-CP** (phản hồi **2 ngày làm việc**, thực hiện **20 ngày**; 30 ngày nếu có bên xử lý/bên thứ ba).
+2. Thực hiện xác minh sở hữu an toàn theo phương thức đã được Owner và pháp lý duyệt (`D-M2-10` — email chưa xác minh hoặc thông tin hồ sơ dễ đoán là không đủ; thiếu bằng chứng thì dừng và chuyển Owner).
+3. Chỉ sau khi hoàn tất xác minh hợp lệ, Owner thực thi đúng thủ tục xoá cứng cascade một câu lệnh đã duyệt tại [Runbook xuất dữ liệu & xoá hộ S6.2.5 §3.1](runbook-data-export.md#31-xoá-tài-khoản-hộ-qua-hỗ-trợ-khi-không-dùng-được-settings--quên-mật-khẩu).
+4. **Ràng buộc công bố khi go-live:** Nếu quyết định go-live không bật luồng đặt lại mật khẩu tự động, bản chính thức của Chính sách riêng tư (`/privacy`) và Điều khoản (`/terms`) **bắt buộc nêu rõ** giới hạn quên mật khẩu thủ công và hướng dẫn đường dẫn yêu cầu xoá tài khoản qua hỗ trợ.
 
 ## 4. Điều kiện mở luồng reset thật
 

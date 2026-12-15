@@ -59,10 +59,14 @@ export default function PrivacyPage() {
         <h2>Quyền của chủ thể dữ liệu</h2>
         <p>
           Bạn có thể yêu cầu xem, sửa, nhận bản sao hoặc xoá dữ liệu, rút lại sự
-          đồng ý, hạn chế hoặc phản đối việc xử lý theo điều kiện áp dụng. Quy
-          trình xác minh, gửi yêu cầu qua hỗ trợ và thời hạn xử lý đang chờ
-          duyệt. Nếu hồ sơ sinh chứa dữ liệu của người khác, phạm vi cung cấp
-          cần được xem xét riêng.
+          đồng ý, hạn chế hoặc phản đối việc xử lý theo điều kiện áp dụng. Khi
+          đang đăng nhập, bạn có thể tự xoá tài khoản tại trang Cài đặt. Nếu
+          quên mật khẩu (giai đoạn MVP chưa có tự đặt lại mật khẩu tự động) và
+          không thể đăng nhập để tự xoá, bạn có thể gửi yêu cầu xoá tài khoản
+          qua kênh hỗ trợ sau khi hoàn tất xác minh sở hữu tài khoản theo quy
+          trình được duyệt. Quy trình xác minh, gửi yêu cầu qua hỗ trợ và thời
+          hạn xử lý đang chờ duyệt. Nếu hồ sơ sinh chứa dữ liệu của người khác,
+          phạm vi cung cấp cần được xem xét riêng.
         </p>
       </section>
       <Link to={TERMS_PATH} className="text-accent-primary underline">

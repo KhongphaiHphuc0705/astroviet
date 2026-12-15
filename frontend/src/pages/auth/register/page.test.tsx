@@ -174,6 +174,14 @@ describe("RegisterPage - Tests", () => {
         "Nội dung đăng ký đã thay đổi. Vui lòng tải lại trang để xem bản mới trước khi tiếp tục.",
       field: undefined,
     },
+    {
+      status: 503,
+      errorCode: "REGISTRATION_CONSENT_PREVIEW_UNAVAILABLE",
+      fieldErrors: undefined,
+      message:
+        "Chế độ thử nghiệm xác nhận đăng ký hiện không được bật trên máy chủ. Vui lòng thử lại sau hoặc liên hệ hỗ trợ.",
+      field: undefined,
+    },
   ])(
     "shows the relevant message for $errorCode ($message)",
     async ({ status, errorCode, fieldErrors, message, field }) => {

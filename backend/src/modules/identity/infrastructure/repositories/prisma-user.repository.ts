@@ -5,13 +5,20 @@ import {
 } from '../../../../shared/errors/app-error.js';
 import { PrismaClient } from '../../../../shared/prisma/generated/client.js';
 import { User } from '../../domain/entities/user.entity.js';
-import { IUserRepository, RegistrationConsent } from '../../domain/ports/user-repository.port.js';
+import {
+  IUserRepository,
+  RegistrationConsent,
+  isValidRegistrationConsent,
+} from '../../domain/ports/user-repository.port.js';
 import { PrismaUserMapper } from '../mappers/prisma-user.mapper.js';
 
 export class PrismaUserRepository implements IUserRepository {
   constructor(private readonly prisma: PrismaClient) {}
 
   async create(user: User, consents?: RegistrationConsent[]): Promise<void> {
+    if (consents && !consents.every((consent) => isValidRegistrationConsent(consent))) {
+      throw new InfrastructureError('Invalid consent event payload');
+    }
     try {
       await this.prisma.user.create({
         data: {

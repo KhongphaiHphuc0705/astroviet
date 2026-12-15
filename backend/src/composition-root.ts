@@ -103,13 +103,20 @@ export async function bootstrapApplication(overrides?: AppOverrides) {
     config,
   );
 
+  const requestedConsentPreview =
+    overrides?.registrationConsentPreview ?? config.REGISTRATION_CONSENT_PREVIEW;
+  if (config.NODE_ENV === Environment.PRODUCTION && requestedConsentPreview) {
+    logger.warn(
+      'REGISTRATION_CONSENT_PREVIEW is ignored when NODE_ENV=production; preview consent remains disabled',
+    );
+  }
+
   const registerUserUseCase = new RegisterUserUseCase(
     userRepository,
     passwordHasher,
     emailVerificationService,
     logger,
-    config.NODE_ENV !== Environment.PRODUCTION &&
-      (overrides?.registrationConsentPreview ?? config.REGISTRATION_CONSENT_PREVIEW),
+    config.NODE_ENV !== Environment.PRODUCTION && requestedConsentPreview,
   );
 
   const loginUserUseCase = new LoginUserUseCase(

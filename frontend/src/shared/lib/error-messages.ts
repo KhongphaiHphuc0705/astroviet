@@ -9,6 +9,8 @@ const ERROR_MESSAGES: Record<string, string> = {
   MALFORMED_REQUEST: "Dữ liệu gửi lên không hợp lệ.",
   POLICY_VERSION_MISMATCH:
     "Nội dung đăng ký đã thay đổi. Vui lòng tải lại trang để xem bản mới trước khi tiếp tục.",
+  REGISTRATION_CONSENT_PREVIEW_UNAVAILABLE:
+    "Chế độ thử nghiệm xác nhận đăng ký hiện không được bật trên máy chủ. Vui lòng thử lại sau hoặc liên hệ hỗ trợ.",
   RATE_LIMIT_EXCEEDED:
     "Bạn đã gửi quá nhiều yêu cầu. Vui lòng thử lại sau ít phút.",
 

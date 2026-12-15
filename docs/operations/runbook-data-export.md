@@ -70,6 +70,28 @@ WHERE u.id = :'account_id'::uuid AND u.deleted_at IS NULL;
 COMMIT;
 ```
 
+### 3.1 Xoá tài khoản hộ qua hỗ trợ (khi không dùng được Settings / quên mật khẩu)
+
+Áp dụng khi chủ tài khoản thực hiện quyền xoá dữ liệu nhưng không thể tự thao tác tại `/app/settings` (ví dụ quên mật khẩu trong giai đoạn MVP chưa có đặt lại mật khẩu tự động — xem thêm [Runbook quên mật khẩu S6.2.7 §3.1](runbook-manual-password-reset.md#31-yêu-cầu-xoá-tài-khoản-khi-người-dùng-quên-mật-khẩu-xoá-hộ-qua-hỗ-trợ)):
+
+1. **Điều kiện tiên quyết bắt buộc:** Chỉ thực thi sau khi hoàn tất xác minh sở hữu tài khoản theo phương thức được Owner và pháp lý duyệt (`D-M2-10`). Email chưa xác minh hoặc biết ngày/nơi sinh không đủ để xoá tài khoản. Khi thiếu bằng chứng, giữ trạng thái `Chờ xác minh` và chuyển Owner.
+2. **Thời hạn áp dụng:** Theo **Điều 5 khoản 4 Nghị định 356/2025/NĐ-CP** (phản hồi **2 ngày làm việc**, thực hiện **20 ngày**; 30 ngày nếu cần bên xử lý hoặc bên thứ ba).
+3. **Thao tác DB đã duyệt (đúng 1 câu `DELETE` cascade có điều kiện trong transaction):** Sau khi đối chiếu lại `account_id` (UUID đã xác minh), Owner chạy bằng quyền ghi tối thiểu trên PostgreSQL:
+
+```sql
+BEGIN;
+
+DELETE FROM identity.users
+WHERE id = :'account_id'::uuid
+  AND deleted_at IS NULL
+RETURNING id;
+-- Chỉ COMMIT nếu trả về ĐÚNG 1 dòng khớp :'account_id'. Nếu 0 dòng hoặc sai lệch -> ROLLBACK.
+
+COMMIT;
+```
+
+4. **Kiểm chứng & ghi nhận:** Nhờ ràng buộc `ON DELETE CASCADE` đã kiểm chứng trên PostgreSQL 16 (S6.2.4 & S6.2.3), câu lệnh trên xoá cứng đồng bộ toàn bộ 11 bảng liên quan (`identity.users`, `identity.user_consents`, `identity.refresh_tokens`, `astrology.birth_profiles`, `astrology.charts`, và 6 bảng `chart_*`, gồm cả bản ghi soft-deleted). Access token cũ bị từ chối ngay ở middleware kiểm tra tài khoản hoạt động (`D-M2-06`). Ghi nhận mã yêu cầu, thời điểm hoàn tất và kết quả đối chiếu (không lưu dữ liệu sinh hay mật khẩu vào nhật ký hỗ trợ); bản sao lưu cũ tuân theo vòng đời backup (`KG-S6-02`).
+
 ## 4. Bàn giao và đóng yêu cầu
 
 Đề xuất kênh tải xác thực và có hạn dùng, chỉ cấp quyền cho người nhận đã xác minh. Owner và pháp lý chốt kênh, thời hạn giữ bản xuất và cách thu hồi quyền tải. M5 chọn hạ tầng. M6 thử người nhận được phép, người nhận khác bị từ chối và liên kết hết hạn. Khi phương thức giao chưa được duyệt hoặc người nhận chưa xác minh, giữ trạng thái chờ. Tránh đính kèm JSON thô vào email hoặc đưa vào log và hồ sơ hỗ trợ.

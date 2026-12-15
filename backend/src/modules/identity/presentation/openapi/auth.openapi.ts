@@ -60,6 +60,11 @@ registry.registerPath({
       content: { 'application/problem+json': { schema: problemDetailsSchema } },
     },
     429: rateLimitResponse,
+    503: {
+      description:
+        'REGISTRATION_CONSENT_PREVIEW_UNAVAILABLE: frontend sent preview consent fields while backend preview flag is disabled.',
+      content: { 'application/problem+json': { schema: problemDetailsSchema } },
+    },
   },
 });
 

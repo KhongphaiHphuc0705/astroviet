@@ -75,6 +75,22 @@ describe('HTTP log redaction', () => {
     expect(output).toContain('"statusCode":500');
     expect(output).toContain('"errorCode":"MALFORMED_REQUEST"');
     expect(output).toContain('"errorCode":"INTERNAL_SERVER_ERROR"');
+    expect(output).toContain('"stackFrames":[');
+  });
+
+  it('logs resolved client IP from req.ip according to TRUST_PROXY setting', async () => {
+    const proxyLogs = captureLogs();
+    const directLogs = captureLogs();
+    const router = Router().get('/ping', (_req, res) => res.json({ ok: true }));
+
+    const behindProxyApp = createApp({ ...env, TRUST_PROXY: 1 }, proxyLogs.logger, [router]);
+    const directApp = createApp({ ...env, TRUST_PROXY: false }, directLogs.logger, [router]);
+
+    await request(behindProxyApp).get('/ping').set('X-Forwarded-For', '203.0.113.42').expect(200);
+    await request(directApp).get('/ping').set('X-Forwarded-For', '203.0.113.42').expect(200);
+
+    expect(proxyLogs.output()).toContain('"remoteAddress":"203.0.113.42"');
+    expect(directLogs.output()).not.toContain('203.0.113.42');
   });
 });
 
@@ -160,6 +176,8 @@ describe('Application log redaction with PostgreSQL', () => {
         .expect(500);
       expect(constraintCode).toBe('P2002');
       expect(prismaLogs.output()).toContain('"errorCode":"INTERNAL_SERVER_ERROR"');
+      expect(prismaLogs.output()).toContain('"code":"P2002"');
+      expect(prismaLogs.output()).toContain('"stackFrames":[');
       expect(logs.output()).toContain('"statusCode":201');
       expect(logs.output()).toContain('"statusCode":200');
       expectNoSecrets(logs.output() + prismaLogs.output(), [

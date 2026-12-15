@@ -124,6 +124,20 @@ export class ConfigurationError extends AppError {
   }
 }
 
+export class ServiceUnavailableError extends AppError {
+  readonly statusCode = 503;
+  readonly errorCode: string;
+
+  constructor(
+    errorCode: string = ErrorCode.CONFIGURATION_ERROR,
+    message = 'Service Unavailable',
+    details?: ErrorMetadata,
+  ) {
+    super(message, details);
+    this.errorCode = errorCode;
+  }
+}
+
 export class ExternalServiceError extends AppError {
   readonly statusCode = 500;
   readonly errorCode: string;

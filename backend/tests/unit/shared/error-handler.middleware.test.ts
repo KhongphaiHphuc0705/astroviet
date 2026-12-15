@@ -77,16 +77,20 @@ describe('error-handler middleware', () => {
     expect(responseBody.detail).not.toContain('sensitive DB credentials');
   });
 
-  it('should log only request correlation, status and error code for 5xx', () => {
+  it('should pass the error instance to logger.error on 5xx so serializer logs safe diagnostics', () => {
     const error = new Error('Unknown crash');
     const middleware = createErrorHandlerMiddleware(mockLogger as any);
 
     middleware(error, req as Request, res as Response, next);
 
-    expect(mockLogger.error).toHaveBeenCalledWith('HTTP request failed', {
-      requestId: 'test-request-id',
-      errorCode: 'INTERNAL_SERVER_ERROR',
-      statusCode: 500,
-    });
+    expect(mockLogger.error).toHaveBeenCalledWith(
+      'HTTP request failed',
+      {
+        requestId: 'test-request-id',
+        errorCode: 'INTERNAL_SERVER_ERROR',
+        statusCode: 500,
+      },
+      error,
+    );
   });
 });
