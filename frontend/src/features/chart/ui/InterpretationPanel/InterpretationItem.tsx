@@ -112,6 +112,11 @@ export function InterpretationItem({
         )}
       </h4>
       <div id={panelId} hidden={!expanded}>
+        {(bySign.state === "available" || byHouse?.state === "available") && (
+          <p className="mt-3 max-w-[65ch] text-body-sm leading-relaxed text-primary">
+            {INTERPRETATION_COPY.disclaimer}
+          </p>
+        )}
         <dl className="mt-3 grid gap-3">
           <PartRow label={INTERPRETATION_COPY.parts.bySign} part={bySign} />
           {byHouse &&

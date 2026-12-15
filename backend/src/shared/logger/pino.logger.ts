@@ -26,7 +26,68 @@ export const REDACT_PATHS = [
   'rawToken',
   '*.rawToken',
   '*.*.rawToken',
+  'req.headers.authorization',
+  'req.headers.cookie',
+  'res.headers["set-cookie"]',
 ];
+
+const SAFE_NAME_PATTERN = /^[A-Za-z][A-Za-z0-9_]{0,63}$/;
+const SAFE_CODE_PATTERN = /^[A-Za-z0-9_-]{1,64}$/;
+const MAX_STACK_FRAMES = 10;
+
+export interface SafeLogError {
+  type: string;
+  name?: string;
+  code?: string;
+  errorCode?: string;
+  stackFrames?: string[];
+}
+
+function readSafeToken(value: unknown, pattern: RegExp): string | undefined {
+  if (typeof value !== 'string') return undefined;
+  const trimmed = value.trim();
+  return pattern.test(trimmed) ? trimmed : undefined;
+}
+
+function extractStackFrames(stack?: string): string[] | undefined {
+  if (!stack) return undefined;
+  const frames = stack
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line.startsWith('at '))
+    .slice(0, MAX_STACK_FRAMES);
+  return frames.length > 0 ? frames : undefined;
+}
+
+// Preserve error name, safe technical codes and stack frames (omitting raw messages and SQL params)
+// so production 5xx failures remain diagnosable without leaking PII or request inputs.
+export function summarizeLogError(error: unknown): SafeLogError | undefined {
+  if (error === undefined) return undefined;
+  if (!(error instanceof Error)) {
+    return { type: 'UnknownError' };
+  }
+
+  const record = error as unknown as Record<string, unknown>;
+  const causeRecord =
+    error.cause && typeof error.cause === 'object'
+      ? (error.cause as Record<string, unknown>)
+      : undefined;
+
+  const name = readSafeToken(error.name, SAFE_NAME_PATTERN) ?? 'Error';
+  const code =
+    readSafeToken(record.code, SAFE_CODE_PATTERN) ??
+    readSafeToken(causeRecord?.code, SAFE_CODE_PATTERN);
+  const errorCode = readSafeToken(record.errorCode, SAFE_CODE_PATTERN);
+  const stackFrames = extractStackFrames(error.stack);
+
+  return {
+    type: 'Error',
+    name,
+    ...(code ? { code } : {}),
+    ...(errorCode ? { errorCode } : {}),
+    ...(stackFrames ? { stackFrames } : {}),
+  };
+}
 
 export class PinoLogger implements ILogger {
   private logger: Logger;
@@ -37,6 +98,7 @@ export class PinoLogger implements ILogger {
       name,
       level: env.LOG_LEVEL,
       redact: REDACT_PATHS,
+      serializers: { err: summarizeLogError },
       transport:
         isProd || customStream
           ? undefined

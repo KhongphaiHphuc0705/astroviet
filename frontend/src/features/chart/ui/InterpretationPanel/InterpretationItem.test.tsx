@@ -6,6 +6,7 @@ import { axe } from "vitest-axe";
 
 import type { InterpretationPart } from "../../model/interpretation";
 
+import { INTERPRETATION_COPY } from "./interpretationCopy";
 import { InterpretationItem } from "./InterpretationItem";
 
 const available: InterpretationPart = {
@@ -38,6 +39,7 @@ it("IT-01: should start collapsed when expanded is false", () => {
   expect(
     screen.getByText("Một nội dung <b>an toàn</b> & nguyên văn."),
   ).not.toBeVisible();
+  expect(screen.getByText(INTERPRETATION_COPY.disclaimer)).not.toBeVisible();
 });
 
 it("IT-02 and IT-10: should render available body as text when expanded", () => {
@@ -46,6 +48,30 @@ it("IT-02 and IT-10: should render available body as text when expanded", () => 
     screen.getByText("Một nội dung <b>an toàn</b> & nguyên văn."),
   ).toBeVisible();
   expect(container.querySelector("b,script")).toBeNull();
+  expect(screen.getByText(INTERPRETATION_COPY.disclaimer)).toBeVisible();
+});
+
+it("shows the disclaimer for house-only content and omits it when all content is unavailable", () => {
+  const unavailable = {
+    state: "unavailable",
+    reason: "HOUSE_DATA_UNAVAILABLE",
+  } as const;
+  const { rerender } = render(
+    <InterpretationItem {...defaults} bySign={unavailable} expanded />,
+  );
+  expect(screen.getByText(INTERPRETATION_COPY.disclaimer)).toBeVisible();
+
+  rerender(
+    <InterpretationItem
+      {...defaults}
+      bySign={unavailable}
+      byHouse={null}
+      expanded
+    />,
+  );
+  expect(
+    screen.queryByText(INTERPRETATION_COPY.disclaimer),
+  ).not.toBeInTheDocument();
 });
 
 it("IT-03 and IT-04: should notify the parent on pointer and keyboard activation", async () => {

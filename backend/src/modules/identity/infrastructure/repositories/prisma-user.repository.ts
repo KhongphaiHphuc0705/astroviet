@@ -1,21 +1,30 @@
-import { PrismaClient } from '@prisma/client';
-
 import {
   UniqueConstraintError,
   InfrastructureError,
   OptimisticLockError,
 } from '../../../../shared/errors/app-error.js';
+import { PrismaClient } from '../../../../shared/prisma/generated/client.js';
 import { User } from '../../domain/entities/user.entity.js';
-import { IUserRepository } from '../../domain/ports/user-repository.port.js';
+import {
+  IUserRepository,
+  RegistrationConsent,
+  isValidRegistrationConsent,
+} from '../../domain/ports/user-repository.port.js';
 import { PrismaUserMapper } from '../mappers/prisma-user.mapper.js';
 
 export class PrismaUserRepository implements IUserRepository {
   constructor(private readonly prisma: PrismaClient) {}
 
-  async create(user: User): Promise<void> {
+  async create(user: User, consents?: RegistrationConsent[]): Promise<void> {
+    if (consents && !consents.every((consent) => isValidRegistrationConsent(consent))) {
+      throw new InfrastructureError('Invalid consent event payload');
+    }
     try {
       await this.prisma.user.create({
-        data: PrismaUserMapper.toPersistence(user),
+        data: {
+          ...PrismaUserMapper.toPersistence(user),
+          ...(consents?.length && { consents: { create: consents } }),
+        },
       });
     } catch (error: unknown) {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -69,6 +78,25 @@ export class PrismaUserRepository implements IUserRepository {
       return count > 0;
     } catch (error) {
       throw new InfrastructureError('Failed to check user existence', undefined, error);
+    }
+  }
+
+  async existsActiveById(id: string): Promise<boolean> {
+    try {
+      return (await this.prisma.user.count({ where: { id, deleted_at: null } })) > 0;
+    } catch (error: unknown) {
+      throw new InfrastructureError('Failed to check active user', undefined, error);
+    }
+  }
+
+  async deleteById(id: string, passwordHash: string): Promise<boolean> {
+    try {
+      const result = await this.prisma.user.deleteMany({
+        where: { id, deleted_at: null, password_hash: passwordHash },
+      });
+      return result.count === 1;
+    } catch (error: unknown) {
+      throw new InfrastructureError('Failed to delete account', undefined, error);
     }
   }
 

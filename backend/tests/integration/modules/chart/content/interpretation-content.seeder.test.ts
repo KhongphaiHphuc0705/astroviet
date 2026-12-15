@@ -1,4 +1,3 @@
-import { PrismaClient } from '@prisma/client';
 import { describe, expect, it, beforeAll, afterAll, beforeEach } from 'vitest';
 
 import { enumerateMvpInterpretationSubjects } from '../../../../../src/modules/chart/domain/interpretation/enumerate-mvp-subjects.js';
@@ -9,6 +8,8 @@ import {
   ContentSeedConflictError,
 } from '../../../../../src/modules/chart/infrastructure/content/interpretation-content.seeder.js';
 import { PrismaInterpretationContentProvider } from '../../../../../src/modules/chart/infrastructure/repositories/prisma-interpretation-content.provider.js';
+import { createPrismaClient } from '../../../../../src/shared/prisma/create-prisma-client.js';
+import { type PrismaClient } from '../../../../../src/shared/prisma/generated/client.js';
 import { DatabaseTestHelper } from '../../../../helpers/database.helper.js';
 
 describe('Interpretation Content Pipeline (Integration)', () => {
@@ -17,7 +18,7 @@ describe('Interpretation Content Pipeline (Integration)', () => {
   let provider: PrismaInterpretationContentProvider;
 
   beforeAll(async () => {
-    prisma = new PrismaClient();
+    prisma = createPrismaClient();
     await prisma.$connect();
     dbHelper = new DatabaseTestHelper(prisma);
     provider = new PrismaInterpretationContentProvider(prisma);

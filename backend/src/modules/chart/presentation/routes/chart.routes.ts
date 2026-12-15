@@ -1,7 +1,6 @@
 import { RequestHandler, Router } from 'express';
 
 import { asyncHandler } from '../../../../shared/express/async-handler.js';
-import { authMiddleware } from '../../../../shared/middlewares/auth.middleware.js';
 import { requireAuth } from '../../../../shared/middlewares/require-auth.middleware.js';
 import { validateBody } from '../../../../shared/middlewares/validate-body.middleware.js';
 import { validateParams } from '../../../../shared/middlewares/validate-params.middleware.js';
@@ -20,14 +19,13 @@ const noopMiddleware: RequestHandler = (_req, _res, next) => next();
 
 export const createChartRoutes = (
   controller: ChartController,
-  tokenProvider: Parameters<typeof authMiddleware>[0],
+  authenticate: RequestHandler,
   rateLimiters?: ChartRateLimiters,
 ): Router => {
   const router = Router();
   const chartRouter = Router();
 
-  // authMiddleware áp dụng TOÀN BỘ (populate req.user nếu có token, không throw) — khác birth-profile
-  chartRouter.use(authMiddleware(tokenProvider));
+  chartRouter.use(authenticate);
 
   chartRouter.post(
     '/natal',

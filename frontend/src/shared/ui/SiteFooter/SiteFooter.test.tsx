@@ -47,6 +47,20 @@ describe("SiteFooter (S6.1.3)", () => {
     ).toHaveAttribute("href", SOURCE_REPO_URL);
   });
 
+  it.each(["default", "overlay"] as const)(
+    "links to the legal drafts in the %s variant",
+    (variant) => {
+      render(<SiteFooter variant={variant} />);
+      const nav = screen.getByRole("navigation", { name: "Chân trang" });
+      expect(
+        within(nav).getByRole("link", { name: "Chính sách riêng tư" }),
+      ).toHaveAttribute("href", "/privacy");
+      expect(
+        within(nav).getByRole("link", { name: "Điều khoản sử dụng" }),
+      ).toHaveAttribute("href", "/terms");
+    },
+  );
+
   it("passes vitest-axe accessibility audit in default variant", async () => {
     const { container } = render(<SiteFooter />);
     expect(await axe(container)).toHaveNoViolations();

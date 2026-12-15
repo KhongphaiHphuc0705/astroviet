@@ -94,7 +94,7 @@ describe("InterpretationItem selection & navigation", () => {
   });
 
   it("IS-05: passes the disclosure button node to buttonRef and passes null on unmount", () => {
-    const buttonRef = vi.fn();
+    const buttonRef = vi.fn<(node: HTMLButtonElement | null) => void>();
     const { unmount } = render(
       <InterpretationItem {...defaultProps} buttonRef={buttonRef} />,
     );
@@ -103,7 +103,7 @@ describe("InterpretationItem selection & navigation", () => {
       screen.getByRole("button", { name: "Sao Hỏa · Bạch Dương" }),
     );
     unmount();
-    expect(buttonRef).toHaveBeenCalledWith(null);
+    expect(buttonRef.mock.lastCall?.[0]).toBeNull();
   });
 
   it("IS-A: passes axe accessibility checks when selected both expanded and collapsed", async () => {

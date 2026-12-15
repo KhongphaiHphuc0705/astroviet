@@ -1,6 +1,5 @@
-import { Prisma, PrismaClient } from '@prisma/client';
-
 import { UniqueConstraintError, InfrastructureError } from '../../../../shared/errors/app-error.js';
+import { Prisma, PrismaClient } from '../../../../shared/prisma/generated/client.js';
 import { RefreshToken } from '../../domain/entities/refresh-token.entity.js';
 import { IRefreshTokenRepository } from '../../domain/ports/refresh-token-repository.port.js';
 import { PrismaRefreshTokenMapper } from '../mappers/prisma-refresh-token.mapper.js';

@@ -1,6 +1,5 @@
-import { PrismaClient } from '@prisma/client';
-
 import { InfrastructureError } from '../../../../shared/errors/app-error.js';
+import { PrismaClient } from '../../../../shared/prisma/generated/client.js';
 import { IInterpretationContentProvider } from '../../domain/ports/interpretation-content-provider.port.js';
 import {
   InterpretationContentRecord,

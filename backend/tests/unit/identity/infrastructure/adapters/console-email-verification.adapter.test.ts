@@ -1,5 +1,3 @@
-import crypto from 'node:crypto';
-
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 import { User } from '../../../../../src/modules/identity/domain/entities/user.entity.js';
@@ -25,7 +23,7 @@ describe('ConsoleEmailVerificationAdapter', () => {
     adapter = new ConsoleEmailVerificationAdapter(mockLogger as unknown as ILogger);
   });
 
-  it('should log the formatted verification email message', async () => {
+  it('should log only the placeholder event and user ID', async () => {
     const mockUser: User = {
       id: 'test-user-id',
       email: 'test@example.com',
@@ -39,28 +37,13 @@ describe('ConsoleEmailVerificationAdapter', () => {
       version: 1,
     };
 
-    // We can spy on crypto.randomUUID to ensure predictability, but since we just assert expect.stringContaining we might not need to.
-    vi.spyOn(crypto, 'randomUUID').mockReturnValue('00000000-0000-0000-0000-000000000000');
-
     await adapter.sendVerification(mockUser);
 
     expect(mockLogger.info).toHaveBeenCalledTimes(1);
-
-    const callArgs = mockLogger.info.mock.calls[0];
-    const message = callArgs[0] as string;
-    const context = callArgs[1] as Record<string, unknown>;
-
-    expect(message).toContain('EMAIL VERIFICATION (DEV ONLY)');
-    expect(message).toContain('test@example.com');
-    expect(message).toContain('00000000-0000-0000-0000-000000000000');
-
-    expect(context).toMatchObject({
+    expect(mockLogger.info).toHaveBeenCalledWith('Email verification placeholder invoked', {
       module: 'identity',
       action: 'email_verification_placeholder',
       userId: 'test-user-id',
-      email: 'test@example.com',
     });
-
-    vi.restoreAllMocks();
   });
 });

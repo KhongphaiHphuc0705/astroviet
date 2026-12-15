@@ -1,10 +1,11 @@
-/* eslint-disable no-console */
-import { PrismaClient } from '@prisma/client';
 import { hash } from 'bcrypt';
+
+import { createPrismaClient } from '../src/shared/prisma/create-prisma-client.js';
+/* eslint-disable no-console */
 
 import { seedConfig } from './seed.config';
 
-const prisma = new PrismaClient();
+const prisma = createPrismaClient();
 
 async function main() {
   console.log('🌱 Starting database seed...');

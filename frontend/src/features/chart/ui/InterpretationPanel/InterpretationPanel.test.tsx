@@ -101,6 +101,7 @@ it("PN-06 and PN-06b: should distinguish unpublished content from unavailable mo
     "Nội dung diễn giải chưa được phát hành",
   );
   expect(screen.queryByRole("navigation")).not.toBeInTheDocument();
+  expect(screen.queryByText(/^Nội dung diễn giải chiêm tinh chỉ/)).toBeNull();
 
   const broken = buildInterpretationModel(
     { ...chartFull, interpretations: null as never },
@@ -110,6 +111,7 @@ it("PN-06 and PN-06b: should distinguish unpublished content from unavailable mo
   expect(screen.getByRole("alert")).toHaveTextContent(
     "Hiện chưa thể hiển thị diễn giải",
   );
+  expect(screen.queryByText(/^Nội dung diễn giải chiêm tinh chỉ/)).toBeNull();
   expect(
     screen.queryByText("Nội dung diễn giải chưa được phát hành"),
   ).not.toBeInTheDocument();

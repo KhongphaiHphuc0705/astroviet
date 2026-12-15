@@ -12,14 +12,15 @@ import { server } from "@test/msw-server";
 
 import { useLogoutMutation } from "./useLogoutMutation";
 
+const queryClient = createQueryClient();
 const wrapper = ({ children }: { children: React.ReactNode }) => (
-  <QueryClientProvider client={createQueryClient()}>
-    {children}
-  </QueryClientProvider>
+  <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
 );
 
 describe("useLogoutMutation", () => {
   beforeEach(() => {
+    queryClient.clear();
+    queryClient.setQueryData(["charts"], ["private chart"]);
     // Start from authenticated for these tests
     useAuthStore.setState({
       status: "authenticated",
@@ -51,6 +52,7 @@ describe("useLogoutMutation", () => {
     expect(state.status).toBe("unauthenticated");
     expect(state.user).toBeNull();
     expect(state.accessToken).toBeNull();
+    expect(queryClient.getQueryCache().getAll()).toHaveLength(0);
   });
 
   it("F — Logout failure: still clears session (onSettled), exposes error", async () => {
@@ -70,5 +72,6 @@ describe("useLogoutMutation", () => {
     expect(state.status).toBe("unauthenticated");
     expect(state.user).toBeNull();
     expect(state.accessToken).toBeNull();
+    expect(queryClient.getQueryCache().getAll()).toHaveLength(0);
   });
 });

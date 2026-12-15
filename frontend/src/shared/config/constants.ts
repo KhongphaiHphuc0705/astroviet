@@ -14,3 +14,7 @@ export const SOURCE_REPO_URL =
  * GeoNames attribution URL (CC-BY 4.0).
  */
 export const GEONAMES_URL = "https://www.geonames.org/";
+
+export const PRIVACY_PATH = "/privacy";
+export const TERMS_PATH = "/terms";
+export const SETTINGS_PATH = "/app/settings";

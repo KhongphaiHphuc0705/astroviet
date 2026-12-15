@@ -40,6 +40,10 @@ export function parseTrustProxy(raw?: string): TrustProxyValue {
 
 const envSchema = z.object({
   NODE_ENV: z.enum(Environment).default(Environment.DEVELOPMENT),
+  REGISTRATION_CONSENT_PREVIEW: z
+    .enum(['true', 'false'])
+    .default('false')
+    .transform((value) => value === 'true'),
   PORT: z
     .string()
     .optional()

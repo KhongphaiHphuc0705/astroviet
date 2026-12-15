@@ -63,6 +63,9 @@ export function BirthProfileForm({
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-6">
+      <p className="text-body-sm text-secondary">
+        Chỉ tạo hồ sơ sinh cho chính bạn.
+      </p>
       {step === 1 && (
         <fieldset className="flex flex-col gap-4">
           <legend className="text-h3 mb-4 font-bold">Thông tin cơ bản</legend>

@@ -3,9 +3,14 @@ import { reportError } from "./report-error";
 const ERROR_MESSAGES: Record<string, string> = {
   INVALID_CREDENTIALS: "Email hoặc mật khẩu không đúng.",
   EMAIL_ALREADY_EXISTS: "Email này đã được đăng ký.",
+  PASSWORD_CONFIRMATION_FAILED: "Mật khẩu hiện tại không đúng.",
   TOKEN_EXPIRED: "Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại.",
   UNAUTHORIZED: "Bạn cần đăng nhập để tiếp tục.",
   MALFORMED_REQUEST: "Dữ liệu gửi lên không hợp lệ.",
+  POLICY_VERSION_MISMATCH:
+    "Nội dung đăng ký đã thay đổi. Vui lòng tải lại trang để xem bản mới trước khi tiếp tục.",
+  REGISTRATION_CONSENT_PREVIEW_UNAVAILABLE:
+    "Chế độ thử nghiệm xác nhận đăng ký hiện không được bật trên máy chủ. Vui lòng thử lại sau hoặc liên hệ hỗ trợ.",
   RATE_LIMIT_EXCEEDED:
     "Bạn đã gửi quá nhiều yêu cầu. Vui lòng thử lại sau ít phút.",
 

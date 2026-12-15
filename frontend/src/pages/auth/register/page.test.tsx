@@ -54,6 +54,25 @@ describe("RegisterPage - Tests", () => {
     vi.restoreAllMocks();
   });
 
+  it("links to both legal drafts from the registration form", () => {
+    render(<RegisterPage />, { wrapper });
+    const form = screen
+      .getByRole("button", { name: "Đăng ký" })
+      .closest("form");
+    expect(form).toContainElement(
+      screen.getByRole("link", { name: "Chính sách riêng tư" }),
+    );
+    expect(
+      screen.getByRole("link", { name: "Chính sách riêng tư" }),
+    ).toHaveAttribute("href", "/privacy");
+    expect(form).toContainElement(
+      screen.getByRole("link", { name: "Điều khoản sử dụng" }),
+    );
+    expect(
+      screen.getByRole("link", { name: "Điều khoản sử dụng" }),
+    ).toHaveAttribute("href", "/terms");
+  });
+
   // M6-T01
   it("M6-T01: shows Zod error on password mismatch and blocks submit", async () => {
     const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
@@ -129,6 +148,74 @@ describe("RegisterPage - Tests", () => {
     const genericAlert = screen.queryByRole("alert");
     expect(genericAlert).not.toBeInTheDocument();
   });
+
+  it.each([
+    {
+      status: 400,
+      errorCode: "MALFORMED_REQUEST",
+      fieldErrors: {
+        displayName: ["Tên hiển thị không được vượt quá 100 ký tự."],
+      },
+      message: "Tên hiển thị không được vượt quá 100 ký tự.",
+      field: "Tên hiển thị",
+    },
+    {
+      status: 400,
+      errorCode: "MALFORMED_REQUEST",
+      fieldErrors: { unknownField: ["Unknown field error"] },
+      message: "Dữ liệu gửi lên không hợp lệ.",
+      field: undefined,
+    },
+    {
+      status: 422,
+      errorCode: "POLICY_VERSION_MISMATCH",
+      fieldErrors: undefined,
+      message:
+        "Nội dung đăng ký đã thay đổi. Vui lòng tải lại trang để xem bản mới trước khi tiếp tục.",
+      field: undefined,
+    },
+    {
+      status: 503,
+      errorCode: "REGISTRATION_CONSENT_PREVIEW_UNAVAILABLE",
+      fieldErrors: undefined,
+      message:
+        "Chế độ thử nghiệm xác nhận đăng ký hiện không được bật trên máy chủ. Vui lòng thử lại sau hoặc liên hệ hỗ trợ.",
+      field: undefined,
+    },
+  ])(
+    "shows the relevant message for $errorCode ($message)",
+    async ({ status, errorCode, fieldErrors, message, field }) => {
+      server.use(
+        mockRegister(() =>
+          HttpResponse.json(
+            { status, errorCode, metadata: { fieldErrors } },
+            { status, headers: { "Content-Type": "application/problem+json" } },
+          ),
+        ),
+      );
+
+      const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+      render(<RegisterPage />, { wrapper });
+      await user.type(screen.getByLabelText("Email"), "test@example.com");
+      await user.type(screen.getByLabelText("Mật khẩu"), "password123");
+      await user.type(
+        screen.getByLabelText("Xác nhận mật khẩu"),
+        "password123",
+      );
+      await user.click(screen.getByRole("button", { name: "Đăng ký" }));
+
+      expect(await screen.findByText(message)).toBeVisible();
+      if (field) {
+        expect(screen.getByLabelText(field)).toHaveAccessibleDescription(
+          message,
+        );
+        expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+      } else {
+        expect(screen.getByRole("alert")).toHaveTextContent(message);
+      }
+      expect(screen.queryByTestId("login-page")).not.toBeInTheDocument();
+    },
+  );
 
   // M6-T04
   it("M6-T04: successful registration shows success alert and navigates after 2000ms", async () => {

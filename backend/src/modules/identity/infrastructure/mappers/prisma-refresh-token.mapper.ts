@@ -1,5 +1,7 @@
-import { RefreshToken as PrismaRefreshToken, Prisma } from '@prisma/client';
-
+import {
+  RefreshToken as PrismaRefreshToken,
+  Prisma,
+} from '../../../../shared/prisma/generated/client.js';
 import { RefreshToken } from '../../domain/entities/refresh-token.entity.js';
 
 export class PrismaRefreshTokenMapper {

@@ -56,8 +56,7 @@ describe('GeoTzTimezoneAdapter', () => {
     expect(defaultLogger.warn).toHaveBeenCalledWith(
       'Multiple timezones found for coordinates, using the first one',
       {
-        coordinates: { latitude: coordinates.latitude, longitude: coordinates.longitude },
-        timezones: ['Europe/Paris', 'Europe/Berlin'],
+        candidateCount: 2,
       },
     );
   });
