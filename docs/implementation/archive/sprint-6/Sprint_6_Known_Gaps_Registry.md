@@ -45,7 +45,16 @@
 
 [Evidence Matrix M2](Sprint_6_M2_Exit_Criteria_Evidence_Matrix.md)
 
-## 3. Known Gaps Kế thừa Đã Đóng trong Sprint 6 · M1
+## 3. Known Gaps ghi nhận tại S6.3.1
+
+| ID | Hiện trạng | Trạng thái | Điều kiện xử lý |
+| --- | --- | --- | --- |
+| **KG-S6-12** | Link “Bảng điều khiển” trong sidebar và drawer dùng `href="/"` thay vì dẫn về `/app`. Nguồn là `frontend/src/widgets/app-layout/index.tsx` và L-02 trong plan M3. | **OPEN** | Theo D-M3-07, xử lý khi được duyệt riêng. Kiểm cả hai điểm vào bằng test điều hướng về `/app`. |
+| **KG-S6-13** | Drawer mobile hiện thiếu quản lý focus khi mở, xử lý Escape và trả focus về nút Menu. Nguồn là `frontend/src/widgets/app-layout/index.tsx` và L-03 trong plan M3. | **OPEN** | Theo D-M3-07, xử lý khi được duyệt riêng. Kiểm focus khi mở, Escape đóng drawer và focus trở về nút Menu. S6.3.6 ghi bằng chứng hành vi bàn phím hiện tại được bảo toàn. |
+| **KG-S6-14** | UI-04 và UI-05 qua [audit M3](../../Sprint_6_M3_UI_Audit.md). Form Hồ sơ chiếm chiều rộng lớn trên desktop và Chart Viewer mobile cần cuộn qua nhiều nội dung để đến Diễn giải. | **DEFERRED** | Chờ duyệt phạm vi và ngân sách riêng theo D-S6-13. M3 rà hồi quy các màn hình dùng chung header hoặc primitive. |
+| **KG-S6-15** | UI-06 qua audit M3. Các điều khiển lọc Knowledge Base và phân cấp bài viết mẫu trên mobile còn dư địa cải thiện khả năng đọc lướt. | **DEFERRED** | Chờ duyệt cải thiện riêng. M3 rà hồi quy Knowledge Base khi thay đổi thành phần dùng chung và theo dõi Narrator/contrast tại KG-S6-06. |
+
+## 4. Known Gaps Kế thừa Đã Đóng trong Sprint 6 · M1
 
 | ID           | Nguồn gốc | Nội dung                                                                                                     | Trạng thái   | Bằng chứng đóng                                                                                                 |
 | ------------ | --------- | ------------------------------------------------------------------------------------------------------------ | ------------ | --------------------------------------------------------------------------------------------------------------- |

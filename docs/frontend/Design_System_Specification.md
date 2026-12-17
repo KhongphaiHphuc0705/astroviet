@@ -125,6 +125,8 @@ Nhiều Design System (Material, hầu hết bộ token phổ thông) tách `Pri
 
 UI Spec §3.5 và §12.11 định nghĩa 2 bộ màu **mã hóa dữ liệu domain** (Element: Lửa/Đất/Khí/Nước; Aspect: Harmonious/Tense/Neutral) — các bộ màu này **không thuộc** Semantic Color Role Contract ở mục 3.1, vì chúng không biểu thị trạng thái UI (thành công/lỗi/nhấn mạnh) mà biểu thị **giá trị dữ liệu chiêm tinh**. Quy tắc quản trị riêng cho nhóm này: **không thêm role UI mới** (Success/Warning...) bằng cách tái sử dụng màu domain, và ngược lại — 2 hệ thống màu này luôn tách biệt, kể cả khi tình cờ trùng sắc độ.
 
+**Đề xuất trong Sprint 6 M3.** Mẫu Auth theo theme dùng nhóm màu action theo vai trò với giá trị riêng cho mặc định, hover và active. Ứng viên màu và viền Input chỉ áp dụng cho Auth sau khi được duyệt theo §17. Xem [định hướng S6.3.2 và phép tính contrast](./design/sprint6-m3/Design_Direction.md).
+
 ### 3.4. Nguyên tắc sử dụng xuyên suốt (áp dụng mọi component, không lặp lại per-component ở mục 10)
 
 1. Không component nào tự định nghĩa màu ngoài 11 vai trò ở mục 3.1 (+ 2 hệ màu domain mục 3.3 khi thực sự hiển thị dữ liệu chiêm tinh).
