@@ -27,9 +27,10 @@ export default function TermsPage() {
       <section>
         <h2>Tài khoản và thông tin bạn nhập</h2>
         <p>
-          Hãy bảo vệ thông tin đăng nhập và kiểm tra dữ liệu trước khi lưu hồ
-          sơ. Điều kiện nhập hoặc quản lý hồ sơ sinh của người khác đang chờ rà
-          soát pháp lý.
+          Trong phiên bản hiện tại, bạn chỉ nên tạo và quản lý hồ sơ sinh của
+          chính mình. Hãy bảo vệ thông tin đăng nhập và kiểm tra dữ liệu trước
+          khi lưu hồ sơ. Điều kiện nhập hoặc quản lý hồ sơ sinh của người khác
+          đang chờ rà soát pháp lý.
         </p>
       </section>
       <section>

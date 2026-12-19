@@ -78,6 +78,12 @@ Phạm vi được chốt tại audit và plan M3 §1.4. Ghi kết quả khi ki�
 
 `EC-S6-05` và `EC-S6-07` giữ trạng thái `NOT VERIFIED — HUMAN CONFIRMATION REQUIRED` theo Matrix M2. Kết quả preview ở §1 xác nhận luồng thử nghiệm. `KG-S6-11` tiếp tục ở Go/No-Go M7. S6.3.6 bổ sung bằng chứng bảo toàn link pháp lý, banner nháp/`noindex` và luồng xoá tài khoản.
 
+### Duyệt câu chữ bản nháp Terms & Privacy
+
+- **2026-12-19 · Owner đã duyệt diff câu chữ bản nháp.** `/terms` nêu phạm vi sử dụng hiện tại cho hồ sơ sinh của chính chủ. `/privacy` tách phần tìm địa danh qua GeoNames khỏi lưu trữ, nêu cách tự xoá trong Cài đặt khi đã đăng nhập và ghi rõ kênh tiếp nhận, quy trình xác minh cùng thời hạn xử lý đang chờ xác nhận. Hai trang dùng nhãn “Phiên bản nháp”, giữ banner chờ duyệt pháp lý, ngày hiệu lực chờ xác nhận và `noindex`.
+- **Kiểm tra cục bộ.** `npm run lint`, Prettier và `git diff --check` đạt. `npm run test -- src/pages/legal/LegalDraft.test.tsx --pool=threads --maxWorkers=1` đạt 2/2 test cho tiêu đề, liên kết chéo, nhãn bản nháp, `noindex` và axe. Lượt `npm run test` toàn Frontend dừng sau khi báo lỗi ở các nhóm chart và router. Hồi quy S6.3.6 vẫn chờ xác minh.
+- **Trạng thái công bố.** Ghi nhận duyệt câu chữ ở M3. Bản công bố, ngày hiệu lực và consent chính thức vẫn chờ xử lý theo `KG-S6-11` ở M7 (`S6.7.6`). `EC-S6-05` giữ `NOT VERIFIED — HUMAN CONFIRMATION REQUIRED`. [Matrix M2 §6](Sprint_6_M2_Exit_Criteria_Evidence_Matrix.md#6-exit-criteria)
+
 ## 8. EC-S6-08 và Known Gaps
 
 `EC-S6-08`: **NOT VERIFIED — HUMAN CONFIRMATION REQUIRED** cho tới khi có CI và Owner duyệt thị giác. [Registry](Sprint_6_Known_Gaps_Registry.md) ghi KG-S6-06 và các mục ghi nhận từ audit KG-S6-12…15.

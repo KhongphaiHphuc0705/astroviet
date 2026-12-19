@@ -19,7 +19,7 @@ export function LegalDraft({ title, draftVersion, children }: LegalDraftProps) {
         </h1>
         <p className="rounded-md border border-subtle bg-surface p-4">
           <strong className="text-primary">Bản nháp chờ duyệt pháp lý.</strong>{" "}
-          Phiên bản bản nháp {draftVersion}. Ngày hiệu lực: chờ xác nhận.
+          Phiên bản nháp {draftVersion}. Ngày hiệu lực: chờ xác nhận.
         </p>
       </header>
       {children}
