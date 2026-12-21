@@ -1,6 +1,6 @@
 # Sprint 6 M3 · Định hướng thiết kế S6.3.2
 
-**Phạm vi đã duyệt:** UI-01–03, gồm Đăng nhập, Đăng ký và header khu vực đã đăng nhập. Bám D-S6-13 và D-M3-01…09 trong [plan M3](../../../implementation/Sprint_6_M3_UI_Improvement_Plan.md). Figma là nguồn chuẩn khi workspace được xác nhận. Hai tệp JSON trong thư mục này là **đầu vào import dựng từ mã**, đang chờ kiểm chứng trong Figma.
+**Phạm vi đã duyệt:** UI-01–03, gồm Đăng nhập, Đăng ký và header khu vực đã đăng nhập. Bám D-S6-13 và D-M3-01…09 trong [plan M3](../../../implementation/Sprint_6_M3_UI_Improvement_Plan.md). Figma là nguồn chuẩn khi workspace được xác nhận. Hai tệp JSON trong thư mục này là **đầu vào import dựng từ mã**, đã đối chiếu trong [báo cáo S6.3.3b](Token_Audit.md).
 
 ## Hướng thị giác
 
@@ -52,8 +52,8 @@ Tính từ hex sRGB theo công thức relative luminance, làm tròn hai chữ s
 | Chữ Alert trên tint success/danger                         | 14,16 / 14,00      | 12,78 / 13,14      | 4,5:1  |
 | Icon Alert trên tint success/danger                        | 4,32 / 4,63        | 5,61 / 4,82        | 3:1    |
 
-Ở S6.3.3b, kiểm lại cặp màu trên frame thực tế. Ở S6.3.6, đo trong trình duyệt và ghi cả lớp nền, focus và trạng thái tương tác. Các số trên là kết quả tính, chưa có số đo từ Figma hay trình duyệt.
+Các số trên là kết quả tính cho token ứng viên. [Đối chiếu S6.3.3b](Token_Audit.md) ghi nhận sai lệch trên frame, gồm viền Input và chữ gợi ý ở Consent Preview Dark. S6.3.6 cần đo lại trên trình duyệt với nền thực tế và các trạng thái tương tác.
 
 ## Bằng chứng để đưa vào Matrix
 
-Kiểm tra workspace Figma có hai mode được áp dụng, tên collection, link file và component nền. Với Stitch, ghi prompt thực gửi, chế độ đang dùng, số vòng đã chạy, kết quả và việc xuất/dán sang Figma. [Bản nháp prompt Stitch](stitch-prompts.md).
+Figma Desktop đang hiển thị hai collection riêng, mỗi collection một mode. KG-S6-18 cho phép dùng bảng đối chiếu DTCG trong đợt bàn giao này. Liên kết trên cùng component vẫn chờ xác minh. [Lịch sử năm vòng Stitch](stitch-prompts.md) và [Evidence Matrix §3–4](../../../implementation/archive/sprint-6/Sprint_6_M3_Exit_Criteria_Evidence_Matrix.md#3-bằng-chứng-theo-task) ghi kết quả, nguồn và các mục còn chờ xác nhận.

@@ -3,7 +3,7 @@
 > **Sprint:** Sprint 6 — Pre-Deploy Hardening & Production Readiness (`v0.6.0` target)
 > **Parent Plan:** `docs/implementation/Sprint_6_Pre_Deploy_Hardening_Implementation_Plan.md` (v1.4)
 > **Initial Creation:** 2026-12-09 (Milestone M1 Closure — `S6.1.13`)
-> **Last Updated:** 2026-12-15 (M2 Review Corrections: `KG-S6-11`, Assisted Deletion, Log Diagnostics & Consent Checks)
+> **Last Updated:** 2026-12-21 (M3 · S6.3.3b · KG-S6-16…19)
 > **Rule:** Chỉ ghi nhận các gap có bằng chứng thực tế; không tự chứng nhận `PASS` cho phần chưa kiểm chứng; mọi `ACCEPTED GAP` cần Owner sign-off.
 
 ---
@@ -47,12 +47,23 @@
 
 ## 3. Known Gaps ghi nhận tại S6.3.1
 
-| ID | Hiện trạng | Trạng thái | Điều kiện xử lý |
-| --- | --- | --- | --- |
-| **KG-S6-12** | Link “Bảng điều khiển” trong sidebar và drawer dùng `href="/"` thay vì dẫn về `/app`. Nguồn là `frontend/src/widgets/app-layout/index.tsx` và L-02 trong plan M3. | **OPEN** | Theo D-M3-07, xử lý khi được duyệt riêng. Kiểm cả hai điểm vào bằng test điều hướng về `/app`. |
-| **KG-S6-13** | Drawer mobile hiện thiếu quản lý focus khi mở, xử lý Escape và trả focus về nút Menu. Nguồn là `frontend/src/widgets/app-layout/index.tsx` và L-03 trong plan M3. | **OPEN** | Theo D-M3-07, xử lý khi được duyệt riêng. Kiểm focus khi mở, Escape đóng drawer và focus trở về nút Menu. S6.3.6 ghi bằng chứng hành vi bàn phím hiện tại được bảo toàn. |
-| **KG-S6-14** | UI-04 và UI-05 qua [audit M3](../../Sprint_6_M3_UI_Audit.md). Form Hồ sơ chiếm chiều rộng lớn trên desktop và Chart Viewer mobile cần cuộn qua nhiều nội dung để đến Diễn giải. | **DEFERRED** | Chờ duyệt phạm vi và ngân sách riêng theo D-S6-13. M3 rà hồi quy các màn hình dùng chung header hoặc primitive. |
-| **KG-S6-15** | UI-06 qua audit M3. Các điều khiển lọc Knowledge Base và phân cấp bài viết mẫu trên mobile còn dư địa cải thiện khả năng đọc lướt. | **DEFERRED** | Chờ duyệt cải thiện riêng. M3 rà hồi quy Knowledge Base khi thay đổi thành phần dùng chung và theo dõi Narrator/contrast tại KG-S6-06. |
+| ID           | Hiện trạng                                                                                                                                                                      | Trạng thái   | Điều kiện xử lý                                                                                                                                                          |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **KG-S6-12** | Link “Bảng điều khiển” trong sidebar và drawer dùng `href="/"` thay vì dẫn về `/app`. Nguồn là `frontend/src/widgets/app-layout/index.tsx` và L-02 trong plan M3.               | **OPEN**     | Theo D-M3-07, xử lý khi được duyệt riêng. Kiểm cả hai điểm vào bằng test điều hướng về `/app`.                                                                           |
+| **KG-S6-13** | Drawer mobile hiện thiếu quản lý focus khi mở, xử lý Escape và trả focus về nút Menu. Nguồn là `frontend/src/widgets/app-layout/index.tsx` và L-03 trong plan M3.               | **OPEN**     | Theo D-M3-07, xử lý khi được duyệt riêng. Kiểm focus khi mở, Escape đóng drawer và focus trở về nút Menu. S6.3.6 ghi bằng chứng hành vi bàn phím hiện tại được bảo toàn. |
+| **KG-S6-14** | UI-04 và UI-05 qua [audit M3](../../Sprint_6_M3_UI_Audit.md). Form Hồ sơ chiếm chiều rộng lớn trên desktop và Chart Viewer mobile cần cuộn qua nhiều nội dung để đến Diễn giải. | **DEFERRED** | Chờ duyệt phạm vi và ngân sách riêng theo D-S6-13. M3 rà hồi quy các màn hình dùng chung header hoặc primitive.                                                          |
+| **KG-S6-15** | UI-06 qua audit M3. Các điều khiển lọc Knowledge Base và phân cấp bài viết mẫu trên mobile còn dư địa cải thiện khả năng đọc lướt.                                              | **DEFERRED** | Chờ duyệt cải thiện riêng. M3 rà hồi quy Knowledge Base khi thay đổi thành phần dùng chung và theo dõi Narrator/contrast tại KG-S6-06.                                   |
+
+### 3.1. Sai lệch thiết kế S6.3.3b
+
+Owner đồng ý ghi nhận sai lệch trên bản thiết kế ngày 2026-12-21. Xem [Matrix M3 §3.3 và số đo §4](Sprint_6_M3_Exit_Criteria_Evidence_Matrix.md#4-contrast), [bộ ảnh gốc](../../../frontend/design/sprint6-m3/proposed/) và [log](evidence/sprint6_m3_design_audit.json). Phạm vi giới hạn ở frame đã xuất tại `3dc7c39`. Giữ nguyên các ngưỡng của ứng dụng và điều kiện nghiệm thu EC-S6-08.
+
+| ID           | Phát hiện                                                                                                                          | Trạng thái       | Kiểm tra tiếp theo                                                                                                 |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------ |
+| **KG-S6-16** | 36 viền Input dưới 3:1 và 16 placeholder Consent Dark dưới 4,5:1.                                                                  | **ACCEPTED GAP** | S6.3.4–5a dùng token theo vai trò trong Auth. Đo lại hai theme, cả Default và Preview ở S6.3.6.                    |
+| **KG-S6-17** | Sáu viền checkbox disabled đạt 2,39:1 Light và 2,06:1 Dark.                                                                        | **ACCEPTED GAP** | Kiểm tra biên, dấu chọn và focus của Preview ở S6.3.6. Không áp dụng ngoại lệ cho checkbox đang hoạt động.         |
+| **KG-S6-18** | Hai collection riêng, chưa xác minh binding dù 74/74 biến khớp.                                                                    | **ACCEPTED GAP** | Dùng DTCG và bảng đối chiếu để bàn giao. Giữ binding ở `NOT VERIFIED` đến khi thử chuyển mode trên cùng component. |
+| **KG-S6-19** | Màu ngoài bảng và sai lệch về kích thước, typography, elevation trong [audit](../../../frontend/design/sprint6-m3/Token_Audit.md). | **ACCEPTED GAP** | Chốt token theo DS §17, đối chiếu UI Spec §10–11 và ghi sai khác trên ảnh thực tế ở S6.3.6.                        |
 
 ## 4. Known Gaps Kế thừa Đã Đóng trong Sprint 6 · M1
 
