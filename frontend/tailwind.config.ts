@@ -25,6 +25,7 @@ export default {
       "auth-action-pressed": "var(--color-auth-action-pressed)",
       "input-boundary": "var(--color-input-boundary)",
       "input-hint": "var(--color-input-hint)",
+      "header-brand": "var(--color-header-brand)",
       "accent-secondary": "var(--color-accent-secondary)",
       success: "var(--color-success)",
       warning: "var(--color-warning)",

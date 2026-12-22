@@ -75,6 +75,10 @@ describe.each([":root", '[data-theme="light"]', '[data-theme="dark"]'])(
       expect(auth("input-boundary")).toBe(dark ? "#9ca3af" : "#6b7280");
       expect(auth("input-hint")).toBe(dark ? "#9ca3af" : "#4b5563");
       expect(auth("auth-orbit-line")).toBe(dark ? "#2d385c" : "#bfc5d6");
+      expect(base("header-brand")).toBe(dark ? "#d4a05e" : "#94651f");
+      expect(
+        contrast(base("header-brand"), base("bg-surface")),
+      ).toBeGreaterThanOrEqual(4.5);
     });
 
     it("meets contrast thresholds on the card, footer and controls", () => {

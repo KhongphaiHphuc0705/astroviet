@@ -211,6 +211,7 @@
     --color-auth-action-pressed: #754b15;
     --color-auth-input-boundary: var(--color-slate-500);
     --color-auth-orbit-line: #bfc5d6;
+    --color-header-brand: #94651f;
     --auth-backdrop-gradient:
       radial-gradient(
         ellipse 72% 48% at 52% 0%,
@@ -235,6 +236,7 @@
     --color-auth-action-pressed: #c58f4d;
     --color-auth-input-boundary: var(--color-slate-400);
     --color-auth-orbit-line: #2d385c;
+    --color-header-brand: var(--color-brass-400);
     --auth-backdrop-gradient:
       radial-gradient(
         ellipse 72% 52% at 52% 0%,
