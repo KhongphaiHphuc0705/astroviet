@@ -3,7 +3,7 @@
 > **Sprint:** Sprint 6 — Pre-Deploy Hardening & Production Readiness (`v0.6.0` target)
 > **Parent Plan:** `docs/implementation/Sprint_6_Pre_Deploy_Hardening_Implementation_Plan.md` (v1.4)
 > **Initial Creation:** 2026-12-09 (Milestone M1 Closure — `S6.1.13`)
-> **Last Updated:** 2026-12-22 (M3 · S6.3.6 · xác minh thực tế trên bản build & chốt quyết định Owner)
+> **Last Updated:** 2026-12-22 (M3 · S6.3.7 · Frontend CI #556 & Backend CI #583 xanh tại `36c24a1` / mã `6430704`, hoàn tất bàn giao M4, chờ Owner sign-off đóng M3)
 > **Rule:** Chỉ ghi nhận các gap có bằng chứng thực tế; không tự chứng nhận `PASS` cho phần chưa kiểm chứng; mọi `ACCEPTED GAP` cần Owner sign-off.
 
 ---

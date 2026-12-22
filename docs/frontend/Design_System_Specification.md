@@ -125,7 +125,7 @@ Nhiều Design System (Material, hầu hết bộ token phổ thông) tách `Pri
 
 UI Spec §3.5 và §12.11 định nghĩa 2 bộ màu **mã hóa dữ liệu domain** (Element: Lửa/Đất/Khí/Nước; Aspect: Harmonious/Tense/Neutral) — các bộ màu này **không thuộc** Semantic Color Role Contract ở mục 3.1, vì chúng không biểu thị trạng thái UI (thành công/lỗi/nhấn mạnh) mà biểu thị **giá trị dữ liệu chiêm tinh**. Quy tắc quản trị riêng cho nhóm này: **không thêm role UI mới** (Success/Warning...) bằng cách tái sử dụng màu domain, và ngược lại — 2 hệ thống màu này luôn tách biệt, kể cả khi tình cờ trùng sắc độ.
 
-**Đề xuất trong Sprint 6 M3.** Mẫu Auth theo theme dùng nhóm màu action theo vai trò với giá trị riêng cho mặc định, hover và active. Ứng viên màu và viền Input chỉ áp dụng cho Auth sau khi được duyệt theo §17. Xem [định hướng S6.3.2 và phép tính contrast](./design/sprint6-m3/Design_Direction.md).
+**As-built tại Sprint 6 M3 (`6430704`).** Đã bổ sung bộ token additive theo vai trò (`--color-auth-action`, `--color-auth-action-hover`, `--color-auth-action-pressed`, `--color-accent-action`, `--color-auth-input-boundary`, `--color-input-boundary`, `--color-input-hint`, `--color-header-brand`, `--color-auth-orbit-line`) tuân thủ §17.2 mà không sửa giá trị `--color-accent-primary`, `--color-text-muted` hay màu của `ChartWheel`. Xem giá trị chi tiết tại UI Spec §3.3 và quy ước bàn giao M4 tại §17.4.
 
 ### 3.4. Nguyên tắc sử dụng xuyên suốt (áp dụng mọi component, không lặp lại per-component ở mục 10)
 
@@ -519,6 +519,31 @@ Component/token bị deprecate **không bị xóa ngay** — đánh dấu deprec
 ### 17.3. Migration Note — bắt buộc kèm mọi thay đổi `MAJOR`
 
 Mỗi thay đổi `MAJOR` (mục 16.5) phải kèm 1 đoạn Migration Note ngắn: token/component nào đổi, thay thế bằng gì, ví dụ trước/sau (mô tả bằng lời, không code) — mục tiêu là để chính người viết (hoặc người kế nhiệm) 6 tháng sau đọc lại vẫn hiểu ngay cần sửa gì mà không phải đoán qua git blame.
+
+### 17.4. Đầu ra thiết kế Sprint 6 M3 & Quy ước bàn giao sang M4 (Landing Page)
+
+Các quy ước as-built sau đây đã được xác minh trên cả Light và Dark theme tại Sprint 6 M3 (`6430704`, Frontend CI `#556`, Backend CI `#583`) và là **đầu vào bắt buộc cho M4 (Landing Page)** cùng các màn hình công khai/nội bộ kế tiếp:
+
+1. **Token accent theo vai trò & cách dùng:**
+   - Dùng nhóm màu đạt WCAG AA (`#94651F` Light / `#D4A05E` Dark, `≥ 4,5:1`) cho chữ nhấn, link, brand trên nền sáng và CTA chữ trắng (`--color-auth-action`, `--color-header-brand`, hoặc token additive tương đương cho M4 theo §17.2).
+   - Trạng thái `hover` và `pressed` trên nút màu đặc **bắt buộc dùng token màu đặc riêng** (`#865A1C` / `#754B15` Light; `#DFAE74` / `#C58F4D` Dark), giữ tương phản ≥ `4,5:1` thay vì giảm opacity.
+   - Viền control nhập liệu dùng `--color-auth-input-boundary` (`#6B7280` Light / `#9CA3AF` Dark, `≥ 3:1`); placeholder và icon phụ dùng `text-secondary` (`#4B5563` / `#9CA3AF`, `≥ 4,5:1`).
+2. **Kiểu thẻ đặc trên nền trang trí theo theme:**
+   - Mọi bề mặt chứa chữ/biểu mẫu nằm trên nền gradient hoặc minh họa thiên văn (`AuthOrbit`, `AuthStarfield`) **bắt buộc dùng thẻ đặc `bg-surface`** kèm `border-subtle` và `shadow-level-4` theo theme, bảo đảm cặp màu chữ rơi vào nền chuẩn đã bảo chứng.
+   - Lớp trang trí (gradient, orbit, sao, số liệu thiên văn minh họa) luôn đặt `aria-hidden="true"`, `pointer-events-none`, tách lớp `z-[0]` phía sau nội dung và có độ đậm đủ dịu để không làm tụt contrast chữ đặt trên `bg-canvas`.
+3. **Ngữ nghĩa một `<h1>`, landmark & truy cập:**
+   - Mỗi trang có **đúng một `<h1>`** là tiêu đề chính của trang, **đúng một `<main id="main-content" tabIndex={-1}>`** và một `SkipLink` ở đầu DOM.
+   - Brand `AstroViet` trong header dùng `<Link>` hoặc nhãn tĩnh, **không** dùng `<h1>`.
+4. **Ngân sách bề rộng header & vùng chạm tối thiểu:**
+   - Mọi trang phải đạt `scrollWidth <= innerWidth` từ **320 px** (và zoom 200%), không cắt chữ hay cắt vòng focus `2 px`.
+   - Mọi nút/liên kết tương tác trên header/biểu mẫu đạt tối thiểu **`44 × 44 px`** (`h-hit-area w-hit-area` — lưu ý `tailwind.config.ts` ghi đè `theme.spacing` nên ưu tiên dùng `h-hit-area`/`w-hit-area` cho vùng chạm chuẩn) và giữ nguyên tên truy cập đầy đủ khi rút về icon ở màn hình hẹp.
+5. **Danh sách điều không nên làm (Anti-patterns cho M4):**
+   - **Không** dùng `--color-accent-primary` (`#C08A3E`) thô làm chữ hoặc nền CTA chữ trắng ở Light theme (chỉ đạt `3,02:1`, dưới chuẩn AA `4,5:1`).
+   - **Không** sửa giá trị `--color-accent-primary` toàn cục hay chạm hình học/màu của `features/chart/ui/ChartWheel/*` (bảo toàn Chart Wheel và `KG-M6-08`).
+   - **Không** dùng thẻ bán trong suốt kiểu `bg-white/50` trên nền tối/gradient khiến chữ ở Light theme mất tương phản.
+   - **Không** dùng `opacity-90`/`opacity-80` cho hover/active của nút chữ trắng trên nền sáng (làm contrast tụt xuống `~4,18:1` và `~3,45:1`).
+   - **Không** dùng `text-muted` (`2,54:1` Light / `3,53:1` Dark) cho nhãn điều khiển, tên người dùng hay văn bản cần đọc; chỉ dùng `text-secondary` trở lên.
+   - **Không** thêm animation/motion mới mà thiếu cơ chế tắt hoàn toàn ở `@media (prefers-reduced-motion: reduce)` (`animation-name: none; transition-property: none`).
 
 ---
 
