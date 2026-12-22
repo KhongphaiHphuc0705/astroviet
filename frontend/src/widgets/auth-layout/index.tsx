@@ -7,6 +7,7 @@ import { Stack } from "@shared/ui/Stack";
 export function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
     <Stack
+      data-auth-layout=""
       className="relative min-h-screen overflow-hidden bg-[#0b1021] text-primary"
       align="center"
       justify="between"
@@ -27,18 +28,18 @@ export function AuthLayout({ children }: { children: React.ReactNode }) {
       >
         <Stack align="center" gap="8" className="w-full">
           {/* Logo */}
-          <h1 className="text-white font-display text-display-lg font-bold drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)]">
+          <h1 className="font-display text-display-lg font-bold text-[color:var(--color-white)] drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)]">
             AstroViet
           </h1>
 
           {/* Form Content */}
-          <div className="rounded-xl border-white/10 bg-white/50 dark:border-white/10 dark:bg-black/60 w-full max-w-md border p-8 shadow-level-4 backdrop-blur-xl">
+          <div className="w-full max-w-md rounded-lg border border-subtle bg-surface p-8 shadow-level-4">
             {children}
           </div>
         </Stack>
       </Container>
 
-      <SiteFooter variant="overlay" className="z-10 relative w-full" />
+      <SiteFooter className="z-10 relative w-full bg-canvas" />
     </Stack>
   );
 }

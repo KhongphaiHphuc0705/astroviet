@@ -72,7 +72,15 @@ export const Button = forwardRef<HTMLElement, ButtonProps>(
           iconOnly && size === "lg" && "h-14 w-14 rounded-lg",
           // Variant
           variant === "primary" &&
-            "bg-accent-primary text-on-accent hover:opacity-90 active:opacity-80",
+            "bg-accent-action text-on-accent hover:opacity-90 active:opacity-80 auth:hover:opacity-100 auth:active:opacity-100 auth:disabled:opacity-100",
+          variant === "primary" &&
+            !disabled &&
+            !isLoading &&
+            "auth:hover:bg-auth-action-hover auth:active:bg-auth-action-pressed",
+          variant === "primary" &&
+            disabled &&
+            !isLoading &&
+            "auth:bg-surface-hover auth:text-secondary",
           variant === "secondary" &&
             "border border-strong bg-surface text-primary hover:bg-surface-raised",
           variant === "ghost" &&
@@ -80,7 +88,7 @@ export const Button = forwardRef<HTMLElement, ButtonProps>(
           variant === "danger" &&
             "bg-danger text-on-accent hover:opacity-90 active:opacity-80",
           variant === "link" &&
-            "bg-transparent text-accent-primary underline-offset-4 hover:underline",
+            "bg-transparent text-accent-action underline-offset-4 hover:underline auth:hover:text-auth-action-hover auth:focus-visible:underline auth:active:text-auth-action-pressed",
           className,
         )}
         {...props}

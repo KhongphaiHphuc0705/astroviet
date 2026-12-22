@@ -144,11 +144,11 @@ export default function RegisterPage() {
 
           <p className="text-body-sm text-secondary">
             Xem bản nháp{" "}
-            <Link to={PRIVACY_PATH} className="text-accent-primary underline">
+            <Link to={PRIVACY_PATH} className="auth-link underline">
               Chính sách riêng tư
             </Link>{" "}
             và{" "}
-            <Link to={TERMS_PATH} className="text-accent-primary underline">
+            <Link to={TERMS_PATH} className="auth-link underline">
               Điều khoản sử dụng
             </Link>
             .
@@ -218,10 +218,7 @@ export default function RegisterPage() {
 
       <div className="text-center text-body-md">
         Đã có tài khoản?{" "}
-        <Link
-          to="/login"
-          className="text-accent-primary underline-offset-4 hover:underline"
-        >
+        <Link to="/login" className="auth-link">
           Đăng nhập
         </Link>
       </div>

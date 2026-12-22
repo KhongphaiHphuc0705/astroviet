@@ -12,6 +12,8 @@ describe("Input", () => {
     const inputEl = screen.getByLabelText("Username");
     expect(inputEl).toBeInTheDocument();
     expect(inputEl).toHaveAttribute("placeholder", "Enter username");
+    expect(inputEl).toHaveClass("placeholder:text-input-hint");
+    expect(inputEl.parentElement).toHaveClass("border-input-boundary");
   });
 
   it("forwards ref successfully and focuses", () => {

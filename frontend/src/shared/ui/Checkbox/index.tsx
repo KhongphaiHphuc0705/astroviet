@@ -105,7 +105,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
               boxSize,
               checked || indeterminate
                 ? "border-accent-secondary bg-accent-secondary text-canvas"
-                : "border-strong bg-surface",
+                : "border-input-boundary bg-surface",
             )}
           >
             {showIndeterminateIcon && <Minus size={iconSize} strokeWidth={3} />}

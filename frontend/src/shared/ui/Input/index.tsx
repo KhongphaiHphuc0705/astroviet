@@ -67,7 +67,8 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             htmlFor={inputId}
             required={required}
             className={cn(
-              disabled && "cursor-not-allowed opacity-50",
+              disabled &&
+                "cursor-not-allowed opacity-50 auth:text-secondary auth:opacity-100",
               labelClassName,
             )}
           >
@@ -81,7 +82,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             !hasError &&
               !success &&
               variant === "default" &&
-              "border-strong bg-surface focus-within:border-accent-secondary focus-within:ring-focus",
+              "border-input-boundary bg-surface focus-within:border-accent-secondary focus-within:ring-focus",
             !hasError &&
               !success &&
               variant === "filled" &&
@@ -94,7 +95,8 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
               !hasError &&
               "focus-within:ring-success/20 border-success focus-within:border-success",
             // Disabled & Readonly
-            disabled && "cursor-not-allowed opacity-50",
+            disabled &&
+              "cursor-not-allowed opacity-50 auth:bg-surface-hover auth:opacity-100",
             readOnly && "bg-black/5 dark:bg-white/5",
             // Sizes (height)
             size === "sm" && "h-9",
@@ -119,7 +121,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             aria-invalid={hasError}
             aria-describedby={showDescription ? descriptionId : undefined}
             className={cn(
-              "fle h-full w-full bg-transparent text-primary outline-none placeholder:text-muted disabled:cursor-not-allowed",
+              "h-full w-full bg-transparent text-primary outline-none placeholder:text-input-hint disabled:cursor-not-allowed",
               // Size padding and text
               size === "sm" && "px-3 py-2 text-body-sm",
               size === "md" && "px-4 py-2 text-body-md",
@@ -133,7 +135,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
               type="button"
               onClick={handleTogglePassword}
               disabled={disabled}
-              className="flex items-center pr-3 text-muted hover:text-primary focus-visible:text-primary focus-visible:outline-none disabled:cursor-not-allowed"
+              className="flex items-center pr-3 text-input-hint hover:text-primary focus-visible:text-primary focus-visible:outline-none disabled:cursor-not-allowed"
               aria-label={showPassword ? "Hide password" : "Show password"}
             >
               {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
@@ -150,7 +152,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             className={cn(
               "text-body-sm",
               hasError ? "text-danger" : "text-muted",
-              disabled && "cursor-not-allowed opacity-50",
+              disabled && "cursor-not-allowed opacity-50 auth:opacity-100",
             )}
           >
             {errorMessage || helperText}

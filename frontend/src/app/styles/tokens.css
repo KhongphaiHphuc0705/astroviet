@@ -203,4 +203,39 @@
     --shadow-level-3: 0 8px 24px rgba(0, 0, 0, 0.2);
     --shadow-level-4: 0 12px 32px rgba(0, 0, 0, 0.25);
   }
+
+  :root,
+  [data-theme="light"] {
+    --color-auth-action: #94651f;
+    --color-auth-action-hover: #865a1c;
+    --color-auth-action-pressed: #754b15;
+    --color-auth-input-boundary: var(--color-slate-500);
+  }
+
+  [data-theme="dark"] {
+    --color-auth-action: var(--color-brass-400);
+    --color-auth-action-hover: #dfae74;
+    --color-auth-action-pressed: #c58f4d;
+    --color-auth-input-boundary: var(--color-slate-400);
+  }
+
+  /* Preserve the existing palette for shared controls outside AuthLayout. */
+  :root,
+  [data-theme] {
+    --color-accent-action: var(--color-accent-primary);
+    --color-input-boundary: var(--color-border-strong);
+    --color-input-hint: var(--color-text-muted);
+  }
+
+  [data-auth-layout] {
+    --color-accent-action: var(--color-auth-action);
+    --color-input-boundary: var(--color-auth-input-boundary);
+    --color-input-hint: var(--color-text-secondary);
+  }
+}
+
+@layer components {
+  .auth-link {
+    @apply text-accent-action underline-offset-4 hover:text-auth-action-hover hover:underline focus-visible:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus active:text-auth-action-pressed;
+  }
 }

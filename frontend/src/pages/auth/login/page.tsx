@@ -83,10 +83,7 @@ export default function LoginPage() {
 
       <div className="text-center text-body-md">
         Chưa có tài khoản?{" "}
-        <Link
-          to="/register"
-          className="text-accent-primary underline-offset-4 hover:underline"
-        >
+        <Link to="/register" className="auth-link">
           Đăng ký
         </Link>
       </div>

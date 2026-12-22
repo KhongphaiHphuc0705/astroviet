@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import plugin from "tailwindcss/plugin";
 
 export default {
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
@@ -19,6 +20,11 @@ export default {
       subtle: "var(--color-border-subtle)",
       strong: "var(--color-border-strong)",
       "accent-primary": "var(--color-accent-primary)",
+      "accent-action": "var(--color-accent-action)",
+      "auth-action-hover": "var(--color-auth-action-hover)",
+      "auth-action-pressed": "var(--color-auth-action-pressed)",
+      "input-boundary": "var(--color-input-boundary)",
+      "input-hint": "var(--color-input-hint)",
       "accent-secondary": "var(--color-accent-secondary)",
       success: "var(--color-success)",
       warning: "var(--color-warning)",
@@ -133,5 +139,9 @@ export default {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    plugin(({ addVariant }) => {
+      addVariant("auth", "[data-auth-layout] &");
+    }),
+  ],
 } satisfies Config;

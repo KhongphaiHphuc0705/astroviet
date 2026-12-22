@@ -10,9 +10,20 @@ describe("AuthLayout", () => {
     render(<AuthLayout>Login Form</AuthLayout>);
 
     expect(screen.getByText("AstroViet")).toBeInTheDocument();
-    expect(screen.getByText("Login Form")).toBeInTheDocument();
+    const card = screen.getByText("Login Form");
+    expect(card).toHaveClass("bg-surface");
+    const scope = card.closest("[data-auth-layout]");
+    expect(scope).toBeInTheDocument();
 
     const footer = screen.getByRole("contentinfo");
+    expect(scope).toContainElement(footer);
+    expect(footer).toHaveClass("bg-canvas");
+    for (const link of within(footer).getAllByRole("link")) {
+      expect(link).toHaveClass(
+        "auth:text-accent-action",
+        "auth:focus-visible:ring-focus",
+      );
+    }
     expect(
       within(footer).getByRole("link", { name: "Mã nguồn" }),
     ).toHaveAttribute("href", SOURCE_REPO_URL);
