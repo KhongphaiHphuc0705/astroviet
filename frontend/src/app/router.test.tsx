@@ -83,10 +83,16 @@ describe("Router Integration Tests", () => {
     expect(
       await screen.findByRole(
         "heading",
-        { name: /đăng nhập/i },
+        { level: 1, name: /đăng nhập/i },
         { timeout: 5000 },
       ),
     ).toBeInTheDocument();
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    expect(screen.getByRole("main")).toHaveAttribute("id", "main-content");
+    expect(screen.getByRole("link", { name: "AstroViet" })).toHaveAttribute(
+      "href",
+      "/",
+    );
   });
 
   it.each([

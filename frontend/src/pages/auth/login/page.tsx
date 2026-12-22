@@ -35,8 +35,8 @@ export default function LoginPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-2 text-center">
-        <h1 className="font-display text-heading-md font-semibold">
+      <div className="flex flex-col gap-2">
+        <h1 className="font-display text-heading-md font-semibold text-primary">
           ĐĂNG NHẬP
         </h1>
       </div>
@@ -56,6 +56,7 @@ export default function LoginPage() {
           <Input
             label="Email"
             labelClassName="normal-case"
+            autoComplete="email"
             placeholder="Nhập địa chỉ email"
             disabled={loginMutation.isPending}
             {...getInputFieldProps("email", form)}
@@ -65,6 +66,7 @@ export default function LoginPage() {
             label="Mật khẩu"
             labelClassName="normal-case"
             type="password"
+            autoComplete="current-password"
             placeholder="Nhập mật khẩu"
             disabled={loginMutation.isPending}
             {...getInputFieldProps("password", form)}
@@ -81,9 +83,9 @@ export default function LoginPage() {
         </Stack>
       </form>
 
-      <div className="text-center text-body-md">
+      <div className="text-center text-body-md text-secondary">
         Chưa có tài khoản?{" "}
-        <Link to="/register" className="auth-link">
+        <Link to="/register" className="auth-link font-medium">
           Đăng ký
         </Link>
       </div>

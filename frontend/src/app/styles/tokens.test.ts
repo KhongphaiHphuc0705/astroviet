@@ -74,6 +74,7 @@ describe.each([":root", '[data-theme="light"]', '[data-theme="dark"]'])(
       );
       expect(auth("input-boundary")).toBe(dark ? "#9ca3af" : "#6b7280");
       expect(auth("input-hint")).toBe(dark ? "#9ca3af" : "#4b5563");
+      expect(auth("auth-orbit-line")).toBe(dark ? "#2d385c" : "#bfc5d6");
     });
 
     it("meets contrast thresholds on the card, footer and controls", () => {

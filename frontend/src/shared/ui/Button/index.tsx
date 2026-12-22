@@ -62,17 +62,19 @@ export const Button = forwardRef<HTMLElement, ButtonProps>(
           !iconOnly && size === "sm" && "h-9 rounded-md px-3 py-2 text-body-sm",
           !iconOnly &&
             size === "md" &&
-            "h-11 rounded-md px-4 py-2 text-body-md",
+            "h-11 rounded-md px-4 py-2 text-body-md auth:h-hit-area",
           !iconOnly &&
             size === "lg" &&
             "h-14 rounded-lg px-6 py-2 text-body-lg",
           // IconOnly sizing
           iconOnly && size === "sm" && "h-9 w-9 rounded-md",
-          iconOnly && size === "md" && "h-11 w-11 rounded-md",
+          iconOnly &&
+            size === "md" &&
+            "h-11 w-11 rounded-md auth:h-hit-area auth:w-hit-area",
           iconOnly && size === "lg" && "h-14 w-14 rounded-lg",
           // Variant
           variant === "primary" &&
-            "bg-accent-action text-on-accent hover:opacity-90 active:opacity-80 auth:hover:opacity-100 auth:active:opacity-100 auth:disabled:opacity-100",
+            "bg-accent-action text-on-accent hover:opacity-90 active:opacity-80 auth:hover:opacity-100 auth:focus-visible:ring-offset-2 auth:focus-visible:ring-offset-surface auth:active:opacity-100 auth:disabled:opacity-100",
           variant === "primary" &&
             !disabled &&
             !isLoading &&

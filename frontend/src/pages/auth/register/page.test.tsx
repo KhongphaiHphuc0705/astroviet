@@ -15,6 +15,7 @@ import {
 import { createQueryClient } from "@shared/api/queryClient";
 import { useAuthStore } from "@shared/stores/authStore";
 import { server } from "@test/msw-server";
+import { AuthLayout } from "@widgets/auth-layout";
 
 import RegisterPage from "./page";
 
@@ -328,6 +329,46 @@ describe("RegisterPage - Tests", () => {
     await waitFor(() => {
       expect(screen.getByRole("status")).toBeInTheDocument();
     });
+
+    const results = await axe(container);
+    expect(results).toHaveNoViolations();
+  });
+
+  it("S6.3.5a: renders single h1, single main, skip link, no extra MVP-excluded fields, and passes axe inside AuthLayout", async () => {
+    const { container } = render(
+      <QueryClientProvider client={createQueryClient()}>
+        <MemoryRouter initialEntries={["/register"]}>
+          <Routes>
+            <Route
+              path="/register"
+              element={
+                <AuthLayout>
+                  <RegisterPage />
+                </AuthLayout>
+              }
+            />
+          </Routes>
+        </MemoryRouter>
+      </QueryClientProvider>,
+    );
+
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    expect(
+      screen.getByRole("heading", { level: 1, name: "ĐĂNG KÝ" }),
+    ).toBeInTheDocument();
+    expect(screen.getAllByRole("main")).toHaveLength(1);
+    expect(screen.getByRole("main")).toHaveAttribute("id", "main-content");
+    expect(
+      screen.getByRole("link", { name: "Chuyển đến nội dung chính" }),
+    ).toHaveAttribute("href", "#main-content");
+    expect(screen.getByRole("link", { name: "AstroViet" })).toHaveAttribute(
+      "href",
+      "/",
+    );
+    expect(screen.queryByText(/ghi nhớ đăng nhập/i)).not.toBeInTheDocument();
+    expect(
+      screen.queryByText(/nhận bản tin|newsletter/i),
+    ).not.toBeInTheDocument();
 
     const results = await axe(container);
     expect(results).toHaveNoViolations();
