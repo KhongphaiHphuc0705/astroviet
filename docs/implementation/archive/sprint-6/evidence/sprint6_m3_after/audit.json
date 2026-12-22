@@ -1,0 +1,3779 @@
+{
+  "generatedAt": "2026-12-22T13:20:00.264Z",
+  "gitHead": "35a66ce",
+  "captures": [
+    {
+      "route": "login",
+      "url": "/login",
+      "theme": "light",
+      "width": 1440,
+      "file": "sprint6_m3_login_light_1440.png",
+      "sha256": "19ee749e6bfea3f560ae5c75df55055ceefa7a469e695a661b3a98ec7eb84a9b",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 1000,
+      "h1Count": 1,
+      "h1Texts": [
+        "ĐĂNG NHẬP"
+      ],
+      "mainCount": 1,
+      "headerHeight": null,
+      "touchTargets": null,
+      "overflow": false
+    },
+    {
+      "route": "login",
+      "url": "/login",
+      "theme": "light",
+      "width": 375,
+      "file": "sprint6_m3_login_light_375.png",
+      "sha256": "aad4a6e3e4884fa990418185e8dcf0ff308808f84fd17a1a94b7f2421e069de2",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "scrollHeight": 884,
+      "h1Count": 1,
+      "h1Texts": [
+        "ĐĂNG NHẬP"
+      ],
+      "mainCount": 1,
+      "headerHeight": null,
+      "touchTargets": null,
+      "overflow": false
+    },
+    {
+      "route": "login",
+      "url": "/login",
+      "theme": "light",
+      "width": 320,
+      "file": "sprint6_m3_login_light_320.png",
+      "sha256": "72b016c8c2f8b03a7b447f328bd162db301fd21a86c3fc62bcd9eedabbd1e450",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "scrollHeight": 884,
+      "h1Count": 1,
+      "h1Texts": [
+        "ĐĂNG NHẬP"
+      ],
+      "mainCount": 1,
+      "headerHeight": null,
+      "touchTargets": null,
+      "overflow": false
+    },
+    {
+      "route": "login",
+      "url": "/login",
+      "theme": "dark",
+      "width": 1440,
+      "file": "sprint6_m3_login_dark_1440.png",
+      "sha256": "1f3a0b814531e7210bcfe8ef7126f59175f1302673ac7ddd7b3c58d5b7a7c172",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 1000,
+      "h1Count": 1,
+      "h1Texts": [
+        "ĐĂNG NHẬP"
+      ],
+      "mainCount": 1,
+      "headerHeight": null,
+      "touchTargets": null,
+      "overflow": false
+    },
+    {
+      "route": "login",
+      "url": "/login",
+      "theme": "dark",
+      "width": 375,
+      "file": "sprint6_m3_login_dark_375.png",
+      "sha256": "f9c5a8a5e7d5227fbd329e43a514b3595d7c0ed73ce6d33c3e6513e750f5af7f",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "scrollHeight": 884,
+      "h1Count": 1,
+      "h1Texts": [
+        "ĐĂNG NHẬP"
+      ],
+      "mainCount": 1,
+      "headerHeight": null,
+      "touchTargets": null,
+      "overflow": false
+    },
+    {
+      "route": "login",
+      "url": "/login",
+      "theme": "dark",
+      "width": 320,
+      "file": "sprint6_m3_login_dark_320.png",
+      "sha256": "e96fea2dad712566f327e7c4d48844853366e4807ad6e87bb6ba133e0a933914",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "scrollHeight": 884,
+      "h1Count": 1,
+      "h1Texts": [
+        "ĐĂNG NHẬP"
+      ],
+      "mainCount": 1,
+      "headerHeight": null,
+      "touchTargets": null,
+      "overflow": false
+    },
+    {
+      "route": "register",
+      "url": "/register",
+      "theme": "light",
+      "width": 1440,
+      "file": "sprint6_m3_register_light_1440.png",
+      "sha256": "a5255819ef382a6f1760f43f54dcead97c89bf13bfec4b099880a40a3e876577",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 1000,
+      "h1Count": 1,
+      "h1Texts": [
+        "ĐĂNG KÝ"
+      ],
+      "mainCount": 1,
+      "headerHeight": null,
+      "touchTargets": null,
+      "overflow": false
+    },
+    {
+      "route": "register",
+      "url": "/register",
+      "theme": "light",
+      "width": 375,
+      "file": "sprint6_m3_register_light_375.png",
+      "sha256": "38386c4b3894d07402a710c2668232e588118f1385604b447db1c2e17580cc1d",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "scrollHeight": 884,
+      "h1Count": 1,
+      "h1Texts": [
+        "ĐĂNG KÝ"
+      ],
+      "mainCount": 1,
+      "headerHeight": null,
+      "touchTargets": null,
+      "overflow": false
+    },
+    {
+      "route": "register",
+      "url": "/register",
+      "theme": "light",
+      "width": 320,
+      "file": "sprint6_m3_register_light_320.png",
+      "sha256": "103be255ac592f96ed5c54c3c0f8fb10891ab471b014fbb905a1afc43c6a1437",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "scrollHeight": 914,
+      "h1Count": 1,
+      "h1Texts": [
+        "ĐĂNG KÝ"
+      ],
+      "mainCount": 1,
+      "headerHeight": null,
+      "touchTargets": null,
+      "overflow": false
+    },
+    {
+      "route": "register",
+      "url": "/register",
+      "theme": "dark",
+      "width": 1440,
+      "file": "sprint6_m3_register_dark_1440.png",
+      "sha256": "cb66c8dabb82382ec5644e090cb6005ede22208cdf50c5cede94c8b151518fa0",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 1000,
+      "h1Count": 1,
+      "h1Texts": [
+        "ĐĂNG KÝ"
+      ],
+      "mainCount": 1,
+      "headerHeight": null,
+      "touchTargets": null,
+      "overflow": false
+    },
+    {
+      "route": "register",
+      "url": "/register",
+      "theme": "dark",
+      "width": 375,
+      "file": "sprint6_m3_register_dark_375.png",
+      "sha256": "063defdb351e61a398cd6a33204f64784cb3ab0a9688faa32f43948bbc7d9605",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "scrollHeight": 884,
+      "h1Count": 1,
+      "h1Texts": [
+        "ĐĂNG KÝ"
+      ],
+      "mainCount": 1,
+      "headerHeight": null,
+      "touchTargets": null,
+      "overflow": false
+    },
+    {
+      "route": "register",
+      "url": "/register",
+      "theme": "dark",
+      "width": 320,
+      "file": "sprint6_m3_register_dark_320.png",
+      "sha256": "e9a54bdf7dc6d6f680b72a383570c24a6e927165edfa8f085fe11de09e515a24",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "scrollHeight": 914,
+      "h1Count": 1,
+      "h1Texts": [
+        "ĐĂNG KÝ"
+      ],
+      "mainCount": 1,
+      "headerHeight": null,
+      "touchTargets": null,
+      "overflow": false
+    },
+    {
+      "route": "register-preview",
+      "url": "/register",
+      "theme": "light",
+      "width": 1440,
+      "file": "sprint6_m3_register-preview_light_1440.png",
+      "sha256": "a979e1c59e287503a55b916ff8bbd7f43ba811570c87a4ddcb5ca6c339025bb9",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 1205,
+      "h1Count": 1,
+      "h1Texts": [
+        "ĐĂNG KÝ"
+      ],
+      "mainCount": 1,
+      "headerHeight": null,
+      "touchTargets": null,
+      "overflow": false
+    },
+    {
+      "route": "register-preview",
+      "url": "/register",
+      "theme": "light",
+      "width": 375,
+      "file": "sprint6_m3_register-preview_light_375.png",
+      "sha256": "be44ab5e51960ec7370c51aa69d32d7f826f46213d1f6435922c4b48d2c45d60",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "scrollHeight": 1238,
+      "h1Count": 1,
+      "h1Texts": [
+        "ĐĂNG KÝ"
+      ],
+      "mainCount": 1,
+      "headerHeight": null,
+      "touchTargets": null,
+      "overflow": false
+    },
+    {
+      "route": "register-preview",
+      "url": "/register",
+      "theme": "light",
+      "width": 320,
+      "file": "sprint6_m3_register-preview_light_320.png",
+      "sha256": "daef3e03b9d0932a24b3a4ef979671675dc2c5c790d6ca737945f9c3fc4b825c",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "scrollHeight": 1322,
+      "h1Count": 1,
+      "h1Texts": [
+        "ĐĂNG KÝ"
+      ],
+      "mainCount": 1,
+      "headerHeight": null,
+      "touchTargets": null,
+      "overflow": false
+    },
+    {
+      "route": "register-preview",
+      "url": "/register",
+      "theme": "dark",
+      "width": 1440,
+      "file": "sprint6_m3_register-preview_dark_1440.png",
+      "sha256": "5fb4272e99c824a6d9c3128cfda94a1c3bf7f36397c4f81df0ac4ff21cbda10c",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 1205,
+      "h1Count": 1,
+      "h1Texts": [
+        "ĐĂNG KÝ"
+      ],
+      "mainCount": 1,
+      "headerHeight": null,
+      "touchTargets": null,
+      "overflow": false
+    },
+    {
+      "route": "register-preview",
+      "url": "/register",
+      "theme": "dark",
+      "width": 375,
+      "file": "sprint6_m3_register-preview_dark_375.png",
+      "sha256": "3f4ca2b38cb483560cdef7da070dc385e4a524ff1fd72c5b642b0c8fca6d2d3a",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "scrollHeight": 1238,
+      "h1Count": 1,
+      "h1Texts": [
+        "ĐĂNG KÝ"
+      ],
+      "mainCount": 1,
+      "headerHeight": null,
+      "touchTargets": null,
+      "overflow": false
+    },
+    {
+      "route": "register-preview",
+      "url": "/register",
+      "theme": "dark",
+      "width": 320,
+      "file": "sprint6_m3_register-preview_dark_320.png",
+      "sha256": "8d9fbb1c9f9075569ac4403c3a9a57111f368673695cdff39f30d0f2cb759052",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "scrollHeight": 1322,
+      "h1Count": 1,
+      "h1Texts": [
+        "ĐĂNG KÝ"
+      ],
+      "mainCount": 1,
+      "headerHeight": null,
+      "touchTargets": null,
+      "overflow": false
+    },
+    {
+      "route": "login-error",
+      "url": "/login",
+      "theme": "light",
+      "width": 375,
+      "file": "sprint6_m3_login-error_light_375.png",
+      "sha256": "079beca853e7f7051305126215955b79e3290a9197e54ad44fb1e2f417aa5e91",
+      "alertVisible": true
+    },
+    {
+      "route": "register-preview-error",
+      "url": "/register",
+      "theme": "light",
+      "width": 320,
+      "file": "sprint6_m3_register-preview-error_light_320.png",
+      "sha256": "7a7ced08a26819c17b6bf42d17f0fd5b5f5af494ff985e55178aad3cbc94b3ed",
+      "overflow": false
+    },
+    {
+      "route": "register-ux",
+      "url": "/register",
+      "theme": "light",
+      "width": 1440,
+      "file": "sprint6_m3_register-ux_light_1440.png",
+      "sha256": "09c169d568a2d44c08f386c90b7db44b8239c7b4a95146f430a9d2c7092d6386",
+      "overflow": false
+    },
+    {
+      "route": "login-error",
+      "url": "/login",
+      "theme": "dark",
+      "width": 375,
+      "file": "sprint6_m3_login-error_dark_375.png",
+      "sha256": "1a9d32a4fda78f15f562bc561773f226bde67c7cd4e528349d8eab489d713b19",
+      "alertVisible": true
+    },
+    {
+      "route": "register-preview-error",
+      "url": "/register",
+      "theme": "dark",
+      "width": 320,
+      "file": "sprint6_m3_register-preview-error_dark_320.png",
+      "sha256": "a0cf535635c64d4d0623d2678496f5fddfa4b839e6dcfd3586d69a7cb765637d",
+      "overflow": false
+    },
+    {
+      "route": "register-ux",
+      "url": "/register",
+      "theme": "dark",
+      "width": 1440,
+      "file": "sprint6_m3_register-ux_dark_1440.png",
+      "sha256": "a7072c92421e249b3c0a2c4f6bc75ddd14927730e3dd65c8bb6d95c35f351b63",
+      "overflow": false
+    },
+    {
+      "route": "dashboard",
+      "url": "/app",
+      "theme": "light",
+      "width": 1440,
+      "file": "sprint6_m3_dashboard_light_1440.png",
+      "sha256": "5e258a019d7b5211d7dc5b8fd304ea57d61d497fb1ba1f9e795718de2b0e857e",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 1000,
+      "h1Count": 1,
+      "h1Texts": [
+        "Bảng điều khiển"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "Giao diện tối",
+          "w": 76,
+          "h": 44
+        },
+        {
+          "label": "Cài đặt",
+          "w": 98.7,
+          "h": 44
+        },
+        {
+          "label": "Đăng xuất",
+          "w": 98.7,
+          "h": 44
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "dashboard",
+      "url": "/app",
+      "theme": "light",
+      "width": 375,
+      "file": "sprint6_m3_dashboard_light_375.png",
+      "sha256": "0480fda4f440e3d7000f58f883c6a98b7e639e9ffd6086166daa30361f3825e4",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "scrollHeight": 884,
+      "h1Count": 1,
+      "h1Texts": [
+        "Bảng điều khiển"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "Menu",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Giao diện tối",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Cài đặt",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Đăng xuất",
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "dashboard",
+      "url": "/app",
+      "theme": "light",
+      "width": 320,
+      "file": "sprint6_m3_dashboard_light_320.png",
+      "sha256": "8f0cea308e1eb4b3a050d9e3aa108f0f83060f6b2412c756ff90dcc1c8ecdb99",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "scrollHeight": 884,
+      "h1Count": 1,
+      "h1Texts": [
+        "Bảng điều khiển"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "Menu",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Giao diện tối",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Cài đặt",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Đăng xuất",
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "dashboard",
+      "url": "/app",
+      "theme": "dark",
+      "width": 1440,
+      "file": "sprint6_m3_dashboard_dark_1440.png",
+      "sha256": "f2f987163c3d37f5649695b074248ac54725a1ef9d45683982162e08124b43d3",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 1000,
+      "h1Count": 1,
+      "h1Texts": [
+        "Bảng điều khiển"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "Giao diện tối",
+          "w": 76,
+          "h": 44
+        },
+        {
+          "label": "Cài đặt",
+          "w": 98.7,
+          "h": 44
+        },
+        {
+          "label": "Đăng xuất",
+          "w": 98.7,
+          "h": 44
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "dashboard",
+      "url": "/app",
+      "theme": "dark",
+      "width": 375,
+      "file": "sprint6_m3_dashboard_dark_375.png",
+      "sha256": "1c0158cbe99619dc954a7d8d089494b39c2801b0b548ed1747b41eff892e3c6f",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "scrollHeight": 884,
+      "h1Count": 1,
+      "h1Texts": [
+        "Bảng điều khiển"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "Menu",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Giao diện tối",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Cài đặt",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Đăng xuất",
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "dashboard",
+      "url": "/app",
+      "theme": "dark",
+      "width": 320,
+      "file": "sprint6_m3_dashboard_dark_320.png",
+      "sha256": "f02c20d4c58f08710881c64005de0140444356591028fd33d7a20212e1a699c2",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "scrollHeight": 884,
+      "h1Count": 1,
+      "h1Texts": [
+        "Bảng điều khiển"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "Menu",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Giao diện tối",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Cài đặt",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Đăng xuất",
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "profiles",
+      "url": "/app/profiles",
+      "theme": "light",
+      "width": 1440,
+      "file": "sprint6_m3_profiles_light_1440.png",
+      "sha256": "8f4b282db69a4c9a1ef539ba4f1e1a1d9efe53a5c7d66b6f22e09c027dd9eb15",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 1000,
+      "h1Count": 1,
+      "h1Texts": [
+        "Hồ sơ sinh của tôi"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "Giao diện tối",
+          "w": 76,
+          "h": 44
+        },
+        {
+          "label": "Cài đặt",
+          "w": 98.7,
+          "h": 44
+        },
+        {
+          "label": "Đăng xuất",
+          "w": 98.7,
+          "h": 44
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "profiles",
+      "url": "/app/profiles",
+      "theme": "light",
+      "width": 375,
+      "file": "sprint6_m3_profiles_light_375.png",
+      "sha256": "19000c7bd84fd76f9903a6947385de999f61eb6f89d471e797e3dadac2327bb5",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "scrollHeight": 884,
+      "h1Count": 1,
+      "h1Texts": [
+        "Hồ sơ sinh của tôi"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "Menu",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Giao diện tối",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Cài đặt",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Đăng xuất",
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "profiles",
+      "url": "/app/profiles",
+      "theme": "light",
+      "width": 320,
+      "file": "sprint6_m3_profiles_light_320.png",
+      "sha256": "1df96b561f20d00085dc5e2051f540d5e2de8736932eebc349c642a279f33574",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "scrollHeight": 884,
+      "h1Count": 1,
+      "h1Texts": [
+        "Hồ sơ sinh của tôi"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "Menu",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Giao diện tối",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Cài đặt",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Đăng xuất",
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "profiles",
+      "url": "/app/profiles",
+      "theme": "dark",
+      "width": 1440,
+      "file": "sprint6_m3_profiles_dark_1440.png",
+      "sha256": "7f466da46326a819a9301a332d7f6737714ccb0a5ca37a9b65b761a6cc432980",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 1000,
+      "h1Count": 1,
+      "h1Texts": [
+        "Hồ sơ sinh của tôi"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "Giao diện tối",
+          "w": 76,
+          "h": 44
+        },
+        {
+          "label": "Cài đặt",
+          "w": 98.7,
+          "h": 44
+        },
+        {
+          "label": "Đăng xuất",
+          "w": 98.7,
+          "h": 44
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "profiles",
+      "url": "/app/profiles",
+      "theme": "dark",
+      "width": 375,
+      "file": "sprint6_m3_profiles_dark_375.png",
+      "sha256": "61420d694cb2ea975877c515b77632b321ea2e0f6cc2199edcffa4799a678336",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "scrollHeight": 884,
+      "h1Count": 1,
+      "h1Texts": [
+        "Hồ sơ sinh của tôi"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "Menu",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Giao diện tối",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Cài đặt",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Đăng xuất",
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "profiles",
+      "url": "/app/profiles",
+      "theme": "dark",
+      "width": 320,
+      "file": "sprint6_m3_profiles_dark_320.png",
+      "sha256": "358fa37db51c7b4a7c7d0e011d902a0872eee24c90e7f580ef87aee2593a30e6",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "scrollHeight": 884,
+      "h1Count": 1,
+      "h1Texts": [
+        "Hồ sơ sinh của tôi"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "Menu",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Giao diện tối",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Cài đặt",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Đăng xuất",
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "profile-new",
+      "url": "/app/profiles/new",
+      "theme": "light",
+      "width": 1440,
+      "file": "sprint6_m3_profile-new_light_1440.png",
+      "sha256": "ce26df1afc44a9f096fcd92093f342a2bd8f65d6ea30dc28350adb038a302c72",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 1000,
+      "h1Count": 1,
+      "h1Texts": [
+        "Tạo hồ sơ sinh mới"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "Giao diện tối",
+          "w": 76,
+          "h": 44
+        },
+        {
+          "label": "Cài đặt",
+          "w": 98.7,
+          "h": 44
+        },
+        {
+          "label": "Đăng xuất",
+          "w": 98.7,
+          "h": 44
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "profile-new",
+      "url": "/app/profiles/new",
+      "theme": "light",
+      "width": 375,
+      "file": "sprint6_m3_profile-new_light_375.png",
+      "sha256": "e9bd909234aeb08c77d58f460c679ad2e15e927041be6152452e08660c604afa",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "scrollHeight": 884,
+      "h1Count": 1,
+      "h1Texts": [
+        "Tạo hồ sơ sinh mới"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "Menu",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Giao diện tối",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Cài đặt",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Đăng xuất",
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "profile-new",
+      "url": "/app/profiles/new",
+      "theme": "light",
+      "width": 320,
+      "file": "sprint6_m3_profile-new_light_320.png",
+      "sha256": "341ff191bc61a370466086e947115c83afe90aefe4f14e83d3fd0cf69748b311",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "scrollHeight": 884,
+      "h1Count": 1,
+      "h1Texts": [
+        "Tạo hồ sơ sinh mới"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "Menu",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Giao diện tối",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Cài đặt",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Đăng xuất",
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "profile-new",
+      "url": "/app/profiles/new",
+      "theme": "dark",
+      "width": 1440,
+      "file": "sprint6_m3_profile-new_dark_1440.png",
+      "sha256": "d3b691cb242c30ed67e4c68bb493611e31edaf81deffc90cf1224c50aa8da8ce",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 1000,
+      "h1Count": 1,
+      "h1Texts": [
+        "Tạo hồ sơ sinh mới"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "Giao diện tối",
+          "w": 76,
+          "h": 44
+        },
+        {
+          "label": "Cài đặt",
+          "w": 98.7,
+          "h": 44
+        },
+        {
+          "label": "Đăng xuất",
+          "w": 98.7,
+          "h": 44
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "profile-new",
+      "url": "/app/profiles/new",
+      "theme": "dark",
+      "width": 375,
+      "file": "sprint6_m3_profile-new_dark_375.png",
+      "sha256": "9c71efa5c80a1eeaacad772f9f4418f8d4cd85ffa6068d512f17fb7070931487",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "scrollHeight": 884,
+      "h1Count": 1,
+      "h1Texts": [
+        "Tạo hồ sơ sinh mới"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "Menu",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Giao diện tối",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Cài đặt",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Đăng xuất",
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "profile-new",
+      "url": "/app/profiles/new",
+      "theme": "dark",
+      "width": 320,
+      "file": "sprint6_m3_profile-new_dark_320.png",
+      "sha256": "a537962a76324257d5cdc4bb10f852c1685a9bb333ca19e96426f0e0bcf988a6",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "scrollHeight": 884,
+      "h1Count": 1,
+      "h1Texts": [
+        "Tạo hồ sơ sinh mới"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "Menu",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Giao diện tối",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Cài đặt",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Đăng xuất",
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "profile-edit",
+      "url": "/app/profiles/20000000-0000-4000-8000-000000000001/edit",
+      "theme": "light",
+      "width": 1440,
+      "file": "sprint6_m3_profile-edit_light_1440.png",
+      "sha256": "f8be3a0a216b710a4001288e6880d2ee38915e012972d4d17376e4250c4fe597",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 1000,
+      "h1Count": 1,
+      "h1Texts": [
+        "Sửa hồ sơ sinh"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "Giao diện tối",
+          "w": 76,
+          "h": 44
+        },
+        {
+          "label": "Cài đặt",
+          "w": 98.7,
+          "h": 44
+        },
+        {
+          "label": "Đăng xuất",
+          "w": 98.7,
+          "h": 44
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "profile-edit",
+      "url": "/app/profiles/20000000-0000-4000-8000-000000000001/edit",
+      "theme": "light",
+      "width": 375,
+      "file": "sprint6_m3_profile-edit_light_375.png",
+      "sha256": "bea97d7f63164549bfe79a36719bc6629029ce0a794cfba4710b08529c7df4f8",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "scrollHeight": 884,
+      "h1Count": 1,
+      "h1Texts": [
+        "Sửa hồ sơ sinh"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "Menu",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Giao diện tối",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Cài đặt",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Đăng xuất",
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "profile-edit",
+      "url": "/app/profiles/20000000-0000-4000-8000-000000000001/edit",
+      "theme": "light",
+      "width": 320,
+      "file": "sprint6_m3_profile-edit_light_320.png",
+      "sha256": "9099b4ce0ee14b54b0d93d16c70ed7b8141658e1fd880b9ff0272813c376415b",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "scrollHeight": 884,
+      "h1Count": 1,
+      "h1Texts": [
+        "Sửa hồ sơ sinh"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "Menu",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Giao diện tối",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Cài đặt",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Đăng xuất",
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "profile-edit",
+      "url": "/app/profiles/20000000-0000-4000-8000-000000000001/edit",
+      "theme": "dark",
+      "width": 1440,
+      "file": "sprint6_m3_profile-edit_dark_1440.png",
+      "sha256": "9f71572a8ba1b9efeabf5e2b5110e4e606894f37651e154f2e0a67a62fef8bd5",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 1000,
+      "h1Count": 1,
+      "h1Texts": [
+        "Sửa hồ sơ sinh"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "Giao diện tối",
+          "w": 76,
+          "h": 44
+        },
+        {
+          "label": "Cài đặt",
+          "w": 98.7,
+          "h": 44
+        },
+        {
+          "label": "Đăng xuất",
+          "w": 98.7,
+          "h": 44
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "profile-edit",
+      "url": "/app/profiles/20000000-0000-4000-8000-000000000001/edit",
+      "theme": "dark",
+      "width": 375,
+      "file": "sprint6_m3_profile-edit_dark_375.png",
+      "sha256": "d544be2c69c850a1d46ccfb05ba663622f8ab06e16c53800aba71e1e9bf103c4",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "scrollHeight": 884,
+      "h1Count": 1,
+      "h1Texts": [
+        "Sửa hồ sơ sinh"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "Menu",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Giao diện tối",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Cài đặt",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Đăng xuất",
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "profile-edit",
+      "url": "/app/profiles/20000000-0000-4000-8000-000000000001/edit",
+      "theme": "dark",
+      "width": 320,
+      "file": "sprint6_m3_profile-edit_dark_320.png",
+      "sha256": "0dfddb0c72bd79e7ea50c3eec324010b58af2a22f94e08ea5af72edf1e4c4128",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "scrollHeight": 884,
+      "h1Count": 1,
+      "h1Texts": [
+        "Sửa hồ sơ sinh"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "Menu",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Giao diện tối",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Cài đặt",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Đăng xuất",
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "charts",
+      "url": "/app/charts",
+      "theme": "light",
+      "width": 1440,
+      "file": "sprint6_m3_charts_light_1440.png",
+      "sha256": "11e774e5300278ccd85dc9ab509e8f4fe1220d27287c0da8a14f8ef08670d8d7",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 1000,
+      "h1Count": 1,
+      "h1Texts": [
+        "Lá số của tôi"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "Giao diện tối",
+          "w": 76,
+          "h": 44
+        },
+        {
+          "label": "Cài đặt",
+          "w": 98.7,
+          "h": 44
+        },
+        {
+          "label": "Đăng xuất",
+          "w": 98.7,
+          "h": 44
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "charts",
+      "url": "/app/charts",
+      "theme": "light",
+      "width": 375,
+      "file": "sprint6_m3_charts_light_375.png",
+      "sha256": "944aeee46382144cdbcefe2a0927f0c4f6387d984be6b8d9a18fc759c6f84e5b",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "scrollHeight": 884,
+      "h1Count": 1,
+      "h1Texts": [
+        "Lá số của tôi"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "Menu",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Giao diện tối",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Cài đặt",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Đăng xuất",
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "charts",
+      "url": "/app/charts",
+      "theme": "light",
+      "width": 320,
+      "file": "sprint6_m3_charts_light_320.png",
+      "sha256": "0eb7eda1a7a7e7840a582a64de21e3b7b062634e8ca2217fc09b8b16f976abc7",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "scrollHeight": 884,
+      "h1Count": 1,
+      "h1Texts": [
+        "Lá số của tôi"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "Menu",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Giao diện tối",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Cài đặt",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Đăng xuất",
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "charts",
+      "url": "/app/charts",
+      "theme": "dark",
+      "width": 1440,
+      "file": "sprint6_m3_charts_dark_1440.png",
+      "sha256": "926909a1e9d0f01e92afb971f57340964e05f70b2066df00a4be0340d1753a7f",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 1000,
+      "h1Count": 1,
+      "h1Texts": [
+        "Lá số của tôi"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "Giao diện tối",
+          "w": 76,
+          "h": 44
+        },
+        {
+          "label": "Cài đặt",
+          "w": 98.7,
+          "h": 44
+        },
+        {
+          "label": "Đăng xuất",
+          "w": 98.7,
+          "h": 44
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "charts",
+      "url": "/app/charts",
+      "theme": "dark",
+      "width": 375,
+      "file": "sprint6_m3_charts_dark_375.png",
+      "sha256": "6a53f19ea0c66b7d35e27c35d3a77dff3ea28de3759599ba4e4de5231d85a51f",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "scrollHeight": 884,
+      "h1Count": 1,
+      "h1Texts": [
+        "Lá số của tôi"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "Menu",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Giao diện tối",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Cài đặt",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Đăng xuất",
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "charts",
+      "url": "/app/charts",
+      "theme": "dark",
+      "width": 320,
+      "file": "sprint6_m3_charts_dark_320.png",
+      "sha256": "e6e9ff3eae2357654a6ffd8e498dce91fd7ec395359a8523cce1d220c8c98f66",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "scrollHeight": 884,
+      "h1Count": 1,
+      "h1Texts": [
+        "Lá số của tôi"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "Menu",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Giao diện tối",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Cài đặt",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Đăng xuất",
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "viewer",
+      "url": "/app/charts/a9d7dcb2-68ed-4b67-b6ee-c62690009f24",
+      "theme": "light",
+      "width": 1440,
+      "file": "sprint6_m3_viewer_light_1440.png",
+      "sha256": "c71cb75955f80a4785945d46b16d1b3613dd190fab5b0ec37e9d05ec1c7a726e",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 4723,
+      "h1Count": 1,
+      "h1Texts": [
+        "Lá số sinh"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "Giao diện tối",
+          "w": 76,
+          "h": 44
+        },
+        {
+          "label": "Cài đặt",
+          "w": 98.7,
+          "h": 44
+        },
+        {
+          "label": "Đăng xuất",
+          "w": 98.7,
+          "h": 44
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "viewer",
+      "url": "/app/charts/a9d7dcb2-68ed-4b67-b6ee-c62690009f24",
+      "theme": "light",
+      "width": 375,
+      "file": "sprint6_m3_viewer_light_375.png",
+      "sha256": "5918c7a5b93ff6995abb063ce9631cdc8c85974cfd4b4b2b0f4ec3dcb6cfeb16",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "scrollHeight": 9445,
+      "h1Count": 1,
+      "h1Texts": [
+        "Lá số sinh"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "Menu",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Giao diện tối",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Cài đặt",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Đăng xuất",
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "viewer",
+      "url": "/app/charts/a9d7dcb2-68ed-4b67-b6ee-c62690009f24",
+      "theme": "light",
+      "width": 320,
+      "file": "sprint6_m3_viewer_light_320.png",
+      "sha256": "609d80fe311761ed8a433a0ae8467af7cb4d4e68ad1069501485679d2d3b3ff5",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "scrollHeight": 9867,
+      "h1Count": 1,
+      "h1Texts": [
+        "Lá số sinh"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "Menu",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Giao diện tối",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Cài đặt",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Đăng xuất",
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "viewer",
+      "url": "/app/charts/a9d7dcb2-68ed-4b67-b6ee-c62690009f24",
+      "theme": "dark",
+      "width": 1440,
+      "file": "sprint6_m3_viewer_dark_1440.png",
+      "sha256": "ad0386a10da932b279427e16b697cdfb942ed24b5a8332cc12c7683f1d3a4bd1",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 4723,
+      "h1Count": 1,
+      "h1Texts": [
+        "Lá số sinh"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "Giao diện tối",
+          "w": 76,
+          "h": 44
+        },
+        {
+          "label": "Cài đặt",
+          "w": 98.7,
+          "h": 44
+        },
+        {
+          "label": "Đăng xuất",
+          "w": 98.7,
+          "h": 44
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "viewer",
+      "url": "/app/charts/a9d7dcb2-68ed-4b67-b6ee-c62690009f24",
+      "theme": "dark",
+      "width": 375,
+      "file": "sprint6_m3_viewer_dark_375.png",
+      "sha256": "537d1e53b2e37cfa78738e1064cc488f05ebce771246a22f1e2e98fd472bc304",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "scrollHeight": 9445,
+      "h1Count": 1,
+      "h1Texts": [
+        "Lá số sinh"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "Menu",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Giao diện tối",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Cài đặt",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Đăng xuất",
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "viewer",
+      "url": "/app/charts/a9d7dcb2-68ed-4b67-b6ee-c62690009f24",
+      "theme": "dark",
+      "width": 320,
+      "file": "sprint6_m3_viewer_dark_320.png",
+      "sha256": "6877a2a64917cb3d2f5ed065fe98fb385c846af2661ee3a941b75909535b8ab7",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "scrollHeight": 9867,
+      "h1Count": 1,
+      "h1Texts": [
+        "Lá số sinh"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "Menu",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Giao diện tối",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Cài đặt",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Đăng xuất",
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "settings",
+      "url": "/app/settings",
+      "theme": "light",
+      "width": 1440,
+      "file": "sprint6_m3_settings_light_1440.png",
+      "sha256": "52ee84a27dd812f28363ab02b36456806c8dde41973d9e98695db9ca71670e04",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 1000,
+      "h1Count": 1,
+      "h1Texts": [
+        "Cài đặt"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "Giao diện tối",
+          "w": 76,
+          "h": 44
+        },
+        {
+          "label": "Cài đặt",
+          "w": 98.7,
+          "h": 44
+        },
+        {
+          "label": "Đăng xuất",
+          "w": 98.7,
+          "h": 44
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "settings",
+      "url": "/app/settings",
+      "theme": "light",
+      "width": 375,
+      "file": "sprint6_m3_settings_light_375.png",
+      "sha256": "f550fe3a606530a6b3571503a626f26b5f116b266aa81ad0a8089149cee6c6a3",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "scrollHeight": 884,
+      "h1Count": 1,
+      "h1Texts": [
+        "Cài đặt"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "Menu",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Giao diện tối",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Cài đặt",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Đăng xuất",
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "settings",
+      "url": "/app/settings",
+      "theme": "light",
+      "width": 320,
+      "file": "sprint6_m3_settings_light_320.png",
+      "sha256": "0db1c8f1e859159184728dcbf8fb1137fcc859eda3e5066bdedd96710110bb9f",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "scrollHeight": 884,
+      "h1Count": 1,
+      "h1Texts": [
+        "Cài đặt"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "Menu",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Giao diện tối",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Cài đặt",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Đăng xuất",
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "settings",
+      "url": "/app/settings",
+      "theme": "dark",
+      "width": 1440,
+      "file": "sprint6_m3_settings_dark_1440.png",
+      "sha256": "3a65d41b6dcceb3ef6debbfc847227b7ed275d10ef41a71f13f53e76242d8ab6",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 1000,
+      "h1Count": 1,
+      "h1Texts": [
+        "Cài đặt"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "Giao diện tối",
+          "w": 76,
+          "h": 44
+        },
+        {
+          "label": "Cài đặt",
+          "w": 98.7,
+          "h": 44
+        },
+        {
+          "label": "Đăng xuất",
+          "w": 98.7,
+          "h": 44
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "settings",
+      "url": "/app/settings",
+      "theme": "dark",
+      "width": 375,
+      "file": "sprint6_m3_settings_dark_375.png",
+      "sha256": "4acc16a66cdae0d026b7eafee069d919b1d67f0675e579d665089bc0f3cab676",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "scrollHeight": 884,
+      "h1Count": 1,
+      "h1Texts": [
+        "Cài đặt"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "Menu",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Giao diện tối",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Cài đặt",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Đăng xuất",
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "settings",
+      "url": "/app/settings",
+      "theme": "dark",
+      "width": 320,
+      "file": "sprint6_m3_settings_dark_320.png",
+      "sha256": "dd41e02f4841e15426a9700d6133be51a4bc5947221362dbf06dcfb32025eb25",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "scrollHeight": 884,
+      "h1Count": 1,
+      "h1Texts": [
+        "Cài đặt"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "Menu",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Giao diện tối",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Cài đặt",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Đăng xuất",
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "knowledge",
+      "url": "/knowledge",
+      "theme": "light",
+      "width": 1440,
+      "file": "sprint6_m3_knowledge_light_1440.png",
+      "sha256": "3d7b38d1dd775e2e3bf91bc2979ada8dbc6c9ba57ba132bb08d3f78e3d5ac585",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 1794,
+      "h1Count": 1,
+      "h1Texts": [
+        "Kiến thức chiêm tinh"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 28.6
+        },
+        {
+          "label": "Trang chủ",
+          "w": 69.1,
+          "h": 24
+        },
+        {
+          "label": "Giới thiệu",
+          "w": 68.4,
+          "h": 24
+        },
+        {
+          "label": "Kiến thức",
+          "w": 68.8,
+          "h": 24
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 35.5
+        },
+        {
+          "label": "Đăng ký",
+          "w": 72.5,
+          "h": 35.5
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "knowledge",
+      "url": "/knowledge",
+      "theme": "light",
+      "width": 375,
+      "file": "sprint6_m3_knowledge_light_375.png",
+      "sha256": "38bfb33afcea14a5b81b2e6d7ee4c660c3786cbebd239535a6a628f79573b6a7",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "scrollHeight": 4813,
+      "h1Count": 1,
+      "h1Texts": [
+        "Kiến thức chiêm tinh"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 28.6
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 35.5
+        },
+        {
+          "label": "Menu",
+          "w": 40,
+          "h": 40
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "knowledge",
+      "url": "/knowledge",
+      "theme": "dark",
+      "width": 1440,
+      "file": "sprint6_m3_knowledge_dark_1440.png",
+      "sha256": "5b1f4001dad93579cdf686dcc028332a6e8d3dca1df709661b8503caf4954b59",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 1794,
+      "h1Count": 1,
+      "h1Texts": [
+        "Kiến thức chiêm tinh"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 28.6
+        },
+        {
+          "label": "Trang chủ",
+          "w": 69.1,
+          "h": 24
+        },
+        {
+          "label": "Giới thiệu",
+          "w": 68.4,
+          "h": 24
+        },
+        {
+          "label": "Kiến thức",
+          "w": 68.8,
+          "h": 24
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 35.5
+        },
+        {
+          "label": "Đăng ký",
+          "w": 72.5,
+          "h": 35.5
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "knowledge",
+      "url": "/knowledge",
+      "theme": "dark",
+      "width": 375,
+      "file": "sprint6_m3_knowledge_dark_375.png",
+      "sha256": "0289637ecc4b8a460709468a05532a7d466296aea1129944c64aeda95ae4aa84",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "scrollHeight": 4813,
+      "h1Count": 1,
+      "h1Texts": [
+        "Kiến thức chiêm tinh"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 28.6
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 35.5
+        },
+        {
+          "label": "Menu",
+          "w": 40,
+          "h": 40
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "article",
+      "url": "/knowledge/what-is-astrology",
+      "theme": "light",
+      "width": 1440,
+      "file": "sprint6_m3_article_light_1440.png",
+      "sha256": "820c1ae277cb4a25406339f0770cf0e2a0ab5523def481b822b176cb23739fa5",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 3727,
+      "h1Count": 1,
+      "h1Texts": [
+        "Chiêm tinh học là gì?"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 28.6
+        },
+        {
+          "label": "Trang chủ",
+          "w": 69.1,
+          "h": 24
+        },
+        {
+          "label": "Giới thiệu",
+          "w": 68.4,
+          "h": 24
+        },
+        {
+          "label": "Kiến thức",
+          "w": 68.8,
+          "h": 24
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 35.5
+        },
+        {
+          "label": "Đăng ký",
+          "w": 72.5,
+          "h": 35.5
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "article",
+      "url": "/knowledge/what-is-astrology",
+      "theme": "light",
+      "width": 375,
+      "file": "sprint6_m3_article_light_375.png",
+      "sha256": "5ab43ee1536de0787d2e69231a9f1f91dafe582fb75119f3df2ce26bd12cd257",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "scrollHeight": 5371,
+      "h1Count": 1,
+      "h1Texts": [
+        "Chiêm tinh học là gì?"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 28.6
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 35.5
+        },
+        {
+          "label": "Menu",
+          "w": 40,
+          "h": 40
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "article",
+      "url": "/knowledge/what-is-astrology",
+      "theme": "dark",
+      "width": 1440,
+      "file": "sprint6_m3_article_dark_1440.png",
+      "sha256": "322f1321ad1db501c980b4ba49b3eece6ffaad265f3deb2823d8da8c50e2836a",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 3727,
+      "h1Count": 1,
+      "h1Texts": [
+        "Chiêm tinh học là gì?"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 28.6
+        },
+        {
+          "label": "Trang chủ",
+          "w": 69.1,
+          "h": 24
+        },
+        {
+          "label": "Giới thiệu",
+          "w": 68.4,
+          "h": 24
+        },
+        {
+          "label": "Kiến thức",
+          "w": 68.8,
+          "h": 24
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 35.5
+        },
+        {
+          "label": "Đăng ký",
+          "w": 72.5,
+          "h": 35.5
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "article",
+      "url": "/knowledge/what-is-astrology",
+      "theme": "dark",
+      "width": 375,
+      "file": "sprint6_m3_article_dark_375.png",
+      "sha256": "ad3adafdfeab5156fb19bb4bf4bf7e1b7f12e91a14f7d5967f6c12d9f5390c5c",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "scrollHeight": 5371,
+      "h1Count": 1,
+      "h1Texts": [
+        "Chiêm tinh học là gì?"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 28.6
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 35.5
+        },
+        {
+          "label": "Menu",
+          "w": 40,
+          "h": 40
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "privacy",
+      "url": "/privacy",
+      "theme": "light",
+      "width": 1440,
+      "file": "sprint6_m3_privacy_light_1440.png",
+      "sha256": "569f632c1955478934f7390144b34e2cce28de0f81f4ecc50666550cea4e0f27",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 1185,
+      "h1Count": 1,
+      "h1Texts": [
+        "Chính sách riêng tư"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 28.6
+        },
+        {
+          "label": "Trang chủ",
+          "w": 69.1,
+          "h": 24
+        },
+        {
+          "label": "Giới thiệu",
+          "w": 68.4,
+          "h": 24
+        },
+        {
+          "label": "Kiến thức",
+          "w": 66.2,
+          "h": 24
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 35.5
+        },
+        {
+          "label": "Đăng ký",
+          "w": 72.5,
+          "h": 35.5
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "privacy",
+      "url": "/privacy",
+      "theme": "light",
+      "width": 375,
+      "file": "sprint6_m3_privacy_light_375.png",
+      "sha256": "e0d7d7da3afcb02db785537beedfa34eb7158dc0594325fb75ab67e54e7b78f1",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "scrollHeight": 1640,
+      "h1Count": 1,
+      "h1Texts": [
+        "Chính sách riêng tư"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 28.6
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 35.5
+        },
+        {
+          "label": "Menu",
+          "w": 40,
+          "h": 40
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "privacy",
+      "url": "/privacy",
+      "theme": "dark",
+      "width": 1440,
+      "file": "sprint6_m3_privacy_dark_1440.png",
+      "sha256": "8a6ae40faf8c6ff471972507e310769c3bc740e7b89307b606019d114986271b",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 1185,
+      "h1Count": 1,
+      "h1Texts": [
+        "Chính sách riêng tư"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 28.6
+        },
+        {
+          "label": "Trang chủ",
+          "w": 69.1,
+          "h": 24
+        },
+        {
+          "label": "Giới thiệu",
+          "w": 68.4,
+          "h": 24
+        },
+        {
+          "label": "Kiến thức",
+          "w": 66.2,
+          "h": 24
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 35.5
+        },
+        {
+          "label": "Đăng ký",
+          "w": 72.5,
+          "h": 35.5
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "privacy",
+      "url": "/privacy",
+      "theme": "dark",
+      "width": 375,
+      "file": "sprint6_m3_privacy_dark_375.png",
+      "sha256": "ebd0cda6ba3c16d33d34a56b932ebdb22843c344fbd5daf433f8bb87403e2d49",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "scrollHeight": 1640,
+      "h1Count": 1,
+      "h1Texts": [
+        "Chính sách riêng tư"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 28.6
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 35.5
+        },
+        {
+          "label": "Menu",
+          "w": 40,
+          "h": 40
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "terms",
+      "url": "/terms",
+      "theme": "light",
+      "width": 1440,
+      "file": "sprint6_m3_terms_light_1440.png",
+      "sha256": "804dd855821ec6c51ba569dbf84cb7e81dd327d683800d2e0e2a322b7b6add2c",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 1000,
+      "h1Count": 1,
+      "h1Texts": [
+        "Điều khoản sử dụng"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 28.6
+        },
+        {
+          "label": "Trang chủ",
+          "w": 69.1,
+          "h": 24
+        },
+        {
+          "label": "Giới thiệu",
+          "w": 68.4,
+          "h": 24
+        },
+        {
+          "label": "Kiến thức",
+          "w": 66.2,
+          "h": 24
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 35.5
+        },
+        {
+          "label": "Đăng ký",
+          "w": 72.5,
+          "h": 35.5
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "terms",
+      "url": "/terms",
+      "theme": "light",
+      "width": 375,
+      "file": "sprint6_m3_terms_light_375.png",
+      "sha256": "34a2c53b7beb3d7feecae9f484ebb705eb0e1f681e5d53abc271ceadbceb63c0",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "scrollHeight": 1045,
+      "h1Count": 1,
+      "h1Texts": [
+        "Điều khoản sử dụng"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 28.6
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 35.5
+        },
+        {
+          "label": "Menu",
+          "w": 40,
+          "h": 40
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "terms",
+      "url": "/terms",
+      "theme": "dark",
+      "width": 1440,
+      "file": "sprint6_m3_terms_dark_1440.png",
+      "sha256": "b9340bb65f603354caa5f019c5dc12ee8eed561a1eaf669c575324fab3051db0",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 1000,
+      "h1Count": 1,
+      "h1Texts": [
+        "Điều khoản sử dụng"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 28.6
+        },
+        {
+          "label": "Trang chủ",
+          "w": 69.1,
+          "h": 24
+        },
+        {
+          "label": "Giới thiệu",
+          "w": 68.4,
+          "h": 24
+        },
+        {
+          "label": "Kiến thức",
+          "w": 66.2,
+          "h": 24
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 35.5
+        },
+        {
+          "label": "Đăng ký",
+          "w": 72.5,
+          "h": 35.5
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "terms",
+      "url": "/terms",
+      "theme": "dark",
+      "width": 375,
+      "file": "sprint6_m3_terms_dark_375.png",
+      "sha256": "3f0f53554f4f5d4a2d7fe406940f2ac39bb61fef3b4b58def392379db752aacb",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "scrollHeight": 1045,
+      "h1Count": 1,
+      "h1Texts": [
+        "Điều khoản sử dụng"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 28.6
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 35.5
+        },
+        {
+          "label": "Menu",
+          "w": 40,
+          "h": 40
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "home",
+      "url": "/",
+      "theme": "light",
+      "width": 1440,
+      "file": "sprint6_m3_home_light_1440.png",
+      "sha256": "16a09bc6b4b9939726b26947b89a0a7013ed98f255181701faeca8296ee349b8",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 1000,
+      "h1Count": 1,
+      "h1Texts": [
+        "Trang chủ"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 28.6
+        },
+        {
+          "label": "Trang chủ",
+          "w": 69.1,
+          "h": 24
+        },
+        {
+          "label": "Giới thiệu",
+          "w": 68.4,
+          "h": 24
+        },
+        {
+          "label": "Kiến thức",
+          "w": 66.2,
+          "h": 24
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 35.5
+        },
+        {
+          "label": "Đăng ký",
+          "w": 72.5,
+          "h": 35.5
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "home",
+      "url": "/",
+      "theme": "light",
+      "width": 375,
+      "file": "sprint6_m3_home_light_375.png",
+      "sha256": "e66cba3daf29dc71c8b00d666866f6d9d66dbcb05ed4e1ec7f9b5bc6da019d93",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "scrollHeight": 884,
+      "h1Count": 1,
+      "h1Texts": [
+        "Trang chủ"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 28.6
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 35.5
+        },
+        {
+          "label": "Menu",
+          "w": 40,
+          "h": 40
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "home",
+      "url": "/",
+      "theme": "dark",
+      "width": 1440,
+      "file": "sprint6_m3_home_dark_1440.png",
+      "sha256": "fb8f1d2226d51765280037ad9a2c575135ffd001af3fbc3eb63d83c1bfc81e4b",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 1000,
+      "h1Count": 1,
+      "h1Texts": [
+        "Trang chủ"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 28.6
+        },
+        {
+          "label": "Trang chủ",
+          "w": 69.1,
+          "h": 24
+        },
+        {
+          "label": "Giới thiệu",
+          "w": 68.4,
+          "h": 24
+        },
+        {
+          "label": "Kiến thức",
+          "w": 66.2,
+          "h": 24
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 35.5
+        },
+        {
+          "label": "Đăng ký",
+          "w": 72.5,
+          "h": 35.5
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "home",
+      "url": "/",
+      "theme": "dark",
+      "width": 375,
+      "file": "sprint6_m3_home_dark_375.png",
+      "sha256": "7e7f588061a593f2397e9b4271721b410f48e7200d375efdc8bfb6dddd57450d",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "scrollHeight": 884,
+      "h1Count": 1,
+      "h1Texts": [
+        "Trang chủ"
+      ],
+      "mainCount": 1,
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 28.6
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 35.5
+        },
+        {
+          "label": "Menu",
+          "w": 40,
+          "h": 40
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "route": "not-found",
+      "url": "/missing-s636",
+      "theme": "light",
+      "width": 1440,
+      "file": "sprint6_m3_not-found_light_1440.png",
+      "sha256": "9b823af89221002614f7c9d90236ab2b7784153a3fee70af14ccf611bab67cfe",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 1000,
+      "h1Count": 1,
+      "h1Texts": [
+        "404"
+      ],
+      "mainCount": 0,
+      "headerHeight": null,
+      "touchTargets": null,
+      "overflow": false
+    },
+    {
+      "route": "not-found",
+      "url": "/missing-s636",
+      "theme": "light",
+      "width": 375,
+      "file": "sprint6_m3_not-found_light_375.png",
+      "sha256": "460de220168ce44107af86d0a08d14d386f7f71c2137754372bcd93095f21b78",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "scrollHeight": 884,
+      "h1Count": 1,
+      "h1Texts": [
+        "404"
+      ],
+      "mainCount": 0,
+      "headerHeight": null,
+      "touchTargets": null,
+      "overflow": false
+    },
+    {
+      "route": "not-found",
+      "url": "/missing-s636",
+      "theme": "dark",
+      "width": 1440,
+      "file": "sprint6_m3_not-found_dark_1440.png",
+      "sha256": "9b823af89221002614f7c9d90236ab2b7784153a3fee70af14ccf611bab67cfe",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 1000,
+      "h1Count": 1,
+      "h1Texts": [
+        "404"
+      ],
+      "mainCount": 0,
+      "headerHeight": null,
+      "touchTargets": null,
+      "overflow": false
+    },
+    {
+      "route": "not-found",
+      "url": "/missing-s636",
+      "theme": "dark",
+      "width": 375,
+      "file": "sprint6_m3_not-found_dark_375.png",
+      "sha256": "460de220168ce44107af86d0a08d14d386f7f71c2137754372bcd93095f21b78",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "scrollHeight": 884,
+      "h1Count": 1,
+      "h1Texts": [
+        "404"
+      ],
+      "mainCount": 0,
+      "headerHeight": null,
+      "touchTargets": null,
+      "overflow": false
+    }
+  ],
+  "contrast": [
+    {
+      "group": "Auth",
+      "item": "h1 on card",
+      "theme": "light",
+      "fg": "rgb(27, 32, 54)",
+      "bg": "rgb(255, 255, 255)",
+      "ratio": 16.07,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "group": "Auth",
+      "item": "Brand on canvas",
+      "theme": "light",
+      "fg": "rgb(27, 32, 54)",
+      "bg": "rgb(247, 248, 250)",
+      "ratio": 15.13,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "group": "Auth",
+      "item": "ThemeToggle icon on btn",
+      "theme": "light",
+      "fg": "rgb(27, 32, 54)",
+      "bg": "rgb(255, 255, 255)",
+      "ratio": 16.07,
+      "min": 3,
+      "pass": true
+    },
+    {
+      "group": "Auth",
+      "item": "ThemeToggle border on canvas",
+      "theme": "light",
+      "fg": "rgb(107, 114, 128)",
+      "bg": "rgb(247, 248, 250)",
+      "ratio": 4.55,
+      "min": 3,
+      "pass": true
+    },
+    {
+      "group": "Auth",
+      "item": "Input border on card (KG-S6-16)",
+      "theme": "light",
+      "fg": "rgb(107, 114, 128)",
+      "bg": "rgb(255, 255, 255)",
+      "ratio": 4.83,
+      "min": 3,
+      "pass": true
+    },
+    {
+      "group": "Auth",
+      "item": "Input placeholder on input (KG-S6-16)",
+      "theme": "light",
+      "fg": "rgb(75, 85, 99)",
+      "bg": "rgb(255, 255, 255)",
+      "ratio": 7.56,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "group": "Auth",
+      "item": "CTA label on CTA bg",
+      "theme": "light",
+      "fg": "rgb(255, 255, 255)",
+      "bg": "rgb(148, 101, 31)",
+      "ratio": 5.07,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "group": "Auth",
+      "item": "Switch link on card",
+      "theme": "light",
+      "fg": "rgb(148, 101, 31)",
+      "bg": "rgb(255, 255, 255)",
+      "ratio": 5.07,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "group": "Auth",
+      "item": "Footer link on canvas",
+      "theme": "light",
+      "fg": "rgb(148, 101, 31)",
+      "bg": "rgb(247, 248, 250)",
+      "ratio": 4.77,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "group": "Auth",
+      "item": "Alert text on tint",
+      "theme": "light",
+      "fg": "rgb(177, 74, 74)",
+      "bg": "color(srgb 0.694118 0.290196 0.290196 / 0.1)",
+      "ratio": 4.63,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "group": "Auth",
+      "item": "Alert icon on tint",
+      "theme": "light",
+      "fg": "rgb(177, 74, 74)",
+      "bg": "color(srgb 0.694118 0.290196 0.290196 / 0.1)",
+      "ratio": 4.63,
+      "min": 3,
+      "pass": true
+    },
+    {
+      "group": "Auth",
+      "item": "CTA hover label on bg",
+      "theme": "light",
+      "fg": "rgb(255, 255, 255)",
+      "bg": "rgb(134, 90, 28)",
+      "ratio": 6.01,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "group": "Auth-Preview",
+      "item": "Checkbox unchecked border on card (KG-S6-17)",
+      "theme": "light",
+      "fg": "rgb(107, 114, 128)",
+      "bg": "rgb(255, 255, 255)",
+      "ratio": 4.83,
+      "min": 3,
+      "pass": true
+    },
+    {
+      "group": "Auth-Preview",
+      "item": "Input border on card (KG-S6-16)",
+      "theme": "light",
+      "fg": "rgb(107, 114, 128)",
+      "bg": "rgb(255, 255, 255)",
+      "ratio": 4.83,
+      "min": 3,
+      "pass": true
+    },
+    {
+      "group": "Auth-Preview",
+      "item": "Input placeholder on input (KG-S6-16)",
+      "theme": "light",
+      "fg": "rgb(75, 85, 99)",
+      "bg": "rgb(255, 255, 255)",
+      "ratio": 7.56,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "group": "Auth-Preview",
+      "item": "Consent error text on box",
+      "theme": "light",
+      "fg": "rgb(75, 85, 99)",
+      "bg": "color(srgb 0.694118 0.290196 0.290196 / 0.1)",
+      "ratio": 6.58,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "group": "Auth-Preview",
+      "item": "Checkbox checked fill on card (KG-S6-17)",
+      "theme": "light",
+      "fg": "rgb(148, 101, 31)",
+      "bg": "rgb(255, 255, 255)",
+      "ratio": 5.07,
+      "min": 3,
+      "pass": true
+    },
+    {
+      "group": "Auth-Preview",
+      "item": "Checkbox checkmark on checked fill (KG-S6-17)",
+      "theme": "light",
+      "fg": "rgb(255, 255, 255)",
+      "bg": "rgb(148, 101, 31)",
+      "ratio": 5.07,
+      "min": 3,
+      "pass": true
+    },
+    {
+      "group": "Header",
+      "item": "Brand (--color-header-brand) on surface",
+      "theme": "light",
+      "fg": "rgb(148, 101, 31)",
+      "bg": "rgb(255, 255, 255)",
+      "ratio": 5.07,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "group": "Header",
+      "item": "User displayName (text-secondary) on surface",
+      "theme": "light",
+      "fg": "rgb(75, 85, 99)",
+      "bg": "rgb(255, 255, 255)",
+      "ratio": 7.56,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "group": "Header",
+      "item": "Settings link on surface",
+      "theme": "light",
+      "fg": "rgb(27, 32, 54)",
+      "bg": "rgb(255, 255, 255)",
+      "ratio": 16.07,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "group": "Header",
+      "item": "Logout button on surface",
+      "theme": "light",
+      "fg": "rgb(27, 32, 54)",
+      "bg": "rgb(255, 255, 255)",
+      "ratio": 16.07,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "group": "Auth",
+      "item": "h1 on card",
+      "theme": "dark",
+      "fg": "rgb(238, 240, 244)",
+      "bg": "rgb(22, 27, 46)",
+      "ratio": 14.96,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "group": "Auth",
+      "item": "Brand on canvas",
+      "theme": "dark",
+      "fg": "rgb(238, 240, 244)",
+      "bg": "rgb(16, 19, 31)",
+      "ratio": 16.22,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "group": "Auth",
+      "item": "ThemeToggle icon on btn",
+      "theme": "dark",
+      "fg": "rgb(238, 240, 244)",
+      "bg": "rgb(22, 27, 46)",
+      "ratio": 14.96,
+      "min": 3,
+      "pass": true
+    },
+    {
+      "group": "Auth",
+      "item": "ThemeToggle border on canvas",
+      "theme": "dark",
+      "fg": "rgb(156, 163, 175)",
+      "bg": "rgb(16, 19, 31)",
+      "ratio": 7.29,
+      "min": 3,
+      "pass": true
+    },
+    {
+      "group": "Auth",
+      "item": "Input border on card (KG-S6-16)",
+      "theme": "dark",
+      "fg": "rgb(156, 163, 175)",
+      "bg": "rgb(22, 27, 46)",
+      "ratio": 6.72,
+      "min": 3,
+      "pass": true
+    },
+    {
+      "group": "Auth",
+      "item": "Input placeholder on input (KG-S6-16)",
+      "theme": "dark",
+      "fg": "rgb(156, 163, 175)",
+      "bg": "rgb(22, 27, 46)",
+      "ratio": 6.72,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "group": "Auth",
+      "item": "CTA label on CTA bg",
+      "theme": "dark",
+      "fg": "rgb(18, 20, 31)",
+      "bg": "rgb(212, 160, 94)",
+      "ratio": 7.85,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "group": "Auth",
+      "item": "Switch link on card",
+      "theme": "dark",
+      "fg": "rgb(212, 160, 94)",
+      "bg": "rgb(22, 27, 46)",
+      "ratio": 7.31,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "group": "Auth",
+      "item": "Footer link on canvas",
+      "theme": "dark",
+      "fg": "rgb(212, 160, 94)",
+      "bg": "rgb(16, 19, 31)",
+      "ratio": 7.92,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "group": "Auth",
+      "item": "Alert text on tint",
+      "theme": "dark",
+      "fg": "rgb(217, 117, 117)",
+      "bg": "color(srgb 0.85098 0.458824 0.458824 / 0.1)",
+      "ratio": 4.82,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "group": "Auth",
+      "item": "Alert icon on tint",
+      "theme": "dark",
+      "fg": "rgb(217, 117, 117)",
+      "bg": "color(srgb 0.85098 0.458824 0.458824 / 0.1)",
+      "ratio": 4.82,
+      "min": 3,
+      "pass": true
+    },
+    {
+      "group": "Auth",
+      "item": "CTA hover label on bg",
+      "theme": "dark",
+      "fg": "rgb(18, 20, 31)",
+      "bg": "rgb(223, 174, 116)",
+      "ratio": 9.12,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "group": "Auth-Preview",
+      "item": "Checkbox unchecked border on card (KG-S6-17)",
+      "theme": "dark",
+      "fg": "rgb(156, 163, 175)",
+      "bg": "rgb(22, 27, 46)",
+      "ratio": 6.72,
+      "min": 3,
+      "pass": true
+    },
+    {
+      "group": "Auth-Preview",
+      "item": "Input border on card (KG-S6-16)",
+      "theme": "dark",
+      "fg": "rgb(156, 163, 175)",
+      "bg": "rgb(22, 27, 46)",
+      "ratio": 6.72,
+      "min": 3,
+      "pass": true
+    },
+    {
+      "group": "Auth-Preview",
+      "item": "Input placeholder on input (KG-S6-16)",
+      "theme": "dark",
+      "fg": "rgb(156, 163, 175)",
+      "bg": "rgb(22, 27, 46)",
+      "ratio": 6.72,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "group": "Auth-Preview",
+      "item": "Consent error text on box",
+      "theme": "dark",
+      "fg": "rgb(156, 163, 175)",
+      "bg": "color(srgb 0.85098 0.458824 0.458824 / 0.1)",
+      "ratio": 5.9,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "group": "Auth-Preview",
+      "item": "Checkbox checked fill on card (KG-S6-17)",
+      "theme": "dark",
+      "fg": "rgb(212, 160, 94)",
+      "bg": "rgb(22, 27, 46)",
+      "ratio": 7.31,
+      "min": 3,
+      "pass": true
+    },
+    {
+      "group": "Auth-Preview",
+      "item": "Checkbox checkmark on checked fill (KG-S6-17)",
+      "theme": "dark",
+      "fg": "rgb(18, 20, 31)",
+      "bg": "rgb(212, 160, 94)",
+      "ratio": 7.85,
+      "min": 3,
+      "pass": true
+    },
+    {
+      "group": "Header",
+      "item": "Brand (--color-header-brand) on surface",
+      "theme": "dark",
+      "fg": "rgb(212, 160, 94)",
+      "bg": "rgb(22, 27, 46)",
+      "ratio": 7.31,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "group": "Header",
+      "item": "User displayName (text-secondary) on surface",
+      "theme": "dark",
+      "fg": "rgb(156, 163, 175)",
+      "bg": "rgb(22, 27, 46)",
+      "ratio": 6.72,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "group": "Header",
+      "item": "Settings link on surface",
+      "theme": "dark",
+      "fg": "rgb(238, 240, 244)",
+      "bg": "rgb(22, 27, 46)",
+      "ratio": 14.96,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "group": "Header",
+      "item": "Logout button on surface",
+      "theme": "dark",
+      "fg": "rgb(238, 240, 244)",
+      "bg": "rgb(22, 27, 46)",
+      "ratio": 14.96,
+      "min": 4.5,
+      "pass": true
+    }
+  ],
+  "m2Preservation": {
+    "registerPreviewSubmitting_light": {
+      "cbDisabled": true,
+      "cbWrapperOpacity": "1",
+      "cbBorder": "rgb(107, 114, 128)",
+      "cbBg": "rgb(238, 240, 244)",
+      "btnDisabled": true,
+      "btnBg": "rgb(148, 101, 31)",
+      "btnColor": "rgb(255, 255, 255)"
+    },
+    "outsideAuthRegisterBg_light": "rgb(192, 138, 62)",
+    "registerPreviewSubmitting_dark": {
+      "cbDisabled": true,
+      "cbWrapperOpacity": "1",
+      "cbBorder": "rgb(156, 163, 175)",
+      "cbBg": "rgb(42, 49, 80)",
+      "btnDisabled": true,
+      "btnBg": "rgb(212, 160, 94)",
+      "btnColor": "rgb(18, 20, 31)"
+    },
+    "outsideAuthRegisterBg_dark": "rgb(212, 160, 94)",
+    "/privacy": {
+      "robots": "noindex",
+      "hasDraftBanner": true,
+      "footerLinks": [
+        {
+          "text": "Kiến thức",
+          "href": "/knowledge"
+        },
+        {
+          "text": "Chính sách riêng tư",
+          "href": "/privacy"
+        },
+        {
+          "text": "Điều khoản sử dụng",
+          "href": "/terms"
+        },
+        {
+          "text": "Mã nguồn",
+          "href": "https://github.com/KhongphaiHphuc0705/astroviet"
+        },
+        {
+          "text": "GeoNames",
+          "href": "https://www.geonames.org/"
+        }
+      ]
+    },
+    "/terms": {
+      "robots": "noindex",
+      "hasDraftBanner": true,
+      "footerLinks": [
+        {
+          "text": "Kiến thức",
+          "href": "/knowledge"
+        },
+        {
+          "text": "Chính sách riêng tư",
+          "href": "/privacy"
+        },
+        {
+          "text": "Điều khoản sử dụng",
+          "href": "/terms"
+        },
+        {
+          "text": "Mã nguồn",
+          "href": "https://github.com/KhongphaiHphuc0705/astroviet"
+        },
+        {
+          "text": "GeoNames",
+          "href": "https://www.geonames.org/"
+        }
+      ]
+    }
+  },
+  "chartWheelKgM608": {
+    "accentPrimaryToken": "#c08a3e",
+    "tenseStroke": "rgb(192, 138, 62)",
+    "tenseDashArray": "16 6",
+    "tenseStrokeWidth": "2.5",
+    "contrastOnEcecec": 2.56,
+    "status": "UNCHANGED_OPEN"
+  },
+  "keyboardAndA11y": {
+    "loginTabOrder": [
+      {
+        "tag": "A",
+        "label": "Chuyển đến nội dung chính",
+        "focusIndicator": true
+      },
+      {
+        "tag": "A",
+        "label": "AstroViet",
+        "focusIndicator": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Giao diện tối",
+        "focusIndicator": true
+      },
+      {
+        "tag": "INPUT",
+        "label": "email",
+        "focusIndicator": true
+      },
+      {
+        "tag": "INPUT",
+        "label": "password",
+        "focusIndicator": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Show password",
+        "focusIndicator": true
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Đăng nhập",
+        "focusIndicator": true
+      },
+      {
+        "tag": "A",
+        "label": "Đăng ký",
+        "focusIndicator": true
+      },
+      {
+        "tag": "A",
+        "label": "Chính sách riêng tư",
+        "focusIndicator": true
+      }
+    ],
+    "headerTabs": [
+      "Chuyển đến nội dung chính",
+      "Menu",
+      "Giao diện tối",
+      "Cài đặt",
+      "Đăng xuất"
+    ],
+    "drawerCheck": {
+      "drawerOpened": true,
+      "kgS612Hrefs": [
+        "/",
+        "/"
+      ]
+    },
+    "settingsAccountDelete": {
+      "hasDeleteBtn": true,
+      "pwdInputVisible": true
+    }
+  },
+  "reducedMotion": {
+    "light": {
+      "loginSwitchTransition": "none",
+      "appSwitchTransition": "none"
+    },
+    "dark": {
+      "loginSwitchTransition": "none",
+      "appSwitchTransition": "none"
+    }
+  },
+  "zoom200": [
+    {
+      "route": "/login",
+      "theme": "light",
+      "viewport": "720x512",
+      "scrollWidth": 720,
+      "innerWidth": 720,
+      "switchTransition": "none"
+    },
+    {
+      "route": "/app",
+      "theme": "light",
+      "viewport": "720x512",
+      "scrollWidth": 720,
+      "innerWidth": 720,
+      "switchTransition": "none"
+    },
+    {
+      "route": "/login",
+      "theme": "dark",
+      "viewport": "720x512",
+      "scrollWidth": 720,
+      "innerWidth": 720,
+      "switchTransition": "none"
+    },
+    {
+      "route": "/app",
+      "theme": "dark",
+      "viewport": "720x512",
+      "scrollWidth": 720,
+      "innerWidth": 720,
+      "switchTransition": "none"
+    }
+  ],
+  "failures": [
+    "Hydration failure on /knowledge/what-is-astrology 1280x800",
+    "Hydration failure on /knowledge/what-is-astrology 375x667"
+  ],
+  "hydrationCheck": [
+    {
+      "route": "/knowledge",
+      "viewport": "1280x800",
+      "preJs": {
+        "hasMarker": true,
+        "hasMain": true,
+        "h1": "Kiến thức chiêm tinh"
+      },
+      "hydrationErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "route": "/knowledge/what-is-astrology",
+      "viewport": "1280x800",
+      "preJs": {
+        "hasMarker": true,
+        "hasMain": true,
+        "h1": "Chiêm tinh học là gì?"
+      },
+      "hydrationErrors": [
+        "[reportError] (hydration:recoverable) Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at mu (http://astroviet.local/assets/index-BTYglGcl.js:9:31930)\n    at p1 (http://astroviet.local/assets/index-BTYglGcl.js:9:83785)\n    at S4 (http://astroviet.local/assets/index-BTYglGcl.js:9:127288)\n    at x4 (http://astroviet.local/assets/index-BTYglGcl.js:9:127261)\n    at b4 (http://astroviet.local/assets/index-BTYglGcl.js:9:127123)\n    at o4 (http://astroviet.local/assets/index-BTYglGcl.js:9:122606)\n    at e6 (http://astroviet.local/assets/index-BTYglGcl.js:9:135385)\n    at MessagePort.ae (http://astroviet.local/assets/index-BTYglGcl.js:2:47998)"
+      ],
+      "pageErrors": [],
+      "ok": false
+    },
+    {
+      "route": "/knowledge",
+      "viewport": "375x667",
+      "preJs": {
+        "hasMarker": true,
+        "hasMain": true,
+        "h1": "Kiến thức chiêm tinh"
+      },
+      "hydrationErrors": [],
+      "pageErrors": [],
+      "ok": true
+    },
+    {
+      "route": "/knowledge/what-is-astrology",
+      "viewport": "375x667",
+      "preJs": {
+        "hasMarker": true,
+        "hasMain": true,
+        "h1": "Chiêm tinh học là gì?"
+      },
+      "hydrationErrors": [
+        "[reportError] (hydration:recoverable) Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at mu (http://astroviet.local/assets/index-BTYglGcl.js:9:31930)\n    at p1 (http://astroviet.local/assets/index-BTYglGcl.js:9:83785)\n    at S4 (http://astroviet.local/assets/index-BTYglGcl.js:9:127288)\n    at x4 (http://astroviet.local/assets/index-BTYglGcl.js:9:127261)\n    at b4 (http://astroviet.local/assets/index-BTYglGcl.js:9:127123)\n    at o4 (http://astroviet.local/assets/index-BTYglGcl.js:9:122606)\n    at e6 (http://astroviet.local/assets/index-BTYglGcl.js:9:135385)\n    at MessagePort.ae (http://astroviet.local/assets/index-BTYglGcl.js:2:47998)"
+      ],
+      "pageErrors": [],
+      "ok": false
+    }
+  ],
+  "authMotionChecks": {
+    "active": {
+      "light": {
+        "orbitSphere": "auth-orbit-spin",
+        "sunGlow": "auth-sun-pulse",
+        "orbitPlanet": "auth-planet-orbit",
+        "star": "auth-star-twinkle",
+        "cardEnter": "auth-card-enter",
+        "switchTransition": "color, background-color, border-color, text-decoration-color, fill, stroke"
+      },
+      "dark": {
+        "orbitSphere": "auth-orbit-spin",
+        "sunGlow": "auth-sun-pulse",
+        "orbitPlanet": "auth-planet-orbit",
+        "star": "auth-star-twinkle",
+        "cardEnter": "auth-card-enter",
+        "switchTransition": "color, background-color, border-color, text-decoration-color, fill, stroke"
+      }
+    },
+    "reduced": {
+      "light": {
+        "orbitSphere": "none",
+        "sunGlow": "none",
+        "orbitPlanet": "none",
+        "star": "none",
+        "cardEnter": "none",
+        "switchTransition": "none"
+      },
+      "dark": {
+        "orbitSphere": "none",
+        "sunGlow": "none",
+        "orbitPlanet": "none",
+        "star": "none",
+        "cardEnter": "none",
+        "switchTransition": "none"
+      }
+    }
+  },
+  "authUxContrast": [
+    {
+      "item": "Strength tier \"Yếu\"",
+      "theme": "light",
+      "fg": "rgb(177, 74, 74)",
+      "bg": "rgb(255, 255, 255)",
+      "ratio": 5.32,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "item": "Strength tier \"Trung bình\"",
+      "theme": "light",
+      "fg": "rgb(148, 101, 31)",
+      "bg": "rgb(255, 255, 255)",
+      "ratio": 5.07,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "item": "Strength tier \"Tốt\"",
+      "theme": "light",
+      "fg": "rgb(59, 76, 140)",
+      "bg": "rgb(255, 255, 255)",
+      "ratio": 8.08,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "item": "Strength tier \"Mạnh\"",
+      "theme": "light",
+      "fg": "rgb(63, 125, 88)",
+      "bg": "rgb(255, 255, 255)",
+      "ratio": 4.9,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "item": "Live mismatch text",
+      "theme": "light",
+      "fg": "rgb(177, 74, 74)",
+      "bg": "rgb(255, 255, 255)",
+      "ratio": 5.32,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "item": "Live match text",
+      "theme": "light",
+      "fg": "rgb(63, 125, 88)",
+      "bg": "rgb(255, 255, 255)",
+      "ratio": 4.9,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "item": "Strength tier \"Yếu\"",
+      "theme": "dark",
+      "fg": "rgb(217, 117, 117)",
+      "bg": "rgb(22, 27, 46)",
+      "ratio": 5.49,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "item": "Strength tier \"Trung bình\"",
+      "theme": "dark",
+      "fg": "rgb(212, 160, 94)",
+      "bg": "rgb(22, 27, 46)",
+      "ratio": 7.31,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "item": "Strength tier \"Tốt\"",
+      "theme": "dark",
+      "fg": "rgb(124, 144, 212)",
+      "bg": "rgb(22, 27, 46)",
+      "ratio": 5.52,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "item": "Strength tier \"Mạnh\"",
+      "theme": "dark",
+      "fg": "rgb(111, 174, 134)",
+      "bg": "rgb(22, 27, 46)",
+      "ratio": 6.56,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "item": "Live mismatch text",
+      "theme": "dark",
+      "fg": "rgb(217, 117, 117)",
+      "bg": "rgb(22, 27, 46)",
+      "ratio": 5.49,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "item": "Live match text",
+      "theme": "dark",
+      "fg": "rgb(111, 174, 134)",
+      "bg": "rgb(22, 27, 46)",
+      "ratio": 6.56,
+      "min": 4.5,
+      "pass": true
+    }
+  ]
+}
