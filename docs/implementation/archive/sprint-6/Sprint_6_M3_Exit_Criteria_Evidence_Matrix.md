@@ -169,6 +169,47 @@ Giữ nguyên bộ ảnh S6.3.3. Owner đã duyệt màu hành động, hover, a
    Duration  679.37s (transform 24.31s, setup 373.45s, import 295.43s, tests 333.53s, environment 889.70s)
 ```
 
+### 3.6 Bằng chứng S6.3.5b
+
+**Phạm vi thay đổi (`f659e72`, 2026-12-22 trên nền `26edc6e`).**
+- [tokens.css](../../../../frontend/src/app/styles/tokens.css) và [tailwind.config.ts](../../../../frontend/tailwind.config.ts): thêm token additive `--color-header-brand` (`#94651f` Light / `#d4a05e` Dark, đạt 5,07:1 / 7,31:1 trên `bg-surface`) cho chữ brand và icon theme đang chọn ở header. Giữ nguyên `--color-accent-primary` và không chạm `features/chart/*`.
+- [AppLayout](../../../../frontend/src/widgets/app-layout/index.tsx): header sticky cao `64px`, nền đặc `bg-surface`, padding `px-4 sm:px-6 lg:px-8`; nút `Menu` `44×44px` (`h-hit-area w-hit-area`, bỏ `-ml-2` để không cắt focus ring), giữ nhãn tĩnh `AstroViet` đầy đủ (`min-h-hit-area whitespace-nowrap`). Giữ nguyên **KG-S6-12** (`<a href="/">Bảng điều khiển</a>`) và **KG-S6-13** (drawer mobile) ở trạng thái `OPEN` theo D-M3-07.
+- [ThemeToggle](../../../../frontend/src/shared/ui/ThemeToggle/ThemeToggle.tsx): một `<button role="switch" aria-label="Giao diện tối">` duy nhất trong DOM; dưới `sm` hiển thị dạng icon `44×44px`, từ `sm` hiển thị dạng pill `76×44px`, có vòng focus `2px` và `motion-reduce:transition-none`.
+- [UserMenu](../../../../frontend/src/widgets/user-menu/index.tsx): cụm phải `gap-[2px] min-[375px]:gap-1 sm:gap-3` (136px ở 320px, 140px ở 375px — khớp UI Spec §11.1); tên người dùng chuyển từ `text-muted` sang `text-secondary` (7,56:1 / 6,72:1 theo D-M3-06); `Cài đặt` và `Đăng xuất` dùng icon `44×44px` dưới `sm` và giữ đầy đủ nhãn chữ từ `sm`, giữ tên truy cập nguyên bản; trạng thái `isLoading` hiện spinner căn giữa, giữ nguyên độ rộng nút và chặn bấm lặp.
+- [interpretation-responsive.spec.ts](../../../../frontend/e2e/interpretation-responsive.spec.ts): bổ sung block E2E kiểm tra header không tràn ngang và vùng chạm ≥ `44×44px` trên cả 5 route `/app`, `/app/profiles`, `/app/charts`, `/app/charts/:id`, `/app/settings` tại `320`/`375px` (giữ nguyên toàn bộ test M6-R11/R12 hiện có).
+
+**Ngân sách bề rộng đo thực tế trên Chromium ([audit.json](evidence/sprint6_m3_s635b/audit.json), Light & Dark giống nhau):**
+
+| Viewport | `scrollWidth` | Menu | Brand (`AstroViet`) | Theme | Cài đặt | Đăng xuất | Khe `Menu→Brand / Brand→Theme / Theme→Set / Set→Out` | Cụm phải |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 320 px | 320 (0 tràn) | 44×44 | 94,88×44 | 44×44 | 44×44 | 44×44 | `4 / 9,12 / 2 / 2` px | 136 px |
+| 360 px | 360 (0 tràn) | 44×44 | 94,88×44 | 44×44 | 44×44 | 44×44 | `4 / 49,12 / 2 / 2` px | 136 px |
+| 375 px | 375 (0 tràn) | 44×44 | 94,88×44 | 44×44 | 44×44 | 44×44 | `4 / 60,12 / 4 / 4` px | 140 px |
+| 414 px | 414 (0 tràn) | 44×44 | 94,88×44 | 44×44 | 44×44 | 44×44 | `4 / 99,12 / 4 / 4` px | 140 px |
+| 1440 px | 1440 (0 tràn) | ẩn (`lg`) | 94,88×44 | 76×44 | 98,73×44 | 98,69×44 | `— / 921,14 / 74,56* / 12` px | 359,98 px |
+
+\*Gồm tên người dùng `Hải Phúc` nằm giữa Theme và Cài đặt ở màn hình `>= sm`.
+
+**Kiểm tra cục bộ từ `frontend/`.**
+
+| Kiểm tra | Kết quả |
+| --- | --- |
+| `npm run format:check` (`prettier --check .`) | Exit 0 (`All matched files use Prettier code style!`) |
+| `npm run lint` (`eslint .`) | Exit 0 (0 errors, 0 warnings) |
+| `npm run typecheck` | Exit 0 |
+| `npm run build` (client + SSR + prerender `KB-P01..P11`) | Exit 0 (`PRERENDER OK`) |
+| Vitest mục tiêu (6 file: `tokens`, `AppLayout`, `UserMenu`, `ThemeToggle`, `auth-flow.integration`, `router`) | Exit 0 — **6/6 file PASS** (gồm test `44×44px`, chống bấm đăng xuất lặp, `KG-S6-12` còn mở và `vitest-axe`) |
+| `npm run test -- --pool=threads --maxWorkers=3 --reporter=dot` | Exit 0 — **182/182 file, 1570/1570 test PASS** (+2 test so với S6.3.5a; +21 test so với baseline CI #511) |
+| Playwright S6.3.5b audit ([audit.json](evidence/sprint6_m3_s635b/audit.json)) | Exit 0 — **0 lỗi**: 10 lượt ngân sách chiều rộng, **20/20 lượt** trên 5 route (`/app`, Profiles, Charts, Chart Viewer, Settings) × `320`/`375px` × Light/Dark, logout loading giữ nguyên độ rộng (`44px→44px` ở 375, `98,69px→98,69px` ở 1440), Tab `SkipLink → Menu → Giao diện tối → Cài đặt → Đăng xuất`, `prefers-reduced-motion: reduce` và zoom 200% (`720×512`) |
+| Playwright E2E đầy đủ `e2e/interpretation-responsive.spec.ts` (M6-R11/R12 + S6.3.5b) trên CI / dev server | **`NOT VERIFIED — HUMAN CONFIRMATION REQUIRED`** (chờ chạy trên CI sau khi commit) |
+
+```text
+ Test Files  182 passed (182)
+      Tests  1570 passed (1570)
+   Start at  14:41:06
+   Duration  340.92s (transform 4.96s, setup 197.93s, import 148.99s, tests 137.31s, environment 464.08s)
+```
+
 ## 4. Contrast
 
 **S6.3.3b · 2026-12-21 · ACCEPTED GAP cho bản thiết kế (§3.3).** Tại `dev@3dc7c39`, đã đối chiếu 25/25 frame với [Light](../../../frontend/design/sprint6-m3/Light.tokens.json) và [Dark](../../../frontend/design/sprint6-m3/Dark.tokens.json). [Báo cáo đối chiếu](../../../frontend/design/sprint6-m3/Token_Audit.md) ghi các ứng viên theo DS §17, trạng thái tương tác, kích thước và phương án sửa. [Log JSON](evidence/sprint6_m3_design_audit.json) lưu hash nguồn, ID Figma, màu, số đo và ngưỡng. Các kết quả dưới đây áp dụng cho bản thiết kế trước triển khai.
@@ -228,6 +269,14 @@ Playwright Chromium đo trên bản build Default và Consent Preview ([audit.js
 - **Hình học khớp UI Spec §10.1:** rộng thẻ `448px` (`p=32px`, Orbit hiện) ở 1440px, `343px` (`p=20px`, Orbit ẩn) ở 375px, `288px` (`p=20px`, Orbit ẩn) ở 320px; bo góc `12px`; cao Input `44px`, cao CTA `44px`, nút hiện/ẩn mật khẩu `44×44px`, nút theme `44×44px`; `scrollWidth === innerWidth` ở mọi mốc kể cả zoom 200%.
 - **Bàn phím & Reduced Motion:** Tab đi đúng thứ tự `SkipLink` → `AstroViet` (`/`) → `Giao diện tối` → `Email` → `Mật khẩu` → `Show password` → `Đăng nhập` → `Đăng ký`; `Shift+Tab` lùi về `Đăng nhập`; `prefers-reduced-motion: reduce` tắt transition (`none`).
 
+### S6.3.5b · Contrast header trên bản build
+
+| Thành phần trên nền `bg-surface` | Light | Dark | Ngưỡng |
+| --- | --- | --- | --- |
+| Brand `AstroViet` (`--color-header-brand`, kiểm trong `tokens.test.ts`) | 5,07 | 7,31 | ≥ 4,5:1 |
+| Tên người dùng (`text-secondary`, đo Chromium) | 7,56 | 6,72 | ≥ 4,5:1 |
+| Chữ & icon `Cài đặt`, `Đăng xuất` (`text-primary` desktop / `text-secondary` mobile) | 16,07 / 7,56 | 14,96 / 6,72 | ≥ 4,5:1 / ≥ 3,0:1 |
+
 ## 5. Ảnh trước/sau
 
 **S6.3.4.** [Trước](evidence/sprint6_m3_s634/before.json) tại `0400a41` và [sau](evidence/sprint6_m3_s634/after.json) tại `2c5b881` có 78 lượt mỗi bên. Chụp toàn trang ở 1440 × 1000 và 375 × 884 cho 15 route §1.4, thêm 320 × 884 cho Login, Register và 7 route /app, hai theme. Chromium tải file build Vite từ đĩa qua Playwright route interception do kết nối Vite localhost timeout. Dùng phiên thử E2E Tester, một hồ sơ giả lập và `e2e/fixtures/chartFull.json`. Ảnh phản ánh trạng thái mặc định của từng route.
@@ -236,6 +285,8 @@ Playwright Chromium đo trên bản build Default và Consent Preview ([audit.js
 - 66 ảnh ngoài Auth khớp SHA-256. Khi trùng, manifest sau có thể trỏ về cùng PNG để tránh lưu hai lần. Lượt đầu có 4 ảnh 375 px khác nhau. Bài viết Light còn skeleton, Profiles Dark và Viewer hai theme khác vài pixel tại nút đổi theme. Sau khi tải đủ nội dung, chờ font và chụp lại, cả bốn khớp. Giữ nguyên `m3-ui-audit`. Ảnh sau triển khai toàn M3 vẫn cần lưu riêng theo D-M3-08.
 
 **S6.3.5a.** Lưu 18 ảnh chụp toàn trang tại [evidence/sprint6_m3_s635a/](evidence/sprint6_m3_s635a/) (gồm 12 ảnh Login/Register 1440/375/320 Light/Dark, 2 ảnh Login API error 375 Light/Dark và 4 ảnh Consent Preview 320 default/error Light/Dark). Ví dụ đối chiếu với Figma Proposed: [Login Light 1440](evidence/sprint6_m3_s635a/login-light-1440.png), [Login Dark 1440](evidence/sprint6_m3_s635a/login-dark-1440.png), [Login Light 375](evidence/sprint6_m3_s635a/login-light-375.png), [Login Dark 320](evidence/sprint6_m3_s635a/login-dark-320.png), [Register Preview Error Dark 320](evidence/sprint6_m3_s635a/register-preview-error-dark-320.png).
+
+**S6.3.5b.** Lưu 8 ảnh chụp header tại [evidence/sprint6_m3_s635b/](evidence/sprint6_m3_s635b/) gồm [Header Light 1440](evidence/sprint6_m3_s635b/header-light-1440.png), [Header Dark 1440](evidence/sprint6_m3_s635b/header-dark-1440.png), [Header Light 375](evidence/sprint6_m3_s635b/header-light-375.png), [Header Dark 320](evidence/sprint6_m3_s635b/header-dark-320.png), [Logout Loading Light 375](evidence/sprint6_m3_s635b/header-logout-loading-light-375.png) và [Logout Loading Dark 1440](evidence/sprint6_m3_s635b/header-logout-loading-dark-1440.png).
 
 ## 6. Hồi quy trang hoãn
 
@@ -266,6 +317,7 @@ S6.3.4 đã so sánh ảnh hai theme tại §5 cho Profiles (danh sách, tạo, 
 - [x] Owner duyệt toàn bộ bảng P0 của S6.3.3b trước khi code S6.3.4.
 - [x] Owner duyệt S6.3.4 ngày 2026-12-22. Đã đủ điều kiện phụ thuộc cho S6.3.5a/b.
 - [x] Owner review và yêu cầu commit S6.3.5a (`1330d89`) ngày 2026-12-22 trước khi chuyển sang S6.3.5b.
+- [x] Owner review và yêu cầu commit S6.3.5b (`f659e72`) ngày 2026-12-22 trước khi chuyển sang S6.3.6.
 - [ ] S6.3.6 lưu số đo và ảnh giao diện thực tế cho các mục tại §3.3.
 - [ ] CI xanh tại SHA triển khai cuối và các kết quả kiểm tra thủ công được ghi.
 - [ ] Owner duyệt thị giác và nghiệm thu milestone.

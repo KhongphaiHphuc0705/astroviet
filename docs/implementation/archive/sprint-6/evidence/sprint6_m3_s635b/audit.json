@@ -1,0 +1,784 @@
+{
+  "generatedAt": "2026-12-22T07:39:21.873Z",
+  "widthBudget": [
+    {
+      "theme": {
+        "w": 44,
+        "h": 44,
+        "l": 168,
+        "r": 212
+      },
+      "width": 320,
+      "ok": true,
+      "themeAttr": "light",
+      "innerWidth": 320,
+      "scrollWidth": 320,
+      "overflowX": false,
+      "headerHeight": 64,
+      "headerPosition": "sticky",
+      "menu": {
+        "w": 44,
+        "h": 44,
+        "l": 16,
+        "r": 60
+      },
+      "brand": {
+        "w": 94.88,
+        "h": 44,
+        "l": 64,
+        "r": 158.88
+      },
+      "settings": {
+        "w": 44,
+        "h": 44,
+        "l": 214,
+        "r": 258
+      },
+      "logout": {
+        "w": 44,
+        "h": 44,
+        "l": 260,
+        "r": 304
+      },
+      "gaps": {
+        "menuToBrand": 4,
+        "brandToTheme": 9.12,
+        "themeToSettings": 2,
+        "settingsToLogout": 2
+      },
+      "rightClusterWidth": 136
+    },
+    {
+      "theme": {
+        "w": 44,
+        "h": 44,
+        "l": 208,
+        "r": 252
+      },
+      "width": 360,
+      "ok": true,
+      "themeAttr": "light",
+      "innerWidth": 360,
+      "scrollWidth": 360,
+      "overflowX": false,
+      "headerHeight": 64,
+      "headerPosition": "sticky",
+      "menu": {
+        "w": 44,
+        "h": 44,
+        "l": 16,
+        "r": 60
+      },
+      "brand": {
+        "w": 94.88,
+        "h": 44,
+        "l": 64,
+        "r": 158.88
+      },
+      "settings": {
+        "w": 44,
+        "h": 44,
+        "l": 254,
+        "r": 298
+      },
+      "logout": {
+        "w": 44,
+        "h": 44,
+        "l": 300,
+        "r": 344
+      },
+      "gaps": {
+        "menuToBrand": 4,
+        "brandToTheme": 49.12,
+        "themeToSettings": 2,
+        "settingsToLogout": 2
+      },
+      "rightClusterWidth": 136
+    },
+    {
+      "theme": {
+        "w": 44,
+        "h": 44,
+        "l": 219,
+        "r": 263
+      },
+      "width": 375,
+      "ok": true,
+      "themeAttr": "light",
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "overflowX": false,
+      "headerHeight": 64,
+      "headerPosition": "sticky",
+      "menu": {
+        "w": 44,
+        "h": 44,
+        "l": 16,
+        "r": 60
+      },
+      "brand": {
+        "w": 94.88,
+        "h": 44,
+        "l": 64,
+        "r": 158.88
+      },
+      "settings": {
+        "w": 44,
+        "h": 44,
+        "l": 267,
+        "r": 311
+      },
+      "logout": {
+        "w": 44,
+        "h": 44,
+        "l": 315,
+        "r": 359
+      },
+      "gaps": {
+        "menuToBrand": 4,
+        "brandToTheme": 60.12,
+        "themeToSettings": 4,
+        "settingsToLogout": 4
+      },
+      "rightClusterWidth": 140
+    },
+    {
+      "theme": {
+        "w": 44,
+        "h": 44,
+        "l": 258,
+        "r": 302
+      },
+      "width": 414,
+      "ok": true,
+      "themeAttr": "light",
+      "innerWidth": 414,
+      "scrollWidth": 414,
+      "overflowX": false,
+      "headerHeight": 64,
+      "headerPosition": "sticky",
+      "menu": {
+        "w": 44,
+        "h": 44,
+        "l": 16,
+        "r": 60
+      },
+      "brand": {
+        "w": 94.88,
+        "h": 44,
+        "l": 64,
+        "r": 158.88
+      },
+      "settings": {
+        "w": 44,
+        "h": 44,
+        "l": 306,
+        "r": 350
+      },
+      "logout": {
+        "w": 44,
+        "h": 44,
+        "l": 354,
+        "r": 398
+      },
+      "gaps": {
+        "menuToBrand": 4,
+        "brandToTheme": 99.12,
+        "themeToSettings": 4,
+        "settingsToLogout": 4
+      },
+      "rightClusterWidth": 140
+    },
+    {
+      "theme": {
+        "w": 76,
+        "h": 44,
+        "l": 1048.02,
+        "r": 1124.02
+      },
+      "width": 1440,
+      "ok": true,
+      "themeAttr": "light",
+      "innerWidth": 1440,
+      "scrollWidth": 1440,
+      "overflowX": false,
+      "headerHeight": 64,
+      "headerPosition": "sticky",
+      "menu": null,
+      "brand": {
+        "w": 94.88,
+        "h": 44,
+        "l": 32,
+        "r": 126.88
+      },
+      "settings": {
+        "w": 98.73,
+        "h": 44,
+        "l": 1198.58,
+        "r": 1297.31
+      },
+      "logout": {
+        "w": 98.69,
+        "h": 44,
+        "l": 1309.31,
+        "r": 1408
+      },
+      "gaps": {
+        "menuToBrand": null,
+        "brandToTheme": 921.14,
+        "themeToSettings": 74.56,
+        "settingsToLogout": 12
+      },
+      "rightClusterWidth": 359.98
+    },
+    {
+      "theme": {
+        "w": 44,
+        "h": 44,
+        "l": 168,
+        "r": 212
+      },
+      "width": 320,
+      "ok": true,
+      "themeAttr": "dark",
+      "innerWidth": 320,
+      "scrollWidth": 320,
+      "overflowX": false,
+      "headerHeight": 64,
+      "headerPosition": "sticky",
+      "menu": {
+        "w": 44,
+        "h": 44,
+        "l": 16,
+        "r": 60
+      },
+      "brand": {
+        "w": 94.88,
+        "h": 44,
+        "l": 64,
+        "r": 158.88
+      },
+      "settings": {
+        "w": 44,
+        "h": 44,
+        "l": 214,
+        "r": 258
+      },
+      "logout": {
+        "w": 44,
+        "h": 44,
+        "l": 260,
+        "r": 304
+      },
+      "gaps": {
+        "menuToBrand": 4,
+        "brandToTheme": 9.12,
+        "themeToSettings": 2,
+        "settingsToLogout": 2
+      },
+      "rightClusterWidth": 136
+    },
+    {
+      "theme": {
+        "w": 44,
+        "h": 44,
+        "l": 208,
+        "r": 252
+      },
+      "width": 360,
+      "ok": true,
+      "themeAttr": "dark",
+      "innerWidth": 360,
+      "scrollWidth": 360,
+      "overflowX": false,
+      "headerHeight": 64,
+      "headerPosition": "sticky",
+      "menu": {
+        "w": 44,
+        "h": 44,
+        "l": 16,
+        "r": 60
+      },
+      "brand": {
+        "w": 94.88,
+        "h": 44,
+        "l": 64,
+        "r": 158.88
+      },
+      "settings": {
+        "w": 44,
+        "h": 44,
+        "l": 254,
+        "r": 298
+      },
+      "logout": {
+        "w": 44,
+        "h": 44,
+        "l": 300,
+        "r": 344
+      },
+      "gaps": {
+        "menuToBrand": 4,
+        "brandToTheme": 49.12,
+        "themeToSettings": 2,
+        "settingsToLogout": 2
+      },
+      "rightClusterWidth": 136
+    },
+    {
+      "theme": {
+        "w": 44,
+        "h": 44,
+        "l": 219,
+        "r": 263
+      },
+      "width": 375,
+      "ok": true,
+      "themeAttr": "dark",
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "overflowX": false,
+      "headerHeight": 64,
+      "headerPosition": "sticky",
+      "menu": {
+        "w": 44,
+        "h": 44,
+        "l": 16,
+        "r": 60
+      },
+      "brand": {
+        "w": 94.88,
+        "h": 44,
+        "l": 64,
+        "r": 158.88
+      },
+      "settings": {
+        "w": 44,
+        "h": 44,
+        "l": 267,
+        "r": 311
+      },
+      "logout": {
+        "w": 44,
+        "h": 44,
+        "l": 315,
+        "r": 359
+      },
+      "gaps": {
+        "menuToBrand": 4,
+        "brandToTheme": 60.12,
+        "themeToSettings": 4,
+        "settingsToLogout": 4
+      },
+      "rightClusterWidth": 140
+    },
+    {
+      "theme": {
+        "w": 44,
+        "h": 44,
+        "l": 258,
+        "r": 302
+      },
+      "width": 414,
+      "ok": true,
+      "themeAttr": "dark",
+      "innerWidth": 414,
+      "scrollWidth": 414,
+      "overflowX": false,
+      "headerHeight": 64,
+      "headerPosition": "sticky",
+      "menu": {
+        "w": 44,
+        "h": 44,
+        "l": 16,
+        "r": 60
+      },
+      "brand": {
+        "w": 94.88,
+        "h": 44,
+        "l": 64,
+        "r": 158.88
+      },
+      "settings": {
+        "w": 44,
+        "h": 44,
+        "l": 306,
+        "r": 350
+      },
+      "logout": {
+        "w": 44,
+        "h": 44,
+        "l": 354,
+        "r": 398
+      },
+      "gaps": {
+        "menuToBrand": 4,
+        "brandToTheme": 99.12,
+        "themeToSettings": 4,
+        "settingsToLogout": 4
+      },
+      "rightClusterWidth": 140
+    },
+    {
+      "theme": {
+        "w": 76,
+        "h": 44,
+        "l": 1048.02,
+        "r": 1124.02
+      },
+      "width": 1440,
+      "ok": true,
+      "themeAttr": "dark",
+      "innerWidth": 1440,
+      "scrollWidth": 1440,
+      "overflowX": false,
+      "headerHeight": 64,
+      "headerPosition": "sticky",
+      "menu": null,
+      "brand": {
+        "w": 94.88,
+        "h": 44,
+        "l": 32,
+        "r": 126.88
+      },
+      "settings": {
+        "w": 98.73,
+        "h": 44,
+        "l": 1198.58,
+        "r": 1297.31
+      },
+      "logout": {
+        "w": 98.69,
+        "h": 44,
+        "l": 1309.31,
+        "r": 1408
+      },
+      "gaps": {
+        "menuToBrand": null,
+        "brandToTheme": 921.14,
+        "themeToSettings": 74.56,
+        "settingsToLogout": 12
+      },
+      "rightClusterWidth": 359.98
+    }
+  ],
+  "routeMatrix": [
+    {
+      "theme": "light",
+      "width": 320,
+      "route": "/app",
+      "ok": true,
+      "innerWidth": 320,
+      "scrollWidth": 320,
+      "overflowX": false,
+      "headerHeight": 64
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "route": "/app/profiles",
+      "ok": true,
+      "innerWidth": 320,
+      "scrollWidth": 320,
+      "overflowX": false,
+      "headerHeight": 64
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "route": "/app/charts",
+      "ok": true,
+      "innerWidth": 320,
+      "scrollWidth": 320,
+      "overflowX": false,
+      "headerHeight": 64
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "route": "/app/charts/a9d7dcb2-68ed-4b67-b6ee-c62690009f24",
+      "ok": true,
+      "innerWidth": 320,
+      "scrollWidth": 320,
+      "overflowX": false,
+      "headerHeight": 64
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "route": "/app/settings",
+      "ok": true,
+      "innerWidth": 320,
+      "scrollWidth": 320,
+      "overflowX": false,
+      "headerHeight": 64
+    },
+    {
+      "theme": "light",
+      "width": 375,
+      "route": "/app",
+      "ok": true,
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "overflowX": false,
+      "headerHeight": 64
+    },
+    {
+      "theme": "light",
+      "width": 375,
+      "route": "/app/profiles",
+      "ok": true,
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "overflowX": false,
+      "headerHeight": 64
+    },
+    {
+      "theme": "light",
+      "width": 375,
+      "route": "/app/charts",
+      "ok": true,
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "overflowX": false,
+      "headerHeight": 64
+    },
+    {
+      "theme": "light",
+      "width": 375,
+      "route": "/app/charts/a9d7dcb2-68ed-4b67-b6ee-c62690009f24",
+      "ok": true,
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "overflowX": false,
+      "headerHeight": 64
+    },
+    {
+      "theme": "light",
+      "width": 375,
+      "route": "/app/settings",
+      "ok": true,
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "overflowX": false,
+      "headerHeight": 64
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "route": "/app",
+      "ok": true,
+      "innerWidth": 320,
+      "scrollWidth": 320,
+      "overflowX": false,
+      "headerHeight": 64
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "route": "/app/profiles",
+      "ok": true,
+      "innerWidth": 320,
+      "scrollWidth": 320,
+      "overflowX": false,
+      "headerHeight": 64
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "route": "/app/charts",
+      "ok": true,
+      "innerWidth": 320,
+      "scrollWidth": 320,
+      "overflowX": false,
+      "headerHeight": 64
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "route": "/app/charts/a9d7dcb2-68ed-4b67-b6ee-c62690009f24",
+      "ok": true,
+      "innerWidth": 320,
+      "scrollWidth": 320,
+      "overflowX": false,
+      "headerHeight": 64
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "route": "/app/settings",
+      "ok": true,
+      "innerWidth": 320,
+      "scrollWidth": 320,
+      "overflowX": false,
+      "headerHeight": 64
+    },
+    {
+      "theme": "dark",
+      "width": 375,
+      "route": "/app",
+      "ok": true,
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "overflowX": false,
+      "headerHeight": 64
+    },
+    {
+      "theme": "dark",
+      "width": 375,
+      "route": "/app/profiles",
+      "ok": true,
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "overflowX": false,
+      "headerHeight": 64
+    },
+    {
+      "theme": "dark",
+      "width": 375,
+      "route": "/app/charts",
+      "ok": true,
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "overflowX": false,
+      "headerHeight": 64
+    },
+    {
+      "theme": "dark",
+      "width": 375,
+      "route": "/app/charts/a9d7dcb2-68ed-4b67-b6ee-c62690009f24",
+      "ok": true,
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "overflowX": false,
+      "headerHeight": 64
+    },
+    {
+      "theme": "dark",
+      "width": 375,
+      "route": "/app/settings",
+      "ok": true,
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "overflowX": false,
+      "headerHeight": 64
+    }
+  ],
+  "contrastChecks": [
+    {
+      "theme": "light",
+      "name": "brand on header",
+      "ratio": 16.07,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "light",
+      "name": "user label on header",
+      "ratio": 7.56,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "light",
+      "name": "settings on header",
+      "ratio": 16.07,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "light",
+      "name": "logout on header",
+      "ratio": 16.07,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "dark",
+      "name": "brand on header",
+      "ratio": 14.96,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "dark",
+      "name": "user label on header",
+      "ratio": 6.72,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "dark",
+      "name": "settings on header",
+      "ratio": 14.96,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "dark",
+      "name": "logout on header",
+      "ratio": 14.96,
+      "min": 4.5,
+      "pass": true
+    }
+  ],
+  "logoutLoadingChecks": [
+    {
+      "theme": "light",
+      "width": 375,
+      "busy": "true",
+      "disabled": true,
+      "beforeWidth": 44,
+      "afterWidth": 44,
+      "ok": true
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "busy": "true",
+      "disabled": true,
+      "beforeWidth": 98.69,
+      "afterWidth": 98.69,
+      "ok": true
+    }
+  ],
+  "keyboardCheck": {
+    "tabOrder": [
+      {
+        "tag": "A",
+        "ariaLabel": null,
+        "text": "Chuyển đến nội dung chính"
+      },
+      {
+        "tag": "BUTTON",
+        "ariaLabel": "Menu",
+        "text": ""
+      },
+      {
+        "tag": "BUTTON",
+        "ariaLabel": "Giao diện tối",
+        "text": ""
+      },
+      {
+        "tag": "A",
+        "ariaLabel": null,
+        "text": "Cài đặt"
+      },
+      {
+        "tag": "BUTTON",
+        "ariaLabel": null,
+        "text": "Đăng xuất"
+      }
+    ]
+  },
+  "reducedMotionCheck": {
+    "menuTransition": "none",
+    "themeTransition": "none"
+  },
+  "zoom200Check": {
+    "innerWidth": 720,
+    "scrollWidth": 720,
+    "overflowX": false
+  },
+  "failures": []
+}
