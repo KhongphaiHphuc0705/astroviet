@@ -140,6 +140,35 @@ Giữ nguyên bộ ảnh S6.3.3. Owner đã duyệt màu hành động, hover, a
    Duration  1610.83s (transform 38.42s, setup 900.97s, import 734.76s, tests 592.31s, environment 2314.63s)
 ```
 
+### 3.5 Bằng chứng S6.3.5a
+
+**Chuẩn bị P0 (2026-12-22).** Nhánh `dev@be22b22` đã đồng bộ hoàn toàn với `origin/dev` (`0 0`), gồm S6.3.4 (`2c5b881`, `4ff68a3`) và các PR dependency (#102, #105). Đã chạy `npm ci` trong `frontend/` để khớp `package-lock.json` trước khi triển khai. Mã triển khai S6.3.5a đã commit tại `1330d89`. Chuỗi `"Bản nháp 2026-12-14-draft"` đã được rà soát trên toàn bộ `frontend/src/` và chỉ nằm trong khối `Registration Consent Preview` khi bật cờ `VITE_REGISTRATION_CONSENT_PREVIEW=true` (tắt mặc định, không lọt vào `/login` hoặc `/register` mặc định).
+
+**Phạm vi thay đổi.**
+- [AuthLayout](../../../../frontend/src/widgets/auth-layout/index.tsx) và [AuthOrbit](../../../../frontend/src/widgets/auth-layout/AuthOrbit.tsx): bố cục 2 cột desktop (Orbit + thông số thiên văn bên trái, biểu mẫu + `SiteFooter` bên phải) và 1 cột mobile (`375`/`320` px, padding thẻ `20px`), nền gradient Light/Dark theo token (`--auth-backdrop-gradient`, `--color-auth-orbit-line`), đúng 1 `SkipLink`, 1 brand `<Link to="/">AstroViet</Link>` (không còn `h1`), 1 `<main id="main-content" tabIndex={-1}>`, nút chuyển theme `44×44px` có vòng focus `2px`.
+- [LoginPage](../../../../frontend/src/pages/auth/login/page.tsx) và [RegisterPage](../../../../frontend/src/pages/auth/register/page.tsx): tiêu đề `<h1>` duy nhất căn trái khớp Figma, giữ nguyên luồng OTP-free, validation Zod, `getSafeRedirectDestination`, thông báo sau xoá tài khoản, liên kết `/privacy`/`/terms` và `Registration Consent Preview` (`2026-12-14-draft`) đầy đủ 9 trạng thái (gồm khung lỗi tint 10% + icon lỗi). Không thêm Quên mật khẩu, Ghi nhớ đăng nhập hay newsletter.
+- Primitive giới hạn trong `[data-auth-layout]` (`Alert`, `Button`, `Input`, `Checkbox`, `tokens.css`): `h-hit-area` (`44px`) cho Input/CTA/nút hiện-ẩn mật khẩu, chữ `auth:text-primary` + tint `color-mix` 10% cho Alert và khung lỗi Consent, viền focus `2px`, viền Checkbox disabled đọc được (`auth:opacity-100`). Không đổi API props, không chạm `router.tsx`, API, `AppLayout`/`UserMenu`/`ThemeToggle`, hay `features/chart/*` (`git diff --stat -- frontend/src/features/chart` rỗng).
+
+**Kiểm tra cục bộ từ `frontend/`.**
+
+| Kiểm tra | Kết quả |
+| --- | --- |
+| `npm run format:check` (`prettier --check .`) | Exit 0 (`All matched files use Prettier code style!`) |
+| `npm run lint` (`eslint .`) | Exit 0 (0 errors, 0 warnings) |
+| `npm run typecheck` | Exit 0 |
+| `npm run build` (Vite 8.4.4 client + SSR + prerender `KB-P01..P11`) | Exit 0 (`PRERENDER OK`) |
+| Vitest mục tiêu (12 file: `tokens`, `Alert`, `Button`, `Checkbox`, `Input`, `SiteFooter`, `AuthLayout`, `login/page`, `register/page`, `register/page.consent`, `auth-flow.integration`, `router`) | Exit 0 — **12/12 file, 107/107 test PASS** (gồm `vitest-axe`, thứ tự Tab, Enter submit, Consent Preview) |
+| `npm run test -- --pool=threads --maxWorkers=3 --reporter=dot` | Exit 0 — **182/182 file, 1568/1568 test PASS** (+1 file / +7 test so với S6.3.4; +2 file / +19 test so với baseline CI #511) |
+| Playwright visual/geometry/contrast/keyboard/zoom-200%/reduced-motion audit ([audit.json](evidence/sprint6_m3_s635a/audit.json)) | Exit 0 — **0 lỗi** trên Chromium 1255 (12 ảnh Default 1440/375/320 × Light/Dark + 2 ảnh Login error + 4 ảnh Consent Preview 320px Light/Dark) |
+| Real-backend Playwright E2E (`auth.spec.ts`, `legal.spec.ts`, `registration-consent.spec.ts`) | **`NOT VERIFIED — HUMAN CONFIRMATION REQUIRED`** (PostgreSQL `5432` và Backend `3000` không chạy cục bộ; cần Owner hoặc CI xác nhận sau khi commit) |
+
+```text
+ Test Files  182 passed (182)
+      Tests  1568 passed (1568)
+   Start at  12:01:43
+   Duration  679.37s (transform 24.31s, setup 373.45s, import 295.43s, tests 333.53s, environment 889.70s)
+```
+
 ## 4. Contrast
 
 **S6.3.3b · 2026-12-21 · ACCEPTED GAP cho bản thiết kế (§3.3).** Tại `dev@3dc7c39`, đã đối chiếu 25/25 frame với [Light](../../../frontend/design/sprint6-m3/Light.tokens.json) và [Dark](../../../frontend/design/sprint6-m3/Dark.tokens.json). [Báo cáo đối chiếu](../../../frontend/design/sprint6-m3/Token_Audit.md) ghi các ứng viên theo DS §17, trạng thái tương tác, kích thước và phương án sửa. [Log JSON](evidence/sprint6_m3_design_audit.json) lưu hash nguồn, ID Figma, màu, số đo và ngưỡng. Các kết quả dưới đây áp dụng cho bản thiết kế trước triển khai.
@@ -183,12 +212,30 @@ Playwright đọc `getComputedStyle` ở 375 × 884 px, chờ transition kết t
 
 [Trạng thái Register Preview](evidence/sprint6_m3_s634/registration-states.json) ghi nhận cả hai theme. Checkbox ban đầu trống, sau khi chọn cả hai và gửi, ô nhập và checkbox bị khóa. Nút đang gửi giữ màu đặc và spinner. Sau phản hồi 201 giả lập, nút bị khóa dùng nền hover của surface và chữ phụ. Nút Đăng ký bên ngoài Auth tại `/terms` vẫn có màu `#C08A3E / #D4A05E` và opacity 0,9 khi hover. Các số đo chỉ áp dụng cho các trường hợp đã kiểm tra, chưa thay thế E2E hoặc kiểm tra a11y cuối M3.
 
+### S6.3.5a · Contrast, hình học và bàn phím trên bản build
+
+Playwright Chromium đo trên bản build Default và Consent Preview ([audit.json](evidence/sprint6_m3_s635a/audit.json)): **0 lỗi** trên toàn bộ 22 cặp contrast Default + 2 cặp lỗi Consent Preview, 12 tổ hợp hình học (`1440`/`375`/`320` × Light/Dark × Login/Register), thứ tự Tab/`Shift+Tab`, `prefers-reduced-motion: reduce` và zoom 200% (`720×512`, `320×442`).
+
+| Cặp đo (Default & Preview) | Light | Dark | Ngưỡng |
+| --- | --- | --- | --- |
+| `h1` trên thẻ / Brand trên canvas | 16,07 / 15,13 | 14,96 / 16,22 | ≥ 4,5:1 |
+| Icon nút đổi theme / viền nút đổi theme | 16,07 / 4,55 | 14,96 / 7,29 | ≥ 3,0:1 |
+| Chữ Alert trên nền tint danger 10% / icon Alert | 14,00 / 4,63 | 13,13 / 4,82 | ≥ 4,5:1 / ≥ 3,0:1 |
+| Chữ CTA / link chuyển trang / link footer | 5,07 / 5,07 / 4,77 | 7,85 / 7,31 / 7,92 | ≥ 4,5:1 |
+| Viền Input / placeholder trên thẻ | 4,83 / 7,56 | 6,72 / 6,72 | ≥ 3,0:1 / ≥ 4,5:1 |
+| Chữ lỗi Consent trên nền tint danger 10% (`320px`) | 4,63 | 4,82 | ≥ 4,5:1 |
+
+- **Hình học khớp UI Spec §10.1:** rộng thẻ `448px` (`p=32px`, Orbit hiện) ở 1440px, `343px` (`p=20px`, Orbit ẩn) ở 375px, `288px` (`p=20px`, Orbit ẩn) ở 320px; bo góc `12px`; cao Input `44px`, cao CTA `44px`, nút hiện/ẩn mật khẩu `44×44px`, nút theme `44×44px`; `scrollWidth === innerWidth` ở mọi mốc kể cả zoom 200%.
+- **Bàn phím & Reduced Motion:** Tab đi đúng thứ tự `SkipLink` → `AstroViet` (`/`) → `Giao diện tối` → `Email` → `Mật khẩu` → `Show password` → `Đăng nhập` → `Đăng ký`; `Shift+Tab` lùi về `Đăng nhập`; `prefers-reduced-motion: reduce` tắt transition (`none`).
+
 ## 5. Ảnh trước/sau
 
 **S6.3.4.** [Trước](evidence/sprint6_m3_s634/before.json) tại `0400a41` và [sau](evidence/sprint6_m3_s634/after.json) tại `2c5b881` có 78 lượt mỗi bên. Chụp toàn trang ở 1440 × 1000 và 375 × 884 cho 15 route §1.4, thêm 320 × 884 cho Login, Register và 7 route /app, hai theme. Chromium tải file build Vite từ đĩa qua Playwright route interception do kết nối Vite localhost timeout. Dùng phiên thử E2E Tester, một hồ sơ giả lập và `e2e/fixtures/chartFull.json`. Ảnh phản ánh trạng thái mặc định của từng route.
 
 - 12 ảnh Auth thay đổi đúng phạm vi, không tràn ngang. Xem [Login Light 375 trước](evidence/sprint6_m3_s634/before/login-light-375.png), [sau](evidence/sprint6_m3_s634/after/login-light-375.png), [Register Dark 320 trước](evidence/sprint6_m3_s634/before/register-dark-320.png) và [sau](evidence/sprint6_m3_s634/after/register-dark-320.png).
 - 66 ảnh ngoài Auth khớp SHA-256. Khi trùng, manifest sau có thể trỏ về cùng PNG để tránh lưu hai lần. Lượt đầu có 4 ảnh 375 px khác nhau. Bài viết Light còn skeleton, Profiles Dark và Viewer hai theme khác vài pixel tại nút đổi theme. Sau khi tải đủ nội dung, chờ font và chụp lại, cả bốn khớp. Giữ nguyên `m3-ui-audit`. Ảnh sau triển khai toàn M3 vẫn cần lưu riêng theo D-M3-08.
+
+**S6.3.5a.** Lưu 18 ảnh chụp toàn trang tại [evidence/sprint6_m3_s635a/](evidence/sprint6_m3_s635a/) (gồm 12 ảnh Login/Register 1440/375/320 Light/Dark, 2 ảnh Login API error 375 Light/Dark và 4 ảnh Consent Preview 320 default/error Light/Dark). Ví dụ đối chiếu với Figma Proposed: [Login Light 1440](evidence/sprint6_m3_s635a/login-light-1440.png), [Login Dark 1440](evidence/sprint6_m3_s635a/login-dark-1440.png), [Login Light 375](evidence/sprint6_m3_s635a/login-light-375.png), [Login Dark 320](evidence/sprint6_m3_s635a/login-dark-320.png), [Register Preview Error Dark 320](evidence/sprint6_m3_s635a/register-preview-error-dark-320.png).
 
 ## 6. Hồi quy trang hoãn
 
@@ -218,6 +265,7 @@ S6.3.4 đã so sánh ảnh hai theme tại §5 cho Profiles (danh sách, tạo, 
 - [x] Owner chấp nhận sai lệch của bản thiết kế theo phạm vi §3.3 ngày 2026-12-21.
 - [x] Owner duyệt toàn bộ bảng P0 của S6.3.3b trước khi code S6.3.4.
 - [x] Owner duyệt S6.3.4 ngày 2026-12-22. Đã đủ điều kiện phụ thuộc cho S6.3.5a/b.
+- [x] Owner review và yêu cầu commit S6.3.5a (`1330d89`) ngày 2026-12-22 trước khi chuyển sang S6.3.5b.
 - [ ] S6.3.6 lưu số đo và ảnh giao diện thực tế cho các mục tại §3.3.
 - [ ] CI xanh tại SHA triển khai cuối và các kết quả kiểm tra thủ công được ghi.
 - [ ] Owner duyệt thị giác và nghiệm thu milestone.
