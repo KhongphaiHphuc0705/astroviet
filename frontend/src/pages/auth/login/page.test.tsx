@@ -315,4 +315,33 @@ describe("LoginPage - Accessibility", () => {
       expect(screen.getByTestId("app-page")).toBeInTheDocument();
     });
   });
+
+  it("shows Caps Lock hint when active on password input, clears on blur, and focuses first invalid field on submit", async () => {
+    const user = userEvent.setup();
+    render(<LoginPage />, { wrapper });
+
+    const emailInput = screen.getByLabelText("Email");
+    const passwordInput = screen.getByLabelText("Mật khẩu");
+
+    await user.click(screen.getByRole("button", { name: "Đăng nhập" }));
+    expect(await screen.findByText("Email không hợp lệ.")).toBeInTheDocument();
+    expect(emailInput).toHaveFocus();
+
+    passwordInput.focus();
+    const capsEvent = new KeyboardEvent("keydown", {
+      key: "A",
+      bubbles: true,
+    });
+    Object.defineProperty(capsEvent, "getModifierState", {
+      value: (modifier: string) => modifier === "CapsLock",
+    });
+    passwordInput.dispatchEvent(capsEvent);
+
+    expect(await screen.findByText("Caps Lock đang bật")).toBeInTheDocument();
+
+    emailInput.focus();
+    await waitFor(() => {
+      expect(screen.queryByText("Caps Lock đang bật")).not.toBeInTheDocument();
+    });
+  });
 });

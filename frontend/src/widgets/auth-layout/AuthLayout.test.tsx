@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import { beforeEach, describe, expect, it } from "vitest";
@@ -7,7 +7,7 @@ import { axe } from "vitest-axe";
 import { GEONAMES_URL, SOURCE_REPO_URL } from "@shared/config/constants";
 import { usePreferenceStore } from "@shared/stores/preferenceStore";
 
-import { AuthLayout } from "./index";
+import { AuthLayout, computeJulianDate } from "./index";
 
 describe("AuthLayout", () => {
   beforeEach(() => {
@@ -103,6 +103,54 @@ describe("AuthLayout", () => {
     await user.click(toggle);
     expect(usePreferenceStore.getState().preference).toBe("dark");
     expect(toggle).toHaveAttribute("aria-checked", "true");
+  });
+
+  it("renders sun glow, decorative starfield, live Julian Date, and updates parallax vars on hover", () => {
+    // J2000.0 epoch: 2000-01-01T12:00:00Z -> JD 2451545.0
+    expect(computeJulianDate(new Date("2000-01-01T12:00:00Z"))).toBe(
+      "2451545.0",
+    );
+
+    const { container } = render(
+      <MemoryRouter initialEntries={["/login"]}>
+        <AuthLayout>
+          <h1>ĐĂNG NHẬP</h1>
+        </AuthLayout>
+      </MemoryRouter>,
+    );
+
+    expect(container.querySelector("#auth-sun-corona")).toBeInTheDocument();
+    expect(container.querySelectorAll(".auth-orbit-planet")).toHaveLength(5);
+    expect(
+      container.querySelectorAll(".auth-star").length,
+    ).toBeGreaterThanOrEqual(20);
+    expect(container.textContent).toMatch(/JD \d{7}\.\d/);
+
+    const orbitSvg = container.querySelector("svg[viewBox='0 0 420 420']");
+    const orbitPane = orbitSvg?.parentElement as HTMLElement;
+    expect(orbitPane).toBeTruthy();
+
+    Object.defineProperty(orbitPane, "getBoundingClientRect", {
+      value: () => ({
+        left: 0,
+        top: 0,
+        width: 400,
+        height: 400,
+        right: 400,
+        bottom: 400,
+        x: 0,
+        y: 0,
+        toJSON: () => {},
+      }),
+    });
+
+    fireEvent.mouseMove(orbitPane, { clientX: 300, clientY: 100 });
+    expect(orbitPane.style.getPropertyValue("--auth-px")).toBe("0.500");
+    expect(orbitPane.style.getPropertyValue("--auth-py")).toBe("-0.500");
+
+    fireEvent.mouseLeave(orbitPane);
+    expect(orbitPane.style.getPropertyValue("--auth-px")).toBe("0");
+    expect(orbitPane.style.getPropertyValue("--auth-py")).toBe("0");
   });
 
   it("passes vitest-axe accessibility check", async () => {

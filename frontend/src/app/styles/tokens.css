@@ -294,4 +294,136 @@
     background-color: color-mix(in srgb, var(--color-info) 10%, transparent);
     border-color: color-mix(in srgb, var(--color-info) 35%, transparent);
   }
+
+  /* Auth astronomical motion & micro-interactions (Option B · scoped to [data-auth-layout]) */
+  @keyframes auth-orbit-spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes auth-sun-pulse {
+    0%,
+    100% {
+      opacity: 0.72;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.16);
+    }
+  }
+
+  @keyframes auth-planet-orbit {
+    from {
+      offset-distance: 0%;
+    }
+    to {
+      offset-distance: 100%;
+    }
+  }
+
+  @keyframes auth-star-twinkle {
+    0%,
+    100% {
+      opacity: 0.18;
+      transform: scale(0.86);
+    }
+    50% {
+      opacity: 0.78;
+      transform: scale(1.14);
+    }
+  }
+
+  @keyframes auth-card-enter {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes auth-alert-enter {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  [data-auth-layout] .auth-orbit-sphere {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: auth-orbit-spin 96s linear infinite;
+  }
+
+  [data-auth-layout] .auth-sun-glow {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: auth-sun-pulse 5.5s ease-in-out infinite;
+  }
+
+  [data-auth-layout] .auth-orbit-planet {
+    offset-rotate: 0deg;
+    animation-name: auth-planet-orbit;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+
+  [data-auth-layout] .auth-star {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation-name: auth-star-twinkle;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+
+  [data-auth-layout] .auth-card-enter {
+    animation: auth-card-enter 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  [data-auth-layout] [role="alert"],
+  [data-auth-layout] .auth-feedback-enter {
+    animation: auth-alert-enter 180ms ease-out both;
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    [data-auth-layout] .auth-parallax-outer {
+      transform: translate3d(
+        calc(var(--auth-px, 0) * -4px),
+        calc(var(--auth-py, 0) * -4px),
+        0
+      );
+      transition: transform 280ms ease-out;
+    }
+
+    [data-auth-layout] .auth-parallax-inner {
+      transform: translate3d(
+        calc(var(--auth-px, 0) * 3px),
+        calc(var(--auth-py, 0) * 3px),
+        0
+      );
+      transition: transform 280ms ease-out;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-auth-layout] *,
+    [data-auth-layout] *::before,
+    [data-auth-layout] *::after {
+      animation-name: none !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-property: none !important;
+    }
+  }
 }

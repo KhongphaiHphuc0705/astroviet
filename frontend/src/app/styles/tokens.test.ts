@@ -104,3 +104,11 @@ describe.each([":root", '[data-theme="light"]', '[data-theme="dark"]'])(
     });
   },
 );
+
+describe("auth motion reduced-motion guard", () => {
+  it("disables all auth animations and transitions under prefers-reduced-motion: reduce", () => {
+    expect(css.toString()).toMatch(
+      /@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*?\[data-auth-layout\][\s\S]*?animation-name:\s*none\s*!important;[\s\S]*?transition-property:\s*none\s*!important;/,
+    );
+  });
+});

@@ -373,4 +373,31 @@ describe("RegisterPage - Tests", () => {
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });
+
+  it("shows password strength meter, live confirm password match, and focuses first invalid field on submit", async () => {
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    render(<RegisterPage />, { wrapper });
+
+    const emailInput = screen.getByLabelText("Email");
+    const passwordInput = screen.getByLabelText("Mật khẩu");
+    const confirmInput = screen.getByLabelText("Xác nhận mật khẩu");
+
+    await user.type(passwordInput, "short");
+    expect(screen.getByText("Yếu")).toBeInTheDocument();
+
+    await user.clear(passwordInput);
+    await user.type(passwordInput, "StrongPass1!");
+    expect(screen.getByText("Mạnh")).toBeInTheDocument();
+
+    await user.type(confirmInput, "StrongPass2!");
+    expect(screen.getByText("Mật khẩu chưa khớp")).toBeInTheDocument();
+
+    await user.clear(confirmInput);
+    await user.type(confirmInput, "StrongPass1!");
+    expect(screen.getByText("Mật khẩu khớp")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Đăng ký" }));
+    expect(await screen.findByText("Email không hợp lệ.")).toBeInTheDocument();
+    expect(emailInput).toHaveFocus();
+  });
 });

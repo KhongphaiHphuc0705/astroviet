@@ -1,4 +1,5 @@
-import { AlertCircle } from "lucide-react";
+import { AlertCircle, CheckCircle2 } from "lucide-react";
+import { type KeyboardEvent, useCallback, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
 import { useRegisterMutation } from "@features/auth/hooks/useRegisterMutation";
@@ -6,6 +7,8 @@ import {
   registerSchema,
   type RegisterFormValues,
 } from "@features/auth/model/schema";
+import { CapsLockHint } from "@features/auth/ui/CapsLockHint";
+import { PasswordStrengthMeter } from "@features/auth/ui/PasswordStrengthMeter";
 import { PRIVACY_PATH, TERMS_PATH } from "@shared/config/constants";
 import {
   registrationConsentPreview,
@@ -29,6 +32,15 @@ const registerApiFields = [
   "birthDataConsent",
 ] as const;
 
+const REGISTER_FIELD_ORDER: readonly (keyof RegisterFormValues)[] = [
+  "email",
+  "password",
+  "confirmPassword",
+  "displayName",
+  "termsAccepted",
+  "birthDataConsent",
+];
+
 export default function RegisterPage() {
   const form = useZodForm<RegisterFormValues>(registerSchema, {
     defaultValues: registrationConsentPreview
@@ -37,42 +49,69 @@ export default function RegisterPage() {
   });
   const registerMutation = useRegisterMutation();
   const navigate = useNavigate();
+  const [capsLockOn, setCapsLockOn] = useState(false);
 
-  const onSubmit = form.handleSubmit((values) => {
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    const { confirmPassword, ...payload } =
-      values as unknown as RegisterFormValues;
-    if (payload.displayName === "") {
-      delete payload.displayName;
-    }
-    registerMutation.mutate(
-      {
-        ...payload,
-        ...(registrationConsentPreview && {
-          termsVersion: registrationDraftVersion,
-          privacyVersion: registrationDraftVersion,
-        }),
-      },
-      {
-        onSuccess: () => {
-          setTimeout(() => navigate("/login"), 2000);
+  const passwordValue = form.watch("password") ?? "";
+  const confirmPasswordValue = form.watch("confirmPassword") ?? "";
+
+  const handlePasswordKeyEvent = useCallback(
+    (event: KeyboardEvent<HTMLInputElement>) => {
+      if (typeof event.getModifierState === "function") {
+        setCapsLockOn(event.getModifierState("CapsLock"));
+      }
+    },
+    [],
+  );
+
+  const onSubmit = form.handleSubmit(
+    (values) => {
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      const { confirmPassword, ...payload } =
+        values as unknown as RegisterFormValues;
+      if (payload.displayName === "") {
+        delete payload.displayName;
+      }
+      registerMutation.mutate(
+        {
+          ...payload,
+          ...(registrationConsentPreview && {
+            termsVersion: registrationDraftVersion,
+            privacyVersion: registrationDraftVersion,
+          }),
         },
-        onError: (error) => {
-          if (error.errorCode === "EMAIL_ALREADY_EXISTS") {
-            form.setError("email", {
-              message: getErrorMessage("EMAIL_ALREADY_EXISTS"),
-            });
-          }
-          if (error.errorCode === "MALFORMED_REQUEST") {
-            for (const field of registerApiFields) {
-              const message = error.fieldErrors?.[field]?.[0];
-              if (message) form.setError(field, { message });
+        {
+          onSuccess: () => {
+            setTimeout(() => navigate("/login"), 2000);
+          },
+          onError: (error) => {
+            if (error.errorCode === "EMAIL_ALREADY_EXISTS") {
+              form.setError("email", {
+                message: getErrorMessage("EMAIL_ALREADY_EXISTS"),
+              });
+              form.setFocus("email");
             }
-          }
+            if (error.errorCode === "MALFORMED_REQUEST") {
+              let firstErrored: (typeof registerApiFields)[number] | undefined;
+              for (const field of registerApiFields) {
+                const message = error.fieldErrors?.[field]?.[0];
+                if (message) {
+                  form.setError(field, { message });
+                  if (!firstErrored) firstErrored = field;
+                }
+              }
+              if (firstErrored) form.setFocus(firstErrored);
+            }
+          },
         },
-      },
-    );
-  });
+      );
+    },
+    (errors) => {
+      const firstInvalid = REGISTER_FIELD_ORDER.find((field) => errors[field]);
+      if (firstInvalid) {
+        form.setFocus(firstInvalid);
+      }
+    },
+  );
 
   const apiError = registerMutation.error;
   const hasFieldErrors = registerApiFields.some(
@@ -89,6 +128,15 @@ export default function RegisterPage() {
     form.formState.errors.termsAccepted ||
     form.formState.errors.birthDataConsent,
   );
+
+  const emailField = getInputFieldProps("email", form);
+  const passwordField = getInputFieldProps("password", form);
+  const confirmPasswordField = getInputFieldProps("confirmPassword", form);
+
+  const showLiveMatchFeedback =
+    confirmPasswordValue.length > 0 && !form.formState.errors.confirmPassword;
+  const passwordsMatch =
+    passwordValue.length > 0 && confirmPasswordValue === passwordValue;
 
   return (
     <div className="flex flex-col gap-6">
@@ -120,28 +168,75 @@ export default function RegisterPage() {
             autoComplete="email"
             placeholder="Nhập địa chỉ email"
             disabled={isFormDisabled}
-            {...getInputFieldProps("email", form)}
+            {...emailField}
           />
 
-          <Input
-            label="Mật khẩu"
-            labelClassName="normal-case"
-            type="password"
-            autoComplete="new-password"
-            placeholder="Nhập mật khẩu"
-            disabled={isFormDisabled}
-            {...getInputFieldProps("password", form)}
-          />
+          <div>
+            <Input
+              label="Mật khẩu"
+              labelClassName="normal-case"
+              type="password"
+              autoComplete="new-password"
+              placeholder="Nhập mật khẩu"
+              disabled={isFormDisabled}
+              {...passwordField}
+              onKeyDown={handlePasswordKeyEvent}
+              onKeyUp={handlePasswordKeyEvent}
+              onBlur={(event) => {
+                setCapsLockOn(false);
+                void passwordField.onBlur(event);
+              }}
+            />
+            <CapsLockHint active={capsLockOn} />
+            <PasswordStrengthMeter password={passwordValue} />
+          </div>
 
-          <Input
-            label="Xác nhận mật khẩu"
-            labelClassName="normal-case"
-            type="password"
-            autoComplete="new-password"
-            placeholder="Nhập lại mật khẩu"
-            disabled={isFormDisabled}
-            {...getInputFieldProps("confirmPassword", form)}
-          />
+          <div>
+            <Input
+              label="Xác nhận mật khẩu"
+              labelClassName="normal-case"
+              type="password"
+              autoComplete="new-password"
+              placeholder="Nhập lại mật khẩu"
+              disabled={isFormDisabled}
+              {...confirmPasswordField}
+              onKeyDown={handlePasswordKeyEvent}
+              onKeyUp={handlePasswordKeyEvent}
+              onBlur={(event) => {
+                setCapsLockOn(false);
+                void confirmPasswordField.onBlur(event);
+              }}
+            />
+            {showLiveMatchFeedback && (
+              <p
+                aria-live="polite"
+                className={cn(
+                  "auth-feedback-enter mt-1.5 flex items-center gap-1.5 text-body-sm font-medium",
+                  passwordsMatch ? "text-success" : "text-danger",
+                )}
+              >
+                {passwordsMatch ? (
+                  <>
+                    <CheckCircle2
+                      size={15}
+                      aria-hidden="true"
+                      className="shrink-0"
+                    />
+                    <span>Mật khẩu khớp</span>
+                  </>
+                ) : (
+                  <>
+                    <AlertCircle
+                      size={15}
+                      aria-hidden="true"
+                      className="shrink-0"
+                    />
+                    <span>Mật khẩu chưa khớp</span>
+                  </>
+                )}
+              </p>
+            )}
+          </div>
 
           <Input
             label="Tên hiển thị"
