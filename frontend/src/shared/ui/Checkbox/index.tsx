@@ -84,7 +84,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
       <div
         className={cn(
           "flex items-start gap-3",
-          disabled && "opacity-50",
+          disabled && "opacity-50 auth:opacity-100",
           className,
         )}
       >
@@ -101,11 +101,16 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
           />
           <div
             className={cn(
-              "pointer-events-none flex items-center justify-center rounded-sm border transition-colors duration-fast peer-focus-visible:ring-2 peer-focus-visible:ring-focus",
+              "pointer-events-none flex items-center justify-center rounded-sm border transition-colors duration-fast peer-focus-visible:ring-2 peer-focus-visible:ring-focus auth:peer-focus-visible:ring-offset-2 auth:peer-focus-visible:ring-offset-canvas",
               boxSize,
               checked || indeterminate
-                ? "border-accent-secondary bg-accent-secondary text-canvas"
-                : "border-strong bg-surface",
+                ? disabled
+                  ? "border-accent-secondary bg-accent-secondary text-canvas auth:border-input-boundary auth:bg-surface-hover auth:text-secondary"
+                  : "border-accent-secondary bg-accent-secondary text-canvas auth:border-accent-action auth:bg-accent-action auth:text-on-accent"
+                : cn(
+                    "border-input-boundary bg-surface auth:peer-aria-[invalid=true]:border-danger",
+                    disabled && "auth:bg-surface-hover",
+                  ),
             )}
           >
             {showIndeterminateIcon && <Minus size={iconSize} strokeWidth={3} />}
@@ -121,7 +126,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
                 required={props.required}
                 className={cn(
                   "cursor-pointer text-body-md normal-case tracking-normal",
-                  disabled && "cursor-not-allowed",
+                  disabled && "cursor-not-allowed auth:text-secondary",
                 )}
               >
                 {label}

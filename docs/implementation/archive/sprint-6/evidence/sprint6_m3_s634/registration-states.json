@@ -1,0 +1,62 @@
+[
+  {
+    "theme": "light",
+    "state": "pending",
+    "btnBg": "rgb(148, 101, 31)",
+    "fg": "rgb(255, 255, 255)",
+    "opacity": "1",
+    "disabled": true,
+    "loading": "true",
+    "inputDisabled": true,
+    "inputOpacity": "1",
+    "inputBorder": "rgb(107, 114, 128)",
+    "checked": true,
+    "checkBg": "rgb(59, 76, 140)",
+    "checkboxDisabled": true
+  },
+  {
+    "theme": "light",
+    "state": "success",
+    "btnBg": "rgb(238, 240, 244)",
+    "fg": "rgb(75, 85, 99)",
+    "opacity": "1",
+    "disabled": true,
+    "loading": null,
+    "inputDisabled": true,
+    "inputOpacity": "1",
+    "inputBorder": "rgb(107, 114, 128)",
+    "checked": true,
+    "checkBg": "rgb(59, 76, 140)",
+    "checkboxDisabled": true
+  },
+  {
+    "theme": "dark",
+    "state": "pending",
+    "btnBg": "rgb(212, 160, 94)",
+    "fg": "rgb(18, 20, 31)",
+    "opacity": "1",
+    "disabled": true,
+    "loading": "true",
+    "inputDisabled": true,
+    "inputOpacity": "1",
+    "inputBorder": "rgb(156, 163, 175)",
+    "checked": true,
+    "checkBg": "rgb(124, 144, 212)",
+    "checkboxDisabled": true
+  },
+  {
+    "theme": "dark",
+    "state": "success",
+    "btnBg": "rgb(42, 49, 80)",
+    "fg": "rgb(156, 163, 175)",
+    "opacity": "1",
+    "disabled": true,
+    "loading": null,
+    "inputDisabled": true,
+    "inputOpacity": "1",
+    "inputBorder": "rgb(156, 163, 175)",
+    "checked": true,
+    "checkBg": "rgb(124, 144, 212)",
+    "checkboxDisabled": true
+  }
+]

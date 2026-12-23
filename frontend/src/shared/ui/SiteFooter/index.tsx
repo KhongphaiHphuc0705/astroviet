@@ -28,7 +28,7 @@ export function SiteFooter({
     "rounded-sm text-body-sm underline-offset-4 transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-2",
     isOverlay
       ? "text-white/90 hover:text-white"
-      : "text-secondary hover:text-primary",
+      : "text-secondary hover:text-primary auth:text-accent-action auth:hover:text-auth-action-hover auth:active:text-auth-action-pressed auth:focus-visible:ring-focus auth:focus-visible:ring-offset-canvas",
   );
 
   const metaClass = cn(

@@ -1,6 +1,6 @@
 # Sprint 6 M3 · Định hướng thiết kế S6.3.2
 
-**Phạm vi đã duyệt:** UI-01–03, gồm Đăng nhập, Đăng ký và header khu vực đã đăng nhập. Bám D-S6-13 và D-M3-01…09 trong [plan M3](../../../implementation/Sprint_6_M3_UI_Improvement_Plan.md). Figma là nguồn chuẩn khi workspace được xác nhận. Hai tệp JSON trong thư mục này là **đầu vào import dựng từ mã**, đã đối chiếu trong [báo cáo S6.3.3b](Token_Audit.md).
+**Phạm vi đã duyệt:** UI-01–03, gồm Đăng nhập, Đăng ký và header khu vực đã đăng nhập. Bám D-S6-13 và D-M3-01…09 trong plan M3 v1.2 _(tệp tạm đã xoá tại `83d0f70`; tổng hợp xem [Evidence Matrix M3](../../../implementation/archive/sprint-6/Sprint_6_M3_Exit_Criteria_Evidence_Matrix.md))_. Lưu ý hậu kiểm S6.3.3b/S6.3.7 (`KG-S6-18`): Figma không còn là nguồn chuẩn vận hành do thiếu xác nhận Variables binding; `frontend/src/app/styles/tokens.css` là nguồn chuẩn thực tế cho M4 trở đi. Hai tệp JSON trong thư mục này là **đầu vào import dựng từ mã**, đã đối chiếu trong [báo cáo S6.3.3b](Token_Audit.md).
 
 ## Hướng thị giác
 

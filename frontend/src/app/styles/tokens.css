@@ -203,4 +203,227 @@
     --shadow-level-3: 0 8px 24px rgba(0, 0, 0, 0.2);
     --shadow-level-4: 0 12px 32px rgba(0, 0, 0, 0.25);
   }
+
+  :root,
+  [data-theme="light"] {
+    --color-auth-action: #94651f;
+    --color-auth-action-hover: #865a1c;
+    --color-auth-action-pressed: #754b15;
+    --color-auth-input-boundary: var(--color-slate-500);
+    --color-auth-orbit-line: #bfc5d6;
+    --color-header-brand: #94651f;
+    --auth-backdrop-gradient:
+      radial-gradient(
+        ellipse 72% 48% at 52% 0%,
+        rgba(92, 124, 178, 0.13),
+        transparent 70%
+      ),
+      radial-gradient(
+        circle at 92% 94%,
+        rgba(148, 101, 31, 0.12),
+        transparent 44%
+      ),
+      radial-gradient(
+        circle at 12% 84%,
+        rgba(59, 76, 140, 0.08),
+        transparent 48%
+      );
+  }
+
+  [data-theme="dark"] {
+    --color-auth-action: var(--color-brass-400);
+    --color-auth-action-hover: #dfae74;
+    --color-auth-action-pressed: #c58f4d;
+    --color-auth-input-boundary: var(--color-slate-400);
+    --color-auth-orbit-line: #2d385c;
+    --color-header-brand: var(--color-brass-400);
+    --auth-backdrop-gradient:
+      radial-gradient(
+        ellipse 72% 52% at 52% 0%,
+        rgba(33, 38, 86, 0.82),
+        transparent 72%
+      ),
+      radial-gradient(
+        circle at 90% 92%,
+        rgba(56, 42, 34, 0.52),
+        transparent 45%
+      ),
+      radial-gradient(circle at 14% 82%, rgba(15, 32, 51, 0.7), transparent 52%);
+  }
+
+  /* Preserve the existing palette for shared controls outside AuthLayout. */
+  :root,
+  [data-theme] {
+    --color-accent-action: var(--color-accent-primary);
+    --color-input-boundary: var(--color-border-strong);
+    --color-input-hint: var(--color-text-muted);
+  }
+
+  [data-auth-layout] {
+    --color-accent-action: var(--color-auth-action);
+    --color-input-boundary: var(--color-auth-input-boundary);
+    --color-input-hint: var(--color-text-secondary);
+  }
+}
+
+@layer components {
+  .auth-backdrop {
+    background-image: var(--auth-backdrop-gradient);
+  }
+
+  .auth-link {
+    @apply rounded-sm text-accent-action underline-offset-4 hover:text-auth-action-hover hover:underline focus-visible:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-surface active:text-auth-action-pressed;
+  }
+
+  [data-auth-layout] .auth-tint-danger {
+    background-color: color-mix(in srgb, var(--color-danger) 10%, transparent);
+    border-color: color-mix(in srgb, var(--color-danger) 35%, transparent);
+  }
+
+  [data-auth-layout] .auth-tint-success {
+    background-color: color-mix(in srgb, var(--color-success) 10%, transparent);
+    border-color: color-mix(in srgb, var(--color-success) 35%, transparent);
+  }
+
+  [data-auth-layout] .auth-tint-warning {
+    background-color: color-mix(in srgb, var(--color-warning) 10%, transparent);
+    border-color: color-mix(in srgb, var(--color-warning) 35%, transparent);
+  }
+
+  [data-auth-layout] .auth-tint-info {
+    background-color: color-mix(in srgb, var(--color-info) 10%, transparent);
+    border-color: color-mix(in srgb, var(--color-info) 35%, transparent);
+  }
+
+  /* Auth astronomical motion & micro-interactions (Option B · scoped to [data-auth-layout]) */
+  @keyframes auth-orbit-spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes auth-sun-pulse {
+    0%,
+    100% {
+      opacity: 0.72;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.16);
+    }
+  }
+
+  @keyframes auth-planet-orbit {
+    from {
+      offset-distance: 0%;
+    }
+    to {
+      offset-distance: 100%;
+    }
+  }
+
+  @keyframes auth-star-twinkle {
+    0%,
+    100% {
+      opacity: 0.18;
+      transform: scale(0.86);
+    }
+    50% {
+      opacity: 0.78;
+      transform: scale(1.14);
+    }
+  }
+
+  @keyframes auth-card-enter {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes auth-alert-enter {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  [data-auth-layout] .auth-orbit-sphere {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: auth-orbit-spin 96s linear infinite;
+  }
+
+  [data-auth-layout] .auth-sun-glow {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: auth-sun-pulse 5.5s ease-in-out infinite;
+  }
+
+  [data-auth-layout] .auth-orbit-planet {
+    offset-rotate: 0deg;
+    animation-name: auth-planet-orbit;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+
+  [data-auth-layout] .auth-star {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation-name: auth-star-twinkle;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+
+  [data-auth-layout] .auth-card-enter {
+    animation: auth-card-enter 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  [data-auth-layout] [role="alert"],
+  [data-auth-layout] .auth-feedback-enter {
+    animation: auth-alert-enter 180ms ease-out both;
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    [data-auth-layout] .auth-parallax-outer {
+      transform: translate3d(
+        calc(var(--auth-px, 0) * -4px),
+        calc(var(--auth-py, 0) * -4px),
+        0
+      );
+      transition: transform 280ms ease-out;
+    }
+
+    [data-auth-layout] .auth-parallax-inner {
+      transform: translate3d(
+        calc(var(--auth-px, 0) * 3px),
+        calc(var(--auth-py, 0) * 3px),
+        0
+      );
+      transition: transform 280ms ease-out;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-auth-layout] *,
+    [data-auth-layout] *::before,
+    [data-auth-layout] *::after {
+      animation-name: none !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-property: none !important;
+    }
+  }
 }
