@@ -74,7 +74,7 @@ export function InterpretationItem({
     <article
       id={id}
       className={cn(
-        "border-b border-subtle py-3 transition-colors last:border-b-0 motion-reduce:transition-none",
+        "border-b border-subtle py-3 transition-colors last:border-b-0 motion-reduce:transition-none motion-reduce:duration-0",
         selected &&
           "rounded-md bg-surface-raised/40 px-2 ring-1 ring-accent-primary/60",
       )}
@@ -100,7 +100,7 @@ export function InterpretationItem({
           <ChevronDown
             aria-hidden="true"
             className={cn(
-              "ml-auto h-4 w-4 transition-transform motion-reduce:transition-none",
+              "ml-auto h-4 w-4 transition-transform motion-reduce:transition-none motion-reduce:duration-0",
               expanded && "rotate-180",
             )}
           />
@@ -143,7 +143,7 @@ export function InterpretationItem({
               type="button"
               onClick={() => onViewOnChart(id)}
               aria-label={formatViewOnChartLabel(title)}
-              className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-subtle bg-surface px-3 text-body-sm font-medium transition-all hover:bg-surface-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-focus active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100 sm:h-8 sm:min-h-8"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-subtle bg-surface px-3 text-body-sm font-medium transition-all hover:bg-surface-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-focus active:scale-[0.98] motion-reduce:transition-none motion-reduce:duration-0 motion-reduce:active:scale-100 sm:h-8 sm:min-h-8"
             >
               {INTERPRETATION_COPY.viewOnChart}
             </button>
