@@ -147,9 +147,27 @@ Mỗi màu nền tảng (`ink`, `paper`, `midnight`, `brass`, `indigo`, `slate`)
 | `color-text-on-accent` | `#FFFFFF` | `#12141F` | Text trên nền `brass-500` |
 | `color-border-subtle` | `slate-200` `#E5E7EB` | `midnight-600` `#2A3150` | Border mặc định, divider |
 | `color-border-strong` | `slate-300` `#D1D5DB` | `midnight-500` `#39406A` | Border input focus-adjacent, table header |
-| `color-accent-primary` | `brass-500` `#C08A3E` | `brass-400` `#D4A05E` | CTA chính, active state, giá trị số liệu nổi bật |
+| `color-accent-primary` | `brass-500` `#C08A3E` | `brass-400` `#D4A05E` | CTA chính ngoài Auth (giữ theo `D-M3-02`), Chart Wheel (`aspectStyles.ts`, `PlanetLayer.tsx`) |
 | `color-accent-secondary` | `indigo-600` `#3B4C8C` | `indigo-400` `#7C90D4` | Link, selected tab, house/chart line |
 | `color-focus-ring` | `indigo-600` `#3B4C8C` @ 40% | `indigo-300` `#A8B6E8` @ 50% | Focus ring (xem mục 17) |
+
+#### Token additive bổ sung tại Sprint 6 M3 (`tokens.css`, tuân thủ DS §17.2)
+
+Các token dưới đây được thêm mới theo hướng additive (không đổi giá trị `color-accent-primary`, `color-text-muted` hay bất kỳ token nền tảng nào của Chart Wheel) để đảm bảo tương phản WCAG AA trên cả hai theme cho Auth và Header khu vực `/app/*`:
+
+| Token (`--color-*`) | Light | Dark | Phạm vi & Vai trò |
+|---|---|---|---|
+| `color-auth-action` | `#94651F` | `brass-400` `#D4A05E` | Màu hành động chính, CTA chữ trắng/tối và liên kết trong `[data-auth-layout]` (5,07:1 / 7,85:1) |
+| `color-auth-action-hover` | `#865A1C` | `#DFAE74` | Trạng thái hover màu đặc (không giảm opacity — đạt 6,01:1 / 9,12:1) |
+| `color-auth-action-pressed` | `#754B15` | `#C58F4D` | Trạng thái nhấn màu đặc (7,57:1 / 6,47:1) |
+| `color-accent-action` | Alias `color-accent-primary` ngoài Auth; `color-auth-action` trong `[data-auth-layout]` | Tương tự | Vai trò action của `Button` primary/`link` và `auth-link` (bảo toàn nút ngoài Auth theo `D-M3-02`) |
+| `color-auth-input-boundary` | `slate-500` `#6B7280` | `slate-400` `#9CA3AF` | Viền nhận diện `Input` và `Checkbox` trong Auth (4,83:1 / 6,72:1 trên `bg-surface`) |
+| `color-input-boundary` | Alias `color-border-strong` ngoài Auth; `color-auth-input-boundary` trong `[data-auth-layout]` | Tương tự | Viền mặc định cho `Input` / `Checkbox` theo ngữ cảnh |
+| `color-input-hint` | Alias `color-text-muted` ngoài Auth; `color-text-secondary` trong `[data-auth-layout]` | Tương tự | Placeholder và icon hiện/ẩn mật khẩu trong Auth (7,56:1 / 6,72:1) |
+| `color-header-brand` | `#94651F` | `brass-400` `#D4A05E` | Chữ thương hiệu `AstroViet` và icon theme đang chọn trên header `/app/*` (5,07:1 / 7,31:1) |
+| `color-auth-orbit-line` | `#BFC5D6` | `#2D385C` | Đường quỹ đạo và sao trang trí trong `AuthOrbit` / `AuthStarfield` (thuần trang trí, `aria-hidden="true"`) |
+
+> **Quy tắc bắt buộc từ M3 (bàn giao M4):** Không dùng `color-accent-primary` (`#C08A3E`) thô làm chữ hoặc nền nút chữ trắng ở theme sáng (chỉ đạt `3,02:1`); dùng `color-auth-action` / `color-header-brand` (`#94651F`) hoặc màu đạt ≥ `4,5:1` và dùng màu đặc cho hover/pressed thay vì `opacity-90`/`opacity-80`.
 
 ### 3.4. Semantic / Feedback Colors
 
@@ -699,11 +717,11 @@ Ba primitive dùng để dựng mọi layout mà **không** viết CSS Flexbox/G
 
 ## 10. Authentication Screens
 
-**S6.3.3 · Thiết kế đã duyệt ngày 2026-12-21.** [Login](design/sprint6-m3/proposed/login/) và [Register mặc định](design/sprint6-m3/proposed/register/) có bản Light và Dark ở 1440, 375 và 320 px. Các yêu cầu bố cục và focus dưới đây là đích triển khai S6.3.5a. Luồng đăng nhập, đăng ký và hợp đồng API giữ theo M2. Xem [bằng chứng M3](../implementation/archive/sprint-6/Sprint_6_M3_Exit_Criteria_Evidence_Matrix.md#32-bằng-chứng-s633).
+**Sprint 6 M3 · As-built đã triển khai & xác minh (`6430704`, Frontend CI `#556`, Backend CI `#583`).** Bộ thiết kế gốc [Login](design/sprint6-m3/proposed/login/) và [Register mặc định](design/sprint6-m3/proposed/register/) (duyệt ngày 2026-12-21) đã được hiện thực hóa đầy đủ ở cả Light và Dark tại 1440, 375 và 320 px; luồng đăng nhập, đăng ký và hợp đồng API giữ nguyên theo M2. Xem [Evidence Matrix M3](../implementation/archive/sprint-6/Sprint_6_M3_Exit_Criteria_Evidence_Matrix.md#37-bằng-chứng-s636-đối-chiếu-25-frame-figma-a11y--guardrails).
 
 ### 10.1. Nguyên tắc chung
 
-`AuthLayout` dùng nền gradient theo theme, thẻ đặc `bg-surface` có viền nhẹ, góc 12 px và bóng `shadow-level-4`. Tiêu đề và chữ AstroViet dùng Newsreader, biểu mẫu dùng Inter, số liệu trang trí dùng IBM Plex Mono. Orbit và số liệu thiên văn là trang trí, ẩn với trình đọc màn hình và không nhận focus. Giữ hình học Chart Wheel độc lập với Orbit.
+`AuthLayout` (`frontend/src/widgets/auth-layout/index.tsx`) gắn thuộc tính `[data-auth-layout]` để cô lập bộ token Auth, dùng nền gradient theo theme (`--auth-backdrop-gradient` thuần CSS, thay thế tài sản cũ `KG-S6-09`), lớp sao nhấp nháy nền `AuthStarfield`, thẻ đặc `bg-surface` viền `border-subtle`, bo góc `rounded-lg` (12 px) và bóng `shadow-level-4`. Tiêu đề và chữ AstroViet dùng Newsreader, biểu mẫu dùng Inter, số liệu thiên văn dùng IBM Plex Mono (`10°46'N · 106°42'E`, `UTC+07:00`, và Julian Date tính động lúc mount qua `computeJulianDate`). `AuthOrbit` (gồm quầng sáng Mặt Trời `#auth-sun-corona`, vòng cầu xoay chậm `96s`, 5 hành tinh trượt theo quỹ đạo elip nghiêng và micro-parallax desktop `@media (hover: hover)`) cùng `AuthStarfield` và số liệu thiên văn chỉ mang tính trang trí (`aria-hidden="true"`, `focusable="false"`), hoàn toàn độc lập với hình học `ChartWheel`. Toàn bộ animation và transition trong `[data-auth-layout]` tự tắt (`animation-name: none !important; transition-property: none !important`) khi bật `@media (prefers-reduced-motion: reduce)`.
 
 | Frame       | Bố cục                                                                       | Chiều rộng ngoài của thẻ | Padding thẻ |
 | ----------- | ---------------------------------------------------------------------------- | ------------------------ | ----------- |
@@ -711,13 +729,13 @@ Ba primitive dùng để dựng mọi layout mà **không** viết CSS Flexbox/G
 | 375 × 884   | Một cột, ẩn Orbit lớn, lề ngang 16 px.                                       | 343 px                   | 20 px       |
 | 320 × 884   | Một cột, cùng lề, cho chữ và liên kết xuống dòng.                            | 288 px                   | 20 px       |
 
-- Kích thước frame là mốc đối chiếu. Thẻ giãn theo nội dung, cuộn dọc cả trang khi cần, không cắt thông báo, không cuộn ngang và không để footer đè lên form.
-- Mỗi trang có một `<main id="main-content">` và một `h1` là tiêu đề biểu mẫu. Brand AstroViet là `Link` về `/`. Giữ `SkipLink` ở đầu trang. Ở mã trước M3, brand vẫn là heading và thẻ còn bán trong suốt.
-- Thứ tự Tab đi từ SkipLink qua brand, điều khiển theme khi hiển thị, các trường theo thứ tự đọc (gồm nút hiện/ẩn sau từng ô mật khẩu), hai link pháp lý trên Register, hai checkbox nếu bật preview, nút gửi, link chuyển màn và footer §11.2. Bỏ qua phần tử bị khoá. Dùng vòng focus 2 px rõ trên cả hai theme.
-- [Input](design/sprint6-m3/proposed/states/auth-input-states.png) có nhãn luôn hiện, cao 44 px. Giữ nút hiện/ẩn từng mật khẩu với tên truy cập. Kiểm tra bằng Zod khi blur và khi gửi, kiểm lại khi thay đổi sau lần gửi. Hiện lỗi ngay dưới trường, liên kết bằng `aria-describedby` và đánh dấu `aria-invalid`.
-- [Nút chính](design/sprint6-m3/proposed/states/auth-button-states.png) rộng hết vùng nội dung, cao 44 px. Phân biệt mặc định, hover, nhấn, focus, đang gửi và vô hiệu hoá. Dùng màu đặc cho hover/nhấn. Khi chờ API, khóa trường và nút gửi, thay nhãn hiển thị bằng spinner căn giữa, giữ tên truy cập và kích thước nút. [Liên kết](design/sprint6-m3/proposed/states/auth-link-states.png) có gạch chân khi hover hoặc focus, link pháp lý trong form luôn gạch chân.
-- [Alert](design/sprint6-m3/proposed/states/auth-alert-states.png) nằm trong thẻ, sau tiêu đề và trước ô đầu tiên. Dùng icon kèm chữ trên nền tint, lỗi có `role="alert"`. Với 429 hiển thị “Bạn đã gửi quá nhiều yêu cầu. Vui lòng thử lại sau ít phút.” Mã chưa ánh xạ dùng “Đã có lỗi xảy ra, vui lòng thử lại.” Xem [phản hồi trong thẻ 288 px](design/sprint6-m3/proposed/states/auth-form-feedback.png). Hai form không có trạng thái danh sách trống.
-- Mục tiêu tương phản là 4,5:1 cho chữ thường và 3:1 cho viền cần thiết, icon có nghĩa và vòng focus. S6.3.3b đối chiếu token và đo trên frame, S6.3.6 kiểm lại trong trình duyệt.
+- Kích thước frame là mốc đối chiếu. Thẻ giãn theo nội dung, cuộn dọc cả trang khi cần, không cắt thông báo, không cuộn ngang và không để footer đè lên form (đã xác minh cả ở mức phóng 200%).
+- Mỗi trang có đúng một `<main id="main-content" tabIndex={-1}>` và đúng một `<h1>` là tiêu đề biểu mẫu (`ĐĂNG NHẬP` / `ĐĂNG KÝ`). Brand `AstroViet` là `<Link to="/">` (không phải heading). Giữ `SkipLink` ở đầu trang và nút chuyển theme `44 × 44 px` (`role="switch"`, `aria-label="Giao diện tối"`).
+- Thứ tự Tab đi từ SkipLink qua brand (`/`), nút `Giao diện tối`, các trường theo thứ tự đọc (gồm nút hiện/ẩn `44 × 44 px` sau từng ô mật khẩu), hai link pháp lý trên Register, hai checkbox nếu bật preview, nút gửi, link chuyển màn và `SiteFooter` §11.2. Khi submit lỗi validation, form tự động focus vào ô lỗi đầu tiên theo thứ tự DOM. Bỏ qua phần tử bị khoá. Dùng vòng focus 2 px rõ trên cả hai theme.
+- [Input](design/sprint6-m3/proposed/states/auth-input-states.png) có nhãn luôn hiện, cao 44 px (`auth:h-hit-area`), viền `--color-auth-input-boundary` (`4,83:1` Light / `6,72:1` Dark) và placeholder `text-secondary` (`7,56:1` / `6,72:1`). Giữ nút hiện/ẩn từng mật khẩu với tên truy cập `Show password` / `Hide password`. Kiểm tra bằng Zod khi blur và khi gửi, kiểm lại khi thay đổi sau lần gửi. Hiện lỗi ngay dưới trường, liên kết bằng `aria-describedby` và đánh dấu `aria-invalid`.
+- [Nút chính](design/sprint6-m3/proposed/states/auth-button-states.png) rộng hết vùng nội dung, cao 44 px (`h-hit-area`). Phân biệt mặc định, hover, nhấn, focus, đang gửi và vô hiệu hoá bằng màu đặc (`--color-auth-action*`, không giảm opacity). Khi chờ API, khóa trường và nút gửi, thay nhãn hiển thị bằng spinner căn giữa, giữ tên truy cập và kích thước nút. [Liên kết](design/sprint6-m3/proposed/states/auth-link-states.png) dùng `.auth-link` có gạch chân khi hover hoặc focus; link pháp lý trong form luôn gạch chân.
+- [Alert](design/sprint6-m3/proposed/states/auth-alert-states.png) nằm trong thẻ, sau tiêu đề và trước ô đầu tiên. Dùng icon kèm chữ `auth:text-primary` trên nền tint `color-mix` 10% (`.auth-tint-*`), lỗi có `role="alert"`. Với 429 hiển thị “Bạn đã gửi quá nhiều yêu cầu. Vui lòng thử lại sau ít phút.” Mã chưa ánh xạ dùng “Đã có lỗi xảy ra, vui lòng thử lại.” Xem [phản hồi trong thẻ 288 px](design/sprint6-m3/proposed/states/auth-form-feedback.png). Hai form không có trạng thái danh sách trống.
+- Tương phản thực tế đã được đo và xác minh trên Chromium ở S6.3.6 (44/44 phép đo chuẩn + 12/12 phép đo UX Auth đều đạt ≥ 4,5:1 cho chữ và ≥ 3:1 cho biên/icon/focus trên cả hai theme).
 
 ### 10.2. Màn hình: Đăng ký (Register)
 
@@ -730,23 +748,29 @@ Tại `/register`, tiêu đề **ĐĂNG KÝ**. Form mặc định có bốn trư
 | Xác nhận mật khẩu | Nhập lại mật khẩu            | Phải trùng mật khẩu. Lỗi “Mật khẩu không khớp.”               |
 | Tên hiển thị      | Nhập tên hiển thị (tùy chọn) | Tối đa 100 ký tự, bỏ khỏi payload nếu trống.                  |
 
+- **Hỗ trợ nhập liệu trực quan (Gói C, không thay đổi hợp đồng validation):**
+  - `PasswordStrengthMeter`: xuất hiện ngay dưới ô `Mật khẩu` khi người dùng bắt đầu nhập, hiển thị 4 vạch và nhãn 4 bậc (`Yếu`, `Trung bình`, `Tốt`, `Mạnh` — đạt 4,90–8,08:1 cả hai theme) bám sát tiêu chí Zod (`≥ 8 ký tự` + `≥ 1 chữ số`, không hiện bậc `Trung bình` trở lên khi chưa đạt điều kiện bắt buộc).
+  - Phản hồi khớp mật khẩu tức thì: hiển thị `Mật khẩu khớp` (`text-success`) hoặc `Mật khẩu chưa khớp` (`text-danger`) qua `aria-live="polite"` ngay dưới ô `Xác nhận mật khẩu` khi đã nhập và chưa có thông báo lỗi Zod cùng trường.
+  - `CapsLockHint`: cảnh báo `Caps Lock đang bật` (`aria-live="polite"`, `text-accent-action`) khi phát hiện phím Caps Lock bật trên ô `Mật khẩu` / `Xác nhận mật khẩu`, tự ẩn khi blur.
+  - Giữ nguyên nút ẩn/hiện mật khẩu cho cả hai ô và tự động focus vào ô lỗi đầu tiên khi submit thất bại.
+
 Sau các trường là dòng “Xem bản nháp Chính sách riêng tư và Điều khoản sử dụng.” với hai liên kết riêng tới `/privacy` và `/terms`, sau đó tới nút **Đăng ký** và “Đã có tài khoản? Đăng nhập” dẫn tới `/login`. Mặc định không có checkbox hay đăng ký nhận tin. Không gửi `confirmPassword`.
 
-**[Registration Consent Preview](design/sprint6-m3/proposed/states/registration-consent-preview.png)** chỉ xuất hiện khi `VITE_REGISTRATION_CONSENT_PREVIEW=true` trong môi trường thử nghiệm. Chèn `fieldset` “Xác nhận cho bản thử nghiệm” ngay sau dòng pháp lý và trước nút gửi. Giữ nguyên [thông báo M2](../../frontend/src/pages/auth/register/page.tsx) và [phiên bản](../../frontend/src/shared/config/registrationPolicy.ts) `2026-12-14-draft`. Hai ô độc lập, ban đầu bỏ chọn, phải chọn cả hai để gửi preview.
+**[Registration Consent Preview](design/sprint6-m3/proposed/states/registration-consent-preview.png)** chỉ xuất hiện khi `VITE_REGISTRATION_CONSENT_PREVIEW=true` trong môi trường thử nghiệm (tắt mặc định trong production — theo dõi tại `KG-S6-11`). Chèn `fieldset` “Xác nhận cho bản thử nghiệm” ngay sau dòng pháp lý và trước nút gửi. Giữ nguyên [thông báo M2](../../frontend/src/pages/auth/register/page.tsx) và [phiên bản](../../frontend/src/shared/config/registrationPolicy.ts) `2026-12-14-draft`. Hai ô độc lập, ban đầu bỏ chọn, phải chọn cả hai để gửi preview; `Checkbox` giữ góc bo chuẩn DS (`4px`) và `opacity: 1` với viền đạt ≥ 4,20:1 ở trạng thái disabled lúc đang gửi.
 
 | Trường             | Nhãn                                                | Lỗi khi thiếu                             |
 | ------------------ | --------------------------------------------------- | ----------------------------------------- |
 | `termsAccepted`    | Tôi chấp nhận Điều khoản sử dụng bản nháp           | Cần chấp nhận Điều khoản.                 |
 | `birthDataConsent` | Tôi đồng ý xử lý dữ liệu sinh của mình để lập lá số | Cần xác nhận lựa chọn xử lý dữ liệu sinh. |
 
-Preview gửi thêm hai lựa chọn và `termsVersion`, `privacyVersion` cùng phiên bản nháp. Hiện lỗi riêng dưới từng ô. Kiểm chín trạng thái ở cả hai theme gồm chưa chọn, chọn cả hai, chỉ chọn điều khoản, chỉ chọn xử lý dữ liệu sinh, lỗi cả hai, lỗi riêng từng ô, đang gửi và focus bàn phím. Cho nhãn xuống dòng tự nhiên, không cuộn riêng fieldset.
+Preview gửi thêm hai lựa chọn và `termsVersion`, `privacyVersion` cùng phiên bản nháp. Hiện lỗi riêng dưới từng ô kèm khung lỗi nền tint 10%. Cho nhãn xuống dòng tự nhiên, không cuộn riêng fieldset.
 
-- Với `EMAIL_ALREADY_EXISTS`, hiển thị “Email này đã được đăng ký.” dưới Email. Với `MALFORMED_REQUEST`, đưa lỗi có trường tương ứng về trường đó. Các lỗi còn lại dùng Alert theo mã API.
+- Với `EMAIL_ALREADY_EXISTS`, hiển thị “Email này đã được đăng ký.” dưới Email và focus lại ô Email. Với `MALFORMED_REQUEST`, đưa lỗi có trường tương ứng về trường đó và focus ô lỗi đầu tiên. Các lỗi còn lại dùng Alert theo mã API.
 - Thành công hiển thị “Đăng ký thành công! Đang chuyển tới trang đăng nhập...”, giữ giá trị và khoá biểu mẫu, sau 2 giây tới `/login`. Không tự đăng nhập hay thêm bước xác thực email.
 
 ### 10.3. Màn hình: Đăng nhập (Login)
 
-Tại `/login`, tiêu đề **ĐĂNG NHẬP**, hai trường Email và Mật khẩu, nút **Đăng nhập**, rồi “Chưa có tài khoản? Đăng ký” dẫn tới `/register`. Dùng gợi ý như §10.2. Email phải hợp lệ, mật khẩu không để trống. “Ghi nhớ đăng nhập” và “Quên mật khẩu” chưa có trong MVP.
+Tại `/login`, tiêu đề **ĐĂNG NHẬP**, hai trường Email và Mật khẩu (giữ nút ẩn/hiện mật khẩu, bổ sung cảnh báo `CapsLockHint` và tự động focus ô lỗi đầu tiên khi submit thất bại), nút **Đăng nhập**, rồi “Chưa có tài khoản? Đăng ký” dẫn tới `/register`. Dùng gợi ý như §10.2. Email phải hợp lệ, mật khẩu không để trống. **“Ghi nhớ đăng nhập” và “Quên mật khẩu” không có trong mã nguồn MVP** (quy trình hỗ trợ quên mật khẩu thủ công theo dõi tại `KG-S6-03`).
 
 - Sai thông tin đăng nhập hiển thị “Email hoặc mật khẩu không đúng.” Lỗi 429 và lỗi chung theo §10.1.
 - Sau khi xoá tài khoản, nếu `location.state.accountDeleted === true`, hiển thị Alert thành công “Tài khoản đã được xoá”.
@@ -762,18 +786,18 @@ Khách dùng điều hướng công khai §11.1 và các trang Auth riêng. Lậ
 
 ### 11.1. Navbar
 
-**Header đã đăng nhập · UI-03.** [Sáu frame được duyệt](design/sprint6-m3/proposed/header/) và [trạng thái tương tác](design/sprint6-m3/proposed/states/header-signed-in-states.png) là đích S6.3.5b cho `AppLayout` và `UserMenu`. Header sticky trên cùng, cao 64 px, nền đặc theo theme, có viền dưới. Điều hướng chức năng thuộc sidebar/drawer.
+**Header đã đăng nhập · UI-03 (As-built · `f659e72`, CI `#556`).** Đã triển khai theo [sáu frame được duyệt](design/sprint6-m3/proposed/header/) và [trạng thái tương tác](design/sprint6-m3/proposed/states/header-signed-in-states.png) trong `AppLayout` (`frontend/src/widgets/app-layout/index.tsx`), `UserMenu` (`frontend/src/widgets/user-menu/index.tsx`) và `ThemeToggle` (`frontend/src/shared/ui/ThemeToggle/ThemeToggle.tsx`). Header sticky trên cùng, cao `64 px`, nền đặc `bg-surface`, viền dưới `border-subtle`. Điều hướng chức năng thuộc sidebar/drawer.
 
-| Mốc           | Bên trái                       | Bên phải                                                        | Lề ngang |
-| ------------- | ------------------------------ | --------------------------------------------------------------- | -------- |
-| 1440 px       | AstroViet, không có hamburger. | Công tắc theme, tên hiển thị hoặc email, Cài đặt, Đăng xuất.    | 32 px    |
-| 375 và 320 px | Menu và chữ AstroViet đầy đủ.  | Theme, Cài đặt và Đăng xuất dạng biểu tượng. Ẩn tên người dùng. | 16 px    |
+| Mốc           | Bên trái                                                | Bên phải                                                                                            | Lề ngang |
+| ------------- | ------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | -------- |
+| 1440 px       | `AstroViet` tĩnh (`--color-header-brand`), ẩn Menu.     | `ThemeToggle` pill `76 × 44 px`, tên người dùng (`text-secondary`), `Cài đặt`, `Đăng xuất` đầy chữ. | 32 px    |
+| 375 và 320 px | Nút `Menu` `44 × 44 px` và chữ `AstroViet` đầy đủ.      | `ThemeToggle`, `Cài đặt` và `Đăng xuất` dạng icon `44 × 44 px` (ẩn tên người dùng dưới `sm`).       | 16 px    |
 
-- Dưới `lg` hiện Menu để mở drawer. Dưới `sm` (640 px) dùng icon tài khoản theo D-M3-04. Từ `sm` giữ nhãn chữ và tên người dùng. Không thêm thanh điều hướng ngang hoặc dropdown tài khoản.
-- Thứ tự focus mục tiêu là SkipLink → Menu khi hiện → brand → Giao diện tối → Cài đặt → Đăng xuất → nội dung. Giữ tên truy cập “Menu”, “Giao diện tối”, “Cài đặt”, “Đăng xuất”, trạng thái `aria-expanded` của Menu và `aria-checked` của switch. Giữ đích Cài đặt `/app/settings`. Brand ở mã baseline là chữ tĩnh. Frame xác định vùng brand, chưa xác lập đích điều hướng mới cho brand trong ứng dụng.
-- Mỗi vùng tương tác tối thiểu 44 × 44 px. Vùng brand cao 44 px. Tại 320 px, ba nút bên phải dùng 136 px gồm hai khoảng 2 px. Tại 375 px, cụm này rộng 140 px với hai khoảng 4 px. Không cắt vòng focus, không chồng nút, không cuộn ngang. Kiểm lại cả 360 và 414 px.
-- Phân biệt mặc định, hover, focus bàn phím 2 px và nhấn. Khi đăng xuất, thay nhãn hoặc icon bằng spinner, giữ tên truy cập và kích thước, chặn bấm lặp. Kết thúc theo luồng hiện hành về `/login`. Header không có trạng thái trống hoặc lỗi riêng.
-- Xem [bảng đo trước triển khai](../implementation/archive/sprint-6/Sprint_6_M3_Exit_Criteria_Evidence_Matrix.md#32-bằng-chứng-s633). Các kích thước đo trên mã hiện tại dùng để so sánh khi triển khai.
+- Dưới `lg` hiện nút `Menu` mở drawer (bỏ margin âm để không cắt focus ring). Dưới `sm` (640 px) rút `Cài đặt` và `Đăng xuất` về icon theo `D-M3-04`, từ `sm` giữ đầy đủ nhãn chữ và tên người dùng (`text-secondary`, đạt `7,56:1` Light / `6,72:1` Dark theo `D-M3-06`). Không thêm thanh điều hướng ngang hoặc dropdown tài khoản.
+- Thứ tự focus thực tế: `SkipLink` → `Menu` (khi hiện) → `Giao diện tối` → `Cài đặt` → `Đăng xuất` → nội dung (`AstroViet` là nhãn tĩnh không nhận focus, giữ đúng baseline). Bảo toàn tên truy cập “Menu”, “Giao diện tối”, “Cài đặt”, “Đăng xuất”, `aria-expanded` của `Menu`, `role="switch"` + `aria-checked` của `ThemeToggle`, và đích `/app/settings`.
+- Ngân sách bề rộng thực đo ở S6.3.5b/S6.3.6 trên cả 7 route `/app/*`: mọi vùng tương tác đều đạt `≥ 44 × 44 px` (`h-hit-area w-hit-area`), vùng brand cao `44 px` (`94,88 × 44 px`); cụm phải rộng chính xác `136 px` tại 320 px (khe `2 px`) và `140 px` tại 375 px (khe `4 px`); `scrollWidth === innerWidth` trên 320 / 360 / 375 / 414 / 1440 px ở cả hai theme và zoom 200%.
+- Phân biệt mặc định, hover, focus bàn phím `2 px` và nhấn; tuân thủ `motion-reduce:transition-none`. Khi đăng xuất (`isLoading`), thay nội dung nút bằng spinner căn giữa, giữ nguyên độ rộng nút (`44 px` mobile / `98,69 px` desktop) và chặn bấm lặp.
+- Xem [bảng đo trước và sau triển khai](../implementation/archive/sprint-6/Sprint_6_M3_Exit_Criteria_Evidence_Matrix.md#36-bằng-chứng-s635b).
 
 **Điều hướng công khai (D-F6-N1).** `MarketingLayout` giữ AstroViet, Trang chủ và Giới thiệu cùng về `/`, Kiến thức tới `/knowledge` và vẫn được đánh dấu trên bài chi tiết. Khách thấy Đăng nhập và Đăng ký. Người có phiên thấy Vào ứng dụng. Giữ điều hướng mobile riêng. Các ý tưởng Transit, Synastry, đổi ngôn ngữ, đổi theme trên navbar công khai và hiệu ứng blur khi cuộn vẫn thuộc backlog.
 
@@ -979,20 +1003,21 @@ Xem đặc tả chi tiết dùng chung toàn hệ thống ở **mục 18** — m
 | # | Route | Trang | Layout | Guest | Auth | Component chính | Trạng thái triển khai |
 |---|---|---|---|---|---|---|---|
 | 1 | `/` | Landing Page | `MarketingLayout` (Navbar + Footer, không Sidebar) | ✅ | ✅ | Header điều hướng, Hero, "AstroViet — Coming soon" | ✅ Đã triển khai |
-| 2 | `/register` | Đăng ký | `AuthLayout` | ✅ | redirect `/app` nếu đã đăng nhập | Register Form (Zod validation, error handling) | ✅ Đã triển khai |
-| 3 | `/login` | Đăng nhập | `AuthLayout` | ✅ | redirect `/app` | Login Form (Session bootstrap, refresh) | ✅ Đã triển khai |
+| 2 | `/register` | Đăng ký | `AuthLayout` | ✅ | redirect `/app` nếu đã đăng nhập | Register Form (Zod, `PasswordStrengthMeter`, khớp mật khẩu, `CapsLockHint`, Consent Preview cờ tắt mặc định) | ✅ Đã triển khai (Redesign M3 · UI-01/02) |
+| 3 | `/login` | Đăng nhập | `AuthLayout` | ✅ | redirect `/app` | Login Form (Session bootstrap, refresh, `CapsLockHint`, `AuthOrbit` + `AuthStarfield`) | ✅ Đã triển khai (Redesign M3 · UI-01/02) |
 | 4 | `/chart/new` | Tạo biểu đồ (Guest hoặc User) | `MarketingLayout` | Dự kiến v1.1 | Dự kiến v1.1 | `Birth Form` | ⏳ Backlog / v1.1 (guest) |
 | 5 | `/chart/:chartId` | Chart Detail (Guest/Public) | `MarketingLayout` | Dự kiến v1.1 | Dự kiến v1.1 | Chart Detail công khai | ⏳ Backlog / v1.1 (guest) |
-| 6 | `/app` | Dashboard | `AppLayout` (Navbar + Sidebar) | ❌ redirect `/login` | ✅ | Dashboard tổng quan người dùng | ✅ Đã triển khai |
-| 7 | `/app/profiles` | Hồ sơ sinh đã lưu | `AppLayout` | ❌ redirect `/login` | ✅ | Danh sách `BirthProfile` CRUD, nút "Tính lá số" | ✅ Đã triển khai |
-| 8 | `/app/profiles/new` | Tạo hồ sơ sinh | `AppLayout` | ❌ redirect `/login` | ✅ | Form tạo hồ sơ sinh 2 bước | ✅ Đã triển khai |
-| 9 | `/app/profiles/:id/edit` | Sửa hồ sơ sinh | `AppLayout` | ❌ redirect `/login` | ✅ | Form chỉnh sửa hồ sơ sinh | ✅ Đã triển khai |
-| 10 | `/app/charts` | Lá số của tôi (Danh sách) | `AppLayout` | ❌ redirect `/login` | ✅ | Danh sách lá số đã tính, phân trang, lọc | ✅ Đã triển khai (FE-S4.11) |
-| 11 | `/app/charts/:chartId` | Chi tiết lá số sinh | `AppLayout` | ❌ redirect `/login` | ✅ | `ChartViewerShell`: Wheel + 3 Tables + Selection + **Interpretation Panel** | ✅ Đã triển khai (F4 lõi + F5 Interpretation UI) |
-| 12 | `/app/settings` | Cài đặt | `AppLayout` | ❌ redirect `/login` | ✅ | Xoá tài khoản qua xác nhận inline. Các tuỳ chọn House System, Theme và Ngôn ngữ trong Settings thuộc backlog. | ✅ MVP / S6.2.6 |
-| 13 | `/knowledge` | Kiến thức Astrology | `MarketingLayout` | ✅ | ✅ | Danh sách bài viết + bộ lọc 5 danh mục + đếm + empty state (không `Pagination`/tìm kiếm — `D-F6-08`) | ✅ Đã triển khai (F6.3) |
-| 14 | `/knowledge/:slug` | Chi tiết bài viết | `MarketingLayout` | ✅ | ✅ | Header (danh mục, ngày cập nhật, quay lại) + Markdown (cột đọc ≈65ch), Not Found bài & trạng thái lỗi nạp | ✅ Đã triển khai (F6.4) |
-| 15 | `*` (404) | Không tìm thấy | Layout theo ngữ cảnh | ✅ | ✅ | `NotFoundPage` với thông báo tiếng Việt | ✅ Đã triển khai |
+| 6 | `/app` | Dashboard | `AppLayout` (Navbar + Sidebar) | ❌ redirect `/login` | ✅ | Dashboard tổng quan người dùng + Header M3 (`UI-03`) | ✅ Đã triển khai (Header M3 · trang chỉ hồi quy) |
+| 7 | `/app/profiles` | Hồ sơ sinh đã lưu | `AppLayout` | ❌ redirect `/login` | ✅ | Danh sách `BirthProfile` CRUD, nút "Tính lá số" + Header M3 | ✅ Đã triển khai (UI-04 hoãn · `KG-S6-14`, đã hồi quy M3) |
+| 8 | `/app/profiles/new` | Tạo hồ sơ sinh | `AppLayout` | ❌ redirect `/login` | ✅ | Form tạo hồ sơ sinh 2 bước + Header M3 | ✅ Đã triển khai (UI-04 hoãn · `KG-S6-14`, đã hồi quy M3) |
+| 9 | `/app/profiles/:id/edit` | Sửa hồ sơ sinh | `AppLayout` | ❌ redirect `/login` | ✅ | Form chỉnh sửa hồ sơ sinh + Header M3 | ✅ Đã triển khai (UI-04 hoãn · `KG-S6-14`, đã hồi quy M3) |
+| 10 | `/app/charts` | Lá số của tôi (Danh sách) | `AppLayout` | ❌ redirect `/login` | ✅ | Danh sách lá số đã tính, phân trang, lọc + Header M3 | ✅ Đã triển khai (FE-S4.11 · Header M3, chỉ hồi quy) |
+| 11 | `/app/charts/:chartId` | Chi tiết lá số sinh | `AppLayout` | ❌ redirect `/login` | ✅ | `ChartViewerShell`: Wheel + 3 Tables + Selection + **Interpretation Panel** + Header M3 | ✅ Đã triển khai (F4/F5 · UI-05 hoãn `KG-S6-14`, Chart Wheel giữ nguyên) |
+| 12 | `/app/settings` | Cài đặt | `AppLayout` | ❌ redirect `/login` | ✅ | Xoá tài khoản qua xác nhận inline + Header M3. Các tuỳ chọn House System, Theme và Ngôn ngữ thuộc backlog. | ✅ MVP / S6.2.6 (Header M3 · bảo toàn luồng xoá) |
+| 13 | `/knowledge` | Kiến thức Astrology | `MarketingLayout` | ✅ | ✅ | Danh sách bài viết + bộ lọc 5 danh mục + đếm + empty state (không `Pagination`/tìm kiếm — `D-F6-08`) | ✅ Đã triển khai (F6.3 · UI-06 hoãn `KG-S6-15`, đã hồi quy M3) |
+| 14 | `/knowledge/:slug` | Chi tiết bài viết | `MarketingLayout` | ✅ | ✅ | Header (danh mục, ngày cập nhật, quay lại) + Markdown (cột đọc ≈65ch), Not Found bài & trạng thái lỗi nạp | ✅ Đã triển khai (F6.4 · UI-06 hoãn `KG-S6-15`, đã hồi quy M3) |
+| 15 | `/privacy`, `/terms` | Pháp lý (bản nháp) | `MarketingLayout` | ✅ | ✅ | `LegalDraft` (banner bản nháp, `robots: noindex`, `SiteFooter`) | ✅ Bản nháp M2 (đã hồi quy M3 · go-live blocker `KG-S6-11`) |
+| 16 | `*` (404) | Không tìm thấy | Layout theo ngữ cảnh | ✅ | ✅ | `NotFoundPage` với thông báo tiếng Việt | ✅ Đã triển khai (chỉ hồi quy M3) |
 
 > Các route Knowledge Base (`/knowledge` và `/knowledge/:slug`) thuộc nhóm công khai `MarketingLayout`, cho phép cả Guest và User đã đăng nhập truy cập trực tiếp không redirect, và được **build-time prerender** thành HTML tĩnh (`dist/knowledge.html`, `dist/knowledge/index.html`, `dist/knowledge/<slug>.html`) phục vụ SEO (chi tiết tại `Frontend_Architecture_Specification.md` §5.1.1).
 

@@ -1,0 +1,704 @@
+[
+  {
+    "key": "article-dark-1440",
+    "url": "/knowledge/what-is-astrology",
+    "file": "before/article-dark-1440.png",
+    "sha256": "ada090f965440b38685f11e5cb850f1cdeeed5d09f2b795e71f26c2bcdc436f4",
+    "scrollWidth": 1440,
+    "height": 3727,
+    "h1": ["Chiêm tinh học là gì?"]
+  },
+  {
+    "key": "article-dark-375",
+    "url": "/knowledge/what-is-astrology",
+    "file": "before/article-dark-375.png",
+    "sha256": "6ef126b566252e3e9313bf1d7034ecf5e31e1e9fb69c8c2d490ba50fd561452f",
+    "scrollWidth": 375,
+    "height": 5371,
+    "h1": ["Chiêm tinh học là gì?"]
+  },
+  {
+    "key": "article-light-1440",
+    "url": "/knowledge/what-is-astrology",
+    "file": "before/article-light-1440.png",
+    "sha256": "adf55fd3eaf8db8aba0fbda2ef231f35cef442ea7ed4895c67a848ec4b1727a2",
+    "scrollWidth": 1440,
+    "height": 3727,
+    "h1": ["Chiêm tinh học là gì?"]
+  },
+  {
+    "key": "article-light-375",
+    "url": "/knowledge/what-is-astrology",
+    "file": "after/article-light-375.png",
+    "sha256": "565b1e774ba416c570bd5ba03f2ab3164455cba78ff824dcf845504a18d65603",
+    "scrollWidth": 375,
+    "height": 5371,
+    "h1": ["Chiêm tinh học là gì?"]
+  },
+  {
+    "key": "charts-dark-1440",
+    "url": "/app/charts",
+    "file": "before/charts-dark-1440.png",
+    "sha256": "29b3c0b6add7962ffbc0d05cb200117537541e2d0afbec8f1de9a7a7e79a4614",
+    "scrollWidth": 1440,
+    "height": 1000,
+    "h1": ["Lá số của tôi"]
+  },
+  {
+    "key": "charts-dark-320",
+    "url": "/app/charts",
+    "file": "before/charts-dark-320.png",
+    "sha256": "4e6d1c4d21f9a2a6b9df6abfda5ed39a79d0f6ce6355721574797961cb5f8bd6",
+    "scrollWidth": 320,
+    "height": 884,
+    "h1": ["Lá số của tôi"]
+  },
+  {
+    "key": "charts-dark-375",
+    "url": "/app/charts",
+    "file": "before/charts-dark-375.png",
+    "sha256": "1a029a2b2fbe05a2a07132babc2bdb81be37924767a4f8945976de82e780cef1",
+    "scrollWidth": 375,
+    "height": 884,
+    "h1": ["Lá số của tôi"]
+  },
+  {
+    "key": "charts-light-1440",
+    "url": "/app/charts",
+    "file": "before/charts-light-1440.png",
+    "sha256": "7be2552b8440a80dd06a9e9687d47ea0e38f4342ffb7dce8011060b011b6f98b",
+    "scrollWidth": 1440,
+    "height": 1000,
+    "h1": ["Lá số của tôi"]
+  },
+  {
+    "key": "charts-light-320",
+    "url": "/app/charts",
+    "file": "before/charts-light-320.png",
+    "sha256": "f3ed06e1e2ceca63e95b897d950e74112a995b4553affb7c682a94f1c9eb7244",
+    "scrollWidth": 320,
+    "height": 884,
+    "h1": ["Lá số của tôi"]
+  },
+  {
+    "key": "charts-light-375",
+    "url": "/app/charts",
+    "file": "before/charts-light-375.png",
+    "sha256": "f2760a0ff8828486967b5bebaeef41d81862285dd955ca88755b352e336e3d38",
+    "scrollWidth": 375,
+    "height": 884,
+    "h1": ["Lá số của tôi"]
+  },
+  {
+    "key": "dashboard-dark-1440",
+    "url": "/app",
+    "file": "before/dashboard-dark-1440.png",
+    "sha256": "5cd606e700717d0c43104e50d6f2bc7933c2871f8d8345287c6196a239328513",
+    "scrollWidth": 1440,
+    "height": 1000,
+    "h1": ["Bảng điều khiển"]
+  },
+  {
+    "key": "dashboard-dark-320",
+    "url": "/app",
+    "file": "before/dashboard-dark-320.png",
+    "sha256": "ff6b796d604cc728ea30e9c40c784de631348379e4ec99362fad48fd105719fc",
+    "scrollWidth": 320,
+    "height": 884,
+    "h1": ["Bảng điều khiển"]
+  },
+  {
+    "key": "dashboard-dark-375",
+    "url": "/app",
+    "file": "before/dashboard-dark-375.png",
+    "sha256": "f7151cca3f2f10c3623ab7bb782a8c67c2b810f451a8b2185ea0ee7d700b1f9c",
+    "scrollWidth": 375,
+    "height": 884,
+    "h1": ["Bảng điều khiển"]
+  },
+  {
+    "key": "dashboard-light-1440",
+    "url": "/app",
+    "file": "before/dashboard-light-1440.png",
+    "sha256": "ba7509f0e2f4a49a04bc9dc08effec3d3f634b9e7b0ca817102e9057c085b288",
+    "scrollWidth": 1440,
+    "height": 1000,
+    "h1": ["Bảng điều khiển"]
+  },
+  {
+    "key": "dashboard-light-320",
+    "url": "/app",
+    "file": "before/dashboard-light-320.png",
+    "sha256": "a09cf079b96377717f8240dd48d9b89bbf15bab690d7d87371ef0b64b31678af",
+    "scrollWidth": 320,
+    "height": 884,
+    "h1": ["Bảng điều khiển"]
+  },
+  {
+    "key": "dashboard-light-375",
+    "url": "/app",
+    "file": "before/dashboard-light-375.png",
+    "sha256": "0aac428d135a3d7cf8a3b592947f386cdd5858d77acc100b35a66205505b03fb",
+    "scrollWidth": 375,
+    "height": 884,
+    "h1": ["Bảng điều khiển"]
+  },
+  {
+    "key": "home-dark-1440",
+    "url": "/",
+    "file": "before/home-dark-1440.png",
+    "sha256": "9491deb55b88cfc8bb49c521ea3ea2e088449fb61355d99f1cd05a4e4559e287",
+    "scrollWidth": 1440,
+    "height": 1000,
+    "h1": ["Trang chủ"]
+  },
+  {
+    "key": "home-dark-375",
+    "url": "/",
+    "file": "before/home-dark-375.png",
+    "sha256": "0577fedf15c4892840864f85f858f70c4c46a590ec76f10bc90ef955d1c67e23",
+    "scrollWidth": 375,
+    "height": 884,
+    "h1": ["Trang chủ"]
+  },
+  {
+    "key": "home-light-1440",
+    "url": "/",
+    "file": "before/home-light-1440.png",
+    "sha256": "41c490843a3a006a283719f5ba544a287fa706b8375d70f0c73b74d32e472e37",
+    "scrollWidth": 1440,
+    "height": 1000,
+    "h1": ["Trang chủ"]
+  },
+  {
+    "key": "home-light-375",
+    "url": "/",
+    "file": "before/home-light-375.png",
+    "sha256": "2da90d14d403560bc013705b8bf1b2f875b856923f852b5d316b4f056894ae6e",
+    "scrollWidth": 375,
+    "height": 884,
+    "h1": ["Trang chủ"]
+  },
+  {
+    "key": "knowledge-dark-1440",
+    "url": "/knowledge",
+    "file": "before/knowledge-dark-1440.png",
+    "sha256": "79be1179d7bb65cd703aeb7f9980b51b918d1d40114faa1a6bf894f69f09ec8d",
+    "scrollWidth": 1440,
+    "height": 1794,
+    "h1": ["Kiến thức chiêm tinh"]
+  },
+  {
+    "key": "knowledge-dark-375",
+    "url": "/knowledge",
+    "file": "before/knowledge-dark-375.png",
+    "sha256": "b14741051e1b60caebd28d3cbfebc097ad4842dcf682756eb3e023f2e376417c",
+    "scrollWidth": 375,
+    "height": 4813,
+    "h1": ["Kiến thức chiêm tinh"]
+  },
+  {
+    "key": "knowledge-light-1440",
+    "url": "/knowledge",
+    "file": "before/knowledge-light-1440.png",
+    "sha256": "c16a5831b52125692694fa9d6dcaabfba72b88910a725b251875938a73f8e8cb",
+    "scrollWidth": 1440,
+    "height": 1794,
+    "h1": ["Kiến thức chiêm tinh"]
+  },
+  {
+    "key": "knowledge-light-375",
+    "url": "/knowledge",
+    "file": "before/knowledge-light-375.png",
+    "sha256": "a3f3065143e16794d6e5bb9bb876835560613bac654fd7118212ca7e91f8061c",
+    "scrollWidth": 375,
+    "height": 4813,
+    "h1": ["Kiến thức chiêm tinh"]
+  },
+  {
+    "key": "login-dark-1440",
+    "url": "/login",
+    "file": "after/login-dark-1440.png",
+    "sha256": "8164fe0a65869a4d966401e9bf4c79e02c7221613372fbe5b3c215ac160f009e",
+    "scrollWidth": 1440,
+    "height": 1000,
+    "h1": ["AstroViet", "ĐĂNG NHẬP"]
+  },
+  {
+    "key": "login-dark-320",
+    "url": "/login",
+    "file": "after/login-dark-320.png",
+    "sha256": "5f4031700754053055930bf7535d73ad42825d9065b6fcd3d6aa93337c756898",
+    "scrollWidth": 320,
+    "height": 884,
+    "h1": ["AstroViet", "ĐĂNG NHẬP"]
+  },
+  {
+    "key": "login-dark-375",
+    "url": "/login",
+    "file": "after/login-dark-375.png",
+    "sha256": "d2ee57689a5249541d21c938570804b2b060f01da73b3a6cecc73072467979c9",
+    "scrollWidth": 375,
+    "height": 884,
+    "h1": ["AstroViet", "ĐĂNG NHẬP"]
+  },
+  {
+    "key": "login-light-1440",
+    "url": "/login",
+    "file": "after/login-light-1440.png",
+    "sha256": "482e7ee9dc8dc9fee37e8fcab6ed8417392a0c5faf97afe6cc8a5124459b917d",
+    "scrollWidth": 1440,
+    "height": 1000,
+    "h1": ["AstroViet", "ĐĂNG NHẬP"]
+  },
+  {
+    "key": "login-light-320",
+    "url": "/login",
+    "file": "after/login-light-320.png",
+    "sha256": "1a9060dc79e7b711f45ff805fad4df990fe86d4215483e6c630fae5439bd8f53",
+    "scrollWidth": 320,
+    "height": 884,
+    "h1": ["AstroViet", "ĐĂNG NHẬP"]
+  },
+  {
+    "key": "login-light-375",
+    "url": "/login",
+    "file": "after/login-light-375.png",
+    "sha256": "4de66764f5b3074a6e0028191ec62398a58a47138843b1aed53399442aca3889",
+    "scrollWidth": 375,
+    "height": 884,
+    "h1": ["AstroViet", "ĐĂNG NHẬP"]
+  },
+  {
+    "key": "not-found-dark-1440",
+    "url": "/missing-s634",
+    "file": "before/not-found-dark-1440.png",
+    "sha256": "f158b196f1c4666f19b41b569f1276dbdea7b9b89c66fe4a7893fa156f4a2153",
+    "scrollWidth": 1440,
+    "height": 1000,
+    "h1": ["404"]
+  },
+  {
+    "key": "not-found-dark-375",
+    "url": "/missing-s634",
+    "file": "before/not-found-dark-375.png",
+    "sha256": "e0a4deac774b54395d75c6dbd1cd0f81b914416673430853af5af1ea99354413",
+    "scrollWidth": 375,
+    "height": 884,
+    "h1": ["404"]
+  },
+  {
+    "key": "not-found-light-1440",
+    "url": "/missing-s634",
+    "file": "before/not-found-light-1440.png",
+    "sha256": "f158b196f1c4666f19b41b569f1276dbdea7b9b89c66fe4a7893fa156f4a2153",
+    "scrollWidth": 1440,
+    "height": 1000,
+    "h1": ["404"]
+  },
+  {
+    "key": "not-found-light-375",
+    "url": "/missing-s634",
+    "file": "before/not-found-light-375.png",
+    "sha256": "e0a4deac774b54395d75c6dbd1cd0f81b914416673430853af5af1ea99354413",
+    "scrollWidth": 375,
+    "height": 884,
+    "h1": ["404"]
+  },
+  {
+    "key": "privacy-dark-1440",
+    "url": "/privacy",
+    "file": "before/privacy-dark-1440.png",
+    "sha256": "3c8739dd188dab4e3bbc51fbf870fed101c3d2b512589b8b34f511f05458d5cb",
+    "scrollWidth": 1440,
+    "height": 1185,
+    "h1": ["Chính sách riêng tư"]
+  },
+  {
+    "key": "privacy-dark-375",
+    "url": "/privacy",
+    "file": "before/privacy-dark-375.png",
+    "sha256": "dfbe19a4c961eaaadcdc56ff458ef2b461ecd969589c4562888cea00662d3ec4",
+    "scrollWidth": 375,
+    "height": 1640,
+    "h1": ["Chính sách riêng tư"]
+  },
+  {
+    "key": "privacy-light-1440",
+    "url": "/privacy",
+    "file": "before/privacy-light-1440.png",
+    "sha256": "6d3798b543260e810e31b6e9393958ead15b6c56dc71922aba7479b2ba403043",
+    "scrollWidth": 1440,
+    "height": 1185,
+    "h1": ["Chính sách riêng tư"]
+  },
+  {
+    "key": "privacy-light-375",
+    "url": "/privacy",
+    "file": "before/privacy-light-375.png",
+    "sha256": "2314cb79456e0a76a9b9fc7976ad1c4df848b211039c6ee974f59df279ea18a9",
+    "scrollWidth": 375,
+    "height": 1640,
+    "h1": ["Chính sách riêng tư"]
+  },
+  {
+    "key": "profile-edit-dark-1440",
+    "url": "/app/profiles/20000000-0000-4000-8000-000000000001/edit",
+    "file": "before/profile-edit-dark-1440.png",
+    "sha256": "c24dd7c753eaf3cbf6855ccca1d5ba7eab88b86355913d91a52c47c17ef7ab89",
+    "scrollWidth": 1440,
+    "height": 1000,
+    "h1": ["Sửa hồ sơ sinh"]
+  },
+  {
+    "key": "profile-edit-dark-320",
+    "url": "/app/profiles/20000000-0000-4000-8000-000000000001/edit",
+    "file": "before/profile-edit-dark-320.png",
+    "sha256": "1b3dd2d76721647f1ec8b1b2195acc2e015866721b5ac8011a920a98a6a45c1e",
+    "scrollWidth": 320,
+    "height": 884,
+    "h1": ["Sửa hồ sơ sinh"]
+  },
+  {
+    "key": "profile-edit-dark-375",
+    "url": "/app/profiles/20000000-0000-4000-8000-000000000001/edit",
+    "file": "before/profile-edit-dark-375.png",
+    "sha256": "1394d00926db9a6c4e7447ab9614ef175fbe548c612e95daa9c7c0d69fdc92a4",
+    "scrollWidth": 375,
+    "height": 884,
+    "h1": ["Sửa hồ sơ sinh"]
+  },
+  {
+    "key": "profile-edit-light-1440",
+    "url": "/app/profiles/20000000-0000-4000-8000-000000000001/edit",
+    "file": "before/profile-edit-light-1440.png",
+    "sha256": "75bdc1468229c110347c2766d647d34096feaa50ac8d8dfdeee8a2f4a24514fd",
+    "scrollWidth": 1440,
+    "height": 1000,
+    "h1": ["Sửa hồ sơ sinh"]
+  },
+  {
+    "key": "profile-edit-light-320",
+    "url": "/app/profiles/20000000-0000-4000-8000-000000000001/edit",
+    "file": "before/profile-edit-light-320.png",
+    "sha256": "6fb46abf3f9add90d22c54a5f0f7aad2d00bf2ba70a238f58a7daea3f7f28dd6",
+    "scrollWidth": 320,
+    "height": 884,
+    "h1": ["Sửa hồ sơ sinh"]
+  },
+  {
+    "key": "profile-edit-light-375",
+    "url": "/app/profiles/20000000-0000-4000-8000-000000000001/edit",
+    "file": "before/profile-edit-light-375.png",
+    "sha256": "2314df01daed46984cba1f96e6633845442efed3a0010a5cdc9dc13fd2b3f070",
+    "scrollWidth": 375,
+    "height": 884,
+    "h1": ["Sửa hồ sơ sinh"]
+  },
+  {
+    "key": "profile-new-dark-1440",
+    "url": "/app/profiles/new",
+    "file": "before/profile-new-dark-1440.png",
+    "sha256": "2536e1f2ae61705828915eec12b981a7a7792d2fe64b68e84fa773b4b490da7f",
+    "scrollWidth": 1440,
+    "height": 1000,
+    "h1": ["Tạo hồ sơ sinh mới"]
+  },
+  {
+    "key": "profile-new-dark-320",
+    "url": "/app/profiles/new",
+    "file": "before/profile-new-dark-320.png",
+    "sha256": "6247b445dfd8650b0f22eab82b9564bbaf67e454a67a41dbe78ac14af988c57f",
+    "scrollWidth": 320,
+    "height": 884,
+    "h1": ["Tạo hồ sơ sinh mới"]
+  },
+  {
+    "key": "profile-new-dark-375",
+    "url": "/app/profiles/new",
+    "file": "before/profile-new-dark-375.png",
+    "sha256": "c71c55a08f8be30c77b536b925383b70654a5d6cb443215e5cdac1b6705cd680",
+    "scrollWidth": 375,
+    "height": 884,
+    "h1": ["Tạo hồ sơ sinh mới"]
+  },
+  {
+    "key": "profile-new-light-1440",
+    "url": "/app/profiles/new",
+    "file": "before/profile-new-light-1440.png",
+    "sha256": "4d72c3459139208150c9ef84d6ebb731d1c32cc011d2be9010bca953a4bb376d",
+    "scrollWidth": 1440,
+    "height": 1000,
+    "h1": ["Tạo hồ sơ sinh mới"]
+  },
+  {
+    "key": "profile-new-light-320",
+    "url": "/app/profiles/new",
+    "file": "before/profile-new-light-320.png",
+    "sha256": "3f5dee75c985315abc973ddae94fb0faf4b23911f941121331f88131b782458b",
+    "scrollWidth": 320,
+    "height": 884,
+    "h1": ["Tạo hồ sơ sinh mới"]
+  },
+  {
+    "key": "profile-new-light-375",
+    "url": "/app/profiles/new",
+    "file": "before/profile-new-light-375.png",
+    "sha256": "0c005ccbd9ca421c07cfd8cd4693d0f053f966563a67fbe66680a5ed54dcf60f",
+    "scrollWidth": 375,
+    "height": 884,
+    "h1": ["Tạo hồ sơ sinh mới"]
+  },
+  {
+    "key": "profiles-dark-1440",
+    "url": "/app/profiles",
+    "file": "before/profiles-dark-1440.png",
+    "sha256": "9471f162303bcfe7b03e3dc1b2c448a5c5ca38ee99f910171f436440c783fd95",
+    "scrollWidth": 1440,
+    "height": 1000,
+    "h1": ["Hồ sơ sinh của tôi"]
+  },
+  {
+    "key": "profiles-dark-320",
+    "url": "/app/profiles",
+    "file": "before/profiles-dark-320.png",
+    "sha256": "1d0733a130a3f77a3bd38a7413a246a5a9898a3fd3ed178abe7baa71f6fd284b",
+    "scrollWidth": 320,
+    "height": 884,
+    "h1": ["Hồ sơ sinh của tôi"]
+  },
+  {
+    "key": "profiles-dark-375",
+    "url": "/app/profiles",
+    "file": "after/profiles-dark-375.png",
+    "sha256": "d97c911c2c1899eaf5edf6383fc29a1bd8f3c86fbaf3cd21473720d1c404e578",
+    "scrollWidth": 375,
+    "height": 884,
+    "h1": ["Hồ sơ sinh của tôi"]
+  },
+  {
+    "key": "profiles-light-1440",
+    "url": "/app/profiles",
+    "file": "before/profiles-light-1440.png",
+    "sha256": "c80bd98acafd460373a1d369f000bdc893a813c26d3c79013ab31b128be8ead2",
+    "scrollWidth": 1440,
+    "height": 1000,
+    "h1": ["Hồ sơ sinh của tôi"]
+  },
+  {
+    "key": "profiles-light-320",
+    "url": "/app/profiles",
+    "file": "before/profiles-light-320.png",
+    "sha256": "a64c0d38aa2c7b748211e1ba3432c33e47089581ee7c96b9837722bb0a85ffcb",
+    "scrollWidth": 320,
+    "height": 884,
+    "h1": ["Hồ sơ sinh của tôi"]
+  },
+  {
+    "key": "profiles-light-375",
+    "url": "/app/profiles",
+    "file": "before/profiles-light-375.png",
+    "sha256": "b1a547438d777f2fafb12fa341e39dee299b5098d803734aabdb7f97b26766cd",
+    "scrollWidth": 375,
+    "height": 884,
+    "h1": ["Hồ sơ sinh của tôi"]
+  },
+  {
+    "key": "register-dark-1440",
+    "url": "/register",
+    "file": "after/register-dark-1440.png",
+    "sha256": "4d9f0ff6a0b345005e371f8d8f6d09a04a2066b105adfe48cc7243944ddfe5d0",
+    "scrollWidth": 1440,
+    "height": 1000,
+    "h1": ["AstroViet", "ĐĂNG KÝ"]
+  },
+  {
+    "key": "register-dark-320",
+    "url": "/register",
+    "file": "after/register-dark-320.png",
+    "sha256": "607e72ee2335e2d2217f29698de01f2ca389ae942e2e390f65f97c69b9b0a8c9",
+    "scrollWidth": 320,
+    "height": 916,
+    "h1": ["AstroViet", "ĐĂNG KÝ"]
+  },
+  {
+    "key": "register-dark-375",
+    "url": "/register",
+    "file": "after/register-dark-375.png",
+    "sha256": "737a0722f32f98d3590f5ded47419abcdbafc6d905835cd17a6a9f3059410c6a",
+    "scrollWidth": 375,
+    "height": 888,
+    "h1": ["AstroViet", "ĐĂNG KÝ"]
+  },
+  {
+    "key": "register-light-1440",
+    "url": "/register",
+    "file": "after/register-light-1440.png",
+    "sha256": "d180d609491ff88739166520b0d3b0ab49919b828e1f54410d4ba0fa25be6c97",
+    "scrollWidth": 1440,
+    "height": 1000,
+    "h1": ["AstroViet", "ĐĂNG KÝ"]
+  },
+  {
+    "key": "register-light-320",
+    "url": "/register",
+    "file": "after/register-light-320.png",
+    "sha256": "1ffcb727b5082ea0c6940acab71130bcbe9da33004d4ca6f2ffa74d8aada1029",
+    "scrollWidth": 320,
+    "height": 916,
+    "h1": ["AstroViet", "ĐĂNG KÝ"]
+  },
+  {
+    "key": "register-light-375",
+    "url": "/register",
+    "file": "after/register-light-375.png",
+    "sha256": "2b91d76409d715c9dc156c8e42b835d461e5905f0a3cbdb8baf55eb28df94353",
+    "scrollWidth": 375,
+    "height": 888,
+    "h1": ["AstroViet", "ĐĂNG KÝ"]
+  },
+  {
+    "key": "settings-dark-1440",
+    "url": "/app/settings",
+    "file": "before/settings-dark-1440.png",
+    "sha256": "8d44366d2acee80cb2b4b983431cb5d474ceaa6669c45cc828d2ad7ef578f493",
+    "scrollWidth": 1440,
+    "height": 1000,
+    "h1": ["Cài đặt"]
+  },
+  {
+    "key": "settings-dark-320",
+    "url": "/app/settings",
+    "file": "before/settings-dark-320.png",
+    "sha256": "bb769a57f655e61654e3c06c01b3310cea3b65a039f8103c3f6d6d4bf2909363",
+    "scrollWidth": 320,
+    "height": 884,
+    "h1": ["Cài đặt"]
+  },
+  {
+    "key": "settings-dark-375",
+    "url": "/app/settings",
+    "file": "before/settings-dark-375.png",
+    "sha256": "a3dee289358f4a460c6bde62e0eb9d3d332fffe8b151b103f0f3708cba432f9f",
+    "scrollWidth": 375,
+    "height": 884,
+    "h1": ["Cài đặt"]
+  },
+  {
+    "key": "settings-light-1440",
+    "url": "/app/settings",
+    "file": "before/settings-light-1440.png",
+    "sha256": "ce614878eef9861dd6eca15fd8a6e10280912fac2e991b9d0b3fb16ca0259856",
+    "scrollWidth": 1440,
+    "height": 1000,
+    "h1": ["Cài đặt"]
+  },
+  {
+    "key": "settings-light-320",
+    "url": "/app/settings",
+    "file": "before/settings-light-320.png",
+    "sha256": "5e23b65ccf1c05e51340d2674f468eeae5284efbb566a8e9b809e2b3be5fa966",
+    "scrollWidth": 320,
+    "height": 884,
+    "h1": ["Cài đặt"]
+  },
+  {
+    "key": "settings-light-375",
+    "url": "/app/settings",
+    "file": "before/settings-light-375.png",
+    "sha256": "9bce2a684cfa1c7470c85e071d267c511afd3bcb49ad120f00ba81dc77642383",
+    "scrollWidth": 375,
+    "height": 884,
+    "h1": ["Cài đặt"]
+  },
+  {
+    "key": "terms-dark-1440",
+    "url": "/terms",
+    "file": "before/terms-dark-1440.png",
+    "sha256": "5196f796e8c50ae89e4ea3252c58caf406eb4f4a872ae6afe0cf15ee2d9a8cf8",
+    "scrollWidth": 1440,
+    "height": 1000,
+    "h1": ["Điều khoản sử dụng"]
+  },
+  {
+    "key": "terms-dark-375",
+    "url": "/terms",
+    "file": "before/terms-dark-375.png",
+    "sha256": "dd20adb58515a814bb4450616f68e396a7a8303c2b1b92671d60fd6114183fb3",
+    "scrollWidth": 375,
+    "height": 1045,
+    "h1": ["Điều khoản sử dụng"]
+  },
+  {
+    "key": "terms-light-1440",
+    "url": "/terms",
+    "file": "before/terms-light-1440.png",
+    "sha256": "173d93146b1f484e78d2a462203fa7f6809800b8622a5cd6c9acee3fa80037a4",
+    "scrollWidth": 1440,
+    "height": 1000,
+    "h1": ["Điều khoản sử dụng"]
+  },
+  {
+    "key": "terms-light-375",
+    "url": "/terms",
+    "file": "before/terms-light-375.png",
+    "sha256": "69aa759d712ef97b17392a95a18868042989bbca770d9f1a6d3ea9fe9343c6d5",
+    "scrollWidth": 375,
+    "height": 1045,
+    "h1": ["Điều khoản sử dụng"]
+  },
+  {
+    "key": "viewer-dark-1440",
+    "url": "/app/charts/a9d7dcb2-68ed-4b67-b6ee-c62690009f24",
+    "file": "before/viewer-dark-1440.png",
+    "sha256": "44c2a1fe2e9db76196063a32696404bace8532f1269b30dc180a177df6041e9e",
+    "scrollWidth": 1440,
+    "height": 4723,
+    "h1": ["Lá số sinh"]
+  },
+  {
+    "key": "viewer-dark-320",
+    "url": "/app/charts/a9d7dcb2-68ed-4b67-b6ee-c62690009f24",
+    "file": "before/viewer-dark-320.png",
+    "sha256": "b2f38acfd6a3d3efcc054b9f0d0f811d5d41b4ddda0262e509d641ed9b302484",
+    "scrollWidth": 320,
+    "height": 9867,
+    "h1": ["Lá số sinh"]
+  },
+  {
+    "key": "viewer-dark-375",
+    "url": "/app/charts/a9d7dcb2-68ed-4b67-b6ee-c62690009f24",
+    "file": "after/viewer-dark-375.png",
+    "sha256": "6fe8ad14284c9e4ba5f710d5e46109514b5a69ff4d920f8c6a6fa69232549957",
+    "scrollWidth": 375,
+    "height": 9445,
+    "h1": ["Lá số sinh"]
+  },
+  {
+    "key": "viewer-light-1440",
+    "url": "/app/charts/a9d7dcb2-68ed-4b67-b6ee-c62690009f24",
+    "file": "before/viewer-light-1440.png",
+    "sha256": "1d24d8cf3e21f32d648237f89ff379e121159423b2d6f20c7d17980f262a0d59",
+    "scrollWidth": 1440,
+    "height": 4723,
+    "h1": ["Lá số sinh"]
+  },
+  {
+    "key": "viewer-light-320",
+    "url": "/app/charts/a9d7dcb2-68ed-4b67-b6ee-c62690009f24",
+    "file": "before/viewer-light-320.png",
+    "sha256": "c79ca040397d58a8167eaa913338bcaf00bf4db2401af64ef88bf4c01af62851",
+    "scrollWidth": 320,
+    "height": 9867,
+    "h1": ["Lá số sinh"]
+  },
+  {
+    "key": "viewer-light-375",
+    "url": "/app/charts/a9d7dcb2-68ed-4b67-b6ee-c62690009f24",
+    "file": "after/viewer-light-375.png",
+    "sha256": "e5c5e37e08ab9a90bdacd81575aa3d12d5d88a29a0702bd8a97424d25812a8cf",
+    "scrollWidth": 375,
+    "height": 9445,
+    "h1": ["Lá số sinh"]
+  }
+]

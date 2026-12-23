@@ -1,11 +1,11 @@
-import { Settings } from "lucide-react";
+import { LogOut, Settings } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 
 import { useLogoutMutation } from "@features/auth/hooks/useLogoutMutation";
 import { SETTINGS_PATH } from "@shared/config/constants";
+import { cn } from "@shared/lib/cn";
 import { useAuthStore } from "@shared/stores/authStore";
 import { Button } from "@shared/ui/Button";
-import { Stack } from "@shared/ui/Stack";
 import { ThemeToggle } from "@shared/ui/ThemeToggle";
 
 export function UserMenu() {
@@ -14,24 +14,31 @@ export function UserMenu() {
   const navigate = useNavigate();
 
   const handleLogout = () => {
+    if (logoutMutation.isPending) {
+      return;
+    }
     logoutMutation.mutate(undefined, {
       onSettled: () => navigate("/login"),
     });
   };
 
   return (
-    <Stack direction="horizontal" align="center" gap={{ xs: "1", sm: "3" }}>
+    <div className="flex items-center gap-[2px] min-[375px]:gap-1 sm:gap-3">
       <ThemeToggle />
-      <span className="hidden text-body-sm text-muted sm:inline">
+      <span className="hidden max-w-[160px] truncate text-body-sm text-secondary sm:inline md:max-w-[220px]">
         {user?.displayName ?? user?.email ?? ""}
       </span>
       <Button
         as={Link}
         to={SETTINGS_PATH}
         variant="ghost"
-        className="w-11 shrink-0 px-0 sm:w-auto sm:px-4"
+        className="h-hit-area w-hit-area shrink-0 px-0 text-secondary hover:bg-surface-hover hover:text-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface active:bg-surface-hover sm:w-auto sm:px-3 sm:text-primary"
       >
-        <Settings size={18} aria-hidden="true" className="sm:hidden" />
+        <Settings
+          size={20}
+          aria-hidden="true"
+          className="shrink-0 sm:h-4 sm:w-4"
+        />
         <span className="sr-only sm:not-sr-only">Cài đặt</span>
       </Button>
       <Button
@@ -40,10 +47,14 @@ export function UserMenu() {
         onClick={handleLogout}
         isLoading={logoutMutation.isPending}
         disabled={logoutMutation.isPending}
-        className="px-2 sm:px-4"
+        className={cn(
+          "h-hit-area w-hit-area shrink-0 px-0 text-secondary hover:bg-surface-hover hover:text-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface active:bg-surface-hover sm:w-auto sm:px-3 sm:text-primary",
+          logoutMutation.isPending && "bg-surface-hover disabled:opacity-100",
+        )}
       >
-        Đăng xuất
+        <LogOut size={20} aria-hidden="true" className="shrink-0 sm:hidden" />
+        <span className="sr-only sm:not-sr-only">Đăng xuất</span>
       </Button>
-    </Stack>
+    </div>
   );
 }
