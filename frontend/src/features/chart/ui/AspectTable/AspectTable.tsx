@@ -95,7 +95,7 @@ export function AspectTable({
       {aspects.length === 0 ? (
         <EmptyState title="Không tìm thấy góc chiếu nào trong phạm vi orb hiện tại" />
       ) : displayedAspects.length === 0 ? (
-        <p className="py-6 text-center text-body-sm italic text-subtle">
+        <p className="py-6 text-center text-body-sm text-subtle italic">
           Không có góc chiếu nào của {resolvedFilterPlanet?.labelVi} trong dữ
           liệu
         </p>
@@ -107,7 +107,7 @@ export function AspectTable({
               {displayedAspects.length} hàng, sắp theo orb tăng dần
             </caption>
             <thead>
-              <tr className="text-body-xs border-b border-subtle font-medium uppercase text-subtle">
+              <tr className="text-body-xs border-b border-subtle font-medium text-subtle uppercase">
                 <th scope="col" className={cn(cellPadding, "text-left")}>
                   Hành tinh A
                 </th>

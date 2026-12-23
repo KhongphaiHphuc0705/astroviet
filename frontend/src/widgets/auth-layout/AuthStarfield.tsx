@@ -46,7 +46,7 @@ export function AuthStarfield() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-[0] select-none overflow-hidden"
+      className="pointer-events-none absolute inset-0 z-[0] overflow-hidden select-none"
     >
       <svg
         focusable="false"

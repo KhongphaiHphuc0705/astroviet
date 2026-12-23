@@ -42,7 +42,7 @@ export function PasswordStrengthMeter({
           <span
             key={step}
             className={cn(
-              "duration-200 h-1.5 flex-1 rounded-full transition-colors motion-reduce:transition-none",
+              "h-1.5 flex-1 rounded-full transition-colors duration-200 motion-reduce:transition-none",
               step <= strength.score
                 ? TIER_BAR_CLASS[strength.tier]
                 : "bg-border-subtle",

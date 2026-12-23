@@ -222,7 +222,7 @@ export function MarketingLayout({ children }: { children: ReactNode }) {
         leadingNavLink={
           <Link
             to="/knowledge"
-            className="rounded-sm text-body-sm text-secondary underline-offset-4 transition-colors hover:text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-2"
+            className="rounded-sm text-body-sm text-secondary underline-offset-4 transition-colors hover:text-primary hover:underline focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-2 focus-visible:outline-none"
           >
             Kiến thức
           </Link>

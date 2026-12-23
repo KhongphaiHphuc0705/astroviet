@@ -235,7 +235,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(
             aria-describedby={showDescription ? descriptionId : undefined}
             data-testid="native-select"
             className={cn(
-              "z-10 absolute inset-0 h-full w-full cursor-pointer opacity-0 sm:hidden",
+              "absolute inset-0 z-10 h-full w-full cursor-pointer opacity-0 sm:hidden",
               disabled && "cursor-not-allowed",
             )}
           >
@@ -272,9 +272,9 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(
               if (!isOpen) onBlur?.();
             }}
             className={cn(
-              "h-11 flex w-full items-center justify-between rounded-md border bg-surface px-4 py-2 text-body-md transition-colors focus-visible:outline-none focus-visible:ring-2",
+              "h-11 flex w-full items-center justify-between rounded-md border bg-surface px-4 py-2 text-body-md transition-colors focus-visible:ring-2 focus-visible:outline-none",
               hasError
-                ? "focus-visible:ring-danger/20 border-danger focus-visible:border-danger"
+                ? "border-danger focus-visible:border-danger focus-visible:ring-danger/20"
                 : "border-strong hover:bg-surface-raised focus-visible:border-accent-secondary focus-visible:ring-focus",
               isOpen &&
                 !hasError &&
@@ -354,7 +354,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(
                             }}
                             onKeyDown={() => {}}
                             className={cn(
-                              "relative flex cursor-pointer select-none items-center py-2 pl-10 pr-4 text-body-md text-primary transition-colors hover:bg-surface-hover",
+                              "relative flex cursor-pointer items-center py-2 pr-4 pl-10 text-body-md text-primary transition-colors select-none hover:bg-surface-hover",
                               (isSelected || highlightedValue === opt.value) &&
                                 "bg-surface-hover",
                               isSelected && "font-medium",

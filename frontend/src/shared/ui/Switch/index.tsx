@@ -80,7 +80,7 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(
             onChange={handleChange}
             disabled={disabled}
             onKeyDown={handleKeyDown}
-            className="z-10 peer absolute left-1/2 top-1/2 h-hit-area w-hit-area -translate-x-1/2 -translate-y-1/2 cursor-pointer opacity-0 disabled:cursor-not-allowed"
+            className="peer absolute top-1/2 left-1/2 z-10 h-hit-area w-hit-area -translate-x-1/2 -translate-y-1/2 cursor-pointer opacity-0 disabled:cursor-not-allowed"
             {...props}
           />
           <div
@@ -107,7 +107,7 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(
                 htmlFor={switchId}
                 required={props.required}
                 className={cn(
-                  "cursor-pointer text-body-md normal-case tracking-normal",
+                  "cursor-pointer text-body-md tracking-normal normal-case",
                   disabled && "cursor-not-allowed",
                 )}
               >

@@ -1,4 +1,5 @@
 {
   "endOfLine": "auto",
+  "tailwindStylesheet": "./src/app/styles/tokens.css",
   "plugins": ["prettier-plugin-tailwindcss"]
 }

@@ -55,7 +55,7 @@ export const Button = forwardRef<HTMLElement, ButtonProps>(
           props.onClick?.(e);
         }}
         className={cn(
-          "relative inline-flex items-center justify-center font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none",
+          "relative inline-flex items-center justify-center font-medium transition-all focus-visible:ring-2 focus-visible:ring-focus focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none",
           // Active state (Micro Spec §1.5)
           "active:scale-[0.98] motion-reduce:active:scale-100",
           // Size
@@ -106,7 +106,7 @@ export const Button = forwardRef<HTMLElement, ButtonProps>(
           {rightIcon}
         </span>
         {isLoading && (
-          <span className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center text-current">
+          <span className="absolute top-1/2 left-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center text-current">
             <Spinner size="sm" label="" />
           </span>
         )}

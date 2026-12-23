@@ -46,7 +46,7 @@ export function ArticleCard({
         </Badge>
       </div>
 
-      <h2 className="mb-2 break-words text-heading-sm font-semibold text-primary">
+      <h2 className="mb-2 text-heading-sm font-semibold break-words text-primary">
         <Link
           to={knowledgeArticlePath(article.slug)}
           className="after:absolute after:inset-0 focus:outline-none"
@@ -55,7 +55,7 @@ export function ArticleCard({
         </Link>
       </h2>
 
-      <p className="mb-4 break-words text-[14px] leading-relaxed text-secondary">
+      <p className="mb-4 text-[14px] leading-relaxed break-words text-secondary">
         {article.summary}
       </p>
 

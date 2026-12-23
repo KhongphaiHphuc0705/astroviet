@@ -68,7 +68,7 @@ export const Alert = forwardRef<HTMLDivElement, AlertProps>(
 
         <div className="flex w-full flex-col gap-1 auth:text-primary">
           {title && (
-            <div className="text-body-md font-semibold leading-none tracking-tight auth:font-medium auth:leading-snug">
+            <div className="text-body-md leading-none font-semibold tracking-tight auth:leading-snug auth:font-medium">
               {title}
             </div>
           )}
@@ -86,7 +86,7 @@ export const Alert = forwardRef<HTMLDivElement, AlertProps>(
             type="button"
             onClick={onDismiss}
             aria-label="Đóng"
-            className="absolute right-4 top-4 rounded-sm p-1 opacity-70 transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-offset-2"
+            className="absolute top-4 right-4 rounded-sm p-1 opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-none"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>

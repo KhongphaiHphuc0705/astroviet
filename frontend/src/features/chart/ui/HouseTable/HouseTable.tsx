@@ -62,7 +62,7 @@ export function HouseTable({
                 hàng
               </caption>
               <thead>
-                <tr className="text-body-xs border-b border-subtle font-medium uppercase text-subtle">
+                <tr className="text-body-xs border-b border-subtle font-medium text-subtle uppercase">
                   <th scope="col" className={cn(cellPadding, "text-left")}>
                     Nhà
                   </th>
@@ -78,7 +78,7 @@ export function HouseTable({
                 {houses.map((house) => (
                   <tr
                     key={house.number}
-                    className="hover:bg-surface-hover/50 border-b border-subtle transition-colors motion-reduce:transition-none"
+                    className="border-b border-subtle transition-colors hover:bg-surface-hover/50 motion-reduce:transition-none"
                   >
                     <th
                       scope="row"
@@ -168,7 +168,7 @@ export function HouseTable({
                   Các góc chính — Natal Chart, {angles.length} hàng
                 </caption>
                 <thead>
-                  <tr className="text-body-xs border-b border-subtle font-medium uppercase text-subtle">
+                  <tr className="text-body-xs border-b border-subtle font-medium text-subtle uppercase">
                     <th scope="col" className={cn(cellPadding, "text-left")}>
                       Góc
                     </th>
@@ -184,7 +184,7 @@ export function HouseTable({
                   {angles.map((angle) => (
                     <tr
                       key={angle.key}
-                      className="hover:bg-surface-hover/50 border-b border-subtle transition-colors motion-reduce:transition-none"
+                      className="border-b border-subtle transition-colors hover:bg-surface-hover/50 motion-reduce:transition-none"
                     >
                       <th
                         scope="row"

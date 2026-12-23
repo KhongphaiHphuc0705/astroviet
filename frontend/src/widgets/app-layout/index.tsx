@@ -43,7 +43,7 @@ export function AppLayout({ children, headerActions }: AppLayoutProps) {
           {/* Mobile Hamburger */}
           <button
             type="button"
-            className="inline-flex h-hit-area w-hit-area shrink-0 items-center justify-center rounded-md text-primary transition-colors hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-surface active:bg-surface-hover motion-reduce:transition-none lg:hidden"
+            className="inline-flex h-hit-area w-hit-area shrink-0 items-center justify-center rounded-md text-primary transition-colors hover:bg-surface-hover focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none active:bg-surface-hover motion-reduce:transition-none lg:hidden"
             onClick={() => setMobileDrawerOpen(!mobileDrawerOpen)}
             aria-label="Menu"
             aria-expanded={mobileDrawerOpen}
@@ -51,7 +51,7 @@ export function AppLayout({ children, headerActions }: AppLayoutProps) {
             <Menu size={22} aria-hidden="true" />
           </button>
 
-          <div className="inline-flex min-h-hit-area shrink-0 items-center whitespace-nowrap font-display text-heading-md font-bold text-header-brand">
+          <div className="inline-flex min-h-hit-area shrink-0 items-center font-display text-heading-md font-bold whitespace-nowrap text-header-brand">
             AstroViet
           </div>
         </div>
@@ -134,7 +134,7 @@ export function AppLayout({ children, headerActions }: AppLayoutProps) {
         >
           {/* Overlay */}
           <div
-            className="bg-overlay/50 absolute inset-0"
+            className="absolute inset-0 bg-overlay/50"
             onClick={() => setMobileDrawerOpen(false)}
             aria-hidden="true"
             data-testid="drawer-overlay"

@@ -89,11 +89,11 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
               "border-transparent bg-canvas focus-within:border-accent-secondary focus-within:bg-surface focus-within:ring-focus",
             // Error
             hasError &&
-              "focus-within:ring-danger/20 auth:bg-danger/10 border-danger focus-within:border-danger auth:focus-within:ring-focus",
+              "border-danger focus-within:border-danger focus-within:ring-danger/20 auth:bg-danger/10 auth:focus-within:ring-focus",
             // Success
             success &&
               !hasError &&
-              "focus-within:ring-success/20 border-success focus-within:border-success",
+              "border-success focus-within:border-success focus-within:ring-success/20",
             // Disabled & Readonly
             disabled &&
               "cursor-not-allowed opacity-50 auth:border-dashed auth:bg-surface-hover auth:opacity-100",
@@ -135,7 +135,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
               type="button"
               onClick={handleTogglePassword}
               disabled={disabled}
-              className="flex items-center pr-3 text-input-hint hover:text-primary focus-visible:text-primary focus-visible:outline-none disabled:cursor-not-allowed auth:h-hit-area auth:w-hit-area auth:shrink-0 auth:justify-center auth:rounded-md auth:pr-0 auth:focus-visible:ring-2 auth:focus-visible:ring-inset auth:focus-visible:ring-focus"
+              className="flex items-center pr-3 text-input-hint hover:text-primary focus-visible:text-primary focus-visible:outline-none disabled:cursor-not-allowed auth:h-hit-area auth:w-hit-area auth:shrink-0 auth:justify-center auth:rounded-md auth:pr-0 auth:focus-visible:ring-2 auth:focus-visible:ring-focus auth:focus-visible:ring-inset"
               aria-label={showPassword ? "Hide password" : "Show password"}
             >
               {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}

@@ -55,7 +55,7 @@ export function KnowledgeArticleHeader({
     <>
       <Link
         to={KNOWLEDGE_LIST_PATH}
-        className="mb-6 inline-flex items-center gap-1.5 rounded-sm text-body-sm font-medium text-secondary transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+        className="mb-6 inline-flex items-center gap-1.5 rounded-sm text-body-sm font-medium text-secondary transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-focus focus-visible:outline-none"
       >
         <span aria-hidden="true">←</span>
         <span>Tất cả bài viết</span>
@@ -68,7 +68,7 @@ export function KnowledgeArticleHeader({
           </Badge>
         </div>
 
-        <h1 className="break-words text-heading-lg font-bold text-primary md:text-display-lg">
+        <h1 className="text-heading-lg font-bold break-words text-primary md:text-display-lg">
           {article.title}
         </h1>
 

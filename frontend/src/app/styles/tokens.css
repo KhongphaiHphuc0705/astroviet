@@ -1,7 +1,6 @@
 /* tokens.css */
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@config "../../../tailwind.config.ts";
 
 @layer base {
   :root {
@@ -272,7 +271,7 @@
   }
 
   .auth-link {
-    @apply rounded-sm text-accent-action underline-offset-4 hover:text-auth-action-hover hover:underline focus-visible:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-surface active:text-auth-action-pressed;
+    @apply rounded-sm text-accent-action underline-offset-4 hover:text-auth-action-hover hover:underline focus-visible:underline focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none active:text-auth-action-pressed;
   }
 
   [data-auth-layout] .auth-tint-danger {

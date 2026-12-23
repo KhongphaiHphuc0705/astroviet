@@ -61,7 +61,7 @@ export function AuthLayout({ children }: { children: ReactNode }) {
   return (
     <div
       data-auth-layout=""
-      className="duration-200 relative flex min-h-screen flex-col overflow-x-clip bg-canvas text-primary transition-colors motion-reduce:transition-none lg:grid lg:grid-cols-2 lg:grid-rows-[auto_1fr_auto]"
+      className="relative flex min-h-screen flex-col overflow-x-clip bg-canvas text-primary transition-colors duration-200 motion-reduce:transition-none lg:grid lg:grid-cols-2 lg:grid-rows-[auto_1fr_auto]"
     >
       <SkipLink />
 
@@ -76,10 +76,10 @@ export function AuthLayout({ children }: { children: ReactNode }) {
 
       {/* Top bar: single brand link + theme toggle in DOM across desktop and mobile */}
       <header className="relative z-[1] grid grid-cols-[1fr_auto] items-center gap-3 border-b border-subtle px-4 py-3 lg:col-span-2 lg:row-start-1 lg:grid-cols-2 lg:gap-0 lg:border-b-0 lg:p-0">
-        <div className="flex flex-col items-start lg:flex-row lg:items-baseline lg:justify-between lg:border-r lg:border-subtle lg:px-8 lg:pb-4 lg:pt-8">
+        <div className="flex flex-col items-start lg:flex-row lg:items-baseline lg:justify-between lg:border-r lg:border-subtle lg:px-8 lg:pt-8 lg:pb-4">
           <Link
             to="/"
-            className="inline-flex min-h-hit-area items-center rounded-sm font-display text-[28px] font-bold leading-[1.2] text-primary transition-colors hover:text-accent-action focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-canvas motion-reduce:transition-none lg:text-display-lg"
+            className="inline-flex min-h-hit-area items-center rounded-sm font-display text-[28px] leading-[1.2] font-bold text-primary transition-colors hover:text-accent-action focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-canvas focus-visible:outline-none motion-reduce:transition-none lg:text-display-lg"
           >
             AstroViet
           </Link>
@@ -92,7 +92,7 @@ export function AuthLayout({ children }: { children: ReactNode }) {
           </span>
         </div>
 
-        <div className="flex items-center justify-end lg:px-8 lg:pb-2 lg:pt-6">
+        <div className="flex items-center justify-end lg:px-8 lg:pt-6 lg:pb-2">
           <button
             type="button"
             role="switch"
@@ -104,7 +104,7 @@ export function AuthLayout({ children }: { children: ReactNode }) {
                 : "Chuyển sang giao diện tối"
             }
             onClick={handleToggleTheme}
-            className="inline-flex h-hit-area w-hit-area shrink-0 items-center justify-center rounded-md border border-input-boundary bg-surface text-primary transition-colors hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-canvas motion-reduce:transition-none"
+            className="inline-flex h-hit-area w-hit-area shrink-0 items-center justify-center rounded-md border border-input-boundary bg-surface text-primary transition-colors hover:bg-surface-hover focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-canvas focus-visible:outline-none motion-reduce:transition-none"
           >
             <Contrast size={18} aria-hidden="true" />
           </button>
@@ -130,7 +130,7 @@ export function AuthLayout({ children }: { children: ReactNode }) {
       >
         <div
           key={pathname}
-          className="auth-card-enter duration-200 w-full max-w-md rounded-lg border border-subtle bg-surface p-5 shadow-level-4 transition-colors motion-reduce:transition-none sm:p-8"
+          className="auth-card-enter w-full max-w-md rounded-lg border border-subtle bg-surface p-5 shadow-level-4 transition-colors duration-200 motion-reduce:transition-none sm:p-8"
         >
           {children}
         </div>
@@ -139,7 +139,7 @@ export function AuthLayout({ children }: { children: ReactNode }) {
       {/* Desktop decorative ephemeris footer strip (left) */}
       <div
         aria-hidden="true"
-        className="duration-200 relative z-[1] hidden items-center justify-between gap-4 border-r border-t border-subtle bg-canvas px-8 py-6 transition-colors motion-reduce:transition-none lg:col-start-1 lg:row-start-3 lg:flex"
+        className="relative z-[1] hidden items-center justify-between gap-4 border-t border-r border-subtle bg-canvas px-8 py-6 transition-colors duration-200 motion-reduce:transition-none lg:col-start-1 lg:row-start-3 lg:flex"
       >
         <span className="text-body-sm text-secondary">
           Công cụ tính toán lịch thiên văn &amp; bản đồ sao phương Tây
@@ -150,7 +150,7 @@ export function AuthLayout({ children }: { children: ReactNode }) {
       </div>
 
       {/* Shared legal footer */}
-      <SiteFooter className="duration-200 relative z-[1] mt-auto w-full bg-canvas transition-colors motion-reduce:transition-none lg:col-start-2 lg:row-start-3 lg:mt-0" />
+      <SiteFooter className="relative z-[1] mt-auto w-full bg-canvas transition-colors duration-200 motion-reduce:transition-none lg:col-start-2 lg:row-start-3 lg:mt-0" />
     </div>
   );
 }

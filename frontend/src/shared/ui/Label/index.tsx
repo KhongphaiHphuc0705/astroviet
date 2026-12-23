@@ -24,7 +24,7 @@ export function Label({
   return (
     <label
       className={cn(
-        "flex items-center gap-1 text-label uppercase text-primary",
+        "flex items-center gap-1 text-label text-primary uppercase",
         className,
       )}
       {...props}
@@ -36,7 +36,7 @@ export function Label({
         </span>
       )}
       {optional && (
-        <span className="text-body-sm normal-case tracking-normal text-muted">
+        <span className="text-body-sm tracking-normal text-muted normal-case">
           (Tùy chọn)
         </span>
       )}

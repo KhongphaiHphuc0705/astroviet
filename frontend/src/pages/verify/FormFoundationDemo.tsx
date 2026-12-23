@@ -205,7 +205,7 @@ export function FormFoundationDemo() {
       {/* ── Submit result (M7 Plan §8.4) ── */}
       {submittedData && (
         <div
-          className="border-success/40 bg-success/5 rounded-lg border p-4"
+          className="rounded-lg border border-success/40 bg-success/5 p-4"
           data-testid="submit-result"
         >
           <p className="mb-2 text-body-sm font-medium text-success">

@@ -154,7 +154,7 @@ export function AuthOrbit() {
       aria-hidden="true"
       focusable="false"
       viewBox="0 0 420 420"
-      className="h-auto w-full max-w-[380px] select-none overflow-visible"
+      className="h-auto w-full max-w-[380px] overflow-visible select-none"
       fill="none"
     >
       <defs>
