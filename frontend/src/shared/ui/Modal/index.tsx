@@ -118,7 +118,7 @@ export function Modal({
             type="button"
             onClick={onClose}
             aria-label="Đóng"
-            className="absolute right-4 top-4 rounded-sm p-1 text-secondary opacity-70 ring-offset-surface transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-focus focus:ring-offset-2"
+            className="absolute top-4 right-4 rounded-sm p-1 text-secondary opacity-70 ring-offset-surface transition-opacity hover:opacity-100 focus:ring-2 focus:ring-focus focus:ring-offset-2 focus:outline-none"
             data-testid="modal-close-btn"
           >
             <X className="h-5 w-5" aria-hidden="true" />

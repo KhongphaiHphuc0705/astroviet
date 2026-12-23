@@ -1,0 +1,236 @@
+[
+  {
+    "name": "login",
+    "size": "desktop",
+    "url": "/login",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "height": 1000,
+    "h1": ["AstroViet", "ĐĂNG NHẬP"]
+  },
+  {
+    "name": "register",
+    "size": "desktop",
+    "url": "/register",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "height": 1000,
+    "h1": ["AstroViet", "ĐĂNG KÝ"]
+  },
+  {
+    "name": "profiles",
+    "size": "desktop",
+    "url": "/app/profiles",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "height": 1000,
+    "h1": ["Hồ sơ sinh của tôi"]
+  },
+  {
+    "name": "profile-new",
+    "size": "desktop",
+    "url": "/app/profiles/new",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "height": 1000,
+    "h1": ["Tạo hồ sơ sinh mới"]
+  },
+  {
+    "name": "profile-edit",
+    "size": "desktop",
+    "url": "/app/profiles/20000000-0000-4000-8000-000000000001/edit",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "height": 1000,
+    "h1": ["Sửa hồ sơ sinh"]
+  },
+  {
+    "name": "charts",
+    "size": "desktop",
+    "url": "/app/charts",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "height": 1000,
+    "h1": ["Lá số của tôi"]
+  },
+  {
+    "name": "viewer",
+    "size": "desktop",
+    "url": "/app/charts/a9d7dcb2-68ed-4b67-b6ee-c62690009f24",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "height": 4723,
+    "h1": ["Lá số sinh"]
+  },
+  {
+    "name": "knowledge",
+    "size": "desktop",
+    "url": "/knowledge",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "height": 1794,
+    "h1": ["Kiến thức chiêm tinh"]
+  },
+  {
+    "name": "article",
+    "size": "desktop",
+    "url": "/knowledge/what-is-astrology",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "height": 3727,
+    "h1": ["Chiêm tinh học là gì?"]
+  },
+  {
+    "name": "privacy",
+    "size": "desktop",
+    "url": "/privacy",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "height": 1027,
+    "h1": ["Chính sách riêng tư"]
+  },
+  {
+    "name": "terms",
+    "size": "desktop",
+    "url": "/terms",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "height": 1000,
+    "h1": ["Điều khoản sử dụng"]
+  },
+  {
+    "name": "dashboard",
+    "size": "desktop",
+    "url": "/app",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "height": 1000,
+    "h1": ["Bảng điều khiển"]
+  },
+  {
+    "name": "settings",
+    "size": "desktop",
+    "url": "/app/settings",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "height": 1000,
+    "h1": ["Cài đặt"]
+  },
+  {
+    "name": "login",
+    "size": "mobile",
+    "url": "/login",
+    "width": 375,
+    "scrollWidth": 375,
+    "height": 812,
+    "h1": ["AstroViet", "ĐĂNG NHẬP"]
+  },
+  {
+    "name": "register",
+    "size": "mobile",
+    "url": "/register",
+    "width": 375,
+    "scrollWidth": 375,
+    "height": 888,
+    "h1": ["AstroViet", "ĐĂNG KÝ"]
+  },
+  {
+    "name": "profiles",
+    "size": "mobile",
+    "url": "/app/profiles",
+    "width": 375,
+    "scrollWidth": 375,
+    "height": 812,
+    "h1": ["Hồ sơ sinh của tôi"]
+  },
+  {
+    "name": "profile-new",
+    "size": "mobile",
+    "url": "/app/profiles/new",
+    "width": 375,
+    "scrollWidth": 375,
+    "height": 812,
+    "h1": ["Tạo hồ sơ sinh mới"]
+  },
+  {
+    "name": "profile-edit",
+    "size": "mobile",
+    "url": "/app/profiles/20000000-0000-4000-8000-000000000001/edit",
+    "width": 375,
+    "scrollWidth": 375,
+    "height": 812,
+    "h1": ["Sửa hồ sơ sinh"]
+  },
+  {
+    "name": "charts",
+    "size": "mobile",
+    "url": "/app/charts",
+    "width": 375,
+    "scrollWidth": 375,
+    "height": 812,
+    "h1": ["Lá số của tôi"]
+  },
+  {
+    "name": "viewer",
+    "size": "mobile",
+    "url": "/app/charts/a9d7dcb2-68ed-4b67-b6ee-c62690009f24",
+    "width": 375,
+    "scrollWidth": 375,
+    "height": 9445,
+    "h1": ["Lá số sinh"]
+  },
+  {
+    "name": "knowledge",
+    "size": "mobile",
+    "url": "/knowledge",
+    "width": 375,
+    "scrollWidth": 375,
+    "height": 4813,
+    "h1": ["Kiến thức chiêm tinh"]
+  },
+  {
+    "name": "article",
+    "size": "mobile",
+    "url": "/knowledge/what-is-astrology",
+    "width": 375,
+    "scrollWidth": 375,
+    "height": 5371,
+    "h1": ["Chiêm tinh học là gì?"]
+  },
+  {
+    "name": "privacy",
+    "size": "mobile",
+    "url": "/privacy",
+    "width": 375,
+    "scrollWidth": 375,
+    "height": 1429,
+    "h1": ["Chính sách riêng tư"]
+  },
+  {
+    "name": "terms",
+    "size": "mobile",
+    "url": "/terms",
+    "width": 375,
+    "scrollWidth": 375,
+    "height": 993,
+    "h1": ["Điều khoản sử dụng"]
+  },
+  {
+    "name": "dashboard",
+    "size": "mobile",
+    "url": "/app",
+    "width": 375,
+    "scrollWidth": 375,
+    "height": 812,
+    "h1": ["Bảng điều khiển"]
+  },
+  {
+    "name": "settings",
+    "size": "mobile",
+    "url": "/app/settings",
+    "width": 375,
+    "scrollWidth": 375,
+    "height": 812,
+    "h1": ["Cài đặt"]
+  }
+]

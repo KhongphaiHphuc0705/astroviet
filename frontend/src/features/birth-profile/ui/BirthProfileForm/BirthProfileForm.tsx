@@ -140,7 +140,7 @@ export function BirthProfileForm({
                     shouldValidate: digits.length === 4,
                   });
                 }}
-                className={`w-full rounded-md border bg-surface px-4 py-2 text-body-md text-primary outline-none transition-colors placeholder:text-muted focus:border-accent-primary focus:ring-1 focus:ring-accent-primary disabled:cursor-not-allowed disabled:opacity-50 ${
+                className={`w-full rounded-md border bg-surface px-4 py-2 text-body-md text-primary transition-colors outline-none placeholder:text-muted focus:border-accent-primary focus:ring-1 focus:ring-accent-primary disabled:cursor-not-allowed disabled:opacity-50 ${
                   form.formState.errors.birthTime
                     ? "border-danger"
                     : "border-strong"
@@ -169,7 +169,7 @@ export function BirthProfileForm({
               />
               <label
                 htmlFor="isBirthTimeKnown-checkbox"
-                className="cursor-pointer text-body-sm font-medium leading-none"
+                className="cursor-pointer text-body-sm leading-none font-medium"
               >
                 Tôi biết rõ giờ sinh của mình
               </label>

@@ -1,0 +1,541 @@
+{
+  "generatedAt": "2026-12-22T04:58:48.829Z",
+  "responsiveAndGeometry": [
+    {
+      "route": "/login",
+      "theme": "light",
+      "viewport": "1440",
+      "screenshot": "login-light-1440.png",
+      "ok": true,
+      "themeAttr": "light",
+      "innerWidth": 1440,
+      "scrollWidth": 1440,
+      "overflowX": false,
+      "h1Count": 1,
+      "mainCount": 1,
+      "hasSkipLink": true,
+      "brandIsLinkToRoot": true,
+      "orbitVisible": true,
+      "cardWidth": 448,
+      "cardPaddingLeft": 32,
+      "cardRadius": 12,
+      "inputHeight": 44,
+      "ctaHeight": 44,
+      "eyeBtnSize": "44x44",
+      "themeBtnSize": "44x44"
+    },
+    {
+      "route": "/login",
+      "theme": "light",
+      "viewport": "375",
+      "screenshot": "login-light-375.png",
+      "ok": true,
+      "themeAttr": "light",
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "overflowX": false,
+      "h1Count": 1,
+      "mainCount": 1,
+      "hasSkipLink": true,
+      "brandIsLinkToRoot": true,
+      "orbitVisible": false,
+      "cardWidth": 343,
+      "cardPaddingLeft": 20,
+      "cardRadius": 12,
+      "inputHeight": 44,
+      "ctaHeight": 44,
+      "eyeBtnSize": "44x44",
+      "themeBtnSize": "44x44"
+    },
+    {
+      "route": "/login",
+      "theme": "light",
+      "viewport": "320",
+      "screenshot": "login-light-320.png",
+      "ok": true,
+      "themeAttr": "light",
+      "innerWidth": 320,
+      "scrollWidth": 320,
+      "overflowX": false,
+      "h1Count": 1,
+      "mainCount": 1,
+      "hasSkipLink": true,
+      "brandIsLinkToRoot": true,
+      "orbitVisible": false,
+      "cardWidth": 288,
+      "cardPaddingLeft": 20,
+      "cardRadius": 12,
+      "inputHeight": 44,
+      "ctaHeight": 44,
+      "eyeBtnSize": "44x44",
+      "themeBtnSize": "44x44"
+    },
+    {
+      "route": "/register",
+      "theme": "light",
+      "viewport": "1440",
+      "screenshot": "register-light-1440.png",
+      "ok": true,
+      "themeAttr": "light",
+      "innerWidth": 1440,
+      "scrollWidth": 1440,
+      "overflowX": false,
+      "h1Count": 1,
+      "mainCount": 1,
+      "hasSkipLink": true,
+      "brandIsLinkToRoot": true,
+      "orbitVisible": true,
+      "cardWidth": 448,
+      "cardPaddingLeft": 32,
+      "cardRadius": 12,
+      "inputHeight": 44,
+      "ctaHeight": 44,
+      "eyeBtnSize": "44x44",
+      "themeBtnSize": "44x44"
+    },
+    {
+      "route": "/register",
+      "theme": "light",
+      "viewport": "375",
+      "screenshot": "register-light-375.png",
+      "ok": true,
+      "themeAttr": "light",
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "overflowX": false,
+      "h1Count": 1,
+      "mainCount": 1,
+      "hasSkipLink": true,
+      "brandIsLinkToRoot": true,
+      "orbitVisible": false,
+      "cardWidth": 343,
+      "cardPaddingLeft": 20,
+      "cardRadius": 12,
+      "inputHeight": 44,
+      "ctaHeight": 44,
+      "eyeBtnSize": "44x44",
+      "themeBtnSize": "44x44"
+    },
+    {
+      "route": "/register",
+      "theme": "light",
+      "viewport": "320",
+      "screenshot": "register-light-320.png",
+      "ok": true,
+      "themeAttr": "light",
+      "innerWidth": 320,
+      "scrollWidth": 320,
+      "overflowX": false,
+      "h1Count": 1,
+      "mainCount": 1,
+      "hasSkipLink": true,
+      "brandIsLinkToRoot": true,
+      "orbitVisible": false,
+      "cardWidth": 288,
+      "cardPaddingLeft": 20,
+      "cardRadius": 12,
+      "inputHeight": 44,
+      "ctaHeight": 44,
+      "eyeBtnSize": "44x44",
+      "themeBtnSize": "44x44"
+    },
+    {
+      "route": "/login",
+      "theme": "dark",
+      "viewport": "1440",
+      "screenshot": "login-dark-1440.png",
+      "ok": true,
+      "themeAttr": "dark",
+      "innerWidth": 1440,
+      "scrollWidth": 1440,
+      "overflowX": false,
+      "h1Count": 1,
+      "mainCount": 1,
+      "hasSkipLink": true,
+      "brandIsLinkToRoot": true,
+      "orbitVisible": true,
+      "cardWidth": 448,
+      "cardPaddingLeft": 32,
+      "cardRadius": 12,
+      "inputHeight": 44,
+      "ctaHeight": 44,
+      "eyeBtnSize": "44x44",
+      "themeBtnSize": "44x44"
+    },
+    {
+      "route": "/login",
+      "theme": "dark",
+      "viewport": "375",
+      "screenshot": "login-dark-375.png",
+      "ok": true,
+      "themeAttr": "dark",
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "overflowX": false,
+      "h1Count": 1,
+      "mainCount": 1,
+      "hasSkipLink": true,
+      "brandIsLinkToRoot": true,
+      "orbitVisible": false,
+      "cardWidth": 343,
+      "cardPaddingLeft": 20,
+      "cardRadius": 12,
+      "inputHeight": 44,
+      "ctaHeight": 44,
+      "eyeBtnSize": "44x44",
+      "themeBtnSize": "44x44"
+    },
+    {
+      "route": "/login",
+      "theme": "dark",
+      "viewport": "320",
+      "screenshot": "login-dark-320.png",
+      "ok": true,
+      "themeAttr": "dark",
+      "innerWidth": 320,
+      "scrollWidth": 320,
+      "overflowX": false,
+      "h1Count": 1,
+      "mainCount": 1,
+      "hasSkipLink": true,
+      "brandIsLinkToRoot": true,
+      "orbitVisible": false,
+      "cardWidth": 288,
+      "cardPaddingLeft": 20,
+      "cardRadius": 12,
+      "inputHeight": 44,
+      "ctaHeight": 44,
+      "eyeBtnSize": "44x44",
+      "themeBtnSize": "44x44"
+    },
+    {
+      "route": "/register",
+      "theme": "dark",
+      "viewport": "1440",
+      "screenshot": "register-dark-1440.png",
+      "ok": true,
+      "themeAttr": "dark",
+      "innerWidth": 1440,
+      "scrollWidth": 1440,
+      "overflowX": false,
+      "h1Count": 1,
+      "mainCount": 1,
+      "hasSkipLink": true,
+      "brandIsLinkToRoot": true,
+      "orbitVisible": true,
+      "cardWidth": 448,
+      "cardPaddingLeft": 32,
+      "cardRadius": 12,
+      "inputHeight": 44,
+      "ctaHeight": 44,
+      "eyeBtnSize": "44x44",
+      "themeBtnSize": "44x44"
+    },
+    {
+      "route": "/register",
+      "theme": "dark",
+      "viewport": "375",
+      "screenshot": "register-dark-375.png",
+      "ok": true,
+      "themeAttr": "dark",
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "overflowX": false,
+      "h1Count": 1,
+      "mainCount": 1,
+      "hasSkipLink": true,
+      "brandIsLinkToRoot": true,
+      "orbitVisible": false,
+      "cardWidth": 343,
+      "cardPaddingLeft": 20,
+      "cardRadius": 12,
+      "inputHeight": 44,
+      "ctaHeight": 44,
+      "eyeBtnSize": "44x44",
+      "themeBtnSize": "44x44"
+    },
+    {
+      "route": "/register",
+      "theme": "dark",
+      "viewport": "320",
+      "screenshot": "register-dark-320.png",
+      "ok": true,
+      "themeAttr": "dark",
+      "innerWidth": 320,
+      "scrollWidth": 320,
+      "overflowX": false,
+      "h1Count": 1,
+      "mainCount": 1,
+      "hasSkipLink": true,
+      "brandIsLinkToRoot": true,
+      "orbitVisible": false,
+      "cardWidth": 288,
+      "cardPaddingLeft": 20,
+      "cardRadius": 12,
+      "inputHeight": 44,
+      "ctaHeight": 44,
+      "eyeBtnSize": "44x44",
+      "themeBtnSize": "44x44"
+    }
+  ],
+  "contrastChecks": [
+    {
+      "theme": "light",
+      "name": "h1 on card",
+      "ratio": 16.07,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "light",
+      "name": "brand on canvas",
+      "ratio": 15.13,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "light",
+      "name": "themeBtn icon on surface",
+      "ratio": 16.07,
+      "min": 3,
+      "pass": true
+    },
+    {
+      "theme": "light",
+      "name": "themeBtn border on canvas",
+      "ratio": 4.55,
+      "min": 3,
+      "pass": true
+    },
+    {
+      "theme": "light",
+      "name": "alert text on danger tint",
+      "ratio": 14,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "light",
+      "name": "alert icon on danger tint",
+      "ratio": 4.63,
+      "min": 3,
+      "pass": true
+    },
+    {
+      "theme": "light",
+      "name": "CTA text on CTA bg",
+      "ratio": 5.07,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "light",
+      "name": "register link on card",
+      "ratio": 5.07,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "light",
+      "name": "footer link on footer bg",
+      "ratio": 4.77,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "light",
+      "name": "input border on card",
+      "ratio": 4.83,
+      "min": 3,
+      "pass": true
+    },
+    {
+      "theme": "light",
+      "name": "placeholder on card",
+      "ratio": 7.56,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "dark",
+      "name": "h1 on card",
+      "ratio": 14.96,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "dark",
+      "name": "brand on canvas",
+      "ratio": 16.22,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "dark",
+      "name": "themeBtn icon on surface",
+      "ratio": 14.96,
+      "min": 3,
+      "pass": true
+    },
+    {
+      "theme": "dark",
+      "name": "themeBtn border on canvas",
+      "ratio": 7.29,
+      "min": 3,
+      "pass": true
+    },
+    {
+      "theme": "dark",
+      "name": "alert text on danger tint",
+      "ratio": 13.13,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "dark",
+      "name": "alert icon on danger tint",
+      "ratio": 4.82,
+      "min": 3,
+      "pass": true
+    },
+    {
+      "theme": "dark",
+      "name": "CTA text on CTA bg",
+      "ratio": 7.85,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "dark",
+      "name": "register link on card",
+      "ratio": 7.31,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "dark",
+      "name": "footer link on footer bg",
+      "ratio": 7.92,
+      "min": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "dark",
+      "name": "input border on card",
+      "ratio": 6.72,
+      "min": 3,
+      "pass": true
+    },
+    {
+      "theme": "dark",
+      "name": "placeholder on card",
+      "ratio": 6.72,
+      "min": 4.5,
+      "pass": true
+    }
+  ],
+  "keyboardCheck": {
+    "tabOrder": [
+      {
+        "tag": "A",
+        "role": null,
+        "ariaLabel": null,
+        "text": "Chuyển đến nội dung chính",
+        "href": "#main-content"
+      },
+      {
+        "tag": "A",
+        "role": null,
+        "ariaLabel": null,
+        "text": "AstroViet",
+        "href": "/"
+      },
+      {
+        "tag": "BUTTON",
+        "role": "switch",
+        "ariaLabel": "Giao diện tối",
+        "text": "",
+        "href": null
+      },
+      {
+        "tag": "INPUT",
+        "role": null,
+        "ariaLabel": null,
+        "text": "",
+        "href": null
+      },
+      {
+        "tag": "INPUT",
+        "role": null,
+        "ariaLabel": null,
+        "text": "",
+        "href": null
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "ariaLabel": "Show password",
+        "text": "",
+        "href": null
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "ariaLabel": null,
+        "text": "Đăng nhập",
+        "href": null
+      },
+      {
+        "tag": "A",
+        "role": null,
+        "ariaLabel": null,
+        "text": "Đăng ký",
+        "href": "/register"
+      }
+    ],
+    "afterShiftTab": "Đăng nhập"
+  },
+  "reducedMotionCheck": {
+    "ctaTransition": "none",
+    "brandTransition": "none"
+  },
+  "zoom200Check": [
+    {
+      "viewport": "720x512 (1440@200%)",
+      "innerWidth": 720,
+      "scrollWidth": 720,
+      "overflowX": false
+    },
+    {
+      "viewport": "320x442 (narrow@zoom)",
+      "innerWidth": 320,
+      "scrollWidth": 320,
+      "overflowX": false
+    }
+  ],
+  "previewChecks": [
+    {
+      "theme": "light",
+      "errRatio": 4.63,
+      "ok": true,
+      "overflowX": false,
+      "hasDraftVersion": true,
+      "fieldsetBg": "color(srgb 0.694118 0.290196 0.290196 / 0.1)",
+      "fieldsetBorder": "color(srgb 0.694118 0.290196 0.290196 / 0.35)",
+      "cardBg": "rgb(255, 255, 255)",
+      "errColor": "rgb(177, 74, 74)"
+    },
+    {
+      "theme": "dark",
+      "errRatio": 4.82,
+      "ok": true,
+      "overflowX": false,
+      "hasDraftVersion": true,
+      "fieldsetBg": "color(srgb 0.85098 0.458824 0.458824 / 0.1)",
+      "fieldsetBorder": "color(srgb 0.85098 0.458824 0.458824 / 0.35)",
+      "cardBg": "rgb(22, 27, 46)",
+      "errColor": "rgb(217, 117, 117)"
+    }
+  ],
+  "failures": []
+}

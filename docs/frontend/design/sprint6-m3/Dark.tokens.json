@@ -1,0 +1,404 @@
+{
+  "color": {
+    "bg": {
+      "canvas": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.06274509803921569, 0.07450980392156863, 0.12156862745098039
+          ],
+          "alpha": 1,
+          "hex": "#10131F"
+        },
+        "$description": "tokens.css · --color-bg-canvas"
+      },
+      "surface": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.08627450980392157, 0.10588235294117647, 0.1803921568627451
+          ],
+          "alpha": 1,
+          "hex": "#161B2E"
+        },
+        "$description": "tokens.css · --color-bg-surface"
+      },
+      "surface-raised": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.11372549019607843, 0.13725490196078433, 0.2196078431372549
+          ],
+          "alpha": 1,
+          "hex": "#1D2338"
+        },
+        "$description": "tokens.css · --color-bg-surface-raised"
+      },
+      "surface-hover": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.16470588235294117, 0.19215686274509805, 0.3137254901960784
+          ],
+          "alpha": 1,
+          "hex": "#2A3150"
+        },
+        "$description": "tokens.css · --color-bg-surface-hover"
+      }
+    },
+    "text": {
+      "primary": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9333333333333333, 0.9411764705882353, 0.9568627450980393
+          ],
+          "alpha": 1,
+          "hex": "#EEF0F4"
+        },
+        "$description": "tokens.css · --color-text-primary"
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.611764705882353, 0.6392156862745098, 0.6862745098039216
+          ],
+          "alpha": 1,
+          "hex": "#9CA3AF"
+        },
+        "$description": "tokens.css · --color-text-secondary"
+      },
+      "muted": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4196078431372549, 0.4470588235294118, 0.5019607843137255
+          ],
+          "alpha": 1,
+          "hex": "#6B7280"
+        },
+        "$description": "tokens.css · --color-text-muted"
+      },
+      "on-accent": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.07058823529411765, 0.0784313725490196, 0.12156862745098039
+          ],
+          "alpha": 1,
+          "hex": "#12141F"
+        },
+        "$description": "tokens.css · --color-text-on-accent"
+      }
+    },
+    "border": {
+      "subtle": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.16470588235294117, 0.19215686274509805, 0.3137254901960784
+          ],
+          "alpha": 1,
+          "hex": "#2A3150"
+        },
+        "$description": "tokens.css · --color-border-subtle"
+      },
+      "strong": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2235294117647059, 0.25098039215686274, 0.41568627450980394
+          ],
+          "alpha": 1,
+          "hex": "#39406A"
+        },
+        "$description": "tokens.css · --color-border-strong"
+      }
+    },
+    "accent": {
+      "primary": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8313725490196079, 0.6274509803921569, 0.3686274509803922
+          ],
+          "alpha": 1,
+          "hex": "#D4A05E"
+        },
+        "$description": "tokens.css · --color-accent-primary"
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.48627450980392156, 0.5647058823529412, 0.8313725490196079
+          ],
+          "alpha": 1,
+          "hex": "#7C90D4"
+        },
+        "$description": "tokens.css · --color-accent-secondary"
+      }
+    },
+    "focus": {
+      "ring": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6588235294117647, 0.7137254901960784, 0.9098039215686274
+          ],
+          "alpha": 1,
+          "hex": "#A8B6E8"
+        },
+        "$description": "tokens.css · --color-focus-ring"
+      }
+    },
+    "status": {
+      "success": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.43529411764705883, 0.6823529411764706, 0.5254901960784314
+          ],
+          "alpha": 1,
+          "hex": "#6FAE86"
+        },
+        "$description": "tokens.css · --color-success"
+      },
+      "warning": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8509803921568627, 0.6470588235294118, 0.3607843137254902
+          ],
+          "alpha": 1,
+          "hex": "#D9A55C"
+        },
+        "$description": "tokens.css · --color-warning"
+      },
+      "danger": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8509803921568627, 0.4588235294117647, 0.4588235294117647
+          ],
+          "alpha": 1,
+          "hex": "#D97575"
+        },
+        "$description": "tokens.css · --color-danger"
+      },
+      "info": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4823529411764706, 0.6392156862745098, 0.8392156862745098
+          ],
+          "alpha": 1,
+          "hex": "#7BA3D6"
+        },
+        "$description": "tokens.css · --color-info"
+      }
+    },
+    "auth": {
+      "action": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8313725490196079, 0.6274509803921569, 0.3686274509803922
+          ],
+          "alpha": 1,
+          "hex": "#D4A05E"
+        },
+        "$description": "Ứng viên M3 · Auth · mặc định"
+      },
+      "action-hover": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8745098039215686, 0.6823529411764706, 0.4549019607843137
+          ],
+          "alpha": 1,
+          "hex": "#DFAE74"
+        },
+        "$description": "Ứng viên M3 · Auth · hover"
+      },
+      "action-pressed": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7725490196078432, 0.5607843137254902, 0.30196078431372547
+          ],
+          "alpha": 1,
+          "hex": "#C58F4D"
+        },
+        "$description": "Ứng viên M3 · Auth · active"
+      },
+      "input-boundary": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.611764705882353, 0.6392156862745098, 0.6862745098039216
+          ],
+          "alpha": 1,
+          "hex": "#9CA3AF"
+        },
+        "$description": "Ứng viên M3 · Auth · đường viền khi cần nhận diện ô nhập"
+      }
+    }
+  },
+  "spacing": {
+    "1": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "tokens.css · --space-1"
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "tokens.css · --space-2"
+    },
+    "3": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "tokens.css · --space-3"
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "tokens.css · --space-4"
+    },
+    "5": {
+      "$type": "dimension",
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      },
+      "$description": "tokens.css · --space-5"
+    },
+    "6": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "tokens.css · --space-6"
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$description": "tokens.css · --space-8"
+    },
+    "10": {
+      "$type": "dimension",
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      },
+      "$description": "tokens.css · --space-10"
+    },
+    "12": {
+      "$type": "dimension",
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      },
+      "$description": "tokens.css · --space-12"
+    },
+    "14": {
+      "$type": "dimension",
+      "$value": {
+        "value": 56,
+        "unit": "px"
+      },
+      "$description": "tokens.css · --space-14"
+    },
+    "16": {
+      "$type": "dimension",
+      "$value": {
+        "value": 64,
+        "unit": "px"
+      },
+      "$description": "tokens.css · --space-16"
+    }
+  },
+  "radius": {
+    "sm": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "tokens.css · --radius-sm"
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "tokens.css · --radius-md"
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "tokens.css · --radius-lg"
+    },
+    "full": {
+      "$type": "dimension",
+      "$value": {
+        "value": 9999,
+        "unit": "px"
+      },
+      "$description": "tokens.css · --radius-full"
+    }
+  },
+  "size": {
+    "hit-area-min": {
+      "$type": "dimension",
+      "$value": {
+        "value": 44,
+        "unit": "px"
+      },
+      "$description": "tokens.css · --hit-area-min"
+    }
+  }
+}

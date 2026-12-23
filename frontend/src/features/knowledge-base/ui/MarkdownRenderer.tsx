@@ -26,7 +26,7 @@ function createMarkdownComponents(
       return (
         <h2
           data-heading-normalized-from={norm.originalLevel}
-          className="mb-4 mt-8 text-heading-lg font-bold text-primary first:mt-0"
+          className="mt-8 mb-4 text-heading-lg font-bold text-primary first:mt-0"
         >
           {children}
         </h2>
@@ -35,7 +35,7 @@ function createMarkdownComponents(
 
     h2({ children }) {
       return (
-        <h2 className="mb-4 mt-8 text-heading-lg font-bold text-primary first:mt-0">
+        <h2 className="mt-8 mb-4 text-heading-lg font-bold text-primary first:mt-0">
           {children}
         </h2>
       );
@@ -43,7 +43,7 @@ function createMarkdownComponents(
 
     h3({ children }) {
       return (
-        <h3 className="mb-3 mt-6 text-heading-md font-semibold text-primary">
+        <h3 className="mt-6 mb-3 text-heading-md font-semibold text-primary">
           {children}
         </h3>
       );
@@ -51,7 +51,7 @@ function createMarkdownComponents(
 
     h4({ children }) {
       return (
-        <h4 className="mb-2 mt-4 text-heading-sm font-medium text-primary">
+        <h4 className="mt-4 mb-2 text-heading-sm font-medium text-primary">
           {children}
         </h4>
       );
@@ -62,7 +62,7 @@ function createMarkdownComponents(
       return (
         <h4
           data-heading-normalized-from={norm.originalLevel}
-          className="mb-2 mt-4 text-heading-sm font-medium text-primary"
+          className="mt-4 mb-2 text-heading-sm font-medium text-primary"
         >
           {children}
         </h4>
@@ -74,7 +74,7 @@ function createMarkdownComponents(
       return (
         <h4
           data-heading-normalized-from={norm.originalLevel}
-          className="mb-2 mt-4 text-heading-sm font-medium text-primary"
+          className="mt-4 mb-2 text-heading-sm font-medium text-primary"
         >
           {children}
         </h4>
@@ -107,7 +107,7 @@ function createMarkdownComponents(
 
     blockquote({ children }) {
       return (
-        <blockquote className="my-4 border-l-4 border-subtle pl-4 italic text-secondary">
+        <blockquote className="my-4 border-l-4 border-subtle pl-4 text-secondary italic">
           {children}
         </blockquote>
       );

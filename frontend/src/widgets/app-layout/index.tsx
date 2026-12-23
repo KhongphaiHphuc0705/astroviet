@@ -37,26 +37,27 @@ export function AppLayout({ children, headerActions }: AppLayoutProps) {
         direction="horizontal"
         align="center"
         justify="between"
-        className="sticky top-0 z-sticky h-[64px] border-b border-subtle bg-surface px-4 md:px-8"
+        className="sticky top-0 z-sticky h-[64px] border-b border-subtle bg-surface px-4 sm:px-6 lg:px-8"
       >
-        <Stack direction="horizontal" align="center" gap={{ xs: "2", sm: "4" }}>
+        <div className="flex min-w-0 items-center gap-1 sm:gap-3">
           {/* Mobile Hamburger */}
           <button
-            className="-ml-2 p-2 text-primary lg:hidden"
+            type="button"
+            className="inline-flex h-hit-area w-hit-area shrink-0 items-center justify-center rounded-md text-primary transition-colors hover:bg-surface-hover focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none active:bg-surface-hover motion-reduce:transition-none lg:hidden"
             onClick={() => setMobileDrawerOpen(!mobileDrawerOpen)}
             aria-label="Menu"
             aria-expanded={mobileDrawerOpen}
           >
-            <Menu size={24} />
+            <Menu size={22} aria-hidden="true" />
           </button>
 
-          <div className="font-display text-heading-md font-bold text-accent-primary">
+          <div className="inline-flex min-h-hit-area shrink-0 items-center font-display text-heading-md font-bold whitespace-nowrap text-header-brand">
             AstroViet
           </div>
-        </Stack>
+        </div>
 
         {/* User profile placeholder / Header Actions */}
-        <div className="flex items-center gap-4">
+        <div className="flex shrink-0 items-center">
           {headerActions ?? (
             <div
               className="h-8 w-8 rounded-full border border-subtle bg-surface-raised"
@@ -133,7 +134,7 @@ export function AppLayout({ children, headerActions }: AppLayoutProps) {
         >
           {/* Overlay */}
           <div
-            className="bg-overlay/50 absolute inset-0"
+            className="absolute inset-0 bg-overlay/50"
             onClick={() => setMobileDrawerOpen(false)}
             aria-hidden="true"
             data-testid="drawer-overlay"

@@ -46,7 +46,7 @@ export function PlanetLayer({
           textAnchor="middle"
           dominantBaseline="central"
           fontSize={PLANET_TEXT_SIZES.glyph}
-          className="select-none fill-primary font-display"
+          className="fill-primary font-display select-none"
           aria-hidden="true"
         >
           {item.glyph ?? item.fallbackText}
@@ -60,7 +60,7 @@ export function PlanetLayer({
             textAnchor="middle"
             dominantBaseline="central"
             fontSize={PLANET_TEXT_SIZES.retrograde}
-            className="select-none fill-primary font-display"
+            className="fill-primary font-display select-none"
             aria-hidden="true"
           >
             ℞
@@ -75,7 +75,7 @@ export function PlanetLayer({
             textAnchor="middle"
             dominantBaseline="central"
             fontSize={PLANET_TEXT_SIZES.degree}
-            className="select-none fill-primary font-data"
+            className="fill-primary font-data select-none"
             aria-hidden="true"
           >
             {item.degreeText}
@@ -238,7 +238,7 @@ export function PlanetLayer({
                 )
               }
               className={cn(
-                "group cursor-pointer outline-none transition-opacity focus:outline-none motion-reduce:transition-none",
+                "group cursor-pointer transition-opacity outline-none focus:outline-none motion-reduce:transition-none",
                 isDimmed && "opacity-40",
               )}
             >

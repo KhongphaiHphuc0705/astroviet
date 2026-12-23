@@ -57,14 +57,14 @@ export function SelectionDetail({
           tabIndex={-1}
           aria-labelledby={headingId}
           className={cn(
-            "bg-surface-raised/40 flex min-h-[4rem] items-center justify-center rounded-lg border border-subtle px-4 py-3 text-center outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-focus",
+            "flex min-h-[4rem] items-center justify-center rounded-lg border border-subtle bg-surface-raised/40 px-4 py-3 text-center outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-focus",
             className,
           )}
         >
           <h2 id={headingId} className="sr-only">
             Chi tiết đang chọn
           </h2>
-          <p className="text-body-sm italic text-secondary">
+          <p className="text-body-sm text-secondary italic">
             Chọn một hành tinh hoặc góc chiếu để xem chi tiết.
           </p>
         </section>
@@ -88,7 +88,7 @@ export function SelectionDetail({
         tabIndex={-1}
         aria-labelledby={headingId}
         className={cn(
-          "bg-surface-raised/40 space-y-2.5 rounded-lg border border-subtle px-4 pb-3 outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-focus",
+          "space-y-2.5 rounded-lg border border-subtle bg-surface-raised/40 px-4 pb-3 outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-focus",
           className,
         )}
       >
@@ -185,14 +185,14 @@ export function SelectionDetail({
           tabIndex={-1}
           aria-labelledby={headingId}
           className={cn(
-            "bg-surface-raised/40 flex min-h-[4rem] items-center justify-center rounded-lg border border-subtle px-4 py-3 text-center outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-focus",
+            "flex min-h-[4rem] items-center justify-center rounded-lg border border-subtle bg-surface-raised/40 px-4 py-3 text-center outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-focus",
             className,
           )}
         >
           <h2 id={headingId} className="sr-only">
             Chi tiết đang chọn
           </h2>
-          <p className="text-body-sm italic text-secondary">
+          <p className="text-body-sm text-secondary italic">
             Chọn một hành tinh hoặc góc chiếu để xem chi tiết.
           </p>
         </section>
@@ -205,7 +205,7 @@ export function SelectionDetail({
         tabIndex={-1}
         aria-labelledby={headingId}
         className={cn(
-          "bg-surface-raised/40 space-y-2.5 rounded-lg border border-subtle px-4 pb-3 outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-focus",
+          "space-y-2.5 rounded-lg border border-subtle bg-surface-raised/40 px-4 pb-3 outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-focus",
           className,
         )}
       >
@@ -265,14 +265,14 @@ export function SelectionDetail({
       tabIndex={-1}
       aria-labelledby={headingId}
       className={cn(
-        "bg-surface-raised/40 flex min-h-[4rem] items-center justify-center rounded-lg border border-subtle px-4 py-3 text-center outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-focus",
+        "flex min-h-[4rem] items-center justify-center rounded-lg border border-subtle bg-surface-raised/40 px-4 py-3 text-center outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-focus",
         className,
       )}
     >
       <h2 id={headingId} className="sr-only">
         Chi tiết đang chọn
       </h2>
-      <p className="text-body-sm italic text-secondary">
+      <p className="text-body-sm text-secondary italic">
         Chọn một hành tinh hoặc góc chiếu để xem chi tiết.
       </p>
     </section>

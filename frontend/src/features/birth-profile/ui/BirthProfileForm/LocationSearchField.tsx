@@ -118,8 +118,8 @@ export function LocationSearchField({
           htmlFor="birthLocation-input"
           className={
             isBirthDateValid
-              ? "flex items-center gap-1 text-body-sm font-medium uppercase text-primary"
-              : "flex cursor-not-allowed items-center gap-1 text-body-sm font-medium uppercase text-primary opacity-50"
+              ? "flex items-center gap-1 text-body-sm font-medium text-primary uppercase"
+              : "flex cursor-not-allowed items-center gap-1 text-body-sm font-medium text-primary uppercase opacity-50"
           }
         >
           Nơi sinh

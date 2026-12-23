@@ -1,4 +1,4 @@
-import { Eye, EyeOff } from "lucide-react";
+import { AlertCircle, Eye, EyeOff } from "lucide-react";
 import {
   forwardRef,
   type InputHTMLAttributes,
@@ -67,7 +67,8 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             htmlFor={inputId}
             required={required}
             className={cn(
-              disabled && "cursor-not-allowed opacity-50",
+              disabled &&
+                "cursor-not-allowed opacity-50 auth:text-secondary auth:opacity-100",
               labelClassName,
             )}
           >
@@ -81,24 +82,25 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             !hasError &&
               !success &&
               variant === "default" &&
-              "border-strong bg-surface focus-within:border-accent-secondary focus-within:ring-focus",
+              "border-input-boundary bg-surface focus-within:border-accent-secondary focus-within:ring-focus",
             !hasError &&
               !success &&
               variant === "filled" &&
               "border-transparent bg-canvas focus-within:border-accent-secondary focus-within:bg-surface focus-within:ring-focus",
             // Error
             hasError &&
-              "focus-within:ring-danger/20 border-danger focus-within:border-danger",
+              "border-danger focus-within:border-danger focus-within:ring-danger/20 auth:bg-danger/10 auth:focus-within:ring-focus",
             // Success
             success &&
               !hasError &&
-              "focus-within:ring-success/20 border-success focus-within:border-success",
+              "border-success focus-within:border-success focus-within:ring-success/20",
             // Disabled & Readonly
-            disabled && "cursor-not-allowed opacity-50",
+            disabled &&
+              "cursor-not-allowed opacity-50 auth:border-dashed auth:bg-surface-hover auth:opacity-100",
             readOnly && "bg-black/5 dark:bg-white/5",
             // Sizes (height)
             size === "sm" && "h-9",
-            size === "md" && "h-11",
+            size === "md" && "h-11 auth:h-hit-area",
             size === "lg" && "h-14",
             className,
           )}
@@ -119,7 +121,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             aria-invalid={hasError}
             aria-describedby={showDescription ? descriptionId : undefined}
             className={cn(
-              "fle h-full w-full bg-transparent text-primary outline-none placeholder:text-muted disabled:cursor-not-allowed",
+              "h-full w-full bg-transparent text-primary outline-none placeholder:text-input-hint disabled:cursor-not-allowed",
               // Size padding and text
               size === "sm" && "px-3 py-2 text-body-sm",
               size === "md" && "px-4 py-2 text-body-md",
@@ -133,7 +135,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
               type="button"
               onClick={handleTogglePassword}
               disabled={disabled}
-              className="flex items-center pr-3 text-muted hover:text-primary focus-visible:text-primary focus-visible:outline-none disabled:cursor-not-allowed"
+              className="flex items-center pr-3 text-input-hint hover:text-primary focus-visible:text-primary focus-visible:outline-none disabled:cursor-not-allowed auth:h-hit-area auth:w-hit-area auth:shrink-0 auth:justify-center auth:rounded-md auth:pr-0 auth:focus-visible:ring-2 auth:focus-visible:ring-focus auth:focus-visible:ring-inset"
               aria-label={showPassword ? "Hide password" : "Show password"}
             >
               {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
@@ -149,10 +151,19 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             id={descriptionId}
             className={cn(
               "text-body-sm",
-              hasError ? "text-danger" : "text-muted",
-              disabled && "cursor-not-allowed opacity-50",
+              hasError
+                ? "text-danger auth:flex auth:items-start auth:gap-1.5"
+                : "text-muted",
+              disabled && "cursor-not-allowed opacity-50 auth:opacity-100",
             )}
           >
+            {hasError && (
+              <AlertCircle
+                size={15}
+                aria-hidden="true"
+                className="mt-0.5 hidden shrink-0 auth:inline-block"
+              />
+            )}
             {errorMessage || helperText}
           </div>
         )}

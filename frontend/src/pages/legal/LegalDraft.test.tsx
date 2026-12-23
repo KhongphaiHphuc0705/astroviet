@@ -44,7 +44,7 @@ describe("Legal drafts", () => {
         href,
       );
       expect(
-        screen.getByText(/Phiên bản bản nháp 2026-12-10.*chờ xác nhận/),
+        screen.getByText(/Phiên bản nháp 2026-12-10.*chờ xác nhận/),
       ).toBeVisible();
       expect(document.title).toBe(`${title} — AstroViet`);
       expect(

@@ -83,10 +83,16 @@ describe("Router Integration Tests", () => {
     expect(
       await screen.findByRole(
         "heading",
-        { name: /đăng nhập/i },
+        { level: 1, name: /đăng nhập/i },
         { timeout: 5000 },
       ),
     ).toBeInTheDocument();
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    expect(screen.getByRole("main")).toHaveAttribute("id", "main-content");
+    expect(screen.getByRole("link", { name: "AstroViet" })).toHaveAttribute(
+      "href",
+      "/",
+    );
   });
 
   it.each([
@@ -456,20 +462,31 @@ describe("Router Integration Tests", () => {
       });
       await user.click(articleLink);
 
-      expect(
-        await screen.findByRole(
-          "heading",
-          { level: 1, name: "Chiêm tinh học là gì?" },
-          { timeout: 5000 },
-        ),
-      ).toBeInTheDocument();
-      expect(
-        await screen.findByRole(
-          "heading",
-          { level: 2, name: "Khái niệm nền tảng về chiêm tinh học" },
-          { timeout: 5000 },
-        ),
-      ).toBeInTheDocument();
+      // The detail page first renders the header with a loading skeleton, then swaps
+      // the whole subtree for the loaded article. Re-query inside waitFor so the
+      // assertion never runs against the detached loading-state <h1> (CI flake).
+      await waitFor(
+        () => {
+          expect(
+            screen.getByRole("heading", {
+              level: 1,
+              name: "Chiêm tinh học là gì?",
+            }),
+          ).toBeInTheDocument();
+        },
+        { timeout: 5000 },
+      );
+      await waitFor(
+        () => {
+          expect(
+            screen.getByRole("heading", {
+              level: 2,
+              name: "Khái niệm nền tảng về chiêm tinh học",
+            }),
+          ).toBeInTheDocument();
+        },
+        { timeout: 5000 },
+      );
       await waitFor(() => {
         expect(document.title).toBe("Chiêm tinh học là gì? — AstroViet");
       });

@@ -1,0 +1,763 @@
+{
+  "chromium": "159.0.8154.6",
+  "width": 375,
+  "failures": [],
+  "measurements": [
+    {
+      "theme": "light",
+      "role": "/login email placeholder",
+      "fg": "#4B5563",
+      "bg": "#FFFFFF",
+      "opacity": 1,
+      "ratio": 7.56,
+      "limit": 4.5
+    },
+    {
+      "theme": "light",
+      "role": "/login email border",
+      "fg": "#6B7280",
+      "bg": "#FFFFFF",
+      "opacity": 1,
+      "ratio": 4.83,
+      "limit": 3
+    },
+    {
+      "theme": "light",
+      "role": "/login password placeholder",
+      "fg": "#4B5563",
+      "bg": "#FFFFFF",
+      "opacity": 1,
+      "ratio": 7.56,
+      "limit": 4.5
+    },
+    {
+      "theme": "light",
+      "role": "/login password border",
+      "fg": "#6B7280",
+      "bg": "#FFFFFF",
+      "opacity": 1,
+      "ratio": 4.83,
+      "limit": 3
+    },
+    {
+      "theme": "light",
+      "role": "/login primary default",
+      "fg": "#FFFFFF",
+      "bg": "#94651F",
+      "opacity": 1,
+      "ratio": 5.07,
+      "limit": 4.5
+    },
+    {
+      "theme": "light",
+      "role": "/login primary hover",
+      "fg": "#FFFFFF",
+      "bg": "#865A1C",
+      "opacity": 1,
+      "ratio": 6.01,
+      "limit": 4.5
+    },
+    {
+      "theme": "light",
+      "role": "/login primary pressed",
+      "fg": "#FFFFFF",
+      "bg": "#754B15",
+      "opacity": 1,
+      "ratio": 7.57,
+      "limit": 4.5
+    },
+    {
+      "theme": "light",
+      "role": "/login switch default",
+      "fg": "#94651F",
+      "bg": "#FFFFFF",
+      "opacity": 1,
+      "ratio": 5.07,
+      "limit": 4.5
+    },
+    {
+      "theme": "light",
+      "role": "/login switch hover",
+      "fg": "#865A1C",
+      "bg": "#FFFFFF",
+      "opacity": 1,
+      "ratio": 6.01,
+      "limit": 4.5
+    },
+    {
+      "theme": "light",
+      "role": "/login switch pressed",
+      "fg": "#754B15",
+      "bg": "#FFFFFF",
+      "opacity": 1,
+      "ratio": 7.57,
+      "limit": 4.5
+    },
+    {
+      "theme": "light",
+      "role": "/login footer Chính sách riêng tư default",
+      "fg": "#94651F",
+      "bg": "#F7F8FA",
+      "opacity": 1,
+      "ratio": 4.77,
+      "limit": 4.5
+    },
+    {
+      "theme": "light",
+      "role": "/login footer Chính sách riêng tư hover",
+      "fg": "#865A1C",
+      "bg": "#F7F8FA",
+      "opacity": 1,
+      "ratio": 5.66,
+      "limit": 4.5
+    },
+    {
+      "theme": "light",
+      "role": "/login footer Chính sách riêng tư pressed",
+      "fg": "#754B15",
+      "bg": "#F7F8FA",
+      "opacity": 1,
+      "ratio": 7.13,
+      "limit": 4.5
+    },
+    {
+      "theme": "light",
+      "role": "/login footer Điều khoản sử dụng default",
+      "fg": "#94651F",
+      "bg": "#F7F8FA",
+      "opacity": 1,
+      "ratio": 4.77,
+      "limit": 4.5
+    },
+    {
+      "theme": "light",
+      "role": "/login footer Điều khoản sử dụng hover",
+      "fg": "#865A1C",
+      "bg": "#F7F8FA",
+      "opacity": 1,
+      "ratio": 5.66,
+      "limit": 4.5
+    },
+    {
+      "theme": "light",
+      "role": "/login footer Điều khoản sử dụng pressed",
+      "fg": "#754B15",
+      "bg": "#F7F8FA",
+      "opacity": 1,
+      "ratio": 7.13,
+      "limit": 4.5
+    },
+    {
+      "theme": "light",
+      "role": "/login footer Mã nguồn default",
+      "fg": "#94651F",
+      "bg": "#F7F8FA",
+      "opacity": 1,
+      "ratio": 4.77,
+      "limit": 4.5
+    },
+    {
+      "theme": "light",
+      "role": "/login footer Mã nguồn hover",
+      "fg": "#865A1C",
+      "bg": "#F7F8FA",
+      "opacity": 1,
+      "ratio": 5.66,
+      "limit": 4.5
+    },
+    {
+      "theme": "light",
+      "role": "/login footer Mã nguồn pressed",
+      "fg": "#754B15",
+      "bg": "#F7F8FA",
+      "opacity": 1,
+      "ratio": 7.13,
+      "limit": 4.5
+    },
+    {
+      "theme": "light",
+      "role": "/login footer GeoNames default",
+      "fg": "#94651F",
+      "bg": "#F7F8FA",
+      "opacity": 1,
+      "ratio": 4.77,
+      "limit": 4.5
+    },
+    {
+      "theme": "light",
+      "role": "/login footer GeoNames hover",
+      "fg": "#865A1C",
+      "bg": "#F7F8FA",
+      "opacity": 1,
+      "ratio": 5.66,
+      "limit": 4.5
+    },
+    {
+      "theme": "light",
+      "role": "/login footer GeoNames pressed",
+      "fg": "#754B15",
+      "bg": "#F7F8FA",
+      "opacity": 1,
+      "ratio": 7.13,
+      "limit": 4.5
+    },
+    {
+      "theme": "light",
+      "role": "/register email placeholder",
+      "fg": "#4B5563",
+      "bg": "#FFFFFF",
+      "opacity": 1,
+      "ratio": 7.56,
+      "limit": 4.5
+    },
+    {
+      "theme": "light",
+      "role": "/register email border",
+      "fg": "#6B7280",
+      "bg": "#FFFFFF",
+      "opacity": 1,
+      "ratio": 4.83,
+      "limit": 3
+    },
+    {
+      "theme": "light",
+      "role": "/register password placeholder",
+      "fg": "#4B5563",
+      "bg": "#FFFFFF",
+      "opacity": 1,
+      "ratio": 7.56,
+      "limit": 4.5
+    },
+    {
+      "theme": "light",
+      "role": "/register password border",
+      "fg": "#6B7280",
+      "bg": "#FFFFFF",
+      "opacity": 1,
+      "ratio": 4.83,
+      "limit": 3
+    },
+    {
+      "theme": "light",
+      "role": "/register confirmPassword placeholder",
+      "fg": "#4B5563",
+      "bg": "#FFFFFF",
+      "opacity": 1,
+      "ratio": 7.56,
+      "limit": 4.5
+    },
+    {
+      "theme": "light",
+      "role": "/register confirmPassword border",
+      "fg": "#6B7280",
+      "bg": "#FFFFFF",
+      "opacity": 1,
+      "ratio": 4.83,
+      "limit": 3
+    },
+    {
+      "theme": "light",
+      "role": "/register displayName placeholder",
+      "fg": "#4B5563",
+      "bg": "#FFFFFF",
+      "opacity": 1,
+      "ratio": 7.56,
+      "limit": 4.5
+    },
+    {
+      "theme": "light",
+      "role": "/register displayName border",
+      "fg": "#6B7280",
+      "bg": "#FFFFFF",
+      "opacity": 1,
+      "ratio": 4.83,
+      "limit": 3
+    },
+    {
+      "theme": "light",
+      "role": "/register primary default",
+      "fg": "#FFFFFF",
+      "bg": "#94651F",
+      "opacity": 1,
+      "ratio": 5.07,
+      "limit": 4.5
+    },
+    {
+      "theme": "light",
+      "role": "/register primary hover",
+      "fg": "#FFFFFF",
+      "bg": "#865A1C",
+      "opacity": 1,
+      "ratio": 6.01,
+      "limit": 4.5
+    },
+    {
+      "theme": "light",
+      "role": "/register primary pressed",
+      "fg": "#FFFFFF",
+      "bg": "#754B15",
+      "opacity": 1,
+      "ratio": 7.57,
+      "limit": 4.5
+    },
+    {
+      "theme": "light",
+      "role": "/register switch default",
+      "fg": "#94651F",
+      "bg": "#FFFFFF",
+      "opacity": 1,
+      "ratio": 5.07,
+      "limit": 4.5
+    },
+    {
+      "theme": "light",
+      "role": "/register switch hover",
+      "fg": "#865A1C",
+      "bg": "#FFFFFF",
+      "opacity": 1,
+      "ratio": 6.01,
+      "limit": 4.5
+    },
+    {
+      "theme": "light",
+      "role": "/register switch pressed",
+      "fg": "#754B15",
+      "bg": "#FFFFFF",
+      "opacity": 1,
+      "ratio": 7.57,
+      "limit": 4.5
+    },
+    {
+      "theme": "light",
+      "role": "/register privacy default",
+      "fg": "#94651F",
+      "bg": "#FFFFFF",
+      "opacity": 1,
+      "ratio": 5.07,
+      "limit": 4.5
+    },
+    {
+      "theme": "light",
+      "role": "/register privacy hover",
+      "fg": "#865A1C",
+      "bg": "#FFFFFF",
+      "opacity": 1,
+      "ratio": 6.01,
+      "limit": 4.5
+    },
+    {
+      "theme": "light",
+      "role": "/register privacy pressed",
+      "fg": "#754B15",
+      "bg": "#FFFFFF",
+      "opacity": 1,
+      "ratio": 7.57,
+      "limit": 4.5
+    },
+    {
+      "theme": "light",
+      "role": "/register terms default",
+      "fg": "#94651F",
+      "bg": "#FFFFFF",
+      "opacity": 1,
+      "ratio": 5.07,
+      "limit": 4.5
+    },
+    {
+      "theme": "light",
+      "role": "/register terms hover",
+      "fg": "#865A1C",
+      "bg": "#FFFFFF",
+      "opacity": 1,
+      "ratio": 6.01,
+      "limit": 4.5
+    },
+    {
+      "theme": "light",
+      "role": "/register terms pressed",
+      "fg": "#754B15",
+      "bg": "#FFFFFF",
+      "opacity": 1,
+      "ratio": 7.57,
+      "limit": 4.5
+    },
+    {
+      "theme": "dark",
+      "role": "/login email placeholder",
+      "fg": "#9CA3AF",
+      "bg": "#161B2E",
+      "opacity": 1,
+      "ratio": 6.72,
+      "limit": 4.5
+    },
+    {
+      "theme": "dark",
+      "role": "/login email border",
+      "fg": "#9CA3AF",
+      "bg": "#161B2E",
+      "opacity": 1,
+      "ratio": 6.72,
+      "limit": 3
+    },
+    {
+      "theme": "dark",
+      "role": "/login password placeholder",
+      "fg": "#9CA3AF",
+      "bg": "#161B2E",
+      "opacity": 1,
+      "ratio": 6.72,
+      "limit": 4.5
+    },
+    {
+      "theme": "dark",
+      "role": "/login password border",
+      "fg": "#9CA3AF",
+      "bg": "#161B2E",
+      "opacity": 1,
+      "ratio": 6.72,
+      "limit": 3
+    },
+    {
+      "theme": "dark",
+      "role": "/login primary default",
+      "fg": "#12141F",
+      "bg": "#D4A05E",
+      "opacity": 1,
+      "ratio": 7.85,
+      "limit": 4.5
+    },
+    {
+      "theme": "dark",
+      "role": "/login primary hover",
+      "fg": "#12141F",
+      "bg": "#DFAE74",
+      "opacity": 1,
+      "ratio": 9.12,
+      "limit": 4.5
+    },
+    {
+      "theme": "dark",
+      "role": "/login primary pressed",
+      "fg": "#12141F",
+      "bg": "#C58F4D",
+      "opacity": 1,
+      "ratio": 6.47,
+      "limit": 4.5
+    },
+    {
+      "theme": "dark",
+      "role": "/login switch default",
+      "fg": "#D4A05E",
+      "bg": "#161B2E",
+      "opacity": 1,
+      "ratio": 7.31,
+      "limit": 4.5
+    },
+    {
+      "theme": "dark",
+      "role": "/login switch hover",
+      "fg": "#DFAE74",
+      "bg": "#161B2E",
+      "opacity": 1,
+      "ratio": 8.49,
+      "limit": 4.5
+    },
+    {
+      "theme": "dark",
+      "role": "/login switch pressed",
+      "fg": "#C58F4D",
+      "bg": "#161B2E",
+      "opacity": 1,
+      "ratio": 6.02,
+      "limit": 4.5
+    },
+    {
+      "theme": "dark",
+      "role": "/login footer Chính sách riêng tư default",
+      "fg": "#D4A05E",
+      "bg": "#10131F",
+      "opacity": 1,
+      "ratio": 7.92,
+      "limit": 4.5
+    },
+    {
+      "theme": "dark",
+      "role": "/login footer Chính sách riêng tư hover",
+      "fg": "#DFAE74",
+      "bg": "#10131F",
+      "opacity": 1,
+      "ratio": 9.2,
+      "limit": 4.5
+    },
+    {
+      "theme": "dark",
+      "role": "/login footer Chính sách riêng tư pressed",
+      "fg": "#C58F4D",
+      "bg": "#10131F",
+      "opacity": 1,
+      "ratio": 6.53,
+      "limit": 4.5
+    },
+    {
+      "theme": "dark",
+      "role": "/login footer Điều khoản sử dụng default",
+      "fg": "#D4A05E",
+      "bg": "#10131F",
+      "opacity": 1,
+      "ratio": 7.92,
+      "limit": 4.5
+    },
+    {
+      "theme": "dark",
+      "role": "/login footer Điều khoản sử dụng hover",
+      "fg": "#DFAE74",
+      "bg": "#10131F",
+      "opacity": 1,
+      "ratio": 9.2,
+      "limit": 4.5
+    },
+    {
+      "theme": "dark",
+      "role": "/login footer Điều khoản sử dụng pressed",
+      "fg": "#C58F4D",
+      "bg": "#10131F",
+      "opacity": 1,
+      "ratio": 6.53,
+      "limit": 4.5
+    },
+    {
+      "theme": "dark",
+      "role": "/login footer Mã nguồn default",
+      "fg": "#D4A05E",
+      "bg": "#10131F",
+      "opacity": 1,
+      "ratio": 7.92,
+      "limit": 4.5
+    },
+    {
+      "theme": "dark",
+      "role": "/login footer Mã nguồn hover",
+      "fg": "#DFAE74",
+      "bg": "#10131F",
+      "opacity": 1,
+      "ratio": 9.2,
+      "limit": 4.5
+    },
+    {
+      "theme": "dark",
+      "role": "/login footer Mã nguồn pressed",
+      "fg": "#C58F4D",
+      "bg": "#10131F",
+      "opacity": 1,
+      "ratio": 6.53,
+      "limit": 4.5
+    },
+    {
+      "theme": "dark",
+      "role": "/login footer GeoNames default",
+      "fg": "#D4A05E",
+      "bg": "#10131F",
+      "opacity": 1,
+      "ratio": 7.92,
+      "limit": 4.5
+    },
+    {
+      "theme": "dark",
+      "role": "/login footer GeoNames hover",
+      "fg": "#DFAE74",
+      "bg": "#10131F",
+      "opacity": 1,
+      "ratio": 9.2,
+      "limit": 4.5
+    },
+    {
+      "theme": "dark",
+      "role": "/login footer GeoNames pressed",
+      "fg": "#C58F4D",
+      "bg": "#10131F",
+      "opacity": 1,
+      "ratio": 6.53,
+      "limit": 4.5
+    },
+    {
+      "theme": "dark",
+      "role": "/register email placeholder",
+      "fg": "#9CA3AF",
+      "bg": "#161B2E",
+      "opacity": 1,
+      "ratio": 6.72,
+      "limit": 4.5
+    },
+    {
+      "theme": "dark",
+      "role": "/register email border",
+      "fg": "#9CA3AF",
+      "bg": "#161B2E",
+      "opacity": 1,
+      "ratio": 6.72,
+      "limit": 3
+    },
+    {
+      "theme": "dark",
+      "role": "/register password placeholder",
+      "fg": "#9CA3AF",
+      "bg": "#161B2E",
+      "opacity": 1,
+      "ratio": 6.72,
+      "limit": 4.5
+    },
+    {
+      "theme": "dark",
+      "role": "/register password border",
+      "fg": "#9CA3AF",
+      "bg": "#161B2E",
+      "opacity": 1,
+      "ratio": 6.72,
+      "limit": 3
+    },
+    {
+      "theme": "dark",
+      "role": "/register confirmPassword placeholder",
+      "fg": "#9CA3AF",
+      "bg": "#161B2E",
+      "opacity": 1,
+      "ratio": 6.72,
+      "limit": 4.5
+    },
+    {
+      "theme": "dark",
+      "role": "/register confirmPassword border",
+      "fg": "#9CA3AF",
+      "bg": "#161B2E",
+      "opacity": 1,
+      "ratio": 6.72,
+      "limit": 3
+    },
+    {
+      "theme": "dark",
+      "role": "/register displayName placeholder",
+      "fg": "#9CA3AF",
+      "bg": "#161B2E",
+      "opacity": 1,
+      "ratio": 6.72,
+      "limit": 4.5
+    },
+    {
+      "theme": "dark",
+      "role": "/register displayName border",
+      "fg": "#9CA3AF",
+      "bg": "#161B2E",
+      "opacity": 1,
+      "ratio": 6.72,
+      "limit": 3
+    },
+    {
+      "theme": "dark",
+      "role": "/register primary default",
+      "fg": "#12141F",
+      "bg": "#D4A05E",
+      "opacity": 1,
+      "ratio": 7.85,
+      "limit": 4.5
+    },
+    {
+      "theme": "dark",
+      "role": "/register primary hover",
+      "fg": "#12141F",
+      "bg": "#DFAE74",
+      "opacity": 1,
+      "ratio": 9.12,
+      "limit": 4.5
+    },
+    {
+      "theme": "dark",
+      "role": "/register primary pressed",
+      "fg": "#12141F",
+      "bg": "#C58F4D",
+      "opacity": 1,
+      "ratio": 6.47,
+      "limit": 4.5
+    },
+    {
+      "theme": "dark",
+      "role": "/register switch default",
+      "fg": "#D4A05E",
+      "bg": "#161B2E",
+      "opacity": 1,
+      "ratio": 7.31,
+      "limit": 4.5
+    },
+    {
+      "theme": "dark",
+      "role": "/register switch hover",
+      "fg": "#DFAE74",
+      "bg": "#161B2E",
+      "opacity": 1,
+      "ratio": 8.49,
+      "limit": 4.5
+    },
+    {
+      "theme": "dark",
+      "role": "/register switch pressed",
+      "fg": "#C58F4D",
+      "bg": "#161B2E",
+      "opacity": 1,
+      "ratio": 6.02,
+      "limit": 4.5
+    },
+    {
+      "theme": "dark",
+      "role": "/register privacy default",
+      "fg": "#D4A05E",
+      "bg": "#161B2E",
+      "opacity": 1,
+      "ratio": 7.31,
+      "limit": 4.5
+    },
+    {
+      "theme": "dark",
+      "role": "/register privacy hover",
+      "fg": "#DFAE74",
+      "bg": "#161B2E",
+      "opacity": 1,
+      "ratio": 8.49,
+      "limit": 4.5
+    },
+    {
+      "theme": "dark",
+      "role": "/register privacy pressed",
+      "fg": "#C58F4D",
+      "bg": "#161B2E",
+      "opacity": 1,
+      "ratio": 6.02,
+      "limit": 4.5
+    },
+    {
+      "theme": "dark",
+      "role": "/register terms default",
+      "fg": "#D4A05E",
+      "bg": "#161B2E",
+      "opacity": 1,
+      "ratio": 7.31,
+      "limit": 4.5
+    },
+    {
+      "theme": "dark",
+      "role": "/register terms hover",
+      "fg": "#DFAE74",
+      "bg": "#161B2E",
+      "opacity": 1,
+      "ratio": 8.49,
+      "limit": 4.5
+    },
+    {
+      "theme": "dark",
+      "role": "/register terms pressed",
+      "fg": "#C58F4D",
+      "bg": "#161B2E",
+      "opacity": 1,
+      "ratio": 6.02,
+      "limit": 4.5
+    }
+  ]
+}

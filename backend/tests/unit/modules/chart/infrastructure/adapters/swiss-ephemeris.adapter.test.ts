@@ -104,18 +104,20 @@ describe('SwissEphemerisAdapter Integration', () => {
       // To truly prove serialization (and avoid the "39 orphan promises" issue where mocking
       // the synchronous calc_ut with an async function causes the loop to fire off un-awaited promises),
       // we spy on the Mutex's run method and wrap the actual task with a simulated delay.
-      const adapterAny = adapter as any;
-      const originalRun = adapterAny.mutex.run.bind(adapterAny.mutex);
-      vi.spyOn(adapterAny.mutex, 'run').mockImplementation(async (task: () => Promise<any>) => {
-        return originalRun(async () => {
+      const mutex = adapter['mutex'];
+      const originalRun = mutex.run.bind(mutex);
+      vi.spyOn(mutex, 'run').mockImplementation((task) =>
+        originalRun(async () => {
           activeCalls++;
           maxConcurrentCalls = Math.max(maxConcurrentCalls, activeCalls);
-          await new Promise((r) => setTimeout(r, 5)); // Simulate async work yielding the event loop
-          const result = await task();
-          activeCalls--;
-          return result;
-        });
-      });
+          try {
+            await new Promise((r) => setTimeout(r, 5));
+            return await task();
+          } finally {
+            activeCalls--;
+          }
+        }),
+      );
 
       // All 3 concurrent requests must resolve (no throw)
       const results = await Promise.all([reqA, reqB, reqC].map((r) => adapter.calculateNatal(r)));

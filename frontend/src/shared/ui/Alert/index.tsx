@@ -29,10 +29,10 @@ const defaultIcons = {
 };
 
 const variantStyles = {
-  info: "bg-info/10 border-info/20 text-info",
-  success: "bg-success/10 border-success/20 text-success",
-  warning: "bg-warning/10 border-warning/20 text-warning",
-  danger: "bg-danger/10 border-danger/20 text-danger",
+  info: "bg-info/10 border-info/20 text-info auth-tint-info",
+  success: "bg-success/10 border-success/20 text-success auth-tint-success",
+  warning: "bg-warning/10 border-warning/20 text-warning auth-tint-warning",
+  danger: "bg-danger/10 border-danger/20 text-danger auth-tint-danger",
 };
 
 export const Alert = forwardRef<HTMLDivElement, AlertProps>(
@@ -66,14 +66,16 @@ export const Alert = forwardRef<HTMLDivElement, AlertProps>(
       >
         <div className="pt-0.5 shrink-0">{icon || defaultIcons[variant]}</div>
 
-        <div className="flex w-full flex-col gap-1">
+        <div className="flex w-full flex-col gap-1 auth:text-primary">
           {title && (
-            <div className="text-body-md font-semibold leading-none tracking-tight">
+            <div className="text-body-md leading-none font-semibold tracking-tight auth:leading-snug auth:font-medium">
               {title}
             </div>
           )}
           {description && (
-            <div className="text-body-sm opacity-90">{description}</div>
+            <div className="text-body-sm opacity-90 auth:opacity-100">
+              {description}
+            </div>
           )}
           {actions && (
             <div className="mt-2 flex items-center gap-3">{actions}</div>
@@ -84,7 +86,7 @@ export const Alert = forwardRef<HTMLDivElement, AlertProps>(
             type="button"
             onClick={onDismiss}
             aria-label="Đóng"
-            className="absolute right-4 top-4 rounded-sm p-1 opacity-70 transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-offset-2"
+            className="absolute top-4 right-4 rounded-sm p-1 opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-none"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>

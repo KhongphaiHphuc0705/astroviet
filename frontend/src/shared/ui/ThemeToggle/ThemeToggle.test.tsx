@@ -26,6 +26,7 @@ describe("ThemeToggle", () => {
     expect(toggle).toBeInTheDocument();
     expect(toggle).toHaveAttribute("aria-checked", "false");
     expect(toggle).toHaveAttribute("aria-label", "Giao diện tối");
+    expect(toggle).toHaveClass("h-hit-area", "w-hit-area");
   });
 
   it("toggles to dark theme on click", async () => {

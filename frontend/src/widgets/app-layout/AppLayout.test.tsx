@@ -258,4 +258,37 @@ describe("AppLayout", () => {
       within(footer).getByRole("link", { name: "GeoNames" }),
     ).toHaveAttribute("href", GEONAMES_URL);
   });
+
+  it("S6.3.5b: renders sticky 64px solid header with 44px Menu button, full static brand, and preserves KG-S6-12 dashboard link", () => {
+    renderWithProviders(<AppLayout>Dashboard Content</AppLayout>);
+
+    const header = screen.getByRole("banner");
+    expect(header).toHaveClass(
+      "sticky",
+      "top-0",
+      "h-[64px]",
+      "bg-surface",
+      "border-b",
+    );
+
+    const menuBtn = within(header).getByRole("button", { name: "Menu" });
+    expect(menuBtn).toHaveClass("h-hit-area", "w-hit-area");
+    expect(menuBtn).toHaveAttribute("aria-expanded", "false");
+
+    const brand = within(header).getByText("AstroViet");
+    expect(brand.tagName).toBe("DIV");
+    expect(brand).toHaveClass(
+      "min-h-hit-area",
+      "whitespace-nowrap",
+      "text-header-brand",
+    );
+
+    // KG-S6-12 remains OPEN: dashboard link still points to "/"
+    const desktopNav = screen.getByRole("navigation", {
+      name: "Điều hướng chính",
+    });
+    expect(
+      within(desktopNav).getByRole("link", { name: "Bảng điều khiển" }),
+    ).toHaveAttribute("href", "/");
+  });
 });

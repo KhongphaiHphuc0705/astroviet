@@ -638,7 +638,7 @@ export default function VerifyPage() {
                     className="flex flex-col gap-6"
                   >
                     <div className="flex flex-col gap-1.5">
-                      <h3 className="font-display text-heading-md font-semibold leading-none tracking-tight">
+                      <h3 className="font-display text-heading-md leading-none font-semibold tracking-tight">
                         Create project
                       </h3>
                       <p className="text-body-sm text-secondary">
