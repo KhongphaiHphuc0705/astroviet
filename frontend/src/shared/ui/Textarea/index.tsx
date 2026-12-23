@@ -143,11 +143,11 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
               "border-transparent bg-canvas focus-within:border-accent-secondary focus-within:bg-surface focus-within:ring-focus",
             // Error
             hasError &&
-              "focus-within:ring-danger/20 border-danger focus-within:border-danger",
+              "border-danger focus-within:border-danger focus-within:ring-danger/20",
             // Success
             success &&
               !hasError &&
-              "focus-within:ring-success/20 border-success focus-within:border-success",
+              "border-success focus-within:border-success focus-within:ring-success/20",
             // Disabled & Readonly
             disabled && "cursor-not-allowed opacity-50",
             readOnly && "bg-black/5 dark:bg-white/5",

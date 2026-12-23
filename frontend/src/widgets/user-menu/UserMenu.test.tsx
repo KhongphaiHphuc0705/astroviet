@@ -1,8 +1,10 @@
 import { QueryClientProvider } from "@tanstack/react-query";
 import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { http, HttpResponse } from "msw";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { beforeEach, afterEach, describe, expect, it } from "vitest";
+import { axe } from "vitest-axe";
 
 import {
   logoutSuccess,
@@ -109,5 +111,53 @@ describe("UserMenu - Tests", () => {
       await user.click(themeSwitch);
     });
     expect(themeSwitch).toHaveAttribute("aria-checked", "true");
+  });
+
+  it("Test 4 (S6.3.5b): keeps 44px touch targets, accessible names, readable user label, prevents duplicate logout clicks while loading, and passes axe", async () => {
+    let callCount = 0;
+    let resolveLogout!: () => void;
+    server.use(
+      http.post("*/api/v1/auth/logout", async () => {
+        callCount += 1;
+        await new Promise<void>((resolve) => {
+          resolveLogout = resolve;
+        });
+        return new HttpResponse(null, { status: 204 });
+      }),
+    );
+
+    const user = userEvent.setup();
+    const { container } = render(<UserMenu />, { wrapper });
+
+    const themeSwitch = screen.getByRole("switch", { name: "Giao diện tối" });
+    expect(themeSwitch).toHaveClass("h-hit-area", "w-hit-area");
+
+    const userLabel = screen.getByText("Test User");
+    expect(userLabel).toHaveClass("text-secondary");
+
+    const settingsLink = screen.getByRole("link", { name: "Cài đặt" });
+    expect(settingsLink).toHaveAttribute("href", "/app/settings");
+    expect(settingsLink).toHaveClass("h-hit-area", "w-hit-area");
+
+    const logoutBtn = screen.getByRole("button", { name: "Đăng xuất" });
+    expect(logoutBtn).toHaveClass("h-hit-area", "w-hit-area");
+
+    expect(await axe(container)).toHaveNoViolations();
+
+    // Trigger logout and attempt rapid duplicate click while pending
+    await user.click(logoutBtn);
+    await waitFor(() => {
+      expect(logoutBtn).toHaveAttribute("aria-busy", "true");
+      expect(logoutBtn).toBeDisabled();
+    });
+    await user.click(logoutBtn);
+    expect(callCount).toBe(1);
+
+    resolveLogout();
+
+    await waitFor(() => {
+      expect(screen.getByTestId("login-page")).toBeInTheDocument();
+    });
+    expect(callCount).toBe(1);
   });
 });

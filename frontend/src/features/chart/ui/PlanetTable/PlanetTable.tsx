@@ -73,7 +73,7 @@ export function PlanetTable({
               Vị trí hành tinh — Natal Chart, {planets.length} hàng
             </caption>
             <thead>
-              <tr className="text-body-xs border-b border-subtle font-medium uppercase text-subtle">
+              <tr className="text-body-xs border-b border-subtle font-medium text-subtle uppercase">
                 <th scope="col" className={cn(cellPadding, "text-left")}>
                   Hành tinh
                 </th>
@@ -226,7 +226,7 @@ export function PlanetTable({
                   isSelected && "bg-surface-raised ring-2 ring-accent-primary",
                   isRelated &&
                     !isSelected &&
-                    "bg-surface-raised/40 ring-accent-primary/60 ring-1",
+                    "bg-surface-raised/40 ring-1 ring-accent-primary/60",
                 )}
               >
                 <div className="flex items-center justify-between">

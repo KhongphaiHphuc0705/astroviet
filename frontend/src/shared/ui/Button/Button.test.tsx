@@ -7,6 +7,56 @@ import { axe } from "vitest-axe";
 import { Button } from "./index";
 
 describe("Button", () => {
+  it("scopes solid action states to Auth and preserves opacity elsewhere", () => {
+    render(<Button>Submit</Button>);
+    expect(screen.getByRole("button")).toHaveClass(
+      "bg-accent-action",
+      "text-on-accent",
+      "hover:opacity-90",
+      "active:opacity-80",
+      "auth:hover:opacity-100",
+      "auth:active:opacity-100",
+      "auth:hover:bg-auth-action-hover",
+      "auth:active:bg-auth-action-pressed",
+    );
+  });
+
+  it("uses action colors for link buttons and preserves the danger palette", () => {
+    render(
+      <>
+        <Button variant="link" href="/login">
+          Login
+        </Button>
+        <Button variant="danger">Delete</Button>
+      </>,
+    );
+    expect(screen.getByRole("link")).toHaveClass(
+      "text-accent-action",
+      "auth:hover:text-auth-action-hover",
+      "auth:active:text-auth-action-pressed",
+      "auth:focus-visible:underline",
+    );
+    expect(screen.getByRole("button")).toHaveClass(
+      "bg-danger",
+      "hover:opacity-90",
+      "active:opacity-80",
+    );
+  });
+
+  it("keeps the loading spinner on solid action color when also disabled", () => {
+    const { rerender } = render(<Button disabled>Register</Button>);
+    const button = screen.getByRole("button");
+    expect(button).toHaveClass("auth:bg-surface-hover", "auth:text-secondary");
+    rerender(
+      <Button disabled isLoading>
+        Register
+      </Button>,
+    );
+    expect(button).toHaveClass("bg-accent-action", "auth:disabled:opacity-100");
+    expect(button).not.toHaveClass("auth:bg-surface-hover");
+    expect(button).not.toHaveClass("auth:hover:bg-auth-action-hover");
+  });
+
   it("renders children correctly", () => {
     render(<Button>Click me</Button>);
     expect(

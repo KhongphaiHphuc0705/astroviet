@@ -76,7 +76,7 @@ export function InterpretationItem({
       className={cn(
         "border-b border-subtle py-3 transition-colors last:border-b-0 motion-reduce:transition-none",
         selected &&
-          "bg-surface-raised/40 ring-accent-primary/60 rounded-md px-2 ring-1",
+          "rounded-md bg-surface-raised/40 px-2 ring-1 ring-accent-primary/60",
       )}
     >
       <h4 className="flex items-center gap-2">

@@ -131,7 +131,7 @@ export const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(
                     className={cn(
                       "flex h-control-md w-control-md items-center justify-center rounded-full border bg-canvas transition-colors duration-fast",
                       hasError
-                        ? "peer-focus-visible:ring-danger/20 border-danger"
+                        ? "border-danger peer-focus-visible:ring-danger/20"
                         : "border-strong peer-focus-visible:border-accent-secondary peer-focus-visible:ring-focus",
                       "peer-checked:border-accent-primary peer-checked:bg-accent-primary",
                       "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-1 peer-focus-visible:ring-offset-canvas",

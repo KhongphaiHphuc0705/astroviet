@@ -12,6 +12,7 @@ import {
 } from "@features/auth/api/mocks/handlers";
 import { createQueryClient } from "@shared/api/queryClient";
 import { server } from "@test/msw-server";
+import { AuthLayout } from "@widgets/auth-layout";
 
 import LoginPage from "./page";
 
@@ -209,5 +210,138 @@ describe("LoginPage - Accessibility", () => {
 
     const results = await axe(container);
     expect(results).toHaveNoViolations();
+  });
+
+  it("S6.3.5a: renders single h1, single main, skip link, brand link, and keyboard tab order inside AuthLayout", async () => {
+    const user = userEvent.setup();
+    const { container } = render(
+      <QueryClientProvider client={createQueryClient()}>
+        <MemoryRouter
+          initialEntries={[
+            { pathname: "/login", state: { accountDeleted: true } },
+          ]}
+        >
+          <Routes>
+            <Route
+              path="/login"
+              element={
+                <AuthLayout>
+                  <LoginPage />
+                </AuthLayout>
+              }
+            />
+          </Routes>
+        </MemoryRouter>
+      </QueryClientProvider>,
+    );
+
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    expect(
+      screen.getByRole("heading", { level: 1, name: "ĐĂNG NHẬP" }),
+    ).toBeInTheDocument();
+    expect(screen.getAllByRole("main")).toHaveLength(1);
+    expect(screen.getByRole("main")).toHaveAttribute("id", "main-content");
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "Tài khoản đã được xoá",
+    );
+    expect(screen.queryByText(/quên mật khẩu/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/ghi nhớ đăng nhập/i)).not.toBeInTheDocument();
+    expect(
+      screen.queryByText(/nhận bản tin|newsletter/i),
+    ).not.toBeInTheDocument();
+
+    // Keyboard Tab order: SkipLink -> brand -> theme switch -> Email -> Password -> toggle -> submit -> register link
+    await user.tab();
+    expect(
+      screen.getByRole("link", { name: "Chuyển đến nội dung chính" }),
+    ).toHaveFocus();
+    await user.tab();
+    expect(screen.getByRole("link", { name: "AstroViet" })).toHaveFocus();
+    await user.tab();
+    expect(screen.getByRole("switch", { name: "Giao diện tối" })).toHaveFocus();
+    await user.tab();
+    expect(screen.getByLabelText("Email")).toHaveFocus();
+    await user.tab();
+    expect(screen.getByLabelText("Mật khẩu")).toHaveFocus();
+    await user.tab();
+    expect(screen.getByRole("button", { name: "Show password" })).toHaveFocus();
+    await user.tab();
+    expect(screen.getByRole("button", { name: "Đăng nhập" })).toHaveFocus();
+    await user.tab();
+    expect(screen.getByRole("link", { name: "Đăng ký" })).toHaveFocus();
+
+    const results = await axe(container);
+    expect(results).toHaveNoViolations();
+  });
+
+  it("S6.3.5a: disables inputs and shows loading state while submitting via Enter key", async () => {
+    let resolveLogin!: () => void;
+    server.use(
+      http.post("*/api/v1/auth/login", async () => {
+        await new Promise<void>((resolve) => {
+          resolveLogin = resolve;
+        });
+        return HttpResponse.json({
+          accessToken: "mock-token",
+          expiresIn: 900,
+          user: {
+            id: "1",
+            email: "test@example.com",
+            displayName: "Test",
+            role: "user",
+          },
+        });
+      }),
+    );
+
+    const user = userEvent.setup();
+    render(<LoginPage />, { wrapper });
+
+    await user.type(screen.getByLabelText("Email"), "test@example.com");
+    await user.type(screen.getByLabelText("Mật khẩu"), "password123{Enter}");
+
+    await waitFor(() => {
+      expect(screen.getByRole("button", { name: "Đăng nhập" })).toHaveAttribute(
+        "aria-busy",
+        "true",
+      );
+      expect(screen.getByLabelText("Email")).toBeDisabled();
+      expect(screen.getByLabelText("Mật khẩu")).toBeDisabled();
+    });
+
+    resolveLogin();
+
+    await waitFor(() => {
+      expect(screen.getByTestId("app-page")).toBeInTheDocument();
+    });
+  });
+
+  it("shows Caps Lock hint when active on password input, clears on blur, and focuses first invalid field on submit", async () => {
+    const user = userEvent.setup();
+    render(<LoginPage />, { wrapper });
+
+    const emailInput = screen.getByLabelText("Email");
+    const passwordInput = screen.getByLabelText("Mật khẩu");
+
+    await user.click(screen.getByRole("button", { name: "Đăng nhập" }));
+    expect(await screen.findByText("Email không hợp lệ.")).toBeInTheDocument();
+    expect(emailInput).toHaveFocus();
+
+    passwordInput.focus();
+    const capsEvent = new KeyboardEvent("keydown", {
+      key: "A",
+      bubbles: true,
+    });
+    Object.defineProperty(capsEvent, "getModifierState", {
+      value: (modifier: string) => modifier === "CapsLock",
+    });
+    passwordInput.dispatchEvent(capsEvent);
+
+    expect(await screen.findByText("Caps Lock đang bật")).toBeInTheDocument();
+
+    emailInput.focus();
+    await waitFor(() => {
+      expect(screen.queryByText("Caps Lock đang bật")).not.toBeInTheDocument();
+    });
   });
 });

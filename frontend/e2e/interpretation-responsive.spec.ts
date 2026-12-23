@@ -1132,3 +1132,90 @@ test.describe("M6.7: Accessibility Tree & Screen Reader Verification (M6-S01..S1
     await expect(liveRegion).toContainText("Đã chọn Mặt Trời");
   });
 });
+
+test.describe("S6.3.5b: Signed-in Header Narrow Viewport & Touch Targets", () => {
+  test("verifies zero horizontal overflow, 44px controls, and full brand across signed-in routes at 320px and 375px", async ({
+    page,
+  }) => {
+    await setupChartMocks(page, { chart: chartFull });
+    await page.route("**/api/v1/birth-profiles*", async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({
+          items: [],
+          total: 0,
+          page: 1,
+          pageSize: 12,
+        }),
+      });
+    });
+    await page.route("**/api/v1/charts?*", async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({
+          items: [],
+          total: 0,
+          page: 1,
+          pageSize: 12,
+        }),
+      });
+    });
+
+    const routes = [
+      "/app",
+      "/app/profiles",
+      "/app/charts",
+      `/app/charts/${chartFull.id}`,
+      "/app/settings",
+    ];
+
+    for (const width of [320, 375]) {
+      await page.setViewportSize({ width, height: 800 });
+      for (const routePath of routes) {
+        await page.goto(routePath, { waitUntil: "domcontentloaded" });
+        const header = page.getByRole("banner");
+        await expect(header).toBeVisible();
+
+        const metrics = await page.evaluate(() => {
+          const h = document.querySelector("header");
+          const rect = h?.getBoundingClientRect();
+          const controls = [
+            h?.querySelector('button[aria-label="Menu"]'),
+            h?.querySelector('button[aria-label="Giao diện tối"]'),
+            h?.querySelector('a[href="/app/settings"]'),
+            Array.from(h?.querySelectorAll("button") ?? []).find((b) =>
+              b.textContent?.includes("Đăng xuất"),
+            ),
+          ].map((el) => {
+            const r = el?.getBoundingClientRect();
+            return r
+              ? {
+                  width: Math.round(r.width),
+                  height: Math.round(r.height),
+                  left: Math.round(r.left),
+                  right: Math.round(r.right),
+                }
+              : null;
+          });
+          return {
+            overflowX: document.documentElement.scrollWidth > window.innerWidth,
+            headerHeight: rect ? Math.round(rect.height) : null,
+            controls,
+          };
+        });
+
+        expect(metrics.overflowX).toBe(false);
+        expect(metrics.headerHeight).toBe(64);
+        for (const box of metrics.controls) {
+          expect(box).not.toBeNull();
+          expect(box!.width).toBeGreaterThanOrEqual(44);
+          expect(box!.height).toBeGreaterThanOrEqual(44);
+          expect(box!.left).toBeGreaterThanOrEqual(0);
+          expect(box!.right).toBeLessThanOrEqual(width);
+        }
+      }
+    }
+  });
+});

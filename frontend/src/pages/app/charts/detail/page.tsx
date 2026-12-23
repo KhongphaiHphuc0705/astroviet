@@ -258,7 +258,7 @@ export default function ChartDetailPage() {
       <h1
         ref={headingRef}
         tabIndex={-1}
-        className="text-display-sm font-semibold outline-none ring-focus focus-visible:ring-2"
+        className="text-display-sm font-semibold ring-focus outline-none focus-visible:ring-2"
       >
         Lá số sinh
       </h1>

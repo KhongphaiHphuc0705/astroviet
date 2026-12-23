@@ -194,14 +194,14 @@ export function ChartWheel({
         aria-label="Khung biểu đồ, có thể cuộn khi phóng to hoặc màn hình hẹp"
         tabIndex={0}
         style={{ "--zoom": zoom } as React.CSSProperties}
-        className="mx-auto w-full max-w-[640px] touch-pan-x touch-pan-y touch-pinch-zoom overflow-auto rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus max-md:aspect-square"
+        className="mx-auto w-full max-w-[640px] touch-pan-x touch-pan-y touch-pinch-zoom overflow-auto rounded-md focus-visible:ring-2 focus-visible:ring-focus focus-visible:outline-none max-md:aspect-square"
       >
         <svg
           viewBox="0 0 600 600"
           role="group"
           aria-labelledby={titleId}
           aria-describedby={descId}
-          className="mx-auto h-auto max-md:w-[max(400px,calc(var(--zoom)*100%))] max-md:max-w-none md:w-full md:min-w-[400px] md:max-w-[640px]"
+          className="mx-auto h-auto max-md:w-[max(400px,calc(var(--zoom)*100%))] max-md:max-w-none md:w-full md:max-w-[640px] md:min-w-[400px]"
         >
           <title id={titleId}>Biểu đồ Natal</title>
           <desc id={descId}>{description}</desc>
