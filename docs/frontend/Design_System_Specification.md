@@ -524,6 +524,9 @@ Mỗi thay đổi `MAJOR` (mục 16.5) phải kèm 1 đoạn Migration Note ng�
 
 Các quy ước as-built sau đây đã được xác minh trên cả Light và Dark theme tại Sprint 6 M3 (`6430704`, Frontend CI `#556`, Backend CI `#583`) và là **đầu vào bắt buộc cho M4 (Landing Page)** cùng các màn hình công khai/nội bộ kế tiếp:
 
+0. **Nguồn chuẩn thực tế (Source of Truth — cập nhật theo `KG-S6-18`):**
+   - Tệp Figma `AstroViet · Proposed` hiện có hai collection đơn-mode (`Light Theme`, `Dark Theme`) và **chưa xác minh được liên kết Variables trên 3.020 node** (`KG-S6-18`, `ACCEPTED GAP`). Do đó **Figma không còn là nguồn chuẩn vận hành**; bộ ảnh 25 PNG xuất tại `docs/frontend/design/sprint6-m3/proposed/` chỉ đóng vai trò mốc tham khảo bố cục tĩnh.
+   - **Từ M4 trở đi, `frontend/src/app/styles/tokens.css` (được khóa tự động bởi `tokens.test.ts` cùng bản xuất DTCG JSON) là nguồn chuẩn (Source of Truth) thực tế** cho toàn bộ hệ màu, tương phản và token hai theme.
 1. **Token accent theo vai trò & cách dùng:**
    - Dùng nhóm màu đạt WCAG AA (`#94651F` Light / `#D4A05E` Dark, `≥ 4,5:1`) cho chữ nhấn, link, brand trên nền sáng và CTA chữ trắng (`--color-auth-action`, `--color-header-brand`, hoặc token additive tương đương cho M4 theo §17.2).
    - Trạng thái `hover` và `pressed` trên nút màu đặc **bắt buộc dùng token màu đặc riêng** (`#865A1C` / `#754B15` Light; `#DFAE74` / `#C58F4D` Dark), giữ tương phản ≥ `4,5:1` thay vì giảm opacity.
@@ -543,7 +546,7 @@ Các quy ước as-built sau đây đã được xác minh trên cả Light và 
    - **Không** dùng thẻ bán trong suốt kiểu `bg-white/50` trên nền tối/gradient khiến chữ ở Light theme mất tương phản.
    - **Không** dùng `opacity-90`/`opacity-80` cho hover/active của nút chữ trắng trên nền sáng (làm contrast tụt xuống `~4,18:1` và `~3,45:1`).
    - **Không** dùng `text-muted` (`2,54:1` Light / `3,53:1` Dark) cho nhãn điều khiển, tên người dùng hay văn bản cần đọc; chỉ dùng `text-secondary` trở lên.
-   - **Không** thêm animation/motion mới mà thiếu cơ chế tắt hoàn toàn ở `@media (prefers-reduced-motion: reduce)` (`animation-name: none; transition-property: none`).
+   - **Không** thêm animation/motion mới mà thiếu cơ chế tắt hoàn toàn ở `@media (prefers-reduced-motion: reduce)` (`animation-name: none; transition-property: none`), và tránh thêm animation chạy vô hạn chưa đo chi phí GPU/pin trên mobile (theo dõi tại `KG-S6-21`).
 
 ---
 
