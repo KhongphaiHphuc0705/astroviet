@@ -1,16 +1,25 @@
+import { useMemo } from "react";
+
 import {
+  buildLandingSeo,
   ChartPreview,
   FinalCta,
   HowItWorks,
   KnowledgeTeaser,
   LandingDisclaimer,
   LandingHero,
+  useLandingSiteUrl,
   ValueCards,
 } from "@features/landing";
+import { usePageMeta } from "@shared/hooks/usePageMeta";
 import { useAuthStore } from "@shared/stores/authStore";
 
 export default function HomePage() {
   const authStatus = useAuthStore((state) => state.status);
+  const siteUrl = useLandingSiteUrl();
+  const seo = useMemo(() => buildLandingSeo(siteUrl), [siteUrl]);
+
+  usePageMeta(seo);
 
   return (
     <div

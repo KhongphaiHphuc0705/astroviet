@@ -17,6 +17,12 @@ import {
   getChartSuccess,
   mockListCharts,
 } from "@features/chart/api/mocks/handlers";
+import {
+  LANDING_DESCRIPTION,
+  LANDING_OG_IMAGE_ALT,
+  LANDING_OG_IMAGE_PATH,
+  LANDING_TITLE,
+} from "@features/landing";
 import { createQueryClient } from "@shared/api/queryClient";
 import { useAuthStore } from "@shared/stores/authStore";
 import { server } from "@test/msw-server";
@@ -528,7 +534,7 @@ describe("Router Integration Tests", () => {
           ?.getAttribute("content"),
       ).toBe("website");
 
-      // 4. Navigate Listing -> Home (non-KB route): metadata cleaned up & title restored
+      // 4. Navigate Listing -> Home (/): KB metadata replaced by Landing metadata (S6.4.3a)
       const brandLinks = screen.getAllByRole("link", { name: "AstroViet" });
       expect(brandLinks.length).toBeGreaterThan(0);
       await user.click(brandLinks[0]!);
@@ -544,6 +550,47 @@ describe("Router Integration Tests", () => {
         ),
       ).toBeInTheDocument();
       await waitFor(() => {
+        expect(document.title).toBe(LANDING_TITLE);
+      });
+      expect(
+        document.head
+          .querySelector('meta[name="description"]')
+          ?.getAttribute("content"),
+      ).toBe(LANDING_DESCRIPTION);
+      expect(
+        document.head
+          .querySelector('link[rel="canonical"]')
+          ?.getAttribute("href"),
+      ).toMatch(/\/$/);
+      expect(
+        document.head
+          .querySelector('link[rel="canonical"]')
+          ?.getAttribute("href"),
+      ).not.toContain("/knowledge");
+      expect(
+        document.head
+          .querySelector('meta[property="og:image"]')
+          ?.getAttribute("content"),
+      ).toContain(LANDING_OG_IMAGE_PATH);
+      expect(
+        document.head
+          .querySelector('meta[property="og:image:alt"]')
+          ?.getAttribute("content"),
+      ).toBe(LANDING_OG_IMAGE_ALT);
+
+      // 5. Navigate Home (/) -> /login (non-SEO route): all Landing metadata cleaned up & title restored
+      const loginLinks = screen.getAllByRole("link", { name: "Đăng nhập" });
+      expect(loginLinks.length).toBeGreaterThan(0);
+      await user.click(loginLinks[0]!);
+
+      expect(
+        await screen.findByRole(
+          "heading",
+          { level: 1, name: /đăng nhập/i },
+          { timeout: 5000 },
+        ),
+      ).toBeInTheDocument();
+      await waitFor(() => {
         expect(document.title).toBe("AstroViet");
       });
       expect(
@@ -552,6 +599,74 @@ describe("Router Integration Tests", () => {
       expect(document.head.querySelector('link[rel="canonical"]')).toBeNull();
       expect(
         document.head.querySelector('meta[property="og:type"]'),
+      ).toBeNull();
+      expect(
+        document.head.querySelector('meta[property="og:image"]'),
+      ).toBeNull();
+      expect(
+        document.head.querySelector('meta[property="og:image:width"]'),
+      ).toBeNull();
+
+      scrollSpy.mockRestore();
+    });
+
+    it("LP-U-route-1: navigating Home (/) -> Knowledge (/knowledge) removes Landing og:image* tags so KB keeps zero og:image (S6.4.3a, D-F6-D1)", async () => {
+      const user = userEvent.setup();
+      const scrollSpy = vi
+        .spyOn(window, "scrollTo")
+        .mockImplementation(() => {});
+
+      const router = createMemoryRouter(routesConfig, {
+        initialEntries: ["/"],
+      });
+      const queryClient = createQueryClient();
+
+      render(
+        <QueryClientProvider client={queryClient}>
+          <RouterProvider router={router} />
+        </QueryClientProvider>,
+      );
+
+      expect(
+        await screen.findByRole(
+          "heading",
+          { level: 1, name: /Khám phá bản đồ sao phương Tây của bạn/i },
+          { timeout: 5000 },
+        ),
+      ).toBeInTheDocument();
+      await waitFor(() => {
+        expect(document.title).toBe(LANDING_TITLE);
+      });
+      expect(
+        document.head
+          .querySelector('meta[property="og:image"]')
+          ?.getAttribute("content"),
+      ).toContain(LANDING_OG_IMAGE_PATH);
+
+      const kbLinks = screen.getAllByRole("link", { name: "Kiến thức" });
+      await user.click(kbLinks[0]!);
+
+      expect(
+        await screen.findByRole(
+          "heading",
+          { level: 1, name: "Kiến thức chiêm tinh" },
+          { timeout: 5000 },
+        ),
+      ).toBeInTheDocument();
+      await waitFor(() => {
+        expect(document.title).toBe("Kiến thức chiêm tinh — AstroViet");
+      });
+      expect(
+        document.head.querySelector('meta[property="og:image"]'),
+      ).toBeNull();
+      expect(
+        document.head.querySelector('meta[property="og:image:width"]'),
+      ).toBeNull();
+      expect(
+        document.head.querySelector('meta[property="og:image:height"]'),
+      ).toBeNull();
+      expect(
+        document.head.querySelector('meta[property="og:image:alt"]'),
       ).toBeNull();
 
       scrollSpy.mockRestore();
