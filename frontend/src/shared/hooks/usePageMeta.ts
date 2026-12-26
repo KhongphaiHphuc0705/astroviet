@@ -5,6 +5,10 @@ export interface PageMetaOpenGraph {
   readonly title: string;
   readonly description: string;
   readonly url?: string;
+  readonly image?: string;
+  readonly imageWidth?: number;
+  readonly imageHeight?: number;
+  readonly imageAlt?: string;
 }
 
 export interface PageMeta {
@@ -78,11 +82,12 @@ function upsertHeadTag(
 /**
  * Manages document `<head>` metadata (`title`, `description`, `canonical`, `robots`,
  * and Open Graph tags) with automatic cleanup/restoration on route change or unmount
- * (D-F6.4-02, AC-F6.4-A02, AC-F6.4-A03).
+ * (D-F6.4-02, AC-F6.4-A02, AC-F6.4-A03, O-M4-07).
  *
  * - Strictly SSR-safe: DOM mutations only run inside `useEffect`.
  * - Tracks primitive field values in effect dependencies to avoid redundant DOM churn.
- * - Intentionally omits `og:image` (D-F6-D1).
+ * - `og:image*` tags are strictly opt-in: omitted when undefined so Knowledge Base
+ *   routes continue to emit zero `og:image` tags (D-F6-D1 / KB-P04).
  */
 export function usePageMeta(meta: PageMeta | null): void {
   const hasMeta = meta !== null;
@@ -94,6 +99,10 @@ export function usePageMeta(meta: PageMeta | null): void {
   const ogTitle = meta?.openGraph?.title;
   const ogDescription = meta?.openGraph?.description;
   const ogUrl = meta?.openGraph?.url;
+  const ogImage = meta?.openGraph?.image;
+  const ogImageWidth = meta?.openGraph?.imageWidth;
+  const ogImageHeight = meta?.openGraph?.imageHeight;
+  const ogImageAlt = meta?.openGraph?.imageAlt;
 
   useEffect(() => {
     if (!hasMeta || title === undefined || typeof document === "undefined") {
@@ -163,8 +172,52 @@ export function usePageMeta(meta: PageMeta | null): void {
       upsertHeadTag("meta", "property", "og:url", "content", ogUrl, records);
     }
 
-    // Remove any unclaimed prerendered tags (e.g. canonical/og:url when transitioning
-    // to a state like NotFound or production without VITE_SITE_URL).
+    if (ogImage !== undefined) {
+      upsertHeadTag(
+        "meta",
+        "property",
+        "og:image",
+        "content",
+        ogImage,
+        records,
+      );
+    }
+
+    if (ogImageWidth !== undefined) {
+      upsertHeadTag(
+        "meta",
+        "property",
+        "og:image:width",
+        "content",
+        String(ogImageWidth),
+        records,
+      );
+    }
+
+    if (ogImageHeight !== undefined) {
+      upsertHeadTag(
+        "meta",
+        "property",
+        "og:image:height",
+        "content",
+        String(ogImageHeight),
+        records,
+      );
+    }
+
+    if (ogImageAlt !== undefined) {
+      upsertHeadTag(
+        "meta",
+        "property",
+        "og:image:alt",
+        "content",
+        ogImageAlt,
+        records,
+      );
+    }
+
+    // Remove any unclaimed prerendered tags (e.g. canonical/og:url/og:image when
+    // transitioning to a state like NotFound or a route without those tags).
     document.head
       .querySelectorAll(
         `meta[${PRERENDERED_ATTR}], link[rel="canonical"][${PRERENDERED_ATTR}]`,
@@ -195,5 +248,9 @@ export function usePageMeta(meta: PageMeta | null): void {
     ogTitle,
     ogDescription,
     ogUrl,
+    ogImage,
+    ogImageWidth,
+    ogImageHeight,
+    ogImageAlt,
   ]);
 }

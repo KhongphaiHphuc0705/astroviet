@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <!-- THEME_SCRIPT_INJECTION_POINT -->
+    <script>
+      (function () {
+        // Phải khớp key trong shared/config/constants.ts — đổi 1 nơi phải đổi cả 2
+        var storageKey = "astroviet-theme-preference";
+        var preference = "system";
+        try {
+          var persisted = localStorage.getItem(storageKey);
+          if (persisted) {
+            // Zustand's persist middleware format: { state: { preference: 'dark' }, version: 0 }
+            var parsed = JSON.parse(persisted);
+            if (parsed && parsed.state && parsed.state.preference) {
+              preference = parsed.state.preference;
+            }
+          }
+        } catch (e) {}
+
+        var resolvedTheme = preference;
+        if (preference !== "light" && preference !== "dark") {
+          try {
+            var mql = window.matchMedia("(prefers-color-scheme: dark)");
+            resolvedTheme = mql.matches ? "dark" : "light";
+          } catch (e) {
+            resolvedTheme = "light";
+          }
+        }
+        document.documentElement.setAttribute("data-theme", resolvedTheme);
+      })();
+    </script>
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/fonts/inter/inter-regular.woff2"
+    />
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AstroViet</title>
+    <script type="module" crossorigin src="/assets/index-CFnhyV-o.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BLXQ4ufn.js">
+    <link rel="modulepreload" crossorigin href="/assets/schemas-DdppeUnA.js">
+    <link rel="modulepreload" crossorigin href="/assets/jsx-runtime-gGIMCLGM.js">
+    <link rel="modulepreload" crossorigin href="/assets/retryer-kIa6Yh3O.js">
+    <link rel="modulepreload" crossorigin href="/assets/Button-BrTBpR87.js">
+    <link rel="modulepreload" crossorigin href="/assets/Container-aTtT8rIa.js">
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-DO7nvOSv.js">
+    <link rel="modulepreload" crossorigin href="/assets/constants-Ciw_9PsC.js">
+    <link rel="modulepreload" crossorigin href="/assets/SkipLink-CMx_z1dl.js">
+    <link rel="modulepreload" crossorigin href="/assets/responsiveMappings-Ci6d7TVA.js">
+    <link rel="modulepreload" crossorigin href="/assets/env-NKGiyR-V.js">
+    <link rel="modulepreload" crossorigin href="/assets/report-error-Cg1XR6hx.js">
+    <link rel="modulepreload" crossorigin href="/assets/error-messages-Bpo7ptTq.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-CMCQT3Gi.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <div id="modal-root"></div>
+  </body>
+</html>

@@ -51,14 +51,14 @@ AstroViet không lấy cảm hứng từ thẩm mỹ "huyền bí" thường th�
 
 ### 1.2. Nguyên tắc cốt lõi
 
-| Nguyên tắc | Ý nghĩa thực thi |
-|---|---|
-| **Dữ liệu là trung tâm** | Bảng số liệu (planet table, aspect table) phải dễ đọc, căn chỉnh số liệu (tabular figures), không bị lu mờ bởi trang trí. |
-| **Nhiều khoảng trắng** | Mật độ thông tin cao (chart có thể chứa 10+ hành tinh, hàng chục aspect) đòi hỏi khoảng trắng đủ lớn để mắt không quá tải. |
-| **Ít màu, có chủ đích** | Bảng màu giới hạn ở 1 accent chính (brass/gold) + 1 accent phụ (indigo) + trung tính. Màu không dùng để trang trí, chỉ dùng để mã hóa thông tin (ví dụ: nguyên tố Lửa/Đất/Khí/Nước). |
-| **Typography rõ ràng, phân cấp** | Serif hiển thị cho tiêu đề mang tính "văn bản thiên văn cổ điển", sans-serif cho giao diện, monospace cho số liệu góc độ (degree/minute/second). |
-| **Không sao chép, chỉ học triết lý** | Tham khảo astro.com, Astro-Seek, chiemtinhlaso.com ở mức bố cục và mật độ thông tin — không sao chép màu sắc, icon, hay layout cụ thể. |
-| **Dark Mode là công dân hạng nhất** | Nhiều người xem chart vào buổi tối; Dark Mode không phải bản "invert" của Light Mode mà được thiết kế riêng (xem mục 16). |
+| Nguyên tắc                           | Ý nghĩa thực thi                                                                                                                                                                     |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Dữ liệu là trung tâm**             | Bảng số liệu (planet table, aspect table) phải dễ đọc, căn chỉnh số liệu (tabular figures), không bị lu mờ bởi trang trí.                                                            |
+| **Nhiều khoảng trắng**               | Mật độ thông tin cao (chart có thể chứa 10+ hành tinh, hàng chục aspect) đòi hỏi khoảng trắng đủ lớn để mắt không quá tải.                                                           |
+| **Ít màu, có chủ đích**              | Bảng màu giới hạn ở 1 accent chính (brass/gold) + 1 accent phụ (indigo) + trung tính. Màu không dùng để trang trí, chỉ dùng để mã hóa thông tin (ví dụ: nguyên tố Lửa/Đất/Khí/Nước). |
+| **Typography rõ ràng, phân cấp**     | Serif hiển thị cho tiêu đề mang tính "văn bản thiên văn cổ điển", sans-serif cho giao diện, monospace cho số liệu góc độ (degree/minute/second).                                     |
+| **Không sao chép, chỉ học triết lý** | Tham khảo astro.com, Astro-Seek, chiemtinhlaso.com ở mức bố cục và mật độ thông tin — không sao chép màu sắc, icon, hay layout cụ thể.                                               |
+| **Dark Mode là công dân hạng nhất**  | Nhiều người xem chart vào buổi tối; Dark Mode không phải bản "invert" của Light Mode mà được thiết kế riêng (xem mục 16).                                                            |
 
 ### 1.3. Signature Element: "The Ring"
 
@@ -73,11 +73,11 @@ The Ring **không xuất hiện quá 1 lần trên mỗi màn hình chính** —
 
 ### 1.4. Đối tượng người dùng và ưu tiên thiết kế
 
-| Persona | Ưu tiên UI |
-|---|---|
-| Người mới (Guest/User mới) | Birth Form đơn giản, diễn giải lá số (`InterpretationPanel`) dễ đọc bằng tiếng Việt phổ thông, cấu trúc phân nhóm rõ ràng (Cốt lõi mở sẵn). *(Ghi chú: tính năng "Xem chi tiết kỹ thuật" xếp vào backlog sau F5)*. |
-| Người đã biết Astrology | Có thể chuyển nhanh giữa các loại chart (Natal/Transit/Synastry...), xem Aspect Table đầy đủ orb. |
-| Astrologer chuyên nghiệp | Cần độ chính xác số liệu tối đa (degree/minute/second), có thể chọn House System, xem Pattern Card (Grand Trine, T-Square...). |
+| Persona                    | Ưu tiên UI                                                                                                                                                                                                         |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Người mới (Guest/User mới) | Birth Form đơn giản, diễn giải lá số (`InterpretationPanel`) dễ đọc bằng tiếng Việt phổ thông, cấu trúc phân nhóm rõ ràng (Cốt lõi mở sẵn). _(Ghi chú: tính năng "Xem chi tiết kỹ thuật" xếp vào backlog sau F5)_. |
+| Người đã biết Astrology    | Có thể chuyển nhanh giữa các loại chart (Natal/Transit/Synastry...), xem Aspect Table đầy đủ orb.                                                                                                                  |
+| Astrologer chuyên nghiệp   | Cần độ chính xác số liệu tối đa (degree/minute/second), có thể chọn House System, xem Pattern Card (Grand Trine, T-Square...).                                                                                     |
 
 ---
 
@@ -119,14 +119,14 @@ Color, Typography, Spacing, Radius, Shadow, Breakpoint, Z-index, Motion (duratio
 
 Bảng màu gồm 6 màu chính, được đặt tên theo chất liệu thực (giấy, mực, đồng thau, đêm) thay vì tên trừu tượng ("primary-500"):
 
-| Token | Hex | Ý nghĩa / Nguồn cảm hứng |
-|---|---|---|
-| `ink-900` | `#1B2036` | Mực viết — text chính, gần đen nhưng ngả indigo, không dùng đen tuyền `#000` |
-| `paper-50` | `#F7F8FA` | Giấy ephemeris — nền Light Mode, trắng ngả xám-lạnh (không phải cream ấm) |
-| `midnight-900` | `#10131F` | Bầu trời đêm quan sát — nền Dark Mode |
-| `brass-500` | `#C08A3E` | Đồng thau của astrolabe — accent chính, CTA, điểm nhấn số liệu |
-| `indigo-600` | `#3B4C8C` | Mực xanh đêm — accent phụ, link, trạng thái selected, đường nét chart wheel |
-| `slate-500` | `#6B7280` | Xám trung tính — text phụ, placeholder, icon mặc định |
+| Token          | Hex       | Ý nghĩa / Nguồn cảm hứng                                                     |
+| -------------- | --------- | ---------------------------------------------------------------------------- |
+| `ink-900`      | `#1B2036` | Mực viết — text chính, gần đen nhưng ngả indigo, không dùng đen tuyền `#000` |
+| `paper-50`     | `#F7F8FA` | Giấy ephemeris — nền Light Mode, trắng ngả xám-lạnh (không phải cream ấm)    |
+| `midnight-900` | `#10131F` | Bầu trời đêm quan sát — nền Dark Mode                                        |
+| `brass-500`    | `#C08A3E` | Đồng thau của astrolabe — accent chính, CTA, điểm nhấn số liệu               |
+| `indigo-600`   | `#3B4C8C` | Mực xanh đêm — accent phụ, link, trạng thái selected, đường nét chart wheel  |
+| `slate-500`    | `#6B7280` | Xám trung tính — text phụ, placeholder, icon mặc định                        |
 
 > **Lý do chọn `paper-50` thay vì tông cream ấm phổ biến (`#F4F1EA`)**: cream ấm dễ gợi liên tưởng tới thiệp mời/blog cá nhân, còn AstroViet cần cảm giác "dụng cụ đo lường" — trung tính, hơi lạnh, giống giấy in bảng ephemeris hơn là giấy viết thư.
 
@@ -136,49 +136,63 @@ Mỗi màu nền tảng (`ink`, `paper`, `midnight`, `brass`, `indigo`, `slate`)
 
 ### 3.3. Semantic Colors (theo cặp Light / Dark)
 
-| Alias Token | Light | Dark | Dùng cho |
-|---|---|---|---|
-| `color-bg-canvas` | `paper-50` `#F7F8FA` | `midnight-900` `#10131F` | Nền toàn trang |
-| `color-bg-surface` | `#FFFFFF` | `midnight-800` `#161B2E` | Nền `Card`, `Modal`, `Popover` |
-| `color-bg-surface-raised` | `#FFFFFF` + shadow | `midnight-700` `#1D2338` | Dropdown, Toast, Tooltip |
-| `color-text-primary` | `ink-900` `#1B2036` | `paper-100` `#EEF0F4` | Text chính |
-| `color-text-secondary` | `slate-600` `#4B5563` | `slate-400` `#9CA3AF` | Text phụ, mô tả |
-| `color-text-muted` | `slate-400` `#9CA3AF` | `slate-500` `#6B7280` | Placeholder, timestamp |
-| `color-text-on-accent` | `#FFFFFF` | `#12141F` | Text trên nền `brass-500` |
-| `color-border-subtle` | `slate-200` `#E5E7EB` | `midnight-600` `#2A3150` | Border mặc định, divider |
-| `color-border-strong` | `slate-300` `#D1D5DB` | `midnight-500` `#39406A` | Border input focus-adjacent, table header |
-| `color-accent-primary` | `brass-500` `#C08A3E` | `brass-400` `#D4A05E` | CTA chính ngoài Auth (giữ theo `D-M3-02`), Chart Wheel (`aspectStyles.ts`, `PlanetLayer.tsx`) |
-| `color-accent-secondary` | `indigo-600` `#3B4C8C` | `indigo-400` `#7C90D4` | Link, selected tab, house/chart line |
-| `color-focus-ring` | `indigo-600` `#3B4C8C` @ 40% | `indigo-300` `#A8B6E8` @ 50% | Focus ring (xem mục 17) |
+| Alias Token               | Light                        | Dark                         | Dùng cho                                                                                      |
+| ------------------------- | ---------------------------- | ---------------------------- | --------------------------------------------------------------------------------------------- |
+| `color-bg-canvas`         | `paper-50` `#F7F8FA`         | `midnight-900` `#10131F`     | Nền toàn trang                                                                                |
+| `color-bg-surface`        | `#FFFFFF`                    | `midnight-800` `#161B2E`     | Nền `Card`, `Modal`, `Popover`                                                                |
+| `color-bg-surface-raised` | `#FFFFFF` + shadow           | `midnight-700` `#1D2338`     | Dropdown, Toast, Tooltip                                                                      |
+| `color-text-primary`      | `ink-900` `#1B2036`          | `paper-100` `#EEF0F4`        | Text chính                                                                                    |
+| `color-text-secondary`    | `slate-600` `#4B5563`        | `slate-400` `#9CA3AF`        | Text phụ, mô tả                                                                               |
+| `color-text-muted`        | `slate-400` `#9CA3AF`        | `slate-500` `#6B7280`        | Placeholder, timestamp                                                                        |
+| `color-text-on-accent`    | `#FFFFFF`                    | `#12141F`                    | Text trên nền `brass-500`                                                                     |
+| `color-border-subtle`     | `slate-200` `#E5E7EB`        | `midnight-600` `#2A3150`     | Border mặc định, divider                                                                      |
+| `color-border-strong`     | `slate-300` `#D1D5DB`        | `midnight-500` `#39406A`     | Border input focus-adjacent, table header                                                     |
+| `color-accent-primary`    | `brass-500` `#C08A3E`        | `brass-400` `#D4A05E`        | CTA chính ngoài Auth (giữ theo `D-M3-02`), Chart Wheel (`aspectStyles.ts`, `PlanetLayer.tsx`) |
+| `color-accent-secondary`  | `indigo-600` `#3B4C8C`       | `indigo-400` `#7C90D4`       | Link, selected tab, house/chart line                                                          |
+| `color-focus-ring`        | `indigo-600` `#3B4C8C` @ 40% | `indigo-300` `#A8B6E8` @ 50% | Focus ring (xem mục 17)                                                                       |
 
 #### Token additive bổ sung tại Sprint 6 M3 (`tokens.css`, tuân thủ DS §17.2)
 
 Các token dưới đây được thêm mới theo hướng additive (không đổi giá trị `color-accent-primary`, `color-text-muted` hay bất kỳ token nền tảng nào của Chart Wheel) để đảm bảo tương phản WCAG AA trên cả hai theme cho Auth và Header khu vực `/app/*`:
 
-| Token (`--color-*`) | Light | Dark | Phạm vi & Vai trò |
-|---|---|---|---|
-| `color-auth-action` | `#94651F` | `brass-400` `#D4A05E` | Màu hành động chính, CTA chữ trắng/tối và liên kết trong `[data-auth-layout]` (5,07:1 / 7,85:1) |
-| `color-auth-action-hover` | `#865A1C` | `#DFAE74` | Trạng thái hover màu đặc (không giảm opacity — đạt 6,01:1 / 9,12:1) |
-| `color-auth-action-pressed` | `#754B15` | `#C58F4D` | Trạng thái nhấn màu đặc (7,57:1 / 6,47:1) |
-| `color-accent-action` | Alias `color-accent-primary` ngoài Auth; `color-auth-action` trong `[data-auth-layout]` | Tương tự | Vai trò action của `Button` primary/`link` và `auth-link` (bảo toàn nút ngoài Auth theo `D-M3-02`) |
-| `color-auth-input-boundary` | `slate-500` `#6B7280` | `slate-400` `#9CA3AF` | Viền nhận diện `Input` và `Checkbox` trong Auth (4,83:1 / 6,72:1 trên `bg-surface`) |
-| `color-input-boundary` | Alias `color-border-strong` ngoài Auth; `color-auth-input-boundary` trong `[data-auth-layout]` | Tương tự | Viền mặc định cho `Input` / `Checkbox` theo ngữ cảnh |
-| `color-input-hint` | Alias `color-text-muted` ngoài Auth; `color-text-secondary` trong `[data-auth-layout]` | Tương tự | Placeholder và icon hiện/ẩn mật khẩu trong Auth (7,56:1 / 6,72:1) |
-| `color-header-brand` | `#94651F` | `brass-400` `#D4A05E` | Chữ thương hiệu `AstroViet` và icon theme đang chọn trên header `/app/*` (5,07:1 / 7,31:1) |
-| `color-auth-orbit-line` | `#BFC5D6` | `#2D385C` | Đường quỹ đạo và sao trang trí trong `AuthOrbit` / `AuthStarfield` (thuần trang trí, `aria-hidden="true"`) |
+| Token (`--color-*`)         | Light                                                                                          | Dark                  | Phạm vi & Vai trò                                                                                          |
+| --------------------------- | ---------------------------------------------------------------------------------------------- | --------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `color-auth-action`         | `#94651F`                                                                                      | `brass-400` `#D4A05E` | Màu hành động chính, CTA chữ trắng/tối và liên kết trong `[data-auth-layout]` (5,07:1 / 7,85:1)            |
+| `color-auth-action-hover`   | `#865A1C`                                                                                      | `#DFAE74`             | Trạng thái hover màu đặc (không giảm opacity — đạt 6,01:1 / 9,12:1)                                        |
+| `color-auth-action-pressed` | `#754B15`                                                                                      | `#C58F4D`             | Trạng thái nhấn màu đặc (7,57:1 / 6,47:1)                                                                  |
+| `color-accent-action`       | Alias `color-accent-primary` ngoài Auth; `color-auth-action` trong `[data-auth-layout]`        | Tương tự              | Vai trò action của `Button` primary/`link` và `auth-link` (bảo toàn nút ngoài Auth theo `D-M3-02`)         |
+| `color-auth-input-boundary` | `slate-500` `#6B7280`                                                                          | `slate-400` `#9CA3AF` | Viền nhận diện `Input` và `Checkbox` trong Auth (4,83:1 / 6,72:1 trên `bg-surface`)                        |
+| `color-input-boundary`      | Alias `color-border-strong` ngoài Auth; `color-auth-input-boundary` trong `[data-auth-layout]` | Tương tự              | Viền mặc định cho `Input` / `Checkbox` theo ngữ cảnh                                                       |
+| `color-input-hint`          | Alias `color-text-muted` ngoài Auth; `color-text-secondary` trong `[data-auth-layout]`         | Tương tự              | Placeholder và icon hiện/ẩn mật khẩu trong Auth (7,56:1 / 6,72:1)                                          |
+| `color-header-brand`        | `#94651F`                                                                                      | `brass-400` `#D4A05E` | Chữ thương hiệu `AstroViet` và icon theme đang chọn trên header `/app/*` (5,07:1 / 7,31:1)                 |
+| `color-auth-orbit-line`     | `#BFC5D6`                                                                                      | `#2D385C`             | Đường quỹ đạo và sao trang trí trong `AuthOrbit` / `AuthStarfield` (thuần trang trí, `aria-hidden="true"`) |
 
 > **Quy tắc bắt buộc từ M3 (bàn giao M4):** Không dùng `color-accent-primary` (`#C08A3E`) thô làm chữ hoặc nền nút chữ trắng ở theme sáng (chỉ đạt `3,02:1`); dùng `color-auth-action` / `color-header-brand` (`#94651F`) hoặc màu đạt ≥ `4,5:1` và dùng màu đặc cho hover/pressed thay vì `opacity-90`/`opacity-80`.
+
+#### Token additive bổ sung tại Sprint 6 M4 (`tokens.css`, tuân thủ DS §17.2 & `O-M4-05`)
+
+Để đảm bảo tương phản WCAG AA trên toàn bộ khu vực công khai `MarketingLayout` (`data-marketing-layout`) mà không đổi `color-accent-primary`, `color-text-muted` hay `Button` ngoài phạm vi Auth/Marketing, M4 bổ sung nhóm token additive scoped theo `[data-marketing-layout]` (song song biến thể `marketing:` trên `Button`):
+
+| Token (`--color-*`)               | Light     | Dark                  | Phạm vi & Vai trò                                                                                                                         |
+| --------------------------------- | --------- | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `color-marketing-action`          | `#94651F` | `brass-400` `#D4A05E` | Alias cho `--color-accent-action` trong `[data-marketing-layout]` (CTA chính, liên kết nhấn, trạng thái active nav; ≥ 4,5:1 cả hai theme) |
+| `color-marketing-action-hover`    | `#865A1C` | `#DFAE74`             | Trạng thái hover màu đặc của CTA & liên kết trong `[data-marketing-layout]` (không dùng `opacity`)                                        |
+| `color-marketing-action-pressed`  | `#754B15` | `#C58F4D`             | Trạng thái nhấn màu đặc trong `[data-marketing-layout]`                                                                                   |
+| `color-marketing-instrument-line` | `#CBD2E0` | `#2F3A5E`             | Nét vẽ mảnh của minh hoạ dụng cụ thiên văn tĩnh (`AstroIllustration`, `aria-hidden="true"`)                                               |
+
+- Trong `[data-marketing-layout]`, `--color-input-boundary` ánh xạ sang `--color-auth-input-boundary` (`#6B7280` Light / `#9CA3AF` Dark, ≥ 3:1) cho viền nút phụ và thành phần nhập liệu.
+- `Button` ngoài `[data-auth-layout]` và `[data-marketing-layout]` giữ nguyên token mặc định cũ (khoá bởi `tokens.test.ts` và `Button.test.tsx`).
 
 ### 3.4. Semantic / Feedback Colors
 
 Cố ý **giảm độ bão hòa** (muted) so với màu semantic mặc định của framework UI phổ thông, để không phá vỡ nguyên tắc "ít màu":
 
-| Token | Light | Dark | Dùng cho |
-|---|---|---|---|
-| `color-success` | `#3F7D58` | `#6FAE86` | Thành công, xác nhận |
+| Token           | Light     | Dark      | Dùng cho                                                                 |
+| --------------- | --------- | --------- | ------------------------------------------------------------------------ |
+| `color-success` | `#3F7D58` | `#6FAE86` | Thành công, xác nhận                                                     |
 | `color-warning` | `#B8863B` | `#D9A55C` | Cảnh báo (gần `brass` có chủ đích — cảnh báo và accent cùng "họ màu ấm") |
-| `color-danger` | `#B14A4A` | `#D97575` | Lỗi, xóa, validation fail |
-| `color-info` | `#3B6EA5` | `#7BA3D6` | Thông tin trung tính |
+| `color-danger`  | `#B14A4A` | `#D97575` | Lỗi, xóa, validation fail                                                |
+| `color-info`    | `#3B6EA5` | `#7BA3D6` | Thông tin trung tính                                                     |
 
 Mỗi màu feedback có 3 biến thể dùng trong `Alert`/`Toast`: `-bg` (nền nhạt 8–12% opacity), `-border`, `-text` (đậm, đảm bảo AA).
 
@@ -186,12 +200,12 @@ Mỗi màu feedback có 3 biến thể dùng trong `Alert`/`Toast`: `-bg` (nền
 
 Đây là **bảng màu mã hóa dữ liệu chiêm tinh** — dùng nhất quán cho `ElementChart`, `SignBadge`, dải màu trong `PlanetTable`:
 
-| Element | Token | Hex (Light) | Ghi chú |
-|---|---|---|---|
-| Lửa (Fire) | `color-element-fire` | `#C1522E` | Đỏ đất nung, không dùng đỏ sáng (tránh nhầm với `danger`) |
-| Đất (Earth) | `color-element-earth` | `#7A6A45` | Nâu đất/olive trầm |
-| Khí (Air) | `color-element-air` | `#4C7A9E` | Xanh da trời trầm |
-| Nước (Water) | `color-element-water` | `#3E5C99` | Xanh nước biển đậm, gần `indigo` nhưng phân biệt được |
+| Element      | Token                 | Hex (Light) | Ghi chú                                                   |
+| ------------ | --------------------- | ----------- | --------------------------------------------------------- |
+| Lửa (Fire)   | `color-element-fire`  | `#C1522E`   | Đỏ đất nung, không dùng đỏ sáng (tránh nhầm với `danger`) |
+| Đất (Earth)  | `color-element-earth` | `#7A6A45`   | Nâu đất/olive trầm                                        |
+| Khí (Air)    | `color-element-air`   | `#4C7A9E`   | Xanh da trời trầm                                         |
+| Nước (Water) | `color-element-water` | `#3E5C99`   | Xanh nước biển đậm, gần `indigo` nhưng phân biệt được     |
 
 > Element colors **không** dùng emoji hay icon hoạt hình — chỉ dùng dot màu nhỏ (8px) + text label, đúng tinh thần "ít trang trí, nhiều dữ liệu".
 
@@ -208,11 +222,11 @@ Mỗi màu feedback có 3 biến thể dùng trong `Alert`/`Toast`: `-bg` (nền
 
 ### 4.1. Font Family — 3 vai trò
 
-| Vai trò | Font | Fallback stack | Lý do chọn |
-|---|---|---|---|
-| **Display** (H1, H2, tiêu đề trang, số liệu hero) | **Newsreader** (variable, serif) | `Georgia, "Times New Roman", serif` | Serif hiện đại có origin từ typography xuất bản học thuật — gợi cảm giác "văn bản thiên văn" mà vẫn dễ đọc trên màn hình, khác hẳn serif high-contrast kiểu tạp chí thời trang. |
-| **UI / Body** (toàn bộ giao diện, form, câu chữ diễn giải) | **Inter** (variable, sans-serif) | `-apple-system, "Segoe UI", Roboto, sans-serif` | Trung tính, hỗ trợ tiếng Việt đầy đủ dấu, độ đọc cao ở size nhỏ. |
-| **Data / Mono** (độ, phút, giây; tọa độ; giờ sinh; mã trong OpenAPI viewer) | **IBM Plex Mono** | `"SF Mono", Consolas, monospace` | Tabular, độ rộng ký tự đều — bắt buộc cho bảng số liệu chiêm tinh (ví dụ `15°23'47"`) để các cột thẳng hàng. |
+| Vai trò                                                                     | Font                             | Fallback stack                                  | Lý do chọn                                                                                                                                                                      |
+| --------------------------------------------------------------------------- | -------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Display** (H1, H2, tiêu đề trang, số liệu hero)                           | **Newsreader** (variable, serif) | `Georgia, "Times New Roman", serif`             | Serif hiện đại có origin từ typography xuất bản học thuật — gợi cảm giác "văn bản thiên văn" mà vẫn dễ đọc trên màn hình, khác hẳn serif high-contrast kiểu tạp chí thời trang. |
+| **UI / Body** (toàn bộ giao diện, form, câu chữ diễn giải)                  | **Inter** (variable, sans-serif) | `-apple-system, "Segoe UI", Roboto, sans-serif` | Trung tính, hỗ trợ tiếng Việt đầy đủ dấu, độ đọc cao ở size nhỏ.                                                                                                                |
+| **Data / Mono** (độ, phút, giây; tọa độ; giờ sinh; mã trong OpenAPI viewer) | **IBM Plex Mono**                | `"SF Mono", Consolas, monospace`                | Tabular, độ rộng ký tự đều — bắt buộc cho bảng số liệu chiêm tinh (ví dụ `15°23'47"`) để các cột thẳng hàng.                                                                    |
 
 Cả 3 font đều tự host (self-hosted, `.woff2`) qua `@font-face` — không gọi Google Fonts CDN trực tiếp (kiểm soát hiệu năng, tuân thủ mục 20).
 
@@ -220,29 +234,29 @@ Cả 3 font đều tự host (self-hosted, `.woff2`) qua `@font-face` — không
 
 Type scale dùng tỷ lệ **1.25 (Major Third)**, base 16px, có clamp responsive cho các bậc lớn:
 
-| Token | Size (desktop) | Size (mobile) | Line-height | Font | Dùng cho |
-|---|---|---|---|---|---|
-| `text-display-xl` | 48px / 3rem | 32px / 2rem | 1.15 | Display | Hero landing page |
-| `text-display-lg` | 36px / 2.25rem | 28px / 1.75rem | 1.2 | Display | H1 trang |
-| `text-heading-lg` | 28px / 1.75rem | 22px / 1.375rem | 1.25 | Display | H2 section |
-| `text-heading-md` | 22px / 1.375rem | 19px / 1.1875rem | 1.3 | Display | H3, Card title |
-| `text-heading-sm` | 18px / 1.125rem | 17px | 1.35 | UI (Inter, 600) | H4, subsection |
-| `text-body-lg` | 17px | 16px | 1.6 | UI | Body nổi bật, intro |
-| `text-body-md` | 15px | 15px | 1.6 | UI | Body mặc định |
-| `text-body-sm` | 13px | 13px | 1.5 | UI | Caption, helper text |
-| `text-label` | 13px | 13px | 1.4 | UI, 500 weight, uppercase tracking 0.02em | Form label, table header |
-| `text-data-lg` | 20px | 18px | 1.3 | Mono | Số liệu độ nổi bật (Ascendant, Sun sign) |
-| `text-data-md` | 15px | 14px | 1.5 | Mono, tabular-nums | Nội dung PlanetTable/AspectTable |
-| `text-data-sm` | 13px | 12px | 1.4 | Mono, tabular-nums | Badge độ số, orb value |
+| Token             | Size (desktop)  | Size (mobile)    | Line-height | Font                                      | Dùng cho                                 |
+| ----------------- | --------------- | ---------------- | ----------- | ----------------------------------------- | ---------------------------------------- |
+| `text-display-xl` | 48px / 3rem     | 32px / 2rem      | 1.15        | Display                                   | Hero landing page                        |
+| `text-display-lg` | 36px / 2.25rem  | 28px / 1.75rem   | 1.2         | Display                                   | H1 trang                                 |
+| `text-heading-lg` | 28px / 1.75rem  | 22px / 1.375rem  | 1.25        | Display                                   | H2 section                               |
+| `text-heading-md` | 22px / 1.375rem | 19px / 1.1875rem | 1.3         | Display                                   | H3, Card title                           |
+| `text-heading-sm` | 18px / 1.125rem | 17px             | 1.35        | UI (Inter, 600)                           | H4, subsection                           |
+| `text-body-lg`    | 17px            | 16px             | 1.6         | UI                                        | Body nổi bật, intro                      |
+| `text-body-md`    | 15px            | 15px             | 1.6         | UI                                        | Body mặc định                            |
+| `text-body-sm`    | 13px            | 13px             | 1.5         | UI                                        | Caption, helper text                     |
+| `text-label`      | 13px            | 13px             | 1.4         | UI, 500 weight, uppercase tracking 0.02em | Form label, table header                 |
+| `text-data-lg`    | 20px            | 18px             | 1.3         | Mono                                      | Số liệu độ nổi bật (Ascendant, Sun sign) |
+| `text-data-md`    | 15px            | 14px             | 1.5         | Mono, tabular-nums                        | Nội dung PlanetTable/AspectTable         |
+| `text-data-sm`    | 13px            | 12px             | 1.4         | Mono, tabular-nums                        | Badge độ số, orb value                   |
 
 ### 4.3. Font Weight
 
-| Token | Giá trị | Dùng cho |
-|---|---|---|
-| `font-weight-regular` | 400 | Body text |
-| `font-weight-medium` | 500 | Label, emphasis nhẹ |
-| `font-weight-semibold` | 600 | Heading nhỏ, button |
-| `font-weight-bold` | 700 | Heading lớn (Display) |
+| Token                  | Giá trị | Dùng cho              |
+| ---------------------- | ------- | --------------------- |
+| `font-weight-regular`  | 400     | Body text             |
+| `font-weight-medium`   | 500     | Label, emphasis nhẹ   |
+| `font-weight-semibold` | 600     | Heading nhỏ, button   |
+| `font-weight-bold`     | 700     | Heading lớn (Display) |
 
 Display font (Newsreader) **không dùng weight 700 cho size nhỏ hơn 22px** — ở size nhỏ, dùng Inter semibold thay thế để tránh giảm độ đọc.
 
@@ -269,12 +283,12 @@ Display font (Newsreader) **không dùng weight 700 cho size nhỏ hơn 22px** �
 
 ### 5.2. Kích thước icon chuẩn
 
-| Token | Size | Dùng cho |
-|---|---|---|
-| `icon-xs` | 14px | Inline trong text nhỏ, badge |
-| `icon-sm` | 16px | Input adornment, button size `sm` |
-| `icon-md` | 20px | Mặc định — button, list item, nav |
-| `icon-lg` | 24px | Page header, empty state phụ |
+| Token     | Size | Dùng cho                                 |
+| --------- | ---- | ---------------------------------------- |
+| `icon-xs` | 14px | Inline trong text nhỏ, badge             |
+| `icon-sm` | 16px | Input adornment, button size `sm`        |
+| `icon-md` | 20px | Mặc định — button, list item, nav        |
+| `icon-lg` | 24px | Page header, empty state phụ             |
 | `icon-xl` | 40px | Empty state chính, illustration thay thế |
 
 ### 5.3. Quy tắc
@@ -290,15 +304,15 @@ Display font (Newsreader) **không dùng weight 700 cho size nhỏ hơn 22px** �
 
 ### 6.1. Thang đo (4px base grid)
 
-| Token | Giá trị | Token | Giá trị |
-|---|---|---|---|
-| `space-0` | 0px | `space-8` | 32px |
-| `space-1` | 4px | `space-10` | 40px |
-| `space-2` | 8px | `space-12` | 48px |
-| `space-3` | 12px | `space-16` | 64px |
-| `space-4` | 16px | `space-20` | 80px |
-| `space-5` | 20px | `space-24` | 96px |
-| `space-6` | 24px | `space-32` | 128px |
+| Token     | Giá trị | Token      | Giá trị |
+| --------- | ------- | ---------- | ------- |
+| `space-0` | 0px     | `space-8`  | 32px    |
+| `space-1` | 4px     | `space-10` | 40px    |
+| `space-2` | 8px     | `space-12` | 48px    |
+| `space-3` | 12px    | `space-16` | 64px    |
+| `space-4` | 16px    | `space-20` | 80px    |
+| `space-5` | 20px    | `space-24` | 96px    |
+| `space-6` | 24px    | `space-32` | 128px   |
 
 ### 6.2. Quy tắc áp dụng
 
@@ -313,14 +327,14 @@ Display font (Newsreader) **không dùng weight 700 cho size nhỏ hơn 22px** �
 
 ### 7.1. Bảng breakpoint (mobile-first)
 
-| Token | Min-width | Thiết bị tham chiếu |
-|---|---|---|
-| `xs` (mặc định, không cần prefix) | 0px | Mobile dọc |
-| `sm` | 640px | Mobile ngang / phablet |
-| `md` | 768px | Tablet dọc |
-| `lg` | 1024px | Tablet ngang / laptop nhỏ |
-| `xl` | 1280px | Desktop |
-| `2xl` | 1536px | Desktop lớn / màn hình chart rộng |
+| Token                             | Min-width | Thiết bị tham chiếu               |
+| --------------------------------- | --------- | --------------------------------- |
+| `xs` (mặc định, không cần prefix) | 0px       | Mobile dọc                        |
+| `sm`                              | 640px     | Mobile ngang / phablet            |
+| `md`                              | 768px     | Tablet dọc                        |
+| `lg`                              | 1024px    | Tablet ngang / laptop nhỏ         |
+| `xl`                              | 1280px    | Desktop                           |
+| `2xl`                             | 1536px    | Desktop lớn / màn hình chart rộng |
 
 ### 7.2. Nguyên tắc responsive đặc thù cho dữ liệu chiêm tinh
 
@@ -504,6 +518,7 @@ Ba primitive dùng để dựng mọi layout mà **không** viết CSS Flexbox/G
 - **Usage Example**: Chọn Múi giờ sinh trong Birth Form, `searchable=true`.
 
 ---
+
 ### 9.3. Data Display
 
 #### Badge
@@ -563,9 +578,9 @@ Ba primitive dùng để dựng mọi layout mà **không** viết CSS Flexbox/G
 - **Responsive**: kích thước theo tỷ lệ % container, không hardcode px.
 - **Usage Example**: `SkeletonChartWheel` hiện trong lúc chờ API tính toán Natal Chart trả về.
 
-#### Tooltip *(đặt cùng nhóm Overlay ở 9.5, tham chiếu chéo)*
+#### Tooltip _(đặt cùng nhóm Overlay ở 9.5, tham chiếu chéo)_
 
-*(Xem mục 9.5 — Tooltip được nhóm cùng Popover/Dropdown vì cùng cơ chế positioning.)*
+_(Xem mục 9.5 — Tooltip được nhóm cùng Popover/Dropdown vì cùng cơ chế positioning.)_
 
 #### Pagination
 
@@ -704,7 +719,7 @@ Ba primitive dùng để dựng mọi layout mà **không** viết CSS Flexbox/G
 
 #### Accordion
 
-- **Purpose**: Ẩn/hiện nội dung theo nhóm để giảm mật độ hiển thị ban đầu (ví dụ FAQ, hoặc các khối chi tiết mở rộng tương lai). *(Lưu ý: InterpretationPanel tại F5 sử dụng disclosure button native WAI-ARIA độc lập, không dùng Accordion primitive)*.
+- **Purpose**: Ẩn/hiện nội dung theo nhóm để giảm mật độ hiển thị ban đầu (ví dụ FAQ, hoặc các khối chi tiết mở rộng tương lai). _(Lưu ý: InterpretationPanel tại F5 sử dụng disclosure button native WAI-ARIA độc lập, không dùng Accordion primitive)_.
 - **Props**: `items` (array `{ value, trigger, content }`), `type` (`single`|`multiple` — 1 hoặc nhiều panel mở cùng lúc), `defaultValue`, `collapsible` (cho `type="single"`, cho phép đóng hết).
 - **Variants**: `default` (có Divider giữa các item), `bordered` (mỗi item là 1 Card riêng).
 - **Sizes**: không có size scale.
@@ -788,10 +803,10 @@ Khách dùng điều hướng công khai §11.1 và các trang Auth riêng. Lậ
 
 **Header đã đăng nhập · UI-03 (As-built · `f659e72`, CI `#556`).** Đã triển khai theo [sáu frame được duyệt](design/sprint6-m3/proposed/header/) và [trạng thái tương tác](design/sprint6-m3/proposed/states/header-signed-in-states.png) trong `AppLayout` (`frontend/src/widgets/app-layout/index.tsx`), `UserMenu` (`frontend/src/widgets/user-menu/index.tsx`) và `ThemeToggle` (`frontend/src/shared/ui/ThemeToggle/ThemeToggle.tsx`). Header sticky trên cùng, cao `64 px`, nền đặc `bg-surface`, viền dưới `border-subtle`. Điều hướng chức năng thuộc sidebar/drawer.
 
-| Mốc           | Bên trái                                                | Bên phải                                                                                            | Lề ngang |
-| ------------- | ------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | -------- |
-| 1440 px       | `AstroViet` tĩnh (`--color-header-brand`), ẩn Menu.     | `ThemeToggle` pill `76 × 44 px`, tên người dùng (`text-secondary`), `Cài đặt`, `Đăng xuất` đầy chữ. | 32 px    |
-| 375 và 320 px | Nút `Menu` `44 × 44 px` và chữ `AstroViet` đầy đủ.      | `ThemeToggle`, `Cài đặt` và `Đăng xuất` dạng icon `44 × 44 px` (ẩn tên người dùng dưới `sm`).       | 16 px    |
+| Mốc           | Bên trái                                            | Bên phải                                                                                            | Lề ngang |
+| ------------- | --------------------------------------------------- | --------------------------------------------------------------------------------------------------- | -------- |
+| 1440 px       | `AstroViet` tĩnh (`--color-header-brand`), ẩn Menu. | `ThemeToggle` pill `76 × 44 px`, tên người dùng (`text-secondary`), `Cài đặt`, `Đăng xuất` đầy chữ. | 32 px    |
+| 375 và 320 px | Nút `Menu` `44 × 44 px` và chữ `AstroViet` đầy đủ.  | `ThemeToggle`, `Cài đặt` và `Đăng xuất` dạng icon `44 × 44 px` (ẩn tên người dùng dưới `sm`).       | 16 px    |
 
 - Dưới `lg` hiện nút `Menu` mở drawer (bỏ margin âm để không cắt focus ring). Dưới `sm` (640 px) rút `Cài đặt` và `Đăng xuất` về icon theo `D-M3-04`, từ `sm` giữ đầy đủ nhãn chữ và tên người dùng (`text-secondary`, đạt `7,56:1` Light / `6,72:1` Dark theo `D-M3-06`). Không thêm thanh điều hướng ngang hoặc dropdown tài khoản.
 - Thứ tự focus thực tế: `SkipLink` → `Menu` (khi hiện) → `Giao diện tối` → `Cài đặt` → `Đăng xuất` → nội dung (`AstroViet` là nhãn tĩnh không nhận focus, giữ đúng baseline). Bảo toàn tên truy cập “Menu”, “Giao diện tối”, “Cài đặt”, “Đăng xuất”, `aria-expanded` của `Menu`, `role="switch"` + `aria-checked` của `ThemeToggle`, và đích `/app/settings`.
@@ -799,7 +814,7 @@ Khách dùng điều hướng công khai §11.1 và các trang Auth riêng. Lậ
 - Phân biệt mặc định, hover, focus bàn phím `2 px` và nhấn; tuân thủ `motion-reduce:transition-none`. Khi đăng xuất (`isLoading`), thay nội dung nút bằng spinner căn giữa, giữ nguyên độ rộng nút (`44 px` mobile / `98,69 px` desktop) và chặn bấm lặp.
 - Xem [bảng đo trước và sau triển khai](../implementation/archive/sprint-6/Sprint_6_M3_Exit_Criteria_Evidence_Matrix.md#36-bằng-chứng-s635b).
 
-**Điều hướng công khai (D-F6-N1).** `MarketingLayout` giữ AstroViet, Trang chủ và Giới thiệu cùng về `/`, Kiến thức tới `/knowledge` và vẫn được đánh dấu trên bài chi tiết. Khách thấy Đăng nhập và Đăng ký. Người có phiên thấy Vào ứng dụng. Giữ điều hướng mobile riêng. Các ý tưởng Transit, Synastry, đổi ngôn ngữ, đổi theme trên navbar công khai và hiệu ứng blur khi cuộn vẫn thuộc backlog.
+**Điều hướng công khai (As-built M4 · `O-M4-03` phương án B, `O-M4-05` phương án a; cập nhật có chủ đích từ `D-F6-N1`).** `MarketingLayout` (`data-marketing-layout`, cao `64 px`, sticky, nền `bg-surface`) gồm logo `AstroViet` (`<Link to="/">`, `--color-header-brand`), `Trang chủ` (`<NavLink to="/" end>` có `aria-current="page"` khi ở `/`) và `Kiến thức` (`<NavLink to="/knowledge">`, giữ active trên bài chi tiết) — **đã gỡ mục trùng “Giới thiệu”** để không còn hai liên kết cùng trỏ `/` với nhãn khác nhau. Khu vực CTA bên phải phân biệt 3 trạng thái `authStore`: `resolving` giữ chỗ cố định (`marketing-header-cta-placeholder` / `marketing-mobile-cta-placeholder`), `unauthenticated` hiển thị `Đăng nhập` và `Đăng ký`, `authenticated` hiển thị `Vào ứng dụng` (desktop) / `Vào app` (mobile) tới `/app`. Toàn bộ logo, liên kết nav, nút CTA và nút `Menu`/`Đóng menu` đạt vùng chạm `≥ 44 × 44 px` (`min-h-hit-area` / `h-hit-area w-hit-area`). Drawer mobile đóng khi chọn mục điều hướng. Các ý tưởng Transit, Synastry, đổi ngôn ngữ, `ThemeToggle` trên navbar công khai (`O-M4-11`) và hiệu ứng blur khi cuộn vẫn thuộc backlog.
 
 ### 11.2. Footer
 
@@ -930,7 +945,7 @@ Xem đặc tả chi tiết dùng chung toàn hệ thống ở **mục 18** — m
 
 - **Purpose**: Nêu bật 1 Pattern được phát hiện (Grand Trine, T-Square, Stellium, Yod, Mystic Rectangle, Kite, Grand Cross, Bucket, Locomotive, Splash, See-Saw).
 - **Props**: `patternType`, `involvedPlanets` (array `PlanetBadge`), `description`, `diagram` (optional mini SVG preview highlight pattern đó trên hình dạng Wheel thu nhỏ).
-- **Variants**: dùng `Card variant="outline-accent"` làm nền tảng (mục 9.3) — Pattern là phát hiện "đáng chú ý" nên luôn nổi bật hơn các thẻ diễn giải thường. *(Lưu ý: Pattern Card thuộc backlog sau F5)*.
+- **Variants**: dùng `Card variant="outline-accent"` làm nền tảng (mục 9.3) — Pattern là phát hiện "đáng chú ý" nên luôn nổi bật hơn các thẻ diễn giải thường. _(Lưu ý: Pattern Card thuộc backlog sau F5)_.
 - **States**: `default`, `hover` (nếu click để jump tới highlight pattern đó trên Chart Wheel chính, đồng bộ 12.5).
 - **Accessibility**: `diagram` mini là trang trí bổ trợ, `aria-hidden="true"` — thông tin đầy đủ nằm ở `involvedPlanets` + `description` dạng text.
 - **Responsive**: danh sách Pattern Card xếp trong `Grid columns={{ xs: 1, md: 2 }}`.
@@ -969,20 +984,21 @@ Xem đặc tả chi tiết dùng chung toàn hệ thống ở **mục 18** — m
 - **Accessibility**: `aria-label` đầy đủ tên aspect bằng tiếng Việt (ví dụ "Vuông góc" cho Square).
 - **Bảng 5 nhãn góc chiếu chuẩn (Canonical Aspect Labels — Nguồn chuẩn duy nhất)**:
 
-  | AspectType | Biểu tượng (Glyph) | Góc chiếu | Phân nhóm tính chất (Nature Tone) | Nhãn tiếng Việt chuẩn (`labelVi`) |
-  |---|:---:|:---:|---|---|
-  | `Conjunction` | ☌ | 0° | Neutral (Trung tính) | **Trùng tụ** |
-  | `Sextile` | ⚹ | 60° | Harmonious (Hài hòa) | **Lục hợp** |
-  | `Square` | □ | 90° | Tense / Challenging (Căng thẳng) | **Vuông góc** |
-  | `Trine` | △ | 120° | Harmonious (Hài hòa) | **Tam hợp** |
-  | `Opposition` | ☍ | 180° | Tense / Challenging (Căng thẳng) | **Đối đỉnh** |
+  | AspectType    | Biểu tượng (Glyph) | Góc chiếu | Phân nhóm tính chất (Nature Tone) | Nhãn tiếng Việt chuẩn (`labelVi`) |
+  | ------------- | :----------------: | :-------: | --------------------------------- | --------------------------------- |
+  | `Conjunction` |         ☌          |    0°     | Neutral (Trung tính)              | **Trùng tụ**                      |
+  | `Sextile`     |         ⚹          |    60°    | Harmonious (Hài hòa)              | **Lục hợp**                       |
+  | `Square`      |         □          |    90°    | Tense / Challenging (Căng thẳng)  | **Vuông góc**                     |
+  | `Trine`       |         △          |   120°    | Harmonious (Hài hòa)              | **Tam hợp**                       |
+  | `Opposition`  |         ☍          |   180°    | Tense / Challenging (Căng thẳng)  | **Đối đỉnh**                      |
 
-  *(Lưu ý: Toàn bộ hệ thống UI, chú giải, badge và nội dung bài viết Knowledge Base bắt buộc sử dụng thống nhất 5 nhãn chuẩn này; các tên gọi khác như "Hợp", "Vuông chiếu", "Đối xung" chỉ được đề cập dưới dạng alias trong phần chú thích nếu cần)*.
+  _(Lưu ý: Toàn bộ hệ thống UI, chú giải, badge và nội dung bài viết Knowledge Base bắt buộc sử dụng thống nhất 5 nhãn chuẩn này; các tên gọi khác như "Hợp", "Vuông chiếu", "Đối xung" chỉ được đề cập dưới dạng alias trong phần chú thích nếu cần)_.
+
 - **Loading/Empty/Error**: không áp dụng.
 
 ### 12.12. Element Chart
 
-- **Purpose**: Biểu đồ tổng hợp phân bố 4 nguyên tố (Lửa/Đất/Khí/Nước) trong toàn bộ chart — *(Ghi chú Sprint F4: Recharts chưa được cài đặt trong dependencies của Sprint F4 theo quy định không thêm dependency mới; Element Chart được xếp vào backlog Phase tiếp theo)*.
+- **Purpose**: Biểu đồ tổng hợp phân bố 4 nguyên tố (Lửa/Đất/Khí/Nước) trong toàn bộ chart — _(Ghi chú Sprint F4: Recharts chưa được cài đặt trong dependencies của Sprint F4 theo quy định không thêm dependency mới; Element Chart được xếp vào backlog Phase tiếp theo)_.
 - **Props**: `distribution` (`{ fire, earth, air, water }` — số lượng hoặc %), `chartType` (`donut`|`bar`).
 - **Variants**: `donut` (mặc định, phù hợp hình tròn đồng điệu thẩm mỹ Chart Wheel), `bar` (dùng khi cần so sánh chính xác hơn, ví dụ trong Compact Mode).
 - **Accessibility**: Recharts SVG output cần bổ sung `<title>`/`role="img"` thủ công + bảng dữ liệu ẩn (`sr-only`) liệt kê số liệu chính xác cho screen reader (chart trực quan không tự accessible).
@@ -993,33 +1009,33 @@ Xem đặc tả chi tiết dùng chung toàn hệ thống ở **mục 18** — m
 
 ### 12.13. Modality Chart
 
-- **Purpose**: Tương tự Element Chart nhưng cho 3 Modality (Cardinal/Fixed/Mutable) — *(Ghi chú Sprint F4: Chưa triển khai ở F4, xếp vào backlog Phase tiếp theo)*.
+- **Purpose**: Tương tự Element Chart nhưng cho 3 Modality (Cardinal/Fixed/Mutable) — _(Ghi chú Sprint F4: Chưa triển khai ở F4, xếp vào backlog Phase tiếp theo)_.
 - **Props/Variants/Accessibility/Responsive/Loading/Empty/Error**: kế thừa toàn bộ đặc tả từ Element Chart (12.12), chỉ khác tập dữ liệu 3 giá trị thay vì 4 và **không** dùng Element Colors (mục 3.5) — dùng 3 sắc độ của `indigo` (light/base/dark) vì Modality không có bảng màu quy ước riêng trong domain, tránh tạo thêm 1 bảng màu mới không cần thiết.
 
 ---
 
 ## 13. Page Specification
 
-| # | Route | Trang | Layout | Guest | Auth | Component chính | Trạng thái triển khai |
-|---|---|---|---|---|---|---|---|
-| 1 | `/` | Landing Page | `MarketingLayout` (Navbar + Footer, không Sidebar) | ✅ | ✅ | Header điều hướng, Hero, "AstroViet — Coming soon" | ✅ Đã triển khai |
-| 2 | `/register` | Đăng ký | `AuthLayout` | ✅ | redirect `/app` nếu đã đăng nhập | Register Form (Zod, `PasswordStrengthMeter`, khớp mật khẩu, `CapsLockHint`, Consent Preview cờ tắt mặc định) | ✅ Đã triển khai (Redesign M3 · UI-01/02) |
-| 3 | `/login` | Đăng nhập | `AuthLayout` | ✅ | redirect `/app` | Login Form (Session bootstrap, refresh, `CapsLockHint`, `AuthOrbit` + `AuthStarfield`) | ✅ Đã triển khai (Redesign M3 · UI-01/02) |
-| 4 | `/chart/new` | Tạo biểu đồ (Guest hoặc User) | `MarketingLayout` | Dự kiến v1.1 | Dự kiến v1.1 | `Birth Form` | ⏳ Backlog / v1.1 (guest) |
-| 5 | `/chart/:chartId` | Chart Detail (Guest/Public) | `MarketingLayout` | Dự kiến v1.1 | Dự kiến v1.1 | Chart Detail công khai | ⏳ Backlog / v1.1 (guest) |
-| 6 | `/app` | Dashboard | `AppLayout` (Navbar + Sidebar) | ❌ redirect `/login` | ✅ | Dashboard tổng quan người dùng + Header M3 (`UI-03`) | ✅ Đã triển khai (Header M3 · trang chỉ hồi quy) |
-| 7 | `/app/profiles` | Hồ sơ sinh đã lưu | `AppLayout` | ❌ redirect `/login` | ✅ | Danh sách `BirthProfile` CRUD, nút "Tính lá số" + Header M3 | ✅ Đã triển khai (UI-04 hoãn · `KG-S6-14`, đã hồi quy M3) |
-| 8 | `/app/profiles/new` | Tạo hồ sơ sinh | `AppLayout` | ❌ redirect `/login` | ✅ | Form tạo hồ sơ sinh 2 bước + Header M3 | ✅ Đã triển khai (UI-04 hoãn · `KG-S6-14`, đã hồi quy M3) |
-| 9 | `/app/profiles/:id/edit` | Sửa hồ sơ sinh | `AppLayout` | ❌ redirect `/login` | ✅ | Form chỉnh sửa hồ sơ sinh + Header M3 | ✅ Đã triển khai (UI-04 hoãn · `KG-S6-14`, đã hồi quy M3) |
-| 10 | `/app/charts` | Lá số của tôi (Danh sách) | `AppLayout` | ❌ redirect `/login` | ✅ | Danh sách lá số đã tính, phân trang, lọc + Header M3 | ✅ Đã triển khai (FE-S4.11 · Header M3, chỉ hồi quy) |
-| 11 | `/app/charts/:chartId` | Chi tiết lá số sinh | `AppLayout` | ❌ redirect `/login` | ✅ | `ChartViewerShell`: Wheel + 3 Tables + Selection + **Interpretation Panel** + Header M3 | ✅ Đã triển khai (F4/F5 · UI-05 hoãn `KG-S6-14`, Chart Wheel giữ nguyên) |
-| 12 | `/app/settings` | Cài đặt | `AppLayout` | ❌ redirect `/login` | ✅ | Xoá tài khoản qua xác nhận inline + Header M3. Các tuỳ chọn House System, Theme và Ngôn ngữ thuộc backlog. | ✅ MVP / S6.2.6 (Header M3 · bảo toàn luồng xoá) |
-| 13 | `/knowledge` | Kiến thức Astrology | `MarketingLayout` | ✅ | ✅ | Danh sách bài viết + bộ lọc 5 danh mục + đếm + empty state (không `Pagination`/tìm kiếm — `D-F6-08`) | ✅ Đã triển khai (F6.3 · UI-06 hoãn `KG-S6-15`, đã hồi quy M3) |
-| 14 | `/knowledge/:slug` | Chi tiết bài viết | `MarketingLayout` | ✅ | ✅ | Header (danh mục, ngày cập nhật, quay lại) + Markdown (cột đọc ≈65ch), Not Found bài & trạng thái lỗi nạp | ✅ Đã triển khai (F6.4 · UI-06 hoãn `KG-S6-15`, đã hồi quy M3) |
-| 15 | `/privacy`, `/terms` | Pháp lý (bản nháp) | `MarketingLayout` | ✅ | ✅ | `LegalDraft` (banner bản nháp, `robots: noindex`, `SiteFooter`) | ✅ Bản nháp M2 (đã hồi quy M3 · go-live blocker `KG-S6-11`) |
-| 16 | `*` (404) | Không tìm thấy | Layout theo ngữ cảnh | ✅ | ✅ | `NotFoundPage` với thông báo tiếng Việt | ✅ Đã triển khai (chỉ hồi quy M3) |
+| #   | Route                    | Trang                         | Layout                                                                      | Guest                | Auth                             | Component chính                                                                                                                                                                                                                                                                                                 | Trạng thái triển khai                                                    |
+| --- | ------------------------ | ----------------------------- | --------------------------------------------------------------------------- | -------------------- | -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| 1   | `/`                      | Landing Page                  | `MarketingLayout` (`data-marketing-layout`, Navbar + Footer, không Sidebar) | ✅                   | ✅                               | 6 khối công khai (`features/landing`: `LandingHero` + `AstroIllustration`, `ChartPreview` Light/Dark tĩnh, 3 `ValueCards`, `KnowledgeTeaser` 5 chủ đề, 4 bước `HowItWorks` + dải tin cậy, `FinalCta` + `LandingDisclaimer`); CTA theo 3 trạng thái phiên; prerender `dist/landing.html` + `og:image` `1200×630` | ✅ Đã triển khai (M4 · `features/landing`)                               |
+| 2   | `/register`              | Đăng ký                       | `AuthLayout`                                                                | ✅                   | redirect `/app` nếu đã đăng nhập | Register Form (Zod, `PasswordStrengthMeter`, khớp mật khẩu, `CapsLockHint`, Consent Preview cờ tắt mặc định)                                                                                                                                                                                                    | ✅ Đã triển khai (Redesign M3 · UI-01/02)                                |
+| 3   | `/login`                 | Đăng nhập                     | `AuthLayout`                                                                | ✅                   | redirect `/app`                  | Login Form (Session bootstrap, refresh, `CapsLockHint`, `AuthOrbit` + `AuthStarfield`)                                                                                                                                                                                                                          | ✅ Đã triển khai (Redesign M3 · UI-01/02)                                |
+| 4   | `/chart/new`             | Tạo biểu đồ (Guest hoặc User) | `MarketingLayout`                                                           | Dự kiến v1.1         | Dự kiến v1.1                     | `Birth Form`                                                                                                                                                                                                                                                                                                    | ⏳ Backlog / v1.1 (guest)                                                |
+| 5   | `/chart/:chartId`        | Chart Detail (Guest/Public)   | `MarketingLayout`                                                           | Dự kiến v1.1         | Dự kiến v1.1                     | Chart Detail công khai                                                                                                                                                                                                                                                                                          | ⏳ Backlog / v1.1 (guest)                                                |
+| 6   | `/app`                   | Dashboard                     | `AppLayout` (Navbar + Sidebar)                                              | ❌ redirect `/login` | ✅                               | Dashboard tổng quan người dùng + Header M3 (`UI-03`)                                                                                                                                                                                                                                                            | ✅ Đã triển khai (Header M3 · trang chỉ hồi quy)                         |
+| 7   | `/app/profiles`          | Hồ sơ sinh đã lưu             | `AppLayout`                                                                 | ❌ redirect `/login` | ✅                               | Danh sách `BirthProfile` CRUD, nút "Tính lá số" + Header M3                                                                                                                                                                                                                                                     | ✅ Đã triển khai (UI-04 hoãn · `KG-S6-14`, đã hồi quy M3)                |
+| 8   | `/app/profiles/new`      | Tạo hồ sơ sinh                | `AppLayout`                                                                 | ❌ redirect `/login` | ✅                               | Form tạo hồ sơ sinh 2 bước + Header M3                                                                                                                                                                                                                                                                          | ✅ Đã triển khai (UI-04 hoãn · `KG-S6-14`, đã hồi quy M3)                |
+| 9   | `/app/profiles/:id/edit` | Sửa hồ sơ sinh                | `AppLayout`                                                                 | ❌ redirect `/login` | ✅                               | Form chỉnh sửa hồ sơ sinh + Header M3                                                                                                                                                                                                                                                                           | ✅ Đã triển khai (UI-04 hoãn · `KG-S6-14`, đã hồi quy M3)                |
+| 10  | `/app/charts`            | Lá số của tôi (Danh sách)     | `AppLayout`                                                                 | ❌ redirect `/login` | ✅                               | Danh sách lá số đã tính, phân trang, lọc + Header M3                                                                                                                                                                                                                                                            | ✅ Đã triển khai (FE-S4.11 · Header M3, chỉ hồi quy)                     |
+| 11  | `/app/charts/:chartId`   | Chi tiết lá số sinh           | `AppLayout`                                                                 | ❌ redirect `/login` | ✅                               | `ChartViewerShell`: Wheel + 3 Tables + Selection + **Interpretation Panel** + Header M3                                                                                                                                                                                                                         | ✅ Đã triển khai (F4/F5 · UI-05 hoãn `KG-S6-14`, Chart Wheel giữ nguyên) |
+| 12  | `/app/settings`          | Cài đặt                       | `AppLayout`                                                                 | ❌ redirect `/login` | ✅                               | Xoá tài khoản qua xác nhận inline + Header M3. Các tuỳ chọn House System, Theme và Ngôn ngữ thuộc backlog.                                                                                                                                                                                                      | ✅ MVP / S6.2.6 (Header M3 · bảo toàn luồng xoá)                         |
+| 13  | `/knowledge`             | Kiến thức Astrology           | `MarketingLayout`                                                           | ✅                   | ✅                               | Danh sách bài viết + bộ lọc 5 danh mục + đếm + empty state (không `Pagination`/tìm kiếm — `D-F6-08`)                                                                                                                                                                                                            | ✅ Đã triển khai (F6.3 · UI-06 hoãn `KG-S6-15`, đã hồi quy M3)           |
+| 14  | `/knowledge/:slug`       | Chi tiết bài viết             | `MarketingLayout`                                                           | ✅                   | ✅                               | Header (danh mục, ngày cập nhật, quay lại) + Markdown (cột đọc ≈65ch), Not Found bài & trạng thái lỗi nạp                                                                                                                                                                                                       | ✅ Đã triển khai (F6.4 · UI-06 hoãn `KG-S6-15`, đã hồi quy M3)           |
+| 15  | `/privacy`, `/terms`     | Pháp lý (bản nháp)            | `MarketingLayout`                                                           | ✅                   | ✅                               | `LegalDraft` (banner bản nháp, `robots: noindex`, `SiteFooter`)                                                                                                                                                                                                                                                 | ✅ Bản nháp M2 (đã hồi quy M3 · go-live blocker `KG-S6-11`)              |
+| 16  | `*` (404)                | Không tìm thấy                | Layout theo ngữ cảnh                                                        | ✅                   | ✅                               | `NotFoundPage` với thông báo tiếng Việt                                                                                                                                                                                                                                                                         | ✅ Đã triển khai (chỉ hồi quy M3)                                        |
 
-> Các route Knowledge Base (`/knowledge` và `/knowledge/:slug`) thuộc nhóm công khai `MarketingLayout`, cho phép cả Guest và User đã đăng nhập truy cập trực tiếp không redirect, và được **build-time prerender** thành HTML tĩnh (`dist/knowledge.html`, `dist/knowledge/index.html`, `dist/knowledge/<slug>.html`) phục vụ SEO (chi tiết tại `Frontend_Architecture_Specification.md` §5.1.1).
+> Các route công khai thuộc `MarketingLayout` gồm Landing Page (`/`) và Knowledge Base (`/knowledge`, `/knowledge/:slug`) cho phép cả Guest và User đã đăng nhập truy cập trực tiếp không redirect, và được **build-time prerender** thành HTML tĩnh (`dist/landing.html`, `dist/knowledge.html`, `dist/knowledge/index.html`, và 15 file `dist/knowledge/<slug>.html`, kèm `dist/sitemap.xml` `17` URL và giữ `dist/index.html` trung tính) phục vụ SEO (chi tiết tại `Frontend_Architecture_Specification.md` §5.1.1 và `docs/frontend/design/sprint6-m4/Landing_Seo_Handoff.md`).
 
 > Các trang cho **Transit / Synastry / Composite / Progression / Solar Return** (Supported Chart, mục 7 Project Summary) dùng chung route pattern `/chart/:chartId` với `chartType` khác nhau trong response — Chart Wheel (12.5) đã hỗ trợ `secondaryChartData` sẵn cho Synastry/Transit overlay, không cần trang riêng biệt về mặt UI.
 
@@ -1031,13 +1047,16 @@ Xem đặc tả chi tiết dùng chung toàn hệ thống ở **mục 18** — m
 
 ```
 /                         MarketingLayout (Public)
-├── /                     LandingPage (HomePage)
-├── /knowledge            KnowledgeListPage (lazy)
-├── /knowledge/:slug      KnowledgeDetailPage (lazy)
+├── /                     LandingPage (HomePage, lazy · features/landing · prerender dist/landing.html)
+├── /knowledge            KnowledgeListPage (lazy · prerender dist/knowledge.html + knowledge/index.html)
+├── /knowledge/:slug      KnowledgeDetailPage (lazy · prerender dist/knowledge/<slug>.html)
+├── /privacy              PrivacyPage (lazy · bản nháp M2, noindex)
+├── /terms                TermsPage (lazy · bản nháp M2, noindex)
 ├── /login                AuthLayout > LoginPage (GuestRoute)
 ├── /register             AuthLayout > RegisterPage (GuestRoute)
 ├── /app                  AppLayout (route cha, bọc ProtectedRoute)
 │   ├── /app                 AppPage (Dashboard)
+│   ├── /app/settings        SettingsPage (MVP xoá tài khoản)
 │   ├── /app/profiles        BirthProfilesPage
 │   │   ├── /app/profiles/new        BirthProfileCreatePage
 │   │   └── /app/profiles/:id/edit   BirthProfileEditPage
@@ -1046,10 +1065,9 @@ Xem đặc tả chi tiết dùng chung toàn hệ thống ở **mục 18** — m
 ├── /dev/style-guide      VerifyPage (Chỉ môi trường DEV)
 └── *                     NotFoundPage
 
-[Lộ trình tương lai / Backlog F5+]
+[Lộ trình tương lai / Backlog v1.1+]
 ├── /chart/new            Guest BirthFormPage (backlog v1.1)
-├── /chart/:chartId       Public/Guest ChartDetailPage (backlog v1.1)
-└── /app/settings         SettingsPage
+└── /chart/:chartId       Public/Guest ChartDetailPage (backlog v1.1)
 ```
 
 ### 14.2. Route Guard
@@ -1067,13 +1085,13 @@ Mỗi Page component dùng `React.lazy()` + `Suspense` (fallback = Skeleton phù
 
 Nguyên tắc chốt: **phân loại state theo nguồn**, không dùng 1 công cụ cho mọi loại state.
 
-| Loại state | Công cụ | Ví dụ |
-|---|---|---|
-| **Server State** (dữ liệu từ API — chart, planets, aspects, danh sách chart đã lưu...) | **TanStack Query** | `useQuery(['chart', chartId])`, cache, refetch, stale-while-revalidate |
-| **Global UI State** (không đến từ server, cần chia sẻ nhiều nơi) | **Zustand** | Auth token (in-memory), Theme hiện tại, trạng thái mở/đóng Sidebar, Density Mode preference |
-| **Local Component State** | `useState`/`useReducer` | Trạng thái mở Modal, giá trị input đang gõ trước khi submit |
-| **Form State** | **React Hook Form** | Toàn bộ Birth Form, Auth Form — không đưa form state vào Zustand |
-| **URL State** | React Router (`searchParams`) | Filter trong Aspect Table (`filterByPlanet`), trang hiện tại của Pagination — để có thể share link/refresh không mất trạng thái |
+| Loại state                                                                             | Công cụ                       | Ví dụ                                                                                                                           |
+| -------------------------------------------------------------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| **Server State** (dữ liệu từ API — chart, planets, aspects, danh sách chart đã lưu...) | **TanStack Query**            | `useQuery(['chart', chartId])`, cache, refetch, stale-while-revalidate                                                          |
+| **Global UI State** (không đến từ server, cần chia sẻ nhiều nơi)                       | **Zustand**                   | Auth token (in-memory), Theme hiện tại, trạng thái mở/đóng Sidebar, Density Mode preference                                     |
+| **Local Component State**                                                              | `useState`/`useReducer`       | Trạng thái mở Modal, giá trị input đang gõ trước khi submit                                                                     |
+| **Form State**                                                                         | **React Hook Form**           | Toàn bộ Birth Form, Auth Form — không đưa form state vào Zustand                                                                |
+| **URL State**                                                                          | React Router (`searchParams`) | Filter trong Aspect Table (`filterByPlanet`), trang hiện tại của Pagination — để có thể share link/refresh không mất trạng thái |
 
 ### 15.1. Quy tắc ranh giới quan trọng
 
@@ -1083,7 +1101,7 @@ Nguyên tắc chốt: **phân loại state theo nguồn**, không dùng 1 công 
 
 ### 15.2. TanStack Query — quy ước
 
-- Query key namespace theo domain: `['charts', 'detail', id]` (chứa toàn bộ dữ liệu lá số bao gồm cả mảng `interpretations`), `['charts', 'list', params]`, `['profiles']`, `['profile', profileId]`. *(Lưu ý: Diễn giải nằm trong query detail của chart, không có query key interpretation riêng)*.
+- Query key namespace theo domain: `['charts', 'detail', id]` (chứa toàn bộ dữ liệu lá số bao gồm cả mảng `interpretations`), `['charts', 'list', params]`, `['profiles']`, `['profile', profileId]`. _(Lưu ý: Diễn giải nằm trong query detail của chart, không có query key interpretation riêng)_.
 - `staleTime` cho Chart data: **Infinity** — vì Chart là **immutable** (mục 5 Project Summary, đã snapshot khi tạo), không cần refetch trừ khi invalidate thủ công.
 - `staleTime` cho `profiles` (BirthProfile, **mutable**): mặc định TanStack Query (0, refetch khi cần) vì có thể bị sửa.
 - Mutation (Register, Login, Save Chart, Update Profile) dùng `useMutation` + `invalidateQueries` tương ứng sau khi thành công, kết hợp Toast (mục 9.4) báo kết quả.
@@ -1105,15 +1123,15 @@ Theo nguyên tắc mục 1.2, `midnight-900` (`#10131F`) được thiết kế r
 
 ### 16.3. Z-index Scale
 
-| Token | Giá trị | Dùng cho |
-|---|---|---|
-| `z-dropdown` | 1000 | Dropdown, Select options |
-| `z-sticky` | 1100 | Navbar sticky, sticky table header |
-| `z-drawer` | 1200 | Drawer, Sidebar mobile |
-| `z-modal-overlay` | 1300 | Nền mờ phía sau Modal |
-| `z-modal` | 1310 | Modal content |
-| `z-popover` | 1400 | Popover, Tooltip (luôn trên Modal nếu mở trong Modal) |
-| `z-toast` | 1500 | Toast (luôn trên cùng) |
+| Token             | Giá trị | Dùng cho                                              |
+| ----------------- | ------- | ----------------------------------------------------- |
+| `z-dropdown`      | 1000    | Dropdown, Select options                              |
+| `z-sticky`        | 1100    | Navbar sticky, sticky table header                    |
+| `z-drawer`        | 1200    | Drawer, Sidebar mobile                                |
+| `z-modal-overlay` | 1300    | Nền mờ phía sau Modal                                 |
+| `z-modal`         | 1310    | Modal content                                         |
+| `z-popover`       | 1400    | Popover, Tooltip (luôn trên Modal nếu mở trong Modal) |
+| `z-toast`         | 1500    | Toast (luôn trên cùng)                                |
 
 ### 16.4. Theme Token cho Astrology-specific colors
 
@@ -1154,12 +1172,12 @@ Ba trạng thái này được xem là **first-class UI**, thiết kế song son
 
 ### 18.2. Loading
 
-| Ngữ cảnh | Component |
-|---|---|
-| Toàn trang lần đầu load | `PageSkeleton` (composite riêng theo từng page, ví dụ `ChartDetailPageSkeleton` gồm `SkeletonChartWheel` + `Skeleton` bảng) |
-| Vùng nội dung nhỏ trong trang đã load | `Skeleton` cục bộ tại đúng vị trí nội dung sẽ xuất hiện |
-| Hành động submit (form, button) | `Button isLoading` — không dùng `Spinner` toàn trang cho hành động cục bộ |
-| Chuyển trang (route lazy load) | `Spinner size="lg"` giữa màn hình, chỉ dùng khi không có Skeleton phù hợp (fallback cuối cùng) |
+| Ngữ cảnh                              | Component                                                                                                                   |
+| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Toàn trang lần đầu load               | `PageSkeleton` (composite riêng theo từng page, ví dụ `ChartDetailPageSkeleton` gồm `SkeletonChartWheel` + `Skeleton` bảng) |
+| Vùng nội dung nhỏ trong trang đã load | `Skeleton` cục bộ tại đúng vị trí nội dung sẽ xuất hiện                                                                     |
+| Hành động submit (form, button)       | `Button isLoading` — không dùng `Spinner` toàn trang cho hành động cục bộ                                                   |
+| Chuyển trang (route lazy load)        | `Spinner size="lg"` giữa màn hình, chỉ dùng khi không có Skeleton phù hợp (fallback cuối cùng)                              |
 
 **Quy tắc**: Skeleton phải **giữ đúng layout** (kích thước/vị trí) của nội dung thật để tránh Cumulative Layout Shift khi data trả về.
 
@@ -1167,22 +1185,22 @@ Ba trạng thái này được xem là **first-class UI**, thiết kế song son
 
 Component `EmptyState` dùng chung: `icon`/`illustration` (dùng The Ring làm watermark mờ phía sau — mục 1.3), `title`, `description`, `action` (Button CTA).
 
-| Ngữ cảnh | Nội dung |
-|---|---|
-| Chưa có chart nào đã lưu | "Bạn chưa lưu biểu đồ nào" + CTA "Tạo biểu đồ đầu tiên" |
-| Không có Pattern trong chart | Xem mục 12.7 — giọng điệu trung tính, không tiêu cực |
-| Aspect Table rỗng theo orb hiện tại | Xem mục 12.4 |
-| Danh mục Knowledge Base không có bài | "Chưa có bài viết trong chủ đề này" + CTA "Xem tất cả bài viết" (reset bộ lọc về "Tất cả", `D-F6-U1`; MVP không có tìm kiếm — `D-F6-08`) |
+| Ngữ cảnh                                   | Nội dung                                                                                                                                       |
+| ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Chưa có chart nào đã lưu                   | "Bạn chưa lưu biểu đồ nào" + CTA "Tạo biểu đồ đầu tiên"                                                                                        |
+| Không có Pattern trong chart               | Xem mục 12.7 — giọng điệu trung tính, không tiêu cực                                                                                           |
+| Aspect Table rỗng theo orb hiện tại        | Xem mục 12.4                                                                                                                                   |
+| Danh mục Knowledge Base không có bài       | "Chưa có bài viết trong chủ đề này" + CTA "Xem tất cả bài viết" (reset bộ lọc về "Tất cả", `D-F6-U1`; MVP không có tìm kiếm — `D-F6-08`)       |
 | Slug bài viết Knowledge Base không tồn tại | "Không tìm thấy bài viết" + "Bài viết bạn tìm không tồn tại hoặc đã được di chuyển." + link "← Tất cả bài viết" (`ArticleNotFound`, `D-F6-U1`) |
 
 ### 18.4. Error State
 
-| Loại lỗi | Cách xử lý |
-|---|---|
-| Lỗi field-level (validation) | Inline trong `Input`/`Select` `errorText`, không dùng Toast |
-| Lỗi hành động (submit thất bại — network, 4xx/5xx) | `Toast variant="danger"` + giữ nguyên dữ liệu form đã nhập (không mất input) |
-| Lỗi tải dữ liệu 1 phần (graceful degradation) | `Alert warning` cục bộ, phần dữ liệu hợp lệ vẫn hiển thị (mục 12.2, 12.3) |
-| Lỗi tải dữ liệu toàn phần (không thể render trang) | `PageErrorState` (full-page, tương tự EmptyState nhưng tone khác) + nút "Thử lại" + (nếu lỗi lặp lại) link liên hệ hỗ trợ |
+| Loại lỗi                                           | Cách xử lý                                                                                                                                |
+| -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Lỗi field-level (validation)                       | Inline trong `Input`/`Select` `errorText`, không dùng Toast                                                                               |
+| Lỗi hành động (submit thất bại — network, 4xx/5xx) | `Toast variant="danger"` + giữ nguyên dữ liệu form đã nhập (không mất input)                                                              |
+| Lỗi tải dữ liệu 1 phần (graceful degradation)      | `Alert warning` cục bộ, phần dữ liệu hợp lệ vẫn hiển thị (mục 12.2, 12.3)                                                                 |
+| Lỗi tải dữ liệu toàn phần (không thể render trang) | `PageErrorState` (full-page, tương tự EmptyState nhưng tone khác) + nút "Thử lại" + (nếu lỗi lặp lại) link liên hệ hỗ trợ                 |
 | Lỗi hệ thống không xác định (React Error Boundary) | `ErrorBoundary` cấp `AppLayout` bắt lỗi render, hiện `PageErrorState` chung, log lỗi (Sentry hoặc tương đương — xem Open Question mục 25) |
 
 ---
@@ -1196,19 +1214,19 @@ Theo tinh thần "instrument chính xác", animation dùng **có chủ đích, k
 ### 19.2. Thư viện
 
 - **CSS Transition/Animation** cho mọi hiệu ứng đơn giản (hover, focus, fade, slide của Toast/Modal/Drawer/Dropdown) — ưu tiên vì nhẹ, không cần JS runtime.
-- **Framer Motion** (định hướng kiến trúc khi cần): *(Ghi chú Sprint F4: Chưa cài đặt trong dependencies của Sprint F4; mọi hiệu ứng và tương tác biểu đồ hiện sử dụng CSS Transition thuần và hỗ trợ `motion-reduce:transition-none`)*. Phục vụ định hướng sau này cho: (1) Chart Wheel vẽ dần Aspect, (2) The Ring draw-on reveal ở Hero, (3) transition giữa các Tab trong Chart Detail.
+- **Framer Motion** (định hướng kiến trúc khi cần): _(Ghi chú Sprint F4: Chưa cài đặt trong dependencies của Sprint F4; mọi hiệu ứng và tương tác biểu đồ hiện sử dụng CSS Transition thuần và hỗ trợ `motion-reduce:transition-none`)_. Phục vụ định hướng sau này cho: (1) Chart Wheel vẽ dần Aspect, (2) The Ring draw-on reveal ở Hero, (3) transition giữa các Tab trong Chart Detail.
 
 ### 19.3. Duration & Easing Token
 
-| Token | Giá trị | Dùng cho |
-|---|---|---|
-| `duration-fast` | 120ms | Hover, focus state |
-| `duration-base` | 200ms | Toast, Dropdown, Tooltip enter/exit |
-| `duration-slow` | 320ms | Modal, Drawer |
-| `duration-deliberate` | 600–900ms | Chart Wheel draw-on, The Ring reveal (chỉ dùng 1 lần khi trang load) |
-| `ease-standard` | `cubic-bezier(0.4, 0, 0.2, 1)` | Mặc định cho phần lớn transition |
-| `ease-decelerate` | `cubic-bezier(0, 0, 0.2, 1)` | Phần tử đi vào (enter) |
-| `ease-accelerate` | `cubic-bezier(0.4, 0, 1, 1)` | Phần tử đi ra (exit) |
+| Token                 | Giá trị                        | Dùng cho                                                             |
+| --------------------- | ------------------------------ | -------------------------------------------------------------------- |
+| `duration-fast`       | 120ms                          | Hover, focus state                                                   |
+| `duration-base`       | 200ms                          | Toast, Dropdown, Tooltip enter/exit                                  |
+| `duration-slow`       | 320ms                          | Modal, Drawer                                                        |
+| `duration-deliberate` | 600–900ms                      | Chart Wheel draw-on, The Ring reveal (chỉ dùng 1 lần khi trang load) |
+| `ease-standard`       | `cubic-bezier(0.4, 0, 0.2, 1)` | Mặc định cho phần lớn transition                                     |
+| `ease-decelerate`     | `cubic-bezier(0, 0, 0.2, 1)`   | Phần tử đi vào (enter)                                               |
+| `ease-accelerate`     | `cubic-bezier(0.4, 0, 1, 1)`   | Phần tử đi ra (exit)                                                 |
 
 ### 19.4. `prefers-reduced-motion`
 
@@ -1220,17 +1238,17 @@ Khi bật, **toàn bộ** animation `duration-deliberate` bị tắt hoàn toàn
 
 ### 20.1. Ngân sách hiệu năng (Performance Budget)
 
-| Chỉ số | Ngân sách |
-|---|---|
-| Largest Contentful Paint (LCP) | < 2.5s trên 4G |
-| Total JS bundle (initial route) | < 180KB gzip |
+| Chỉ số                                              | Ngân sách                                           |
+| --------------------------------------------------- | --------------------------------------------------- |
+| Largest Contentful Paint (LCP)                      | < 2.5s trên 4G                                      |
+| Total JS bundle (initial route)                     | < 180KB gzip                                        |
 | Chart Wheel render (từ khi có data tới khi vẽ xong) | < 300ms cho chart chuẩn (~10 hành tinh, ~20 aspect) |
 
 ### 20.2. Kỹ thuật bắt buộc
 
 - **Route-based code splitting** (mục 14.3) — mỗi Page là 1 chunk riêng.
 - **Font**: self-host `.woff2`, `font-display: swap`, subset Vietnamese + Latin (loại bỏ glyph không dùng để giảm dung lượng, mục 4.1).
-- **Recharts/Framer Motion** (khi tích hợp ở các phase sau): import theo module cụ thể (tree-shakable), không `import * as`. *(Ghi chú Sprint F4: Chưa cài đặt trong dependencies của F4)*.
+- **Recharts/Framer Motion** (khi tích hợp ở các phase sau): import theo module cụ thể (tree-shakable), không `import * as`. _(Ghi chú Sprint F4: Chưa cài đặt trong dependencies của F4)_.
 - **Ảnh** (nếu có, ví dụ ảnh minh họa Knowledge Base): dùng `<img loading="lazy">` ngoài viewport đầu tiên, format `webp` có fallback.
 - **TanStack Query**: `staleTime` hợp lý (mục 15.2) để giảm request thừa, đặc biệt với Chart data immutable.
 - **Chart Wheel SVG**: memoize phần tử tĩnh (vòng cung hoàng đạo, cung nhà) — chỉ re-render phần động (đường Aspect, vị trí hover) khi state đổi.
@@ -1278,19 +1296,19 @@ frontend/
 
 ## 22. Naming Convention
 
-| Đối tượng | Quy ước | Ví dụ |
-|---|---|---|
-| Component file | `PascalCase.tsx`, tên file = tên component | `PlanetTable.tsx` |
-| Component thư mục (khi có sub-file: test, story) | `PascalCase/` chứa `index.tsx` + `ComponentName.test.tsx` | `PlanetTable/index.tsx` |
-| Hook | `useCamelCase.ts`, luôn bắt đầu `use` | `useChartQuery.ts` |
-| Zustand store | `camelCaseStore.ts` | `authStore.ts` |
-| Type/Interface | `PascalCase`, không prefix `I` | `type PlanetPosition`, không `IPlanetPosition` |
-| Enum domain (Sign, Aspect, House System...) | `PascalCase` cho tên enum, `PascalCase` cho member | `enum ZodiacSign { Aries, Taurus... }` |
-| CSS/Design Token | `kebab-case`, prefix theo category (mục 2.2) | `--color-accent-primary` |
-| Test file | trùng tên component + `.test.tsx` (unit/component), `.spec.ts` cho E2E | `PlanetTable.test.tsx`, `chart-detail.spec.ts` |
-| Route path | `kebab-case` | `/chart/new`, không `/chart/New` |
-| Boolean prop | prefix `is`/`has`/`show` | `isLoading`, `showLabel`, `hasError` |
-| Event handler prop | prefix `on` | `onSubmit`, `onRowClick` |
+| Đối tượng                                        | Quy ước                                                                | Ví dụ                                          |
+| ------------------------------------------------ | ---------------------------------------------------------------------- | ---------------------------------------------- |
+| Component file                                   | `PascalCase.tsx`, tên file = tên component                             | `PlanetTable.tsx`                              |
+| Component thư mục (khi có sub-file: test, story) | `PascalCase/` chứa `index.tsx` + `ComponentName.test.tsx`              | `PlanetTable/index.tsx`                        |
+| Hook                                             | `useCamelCase.ts`, luôn bắt đầu `use`                                  | `useChartQuery.ts`                             |
+| Zustand store                                    | `camelCaseStore.ts`                                                    | `authStore.ts`                                 |
+| Type/Interface                                   | `PascalCase`, không prefix `I`                                         | `type PlanetPosition`, không `IPlanetPosition` |
+| Enum domain (Sign, Aspect, House System...)      | `PascalCase` cho tên enum, `PascalCase` cho member                     | `enum ZodiacSign { Aries, Taurus... }`         |
+| CSS/Design Token                                 | `kebab-case`, prefix theo category (mục 2.2)                           | `--color-accent-primary`                       |
+| Test file                                        | trùng tên component + `.test.tsx` (unit/component), `.spec.ts` cho E2E | `PlanetTable.test.tsx`, `chart-detail.spec.ts` |
+| Route path                                       | `kebab-case`                                                           | `/chart/new`, không `/chart/New`               |
+| Boolean prop                                     | prefix `is`/`has`/`show`                                               | `isLoading`, `showLabel`, `hasError`           |
+| Event handler prop                               | prefix `on`                                                            | `onSubmit`, `onRowClick`                       |
 
 ---
 
@@ -1298,13 +1316,13 @@ frontend/
 
 ### 23.1. Các tầng test
 
-| Tầng | Công cụ | Phạm vi |
-|---|---|---|
-| **Unit Test** | Vitest | Hàm thuần trong `lib/` (ví dụ `formatDegree`, hàm tính Element distribution phía client nếu có) |
-| **Component Test** | Vitest + React Testing Library | Từng component Phase 1/2/3 độc lập — test theo **behavior**, không test chi tiết implementation (query bằng role/label, không query bằng class CSS) |
-| **API Mocking** | **MSW** (đã chốt trong roadmap mục 18 Project Summary) | Mock response theo đúng OpenAPI contract của Backend cho mọi Component/Integration Test |
-| **Accessibility Test** | `axe-core` (`vitest-axe` hoặc tương đương), chạy trong CI | Bắt buộc cho mọi component mới trong `components/ui` và `components/astrology` |
-| **E2E Test** | Playwright | Luồng MVP: Register → Login → Tạo hồ sơ sinh → Tính, lưu và xem lá số. Kiểm thử luồng lá số guest thuộc v1.1. |
+| Tầng                   | Công cụ                                                   | Phạm vi                                                                                                                                             |
+| ---------------------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Unit Test**          | Vitest                                                    | Hàm thuần trong `lib/` (ví dụ `formatDegree`, hàm tính Element distribution phía client nếu có)                                                     |
+| **Component Test**     | Vitest + React Testing Library                            | Từng component Phase 1/2/3 độc lập — test theo **behavior**, không test chi tiết implementation (query bằng role/label, không query bằng class CSS) |
+| **API Mocking**        | **MSW** (đã chốt trong roadmap mục 18 Project Summary)    | Mock response theo đúng OpenAPI contract của Backend cho mọi Component/Integration Test                                                             |
+| **Accessibility Test** | `axe-core` (`vitest-axe` hoặc tương đương), chạy trong CI | Bắt buộc cho mọi component mới trong `components/ui` và `components/astrology`                                                                      |
+| **E2E Test**           | Playwright                                                | Luồng MVP: Register → Login → Tạo hồ sơ sinh → Tính, lưu và xem lá số. Kiểm thử luồng lá số guest thuộc v1.1.                                       |
 
 ### 23.2. Ưu tiên test theo rủi ro
 
@@ -1322,14 +1340,14 @@ Không đặt mục tiêu % coverage cứng nhắc toàn cục (dễ dẫn tới
 
 Tài liệu này thiết kế theo hướng **MVP trước, Scale sau** (đúng Coding Philosophy mục 21 Project Summary), nhưng các điểm sau được chừa sẵn chỗ mở rộng có chủ đích:
 
-| Hướng mở rộng tương lai | Cách spec hiện tại đã chừa chỗ |
-|---|---|
-| **SaaS hóa** (gói trả phí, nhiều tier) | `Badge` variant đã có sẵn cho hiển thị tier (mục 9.3); `authStore` tách biệt rõ user info khỏi UI state, dễ thêm field `plan`/`tier` |
-| **Đa ngôn ngữ ngoài Việt/Anh** | `i18next` + `locales/` theo mã ngôn ngữ chuẩn ISO, không hardcode string trong component; Type Scale (mục 4.4) đã tính tới yêu cầu line-height cho ngôn ngữ có dấu |
-| **Theme tùy biến theo thương hiệu (white-label, nếu SaaS B2B)** | Kiến trúc 3 lớp token (mục 2.1) cho phép thêm 1 lớp theme thứ 3 (`brand`) mà không đổi component |
-| **Thêm Chart Type mới** (ngoài 6 loại đã chốt) | Route pattern `/chart/:chartId` dùng chung, `Chart Wheel` đã hỗ trợ `secondaryChartData` cho overlay — chart type mới chỉ cần thêm xử lý dữ liệu, không đổi UI component |
-| **Mobile App (React Native) trong tương lai xa** | Token layer (mục 2) tách biệt hoàn toàn khỏi component implementation — có thể tái sử dụng token cho design system RN riêng nếu cần |
-| **Pattern Engine triển khai đầy đủ sau** | `PatternCard` (12.7) đã đặc tả sẵn, chỉ cần bật feature flag khi Backend hoàn thành (mục 10 Project Summary: "Có thể triển khai sau") |
+| Hướng mở rộng tương lai                                         | Cách spec hiện tại đã chừa chỗ                                                                                                                                           |
+| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **SaaS hóa** (gói trả phí, nhiều tier)                          | `Badge` variant đã có sẵn cho hiển thị tier (mục 9.3); `authStore` tách biệt rõ user info khỏi UI state, dễ thêm field `plan`/`tier`                                     |
+| **Đa ngôn ngữ ngoài Việt/Anh**                                  | `i18next` + `locales/` theo mã ngôn ngữ chuẩn ISO, không hardcode string trong component; Type Scale (mục 4.4) đã tính tới yêu cầu line-height cho ngôn ngữ có dấu       |
+| **Theme tùy biến theo thương hiệu (white-label, nếu SaaS B2B)** | Kiến trúc 3 lớp token (mục 2.1) cho phép thêm 1 lớp theme thứ 3 (`brand`) mà không đổi component                                                                         |
+| **Thêm Chart Type mới** (ngoài 6 loại đã chốt)                  | Route pattern `/chart/:chartId` dùng chung, `Chart Wheel` đã hỗ trợ `secondaryChartData` cho overlay — chart type mới chỉ cần thêm xử lý dữ liệu, không đổi UI component |
+| **Mobile App (React Native) trong tương lai xa**                | Token layer (mục 2) tách biệt hoàn toàn khỏi component implementation — có thể tái sử dụng token cho design system RN riêng nếu cần                                      |
+| **Pattern Engine triển khai đầy đủ sau**                        | `PatternCard` (12.7) đã đặc tả sẵn, chỉ cần bật feature flag khi Backend hoàn thành (mục 10 Project Summary: "Có thể triển khai sau")                                    |
 
 ---
 
@@ -1348,4 +1366,4 @@ Danh sách các điểm **chưa đủ thông tin để chốt** trong tài liệ
 
 ---
 
-*Hết tài liệu. Mọi thay đổi với spec này cần được review và cập nhật lại tài liệu trước khi áp dụng vào code, theo nguyên tắc "Single Source of Truth" ở đầu tài liệu.*
+_Hết tài liệu. Mọi thay đổi với spec này cần được review và cập nhật lại tài liệu trước khi áp dụng vào code, theo nguyên tắc "Single Source of Truth" ở đầu tài liệu._

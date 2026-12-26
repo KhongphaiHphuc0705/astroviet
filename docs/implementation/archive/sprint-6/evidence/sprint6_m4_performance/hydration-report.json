@@ -1,0 +1,1469 @@
+{
+  "timestamp": "2026-12-26T03:42:32.693Z",
+  "gitCommit": "a12eff21ae7d9e8873fcbb0694dce91e101883c5",
+  "gitShortSha": "a12eff2",
+  "gitDirty": true,
+  "mode": "hydrate",
+  "nodeVersion": "v22.18.0",
+  "platform": "win32",
+  "landingVerified": true,
+  "articleCount": 15,
+  "clsThreshold": 0.1,
+  "jsDelayMs": 800,
+  "passed": true,
+  "summary": {
+    "KB_H01": true,
+    "KB_H02": true,
+    "KB_H03": true,
+    "KB_H04": true,
+    "KB_H05": true
+  },
+  "preJsResults": [
+    {
+      "route": "/",
+      "viewport": "1280x800",
+      "ok": true,
+      "status": 200,
+      "hasMain": true,
+      "hasMarker": true,
+      "markerRoute": "/",
+      "h1Count": 1,
+      "h1Text": "Khám phá bản đồ sao phương Tây của bạn",
+      "firstParagraphLength": 0,
+      "heroCtaCount": 4
+    },
+    {
+      "route": "/knowledge",
+      "viewport": "1280x800",
+      "ok": true,
+      "status": 200,
+      "hasMain": true,
+      "hasMarker": true,
+      "markerRoute": "/knowledge",
+      "h1Count": 1,
+      "h1Text": "Kiến thức chiêm tinh",
+      "firstParagraphLength": 0,
+      "heroCtaCount": 0
+    },
+    {
+      "route": "/knowledge/what-is-astrology",
+      "viewport": "1280x800",
+      "ok": true,
+      "status": 200,
+      "hasMain": true,
+      "hasMarker": true,
+      "markerRoute": "/knowledge/what-is-astrology",
+      "h1Count": 1,
+      "h1Text": "Chiêm tinh học là gì?",
+      "firstParagraphLength": 421,
+      "heroCtaCount": 0
+    },
+    {
+      "route": "/knowledge/how-to-read-a-natal-chart",
+      "viewport": "1280x800",
+      "ok": true,
+      "status": 200,
+      "hasMain": true,
+      "hasMarker": true,
+      "markerRoute": "/knowledge/how-to-read-a-natal-chart",
+      "h1Count": 1,
+      "h1Text": "Cách đọc một bản đồ sao cá nhân",
+      "firstParagraphLength": 276,
+      "heroCtaCount": 0
+    },
+    {
+      "route": "/knowledge/planets-signs-houses",
+      "viewport": "1280x800",
+      "ok": true,
+      "status": 200,
+      "hasMain": true,
+      "hasMarker": true,
+      "markerRoute": "/knowledge/planets-signs-houses",
+      "h1Count": 1,
+      "h1Text": "Hành tinh, cung hoàng đạo và nhà: Ba thành phần của lá số",
+      "firstParagraphLength": 305,
+      "heroCtaCount": 0
+    },
+    {
+      "route": "/knowledge/sun-moon-rising",
+      "viewport": "1280x800",
+      "ok": true,
+      "status": 200,
+      "hasMain": true,
+      "hasMarker": true,
+      "markerRoute": "/knowledge/sun-moon-rising",
+      "h1Count": 1,
+      "h1Text": "Mặt Trời, Mặt Trăng và Cung Mọc (Ascendant): Bộ ba nền tảng",
+      "firstParagraphLength": 414,
+      "heroCtaCount": 0
+    },
+    {
+      "route": "/knowledge/personal-planets",
+      "viewport": "1280x800",
+      "ok": true,
+      "status": 200,
+      "hasMain": true,
+      "hasMarker": true,
+      "markerRoute": "/knowledge/personal-planets",
+      "h1Count": 1,
+      "h1Text": "Sao Thủy, Sao Kim và Sao Hỏa: Các hành tinh cá nhân",
+      "firstParagraphLength": 380,
+      "heroCtaCount": 0
+    },
+    {
+      "route": "/knowledge/social-and-outer-planets",
+      "viewport": "1280x800",
+      "ok": true,
+      "status": 200,
+      "hasMain": true,
+      "hasMarker": true,
+      "markerRoute": "/knowledge/social-and-outer-planets",
+      "h1Count": 1,
+      "h1Text": "Sao Mộc, Sao Thổ và các hành tinh thế hệ",
+      "firstParagraphLength": 361,
+      "heroCtaCount": 0
+    },
+    {
+      "route": "/knowledge/zodiac-signs-overview",
+      "viewport": "1280x800",
+      "ok": true,
+      "status": 200,
+      "hasMain": true,
+      "hasMarker": true,
+      "markerRoute": "/knowledge/zodiac-signs-overview",
+      "h1Count": 1,
+      "h1Text": "Tổng quan 12 cung hoàng đạo",
+      "firstParagraphLength": 338,
+      "heroCtaCount": 0
+    },
+    {
+      "route": "/knowledge/elements-and-modalities",
+      "viewport": "1280x800",
+      "ok": true,
+      "status": 200,
+      "hasMain": true,
+      "hasMarker": true,
+      "markerRoute": "/knowledge/elements-and-modalities",
+      "h1Count": 1,
+      "h1Text": "Bốn nguyên tố và ba tính chất trong chiêm tinh",
+      "firstParagraphLength": 343,
+      "heroCtaCount": 0
+    },
+    {
+      "route": "/knowledge/sign-rulerships",
+      "viewport": "1280x800",
+      "ok": true,
+      "status": 200,
+      "hasMain": true,
+      "hasMarker": true,
+      "markerRoute": "/knowledge/sign-rulerships",
+      "h1Count": 1,
+      "h1Text": "Chủ tinh của 12 cung hoàng đạo",
+      "firstParagraphLength": 308,
+      "heroCtaCount": 0
+    },
+    {
+      "route": "/knowledge/astrological-houses-overview",
+      "viewport": "1280x800",
+      "ok": true,
+      "status": 200,
+      "hasMain": true,
+      "hasMarker": true,
+      "markerRoute": "/knowledge/astrological-houses-overview",
+      "h1Count": 1,
+      "h1Text": "Tổng quan 12 nhà trong bản đồ sao",
+      "firstParagraphLength": 341,
+      "heroCtaCount": 0
+    },
+    {
+      "route": "/knowledge/angular-succedent-cadent-houses",
+      "viewport": "1280x800",
+      "ok": true,
+      "status": 200,
+      "hasMain": true,
+      "hasMarker": true,
+      "markerRoute": "/knowledge/angular-succedent-cadent-houses",
+      "h1Count": 1,
+      "h1Text": "Nhà Angular, Succedent và Cadent",
+      "firstParagraphLength": 497,
+      "heroCtaCount": 0
+    },
+    {
+      "route": "/knowledge/house-rulers",
+      "viewport": "1280x800",
+      "ok": true,
+      "status": 200,
+      "hasMain": true,
+      "hasMarker": true,
+      "markerRoute": "/knowledge/house-rulers",
+      "h1Count": 1,
+      "h1Text": "Chủ tinh của nhà (House Ruler)",
+      "firstParagraphLength": 364,
+      "heroCtaCount": 0
+    },
+    {
+      "route": "/knowledge/what-are-astrological-aspects",
+      "viewport": "1280x800",
+      "ok": true,
+      "status": 200,
+      "hasMain": true,
+      "hasMarker": true,
+      "markerRoute": "/knowledge/what-are-astrological-aspects",
+      "h1Count": 1,
+      "h1Text": "Góc chiếu trong chiêm tinh là gì?",
+      "firstParagraphLength": 332,
+      "heroCtaCount": 0
+    },
+    {
+      "route": "/knowledge/major-aspects",
+      "viewport": "1280x800",
+      "ok": true,
+      "status": 200,
+      "hasMain": true,
+      "hasMarker": true,
+      "markerRoute": "/knowledge/major-aspects",
+      "h1Count": 1,
+      "h1Text": "Góc chiếu chính: Trùng tụ, Lục hợp, Vuông góc, Tam hợp và Đối đỉnh",
+      "firstParagraphLength": 539,
+      "heroCtaCount": 0
+    },
+    {
+      "route": "/knowledge/orbs-and-applying-separating",
+      "viewport": "1280x800",
+      "ok": true,
+      "status": 200,
+      "hasMain": true,
+      "hasMarker": true,
+      "markerRoute": "/knowledge/orbs-and-applying-separating",
+      "h1Count": 1,
+      "h1Text": "Orb, Applying và Separating Aspects",
+      "firstParagraphLength": 384,
+      "heroCtaCount": 0
+    },
+    {
+      "route": "/",
+      "viewport": "375x667",
+      "ok": true,
+      "status": 200,
+      "hasMain": true,
+      "hasMarker": true,
+      "markerRoute": "/",
+      "h1Count": 1,
+      "h1Text": "Khám phá bản đồ sao phương Tây của bạn",
+      "firstParagraphLength": 0,
+      "heroCtaCount": 4
+    },
+    {
+      "route": "/knowledge",
+      "viewport": "375x667",
+      "ok": true,
+      "status": 200,
+      "hasMain": true,
+      "hasMarker": true,
+      "markerRoute": "/knowledge",
+      "h1Count": 1,
+      "h1Text": "Kiến thức chiêm tinh",
+      "firstParagraphLength": 0,
+      "heroCtaCount": 0
+    },
+    {
+      "route": "/knowledge/what-is-astrology",
+      "viewport": "375x667",
+      "ok": true,
+      "status": 200,
+      "hasMain": true,
+      "hasMarker": true,
+      "markerRoute": "/knowledge/what-is-astrology",
+      "h1Count": 1,
+      "h1Text": "Chiêm tinh học là gì?",
+      "firstParagraphLength": 421,
+      "heroCtaCount": 0
+    },
+    {
+      "route": "/knowledge/how-to-read-a-natal-chart",
+      "viewport": "375x667",
+      "ok": true,
+      "status": 200,
+      "hasMain": true,
+      "hasMarker": true,
+      "markerRoute": "/knowledge/how-to-read-a-natal-chart",
+      "h1Count": 1,
+      "h1Text": "Cách đọc một bản đồ sao cá nhân",
+      "firstParagraphLength": 276,
+      "heroCtaCount": 0
+    },
+    {
+      "route": "/knowledge/planets-signs-houses",
+      "viewport": "375x667",
+      "ok": true,
+      "status": 200,
+      "hasMain": true,
+      "hasMarker": true,
+      "markerRoute": "/knowledge/planets-signs-houses",
+      "h1Count": 1,
+      "h1Text": "Hành tinh, cung hoàng đạo và nhà: Ba thành phần của lá số",
+      "firstParagraphLength": 305,
+      "heroCtaCount": 0
+    },
+    {
+      "route": "/knowledge/sun-moon-rising",
+      "viewport": "375x667",
+      "ok": true,
+      "status": 200,
+      "hasMain": true,
+      "hasMarker": true,
+      "markerRoute": "/knowledge/sun-moon-rising",
+      "h1Count": 1,
+      "h1Text": "Mặt Trời, Mặt Trăng và Cung Mọc (Ascendant): Bộ ba nền tảng",
+      "firstParagraphLength": 414,
+      "heroCtaCount": 0
+    },
+    {
+      "route": "/knowledge/personal-planets",
+      "viewport": "375x667",
+      "ok": true,
+      "status": 200,
+      "hasMain": true,
+      "hasMarker": true,
+      "markerRoute": "/knowledge/personal-planets",
+      "h1Count": 1,
+      "h1Text": "Sao Thủy, Sao Kim và Sao Hỏa: Các hành tinh cá nhân",
+      "firstParagraphLength": 380,
+      "heroCtaCount": 0
+    },
+    {
+      "route": "/knowledge/social-and-outer-planets",
+      "viewport": "375x667",
+      "ok": true,
+      "status": 200,
+      "hasMain": true,
+      "hasMarker": true,
+      "markerRoute": "/knowledge/social-and-outer-planets",
+      "h1Count": 1,
+      "h1Text": "Sao Mộc, Sao Thổ và các hành tinh thế hệ",
+      "firstParagraphLength": 361,
+      "heroCtaCount": 0
+    },
+    {
+      "route": "/knowledge/zodiac-signs-overview",
+      "viewport": "375x667",
+      "ok": true,
+      "status": 200,
+      "hasMain": true,
+      "hasMarker": true,
+      "markerRoute": "/knowledge/zodiac-signs-overview",
+      "h1Count": 1,
+      "h1Text": "Tổng quan 12 cung hoàng đạo",
+      "firstParagraphLength": 338,
+      "heroCtaCount": 0
+    },
+    {
+      "route": "/knowledge/elements-and-modalities",
+      "viewport": "375x667",
+      "ok": true,
+      "status": 200,
+      "hasMain": true,
+      "hasMarker": true,
+      "markerRoute": "/knowledge/elements-and-modalities",
+      "h1Count": 1,
+      "h1Text": "Bốn nguyên tố và ba tính chất trong chiêm tinh",
+      "firstParagraphLength": 343,
+      "heroCtaCount": 0
+    },
+    {
+      "route": "/knowledge/sign-rulerships",
+      "viewport": "375x667",
+      "ok": true,
+      "status": 200,
+      "hasMain": true,
+      "hasMarker": true,
+      "markerRoute": "/knowledge/sign-rulerships",
+      "h1Count": 1,
+      "h1Text": "Chủ tinh của 12 cung hoàng đạo",
+      "firstParagraphLength": 308,
+      "heroCtaCount": 0
+    },
+    {
+      "route": "/knowledge/astrological-houses-overview",
+      "viewport": "375x667",
+      "ok": true,
+      "status": 200,
+      "hasMain": true,
+      "hasMarker": true,
+      "markerRoute": "/knowledge/astrological-houses-overview",
+      "h1Count": 1,
+      "h1Text": "Tổng quan 12 nhà trong bản đồ sao",
+      "firstParagraphLength": 341,
+      "heroCtaCount": 0
+    },
+    {
+      "route": "/knowledge/angular-succedent-cadent-houses",
+      "viewport": "375x667",
+      "ok": true,
+      "status": 200,
+      "hasMain": true,
+      "hasMarker": true,
+      "markerRoute": "/knowledge/angular-succedent-cadent-houses",
+      "h1Count": 1,
+      "h1Text": "Nhà Angular, Succedent và Cadent",
+      "firstParagraphLength": 497,
+      "heroCtaCount": 0
+    },
+    {
+      "route": "/knowledge/house-rulers",
+      "viewport": "375x667",
+      "ok": true,
+      "status": 200,
+      "hasMain": true,
+      "hasMarker": true,
+      "markerRoute": "/knowledge/house-rulers",
+      "h1Count": 1,
+      "h1Text": "Chủ tinh của nhà (House Ruler)",
+      "firstParagraphLength": 364,
+      "heroCtaCount": 0
+    },
+    {
+      "route": "/knowledge/what-are-astrological-aspects",
+      "viewport": "375x667",
+      "ok": true,
+      "status": 200,
+      "hasMain": true,
+      "hasMarker": true,
+      "markerRoute": "/knowledge/what-are-astrological-aspects",
+      "h1Count": 1,
+      "h1Text": "Góc chiếu trong chiêm tinh là gì?",
+      "firstParagraphLength": 332,
+      "heroCtaCount": 0
+    },
+    {
+      "route": "/knowledge/major-aspects",
+      "viewport": "375x667",
+      "ok": true,
+      "status": 200,
+      "hasMain": true,
+      "hasMarker": true,
+      "markerRoute": "/knowledge/major-aspects",
+      "h1Count": 1,
+      "h1Text": "Góc chiếu chính: Trùng tụ, Lục hợp, Vuông góc, Tam hợp và Đối đỉnh",
+      "firstParagraphLength": 539,
+      "heroCtaCount": 0
+    },
+    {
+      "route": "/knowledge/orbs-and-applying-separating",
+      "viewport": "375x667",
+      "ok": true,
+      "status": 200,
+      "hasMain": true,
+      "hasMarker": true,
+      "markerRoute": "/knowledge/orbs-and-applying-separating",
+      "h1Count": 1,
+      "h1Text": "Orb, Applying và Separating Aspects",
+      "firstParagraphLength": 384,
+      "heroCtaCount": 0
+    }
+  ],
+  "runtimeResults": [
+    {
+      "route": "/",
+      "viewport": "1280x800",
+      "expectedBootMode": "hydrate",
+      "metrics": {
+        "bootMode": "hydrate",
+        "cls": 0.0003,
+        "h1Captured": true,
+        "h1Removed": false,
+        "h1Text": "Khám phá bản đồ sao phương Tây của bạn",
+        "hasPrerenderMarker": true
+      },
+      "checks": {
+        "KB_H02": true,
+        "KB_H03": true,
+        "KB_H04": true,
+        "KB_H05": true
+      },
+      "diagnostics": {
+        "hydrationMessages": [],
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedAssets": []
+      }
+    },
+    {
+      "route": "/knowledge",
+      "viewport": "1280x800",
+      "expectedBootMode": "hydrate",
+      "metrics": {
+        "bootMode": "hydrate",
+        "cls": 0.0003,
+        "h1Captured": true,
+        "h1Removed": false,
+        "h1Text": "Kiến thức chiêm tinh",
+        "hasPrerenderMarker": true
+      },
+      "checks": {
+        "KB_H02": true,
+        "KB_H03": true,
+        "KB_H04": true,
+        "KB_H05": true
+      },
+      "diagnostics": {
+        "hydrationMessages": [],
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedAssets": []
+      }
+    },
+    {
+      "route": "/knowledge/what-is-astrology",
+      "viewport": "1280x800",
+      "expectedBootMode": "hydrate",
+      "metrics": {
+        "bootMode": "hydrate",
+        "cls": 0.0003,
+        "h1Captured": true,
+        "h1Removed": false,
+        "h1Text": "Chiêm tinh học là gì?",
+        "hasPrerenderMarker": true
+      },
+      "checks": {
+        "KB_H02": true,
+        "KB_H03": true,
+        "KB_H04": true,
+        "KB_H05": true
+      },
+      "diagnostics": {
+        "hydrationMessages": [],
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedAssets": []
+      }
+    },
+    {
+      "route": "/knowledge/how-to-read-a-natal-chart",
+      "viewport": "1280x800",
+      "expectedBootMode": "hydrate",
+      "metrics": {
+        "bootMode": "hydrate",
+        "cls": 0.0003,
+        "h1Captured": true,
+        "h1Removed": false,
+        "h1Text": "Cách đọc một bản đồ sao cá nhân",
+        "hasPrerenderMarker": true
+      },
+      "checks": {
+        "KB_H02": true,
+        "KB_H03": true,
+        "KB_H04": true,
+        "KB_H05": true
+      },
+      "diagnostics": {
+        "hydrationMessages": [],
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedAssets": []
+      }
+    },
+    {
+      "route": "/knowledge/planets-signs-houses",
+      "viewport": "1280x800",
+      "expectedBootMode": "hydrate",
+      "metrics": {
+        "bootMode": "hydrate",
+        "cls": 0.0003,
+        "h1Captured": true,
+        "h1Removed": false,
+        "h1Text": "Hành tinh, cung hoàng đạo và nhà: Ba thành phần của lá số",
+        "hasPrerenderMarker": true
+      },
+      "checks": {
+        "KB_H02": true,
+        "KB_H03": true,
+        "KB_H04": true,
+        "KB_H05": true
+      },
+      "diagnostics": {
+        "hydrationMessages": [],
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedAssets": []
+      }
+    },
+    {
+      "route": "/knowledge/sun-moon-rising",
+      "viewport": "1280x800",
+      "expectedBootMode": "hydrate",
+      "metrics": {
+        "bootMode": "hydrate",
+        "cls": 0.0003,
+        "h1Captured": true,
+        "h1Removed": false,
+        "h1Text": "Mặt Trời, Mặt Trăng và Cung Mọc (Ascendant): Bộ ba nền tảng",
+        "hasPrerenderMarker": true
+      },
+      "checks": {
+        "KB_H02": true,
+        "KB_H03": true,
+        "KB_H04": true,
+        "KB_H05": true
+      },
+      "diagnostics": {
+        "hydrationMessages": [],
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedAssets": []
+      }
+    },
+    {
+      "route": "/knowledge/personal-planets",
+      "viewport": "1280x800",
+      "expectedBootMode": "hydrate",
+      "metrics": {
+        "bootMode": "hydrate",
+        "cls": 0.0003,
+        "h1Captured": true,
+        "h1Removed": false,
+        "h1Text": "Sao Thủy, Sao Kim và Sao Hỏa: Các hành tinh cá nhân",
+        "hasPrerenderMarker": true
+      },
+      "checks": {
+        "KB_H02": true,
+        "KB_H03": true,
+        "KB_H04": true,
+        "KB_H05": true
+      },
+      "diagnostics": {
+        "hydrationMessages": [],
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedAssets": []
+      }
+    },
+    {
+      "route": "/knowledge/social-and-outer-planets",
+      "viewport": "1280x800",
+      "expectedBootMode": "hydrate",
+      "metrics": {
+        "bootMode": "hydrate",
+        "cls": 0.0003,
+        "h1Captured": true,
+        "h1Removed": false,
+        "h1Text": "Sao Mộc, Sao Thổ và các hành tinh thế hệ",
+        "hasPrerenderMarker": true
+      },
+      "checks": {
+        "KB_H02": true,
+        "KB_H03": true,
+        "KB_H04": true,
+        "KB_H05": true
+      },
+      "diagnostics": {
+        "hydrationMessages": [],
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedAssets": []
+      }
+    },
+    {
+      "route": "/knowledge/zodiac-signs-overview",
+      "viewport": "1280x800",
+      "expectedBootMode": "hydrate",
+      "metrics": {
+        "bootMode": "hydrate",
+        "cls": 0.0003,
+        "h1Captured": true,
+        "h1Removed": false,
+        "h1Text": "Tổng quan 12 cung hoàng đạo",
+        "hasPrerenderMarker": true
+      },
+      "checks": {
+        "KB_H02": true,
+        "KB_H03": true,
+        "KB_H04": true,
+        "KB_H05": true
+      },
+      "diagnostics": {
+        "hydrationMessages": [],
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedAssets": []
+      }
+    },
+    {
+      "route": "/knowledge/elements-and-modalities",
+      "viewport": "1280x800",
+      "expectedBootMode": "hydrate",
+      "metrics": {
+        "bootMode": "hydrate",
+        "cls": 0.0003,
+        "h1Captured": true,
+        "h1Removed": false,
+        "h1Text": "Bốn nguyên tố và ba tính chất trong chiêm tinh",
+        "hasPrerenderMarker": true
+      },
+      "checks": {
+        "KB_H02": true,
+        "KB_H03": true,
+        "KB_H04": true,
+        "KB_H05": true
+      },
+      "diagnostics": {
+        "hydrationMessages": [],
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedAssets": []
+      }
+    },
+    {
+      "route": "/knowledge/sign-rulerships",
+      "viewport": "1280x800",
+      "expectedBootMode": "hydrate",
+      "metrics": {
+        "bootMode": "hydrate",
+        "cls": 0.0003,
+        "h1Captured": true,
+        "h1Removed": false,
+        "h1Text": "Chủ tinh của 12 cung hoàng đạo",
+        "hasPrerenderMarker": true
+      },
+      "checks": {
+        "KB_H02": true,
+        "KB_H03": true,
+        "KB_H04": true,
+        "KB_H05": true
+      },
+      "diagnostics": {
+        "hydrationMessages": [],
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedAssets": []
+      }
+    },
+    {
+      "route": "/knowledge/astrological-houses-overview",
+      "viewport": "1280x800",
+      "expectedBootMode": "hydrate",
+      "metrics": {
+        "bootMode": "hydrate",
+        "cls": 0.0003,
+        "h1Captured": true,
+        "h1Removed": false,
+        "h1Text": "Tổng quan 12 nhà trong bản đồ sao",
+        "hasPrerenderMarker": true
+      },
+      "checks": {
+        "KB_H02": true,
+        "KB_H03": true,
+        "KB_H04": true,
+        "KB_H05": true
+      },
+      "diagnostics": {
+        "hydrationMessages": [],
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedAssets": []
+      }
+    },
+    {
+      "route": "/knowledge/angular-succedent-cadent-houses",
+      "viewport": "1280x800",
+      "expectedBootMode": "hydrate",
+      "metrics": {
+        "bootMode": "hydrate",
+        "cls": 0.0003,
+        "h1Captured": true,
+        "h1Removed": false,
+        "h1Text": "Nhà Angular, Succedent và Cadent",
+        "hasPrerenderMarker": true
+      },
+      "checks": {
+        "KB_H02": true,
+        "KB_H03": true,
+        "KB_H04": true,
+        "KB_H05": true
+      },
+      "diagnostics": {
+        "hydrationMessages": [],
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedAssets": []
+      }
+    },
+    {
+      "route": "/knowledge/house-rulers",
+      "viewport": "1280x800",
+      "expectedBootMode": "hydrate",
+      "metrics": {
+        "bootMode": "hydrate",
+        "cls": 0.0003,
+        "h1Captured": true,
+        "h1Removed": false,
+        "h1Text": "Chủ tinh của nhà (House Ruler)",
+        "hasPrerenderMarker": true
+      },
+      "checks": {
+        "KB_H02": true,
+        "KB_H03": true,
+        "KB_H04": true,
+        "KB_H05": true
+      },
+      "diagnostics": {
+        "hydrationMessages": [],
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedAssets": []
+      }
+    },
+    {
+      "route": "/knowledge/what-are-astrological-aspects",
+      "viewport": "1280x800",
+      "expectedBootMode": "hydrate",
+      "metrics": {
+        "bootMode": "hydrate",
+        "cls": 0.0003,
+        "h1Captured": true,
+        "h1Removed": false,
+        "h1Text": "Góc chiếu trong chiêm tinh là gì?",
+        "hasPrerenderMarker": true
+      },
+      "checks": {
+        "KB_H02": true,
+        "KB_H03": true,
+        "KB_H04": true,
+        "KB_H05": true
+      },
+      "diagnostics": {
+        "hydrationMessages": [],
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedAssets": []
+      }
+    },
+    {
+      "route": "/knowledge/major-aspects",
+      "viewport": "1280x800",
+      "expectedBootMode": "hydrate",
+      "metrics": {
+        "bootMode": "hydrate",
+        "cls": 0.0003,
+        "h1Captured": true,
+        "h1Removed": false,
+        "h1Text": "Góc chiếu chính: Trùng tụ, Lục hợp, Vuông góc, Tam hợp và Đối đỉnh",
+        "hasPrerenderMarker": true
+      },
+      "checks": {
+        "KB_H02": true,
+        "KB_H03": true,
+        "KB_H04": true,
+        "KB_H05": true
+      },
+      "diagnostics": {
+        "hydrationMessages": [],
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedAssets": []
+      }
+    },
+    {
+      "route": "/knowledge/orbs-and-applying-separating",
+      "viewport": "1280x800",
+      "expectedBootMode": "hydrate",
+      "metrics": {
+        "bootMode": "hydrate",
+        "cls": 0.0003,
+        "h1Captured": true,
+        "h1Removed": false,
+        "h1Text": "Orb, Applying và Separating Aspects",
+        "hasPrerenderMarker": true
+      },
+      "checks": {
+        "KB_H02": true,
+        "KB_H03": true,
+        "KB_H04": true,
+        "KB_H05": true
+      },
+      "diagnostics": {
+        "hydrationMessages": [],
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedAssets": []
+      }
+    },
+    {
+      "route": "/login",
+      "viewport": "1280x800",
+      "expectedBootMode": "csr",
+      "metrics": {
+        "bootMode": "csr",
+        "cls": 0.0001,
+        "h1Captured": false,
+        "h1Removed": false,
+        "h1Text": "ĐĂNG NHẬP",
+        "hasPrerenderMarker": false
+      },
+      "checks": {
+        "KB_H02": true,
+        "KB_H03": true,
+        "KB_H04": true,
+        "KB_H05": true
+      },
+      "diagnostics": {
+        "hydrationMessages": [],
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedAssets": []
+      }
+    },
+    {
+      "route": "/knowledge/khong-ton-tai-hydration-gate",
+      "viewport": "1280x800",
+      "expectedBootMode": "csr",
+      "metrics": {
+        "bootMode": "csr",
+        "cls": 0.0003,
+        "h1Captured": false,
+        "h1Removed": false,
+        "h1Text": "Không tìm thấy bài viết",
+        "hasPrerenderMarker": false
+      },
+      "checks": {
+        "KB_H02": true,
+        "KB_H03": true,
+        "KB_H04": true,
+        "KB_H05": true
+      },
+      "diagnostics": {
+        "hydrationMessages": [],
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedAssets": []
+      }
+    },
+    {
+      "route": "/",
+      "viewport": "375x667",
+      "expectedBootMode": "hydrate",
+      "metrics": {
+        "bootMode": "hydrate",
+        "cls": 0,
+        "h1Captured": true,
+        "h1Removed": false,
+        "h1Text": "Khám phá bản đồ sao phương Tây của bạn",
+        "hasPrerenderMarker": true
+      },
+      "checks": {
+        "KB_H02": true,
+        "KB_H03": true,
+        "KB_H04": true,
+        "KB_H05": true
+      },
+      "diagnostics": {
+        "hydrationMessages": [],
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedAssets": []
+      }
+    },
+    {
+      "route": "/knowledge",
+      "viewport": "375x667",
+      "expectedBootMode": "hydrate",
+      "metrics": {
+        "bootMode": "hydrate",
+        "cls": 0,
+        "h1Captured": true,
+        "h1Removed": false,
+        "h1Text": "Kiến thức chiêm tinh",
+        "hasPrerenderMarker": true
+      },
+      "checks": {
+        "KB_H02": true,
+        "KB_H03": true,
+        "KB_H04": true,
+        "KB_H05": true
+      },
+      "diagnostics": {
+        "hydrationMessages": [],
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedAssets": []
+      }
+    },
+    {
+      "route": "/knowledge/what-is-astrology",
+      "viewport": "375x667",
+      "expectedBootMode": "hydrate",
+      "metrics": {
+        "bootMode": "hydrate",
+        "cls": 0,
+        "h1Captured": true,
+        "h1Removed": false,
+        "h1Text": "Chiêm tinh học là gì?",
+        "hasPrerenderMarker": true
+      },
+      "checks": {
+        "KB_H02": true,
+        "KB_H03": true,
+        "KB_H04": true,
+        "KB_H05": true
+      },
+      "diagnostics": {
+        "hydrationMessages": [],
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedAssets": []
+      }
+    },
+    {
+      "route": "/knowledge/how-to-read-a-natal-chart",
+      "viewport": "375x667",
+      "expectedBootMode": "hydrate",
+      "metrics": {
+        "bootMode": "hydrate",
+        "cls": 0,
+        "h1Captured": true,
+        "h1Removed": false,
+        "h1Text": "Cách đọc một bản đồ sao cá nhân",
+        "hasPrerenderMarker": true
+      },
+      "checks": {
+        "KB_H02": true,
+        "KB_H03": true,
+        "KB_H04": true,
+        "KB_H05": true
+      },
+      "diagnostics": {
+        "hydrationMessages": [],
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedAssets": []
+      }
+    },
+    {
+      "route": "/knowledge/planets-signs-houses",
+      "viewport": "375x667",
+      "expectedBootMode": "hydrate",
+      "metrics": {
+        "bootMode": "hydrate",
+        "cls": 0,
+        "h1Captured": true,
+        "h1Removed": false,
+        "h1Text": "Hành tinh, cung hoàng đạo và nhà: Ba thành phần của lá số",
+        "hasPrerenderMarker": true
+      },
+      "checks": {
+        "KB_H02": true,
+        "KB_H03": true,
+        "KB_H04": true,
+        "KB_H05": true
+      },
+      "diagnostics": {
+        "hydrationMessages": [],
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedAssets": []
+      }
+    },
+    {
+      "route": "/knowledge/sun-moon-rising",
+      "viewport": "375x667",
+      "expectedBootMode": "hydrate",
+      "metrics": {
+        "bootMode": "hydrate",
+        "cls": 0,
+        "h1Captured": true,
+        "h1Removed": false,
+        "h1Text": "Mặt Trời, Mặt Trăng và Cung Mọc (Ascendant): Bộ ba nền tảng",
+        "hasPrerenderMarker": true
+      },
+      "checks": {
+        "KB_H02": true,
+        "KB_H03": true,
+        "KB_H04": true,
+        "KB_H05": true
+      },
+      "diagnostics": {
+        "hydrationMessages": [],
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedAssets": []
+      }
+    },
+    {
+      "route": "/knowledge/personal-planets",
+      "viewport": "375x667",
+      "expectedBootMode": "hydrate",
+      "metrics": {
+        "bootMode": "hydrate",
+        "cls": 0,
+        "h1Captured": true,
+        "h1Removed": false,
+        "h1Text": "Sao Thủy, Sao Kim và Sao Hỏa: Các hành tinh cá nhân",
+        "hasPrerenderMarker": true
+      },
+      "checks": {
+        "KB_H02": true,
+        "KB_H03": true,
+        "KB_H04": true,
+        "KB_H05": true
+      },
+      "diagnostics": {
+        "hydrationMessages": [],
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedAssets": []
+      }
+    },
+    {
+      "route": "/knowledge/social-and-outer-planets",
+      "viewport": "375x667",
+      "expectedBootMode": "hydrate",
+      "metrics": {
+        "bootMode": "hydrate",
+        "cls": 0,
+        "h1Captured": true,
+        "h1Removed": false,
+        "h1Text": "Sao Mộc, Sao Thổ và các hành tinh thế hệ",
+        "hasPrerenderMarker": true
+      },
+      "checks": {
+        "KB_H02": true,
+        "KB_H03": true,
+        "KB_H04": true,
+        "KB_H05": true
+      },
+      "diagnostics": {
+        "hydrationMessages": [],
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedAssets": []
+      }
+    },
+    {
+      "route": "/knowledge/zodiac-signs-overview",
+      "viewport": "375x667",
+      "expectedBootMode": "hydrate",
+      "metrics": {
+        "bootMode": "hydrate",
+        "cls": 0,
+        "h1Captured": true,
+        "h1Removed": false,
+        "h1Text": "Tổng quan 12 cung hoàng đạo",
+        "hasPrerenderMarker": true
+      },
+      "checks": {
+        "KB_H02": true,
+        "KB_H03": true,
+        "KB_H04": true,
+        "KB_H05": true
+      },
+      "diagnostics": {
+        "hydrationMessages": [],
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedAssets": []
+      }
+    },
+    {
+      "route": "/knowledge/elements-and-modalities",
+      "viewport": "375x667",
+      "expectedBootMode": "hydrate",
+      "metrics": {
+        "bootMode": "hydrate",
+        "cls": 0,
+        "h1Captured": true,
+        "h1Removed": false,
+        "h1Text": "Bốn nguyên tố và ba tính chất trong chiêm tinh",
+        "hasPrerenderMarker": true
+      },
+      "checks": {
+        "KB_H02": true,
+        "KB_H03": true,
+        "KB_H04": true,
+        "KB_H05": true
+      },
+      "diagnostics": {
+        "hydrationMessages": [],
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedAssets": []
+      }
+    },
+    {
+      "route": "/knowledge/sign-rulerships",
+      "viewport": "375x667",
+      "expectedBootMode": "hydrate",
+      "metrics": {
+        "bootMode": "hydrate",
+        "cls": 0,
+        "h1Captured": true,
+        "h1Removed": false,
+        "h1Text": "Chủ tinh của 12 cung hoàng đạo",
+        "hasPrerenderMarker": true
+      },
+      "checks": {
+        "KB_H02": true,
+        "KB_H03": true,
+        "KB_H04": true,
+        "KB_H05": true
+      },
+      "diagnostics": {
+        "hydrationMessages": [],
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedAssets": []
+      }
+    },
+    {
+      "route": "/knowledge/astrological-houses-overview",
+      "viewport": "375x667",
+      "expectedBootMode": "hydrate",
+      "metrics": {
+        "bootMode": "hydrate",
+        "cls": 0,
+        "h1Captured": true,
+        "h1Removed": false,
+        "h1Text": "Tổng quan 12 nhà trong bản đồ sao",
+        "hasPrerenderMarker": true
+      },
+      "checks": {
+        "KB_H02": true,
+        "KB_H03": true,
+        "KB_H04": true,
+        "KB_H05": true
+      },
+      "diagnostics": {
+        "hydrationMessages": [],
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedAssets": []
+      }
+    },
+    {
+      "route": "/knowledge/angular-succedent-cadent-houses",
+      "viewport": "375x667",
+      "expectedBootMode": "hydrate",
+      "metrics": {
+        "bootMode": "hydrate",
+        "cls": 0,
+        "h1Captured": true,
+        "h1Removed": false,
+        "h1Text": "Nhà Angular, Succedent và Cadent",
+        "hasPrerenderMarker": true
+      },
+      "checks": {
+        "KB_H02": true,
+        "KB_H03": true,
+        "KB_H04": true,
+        "KB_H05": true
+      },
+      "diagnostics": {
+        "hydrationMessages": [],
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedAssets": []
+      }
+    },
+    {
+      "route": "/knowledge/house-rulers",
+      "viewport": "375x667",
+      "expectedBootMode": "hydrate",
+      "metrics": {
+        "bootMode": "hydrate",
+        "cls": 0,
+        "h1Captured": true,
+        "h1Removed": false,
+        "h1Text": "Chủ tinh của nhà (House Ruler)",
+        "hasPrerenderMarker": true
+      },
+      "checks": {
+        "KB_H02": true,
+        "KB_H03": true,
+        "KB_H04": true,
+        "KB_H05": true
+      },
+      "diagnostics": {
+        "hydrationMessages": [],
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedAssets": []
+      }
+    },
+    {
+      "route": "/knowledge/what-are-astrological-aspects",
+      "viewport": "375x667",
+      "expectedBootMode": "hydrate",
+      "metrics": {
+        "bootMode": "hydrate",
+        "cls": 0,
+        "h1Captured": true,
+        "h1Removed": false,
+        "h1Text": "Góc chiếu trong chiêm tinh là gì?",
+        "hasPrerenderMarker": true
+      },
+      "checks": {
+        "KB_H02": true,
+        "KB_H03": true,
+        "KB_H04": true,
+        "KB_H05": true
+      },
+      "diagnostics": {
+        "hydrationMessages": [],
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedAssets": []
+      }
+    },
+    {
+      "route": "/knowledge/major-aspects",
+      "viewport": "375x667",
+      "expectedBootMode": "hydrate",
+      "metrics": {
+        "bootMode": "hydrate",
+        "cls": 0,
+        "h1Captured": true,
+        "h1Removed": false,
+        "h1Text": "Góc chiếu chính: Trùng tụ, Lục hợp, Vuông góc, Tam hợp và Đối đỉnh",
+        "hasPrerenderMarker": true
+      },
+      "checks": {
+        "KB_H02": true,
+        "KB_H03": true,
+        "KB_H04": true,
+        "KB_H05": true
+      },
+      "diagnostics": {
+        "hydrationMessages": [],
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedAssets": []
+      }
+    },
+    {
+      "route": "/knowledge/orbs-and-applying-separating",
+      "viewport": "375x667",
+      "expectedBootMode": "hydrate",
+      "metrics": {
+        "bootMode": "hydrate",
+        "cls": 0,
+        "h1Captured": true,
+        "h1Removed": false,
+        "h1Text": "Orb, Applying và Separating Aspects",
+        "hasPrerenderMarker": true
+      },
+      "checks": {
+        "KB_H02": true,
+        "KB_H03": true,
+        "KB_H04": true,
+        "KB_H05": true
+      },
+      "diagnostics": {
+        "hydrationMessages": [],
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedAssets": []
+      }
+    },
+    {
+      "route": "/login",
+      "viewport": "375x667",
+      "expectedBootMode": "csr",
+      "metrics": {
+        "bootMode": "csr",
+        "cls": 0.0003,
+        "h1Captured": false,
+        "h1Removed": false,
+        "h1Text": "ĐĂNG NHẬP",
+        "hasPrerenderMarker": false
+      },
+      "checks": {
+        "KB_H02": true,
+        "KB_H03": true,
+        "KB_H04": true,
+        "KB_H05": true
+      },
+      "diagnostics": {
+        "hydrationMessages": [],
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedAssets": []
+      }
+    },
+    {
+      "route": "/knowledge/khong-ton-tai-hydration-gate",
+      "viewport": "375x667",
+      "expectedBootMode": "csr",
+      "metrics": {
+        "bootMode": "csr",
+        "cls": 0,
+        "h1Captured": false,
+        "h1Removed": false,
+        "h1Text": "Không tìm thấy bài viết",
+        "hasPrerenderMarker": false
+      },
+      "checks": {
+        "KB_H02": true,
+        "KB_H03": true,
+        "KB_H04": true,
+        "KB_H05": true
+      },
+      "diagnostics": {
+        "hydrationMessages": [],
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedAssets": []
+      }
+    }
+  ],
+  "controlResults": [
+    {
+      "route": "/",
+      "viewport": "1280x800",
+      "expectedBootMode": "csr",
+      "metrics": {
+        "bootMode": "csr",
+        "cls": 0.1203,
+        "h1Captured": false,
+        "h1Removed": false,
+        "h1Text": "Khám phá bản đồ sao phương Tây của bạn",
+        "hasPrerenderMarker": false
+      },
+      "checks": {
+        "KB_H02": true,
+        "KB_H03": true,
+        "KB_H04": true,
+        "KB_H05": true
+      },
+      "diagnostics": {
+        "hydrationMessages": [],
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedAssets": []
+      }
+    },
+    {
+      "route": "/",
+      "viewport": "375x667",
+      "expectedBootMode": "csr",
+      "metrics": {
+        "bootMode": "csr",
+        "cls": 0.2144,
+        "h1Captured": false,
+        "h1Removed": false,
+        "h1Text": "Khám phá bản đồ sao phương Tây của bạn",
+        "hasPrerenderMarker": false
+      },
+      "checks": {
+        "KB_H02": true,
+        "KB_H03": true,
+        "KB_H04": true,
+        "KB_H05": true
+      },
+      "diagnostics": {
+        "hydrationMessages": [],
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failedAssets": []
+      }
+    }
+  ]
+}

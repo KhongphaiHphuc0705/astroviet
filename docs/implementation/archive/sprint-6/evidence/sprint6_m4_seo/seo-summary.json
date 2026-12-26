@@ -1,0 +1,23 @@
+{
+  "sha": "a80aa167d907392f78f5ee534322e2996274a2a3",
+  "generatedAt": "2026-12-26T04:28:37.406Z",
+  "htmlTotal": 19,
+  "landingHtmlBytes": 41308,
+  "indexHtmlBytes": 2813,
+  "indexHtmlNeutral": true,
+  "sitemapLocCount": 17,
+  "sitemapFirstLoc": "http://localhost:5173/",
+  "sitemapUniqueCount": 17,
+  "robotsDisallowApp": true,
+  "kbFileCount": 17,
+  "kbFilesWithOgImage": 0,
+  "ogImage": {
+    "path": "og/astroviet-landing-1200x630.png",
+    "bytes": 279076,
+    "kb": 272.54,
+    "maxBytes": 307200,
+    "pngWidth": 1200,
+    "pngHeight": 630,
+    "sha256": "2a9b15e0222d0f8ee7f2572f10a66e6efd27ea9fdd3a9ab504536eafaa5ba798"
+  }
+}

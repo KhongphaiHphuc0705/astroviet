@@ -11,6 +11,7 @@ import {
   coordinateRefresh,
   __resetRefreshCoordinatorForTests,
 } from "@shared/api/auth-refresh-coordinator";
+import { queryClient } from "@shared/api/queryClient";
 import { useAuthStore } from "@shared/stores/authStore";
 import { server } from "@test/msw-server";
 
@@ -107,6 +108,28 @@ describe("registerAuthInfrastructure", () => {
       accessToken: null,
       user: null,
     });
+  });
+
+  it("removes private queries on failed refresh while preserving public static knowledge cache", async () => {
+    queryClient.clear();
+    queryClient.setQueryData(["charts", "list"], [{ id: "c1" }]);
+    queryClient.setQueryData(["birth-profiles"], [{ id: "p1" }]);
+    queryClient.setQueryData(["knowledge", "article", "what-is-astrology"], {
+      status: "found",
+    });
+
+    server.use(refreshUnauthorized());
+    registerAuthInfrastructure();
+
+    await expect(coordinateRefresh()).rejects.toThrow();
+
+    expect(queryClient.getQueryData(["charts", "list"])).toBeUndefined();
+    expect(queryClient.getQueryData(["birth-profiles"])).toBeUndefined();
+    expect(
+      queryClient.getQueryData(["knowledge", "article", "what-is-astrology"]),
+    ).toEqual({ status: "found" });
+
+    queryClient.clear();
   });
 });
 

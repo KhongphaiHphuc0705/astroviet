@@ -121,6 +121,7 @@ async function main() {
     buildRobotsTxt,
     buildSitemapXml,
     injectIntoTemplate,
+    LANDING_OG_IMAGE_PATH,
     listPrerenderArticles,
     listPrerenderRoutes,
     parseStrictFlag,
@@ -171,7 +172,9 @@ async function main() {
     );
   }
 
-  // 3. Clean previously generated prerender artifacts to prevent stale files (R6)
+  // 3. Clean previously generated prerender artifacts to prevent stale files (R6, O-M4-06)
+  // Note: `index.html` is intentionally never overwritten (kept neutral SPA shell).
+  fs.rmSync(path.join(outDir, "landing.html"), { force: true });
   fs.rmSync(path.join(outDir, "knowledge"), { recursive: true, force: true });
   fs.rmSync(path.join(outDir, "knowledge.html"), { force: true });
   fs.rmSync(path.join(outDir, "sitemap.xml"), { force: true });
@@ -205,8 +208,13 @@ async function main() {
     }
   }
 
-  // 5. Generate sitemap.xml and robots.txt
-  const sitemapXml = buildSitemapXml({ siteUrl, articles });
+  // 5. Generate sitemap.xml (with Landing `/` when `landing.html` is generated) and robots.txt
+  const hasLandingHtml = typeof writtenHtmlFiles["landing.html"] === "string";
+  const sitemapXml = buildSitemapXml({
+    siteUrl,
+    articles,
+    includeHome: hasLandingHtml,
+  });
   const robotsTxt = buildRobotsTxt({ siteUrl });
 
   fs.writeFileSync(path.join(outDir, "sitemap.xml"), sitemapXml, "utf8");
@@ -224,8 +232,14 @@ async function main() {
     },
   );
 
-  // 6. Self-validate KB-P01..KB-P11
+  // 6. Self-validate KB-P01..KB-P11 and LP-P01..LP-P06
   const allKnowledgeFiles = collectKnowledgeFiles(outDir);
+  const ogAssetRelativePath = LANDING_OG_IMAGE_PATH.replace(/^\/+/, "");
+  const ogAssetFullPath = path.join(outDir, ogAssetRelativePath);
+  const landingOgImageBytes = fs.existsSync(ogAssetFullPath)
+    ? fs.readFileSync(ogAssetFullPath)
+    : null;
+
   const validation = validatePrerenderOutput({
     siteUrl,
     strict,
@@ -234,6 +248,9 @@ async function main() {
     sitemapXml,
     robotsTxt,
     allKnowledgeFiles,
+    indexHtml: templateHtml,
+    landingOgImageBytes,
+    includeLanding: true,
   });
 
   // 7. Print structured summary report
@@ -246,7 +263,7 @@ async function main() {
       `  ${row.route.padEnd(36)} -> ${row.file.padEnd(36)} ${String(row.bytes).padStart(7)} B`,
     );
   }
-  console.log("[prerender] Self-validation (KB-P01..KB-P11):");
+  console.log("[prerender] Self-validation (KB-P01..KB-P11, LP-P01..LP-P06):");
   for (const check of validation.checks) {
     console.log(
       `  [${check.status.toUpperCase()}] ${check.id}: ${check.message}`,

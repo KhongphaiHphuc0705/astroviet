@@ -12,6 +12,7 @@ Dự án frontend này đóng vai trò là giao diện người dùng chính (SP
 - **Sprint F1–F3:** Hạ tầng nền tảng (FSD, Design System, CI/CD, Testing), Authentication Flow (Register, Login, Session Bootstrap, Refresh Token, Logout) và Birth Profile CRUD (form 2 bước, Location search, phân trang).
 - **Sprint F4–F5:** Natal Chart Viewer (SVG Chart Wheel, bảng hành tinh/nhà/góc chiếu, đồng bộ lựa chọn) và Natal Chart Interpretation Experience (diễn giải tiếng Việt, trạng thái suy giảm khi không rõ giờ sinh). _(Ghi chú: tài liệu chi tiết F4–F5 lưu tại các báo cáo đóng sprint trong `../docs/implementation/archive/`.)_
 - **Sprint F6 (Knowledge Base — MVP, Frontend-only):** Thư viện 15 bài viết chiêm tinh tiếng Việt (5 danh mục × 3 bài) dạng Markdown tĩnh tại `/knowledge` và `/knowledge/:slug`, bộ lọc theo danh mục (không tìm kiếm/phân trang ở MVP), tích hợp điều hướng Navbar/Footer, build-time prerender HTML + `sitemap.xml`/`robots.txt` và conditional client hydration.
+- **Sprint 6 M1–M4 (Hardening, Auth/Header UI & Landing Page):** Chính sách bản quyền/pháp lý bản nháp (`/privacy`, `/terms`), xoá tài khoản tại `/app/settings`, nâng cấp Auth & Header đã đăng nhập, và **Landing Page công khai (`/`)** (`features/landing`) kèm token tương phản `[data-marketing-layout]`, ảnh OG tĩnh `1200×630`, prerender `dist/landing.html`, `sitemap.xml` `17` URL và validator `LP-P01..LP-P06`.
 
 ## 3. Tech Stack
 
@@ -52,7 +53,7 @@ Biến quan trọng cần lưu ý:
 - `VITE_API_BASE_URL` **(bắt buộc cả lúc dev và lúc chạy `npm run build`)**: Địa chỉ URL gốc của backend REST API (mặc định `http://localhost:3000`). Bước SSR prerender cũng nạp `src/shared/config/env.ts` nên nếu thiếu biến này quá trình build sẽ báo lỗi `ZodError`.
 - `VITE_SITE_URL` _(tùy chọn ở local/CI non-strict; **bắt buộc** khi `PRERENDER_STRICT=true`)_: Origin công khai của site dùng chung cho `canonical`, Open Graph URL và `sitemap.xml` (ví dụ `https://astroviet.vn`). Khi `PRERENDER_STRICT=false` (mặc định), thiếu biến sẽ fallback về `http://localhost:5173` kèm cảnh báo; tuy nhiên URL sai cú pháp **luôn** làm build fail.
 - `PRERENDER_STRICT` _(không có tiền tố `VITE_`, chỉ dùng lúc build)_: Đặt `true` trong pipeline build/deploy production để bắt buộc `VITE_SITE_URL` dùng `https:` và từ chối `localhost`, IP nội bộ cũng như tên miền dành riêng theo RFC 2606/6761 (`.example`, `.test`, `.invalid`, `example.com/org/net`). Mặc định `false`; giá trị lạ sẽ làm build fail.
-- `VITE_ENABLE_HYDRATION` _(tùy chọn lúc build)_: Điều khiển conditional hydration cho các route `/knowledge*` đã prerender. Mặc định bật (`!== "false"`); đặt `false` làm công tắc tắt (kill-switch) để rơi hoàn toàn về CSR `createRoot`.
+- `VITE_ENABLE_HYDRATION` _(tùy chọn lúc build)_: Điều khiển conditional hydration cho các route đã prerender (`/` và `/knowledge*`). Mặc định bật (`!== "false"`); đặt `false` làm công tắc tắt (kill-switch) để rơi hoàn toàn về CSR `createRoot`.
 
 _Lưu ý: Khi phát triển và chạy E2E Test (`npm run test:e2e`), backend và Postgres cục bộ bắt buộc phải đang chạy (thông qua lệnh `docker compose up` từ thư mục `backend/`)._
 
@@ -95,19 +96,21 @@ _Lưu ý: Dự án sử dụng Husky và lint-staged để tự động chạy l
 
 **Đầu ra prerender (`dist/`):**
 
-- `dist/knowledge.html` và `dist/knowledge/index.html` (nội dung giống nhau, canonical `/knowledge`, bảo đảm phục vụ đúng cho cả `/knowledge` và `/knowledge/`).
-- 15 file HTML phẳng `dist/knowledge/<slug>.html` tương ứng 15 bài viết trong `manifest.ts`.
-- `dist/sitemap.xml` (16 URL công khai: `/knowledge` + 15 bài; không bao gồm `/`) và `dist/robots.txt`.
+- `dist/index.html` (SPA shell trung tính cho `/login`, `/register`, `/app/*`, `/privacy`, `/terms` — **không bao giờ** bị prerender ghi đè).
+- `dist/landing.html` (bản prerender của `/`, kèm preload `newsreader-semibold.woff2` và thẻ Open Graph đầy đủ trỏ tới `/og/astroviet-landing-1200x630.png`).
+- `dist/knowledge.html` và `dist/knowledge/index.html` (nội dung giống nhau, canonical `/knowledge`, bảo đảm phục vụ đúng cho cả `/knowledge` và `/knowledge/`, `0` thẻ `og:image`).
+- 15 file HTML phẳng `dist/knowledge/<slug>.html` tương ứng 15 bài viết trong `manifest.ts` (`0` thẻ `og:image`).
+- `dist/sitemap.xml` (`17` URL công khai: `/` đầu tiên + `/knowledge` + 15 bài) và `dist/robots.txt`.
 - Thư mục `dist-ssr/` là artifact trung gian phục vụ bước prerender (**không deploy** lên hosting).
 
 **Kiểm tra đầu ra build & lưu ý Hosting (Nginx):**
 
-- Trong quá trình `npm run build`, script tự chạy bộ tự kiểm `[prerender] Self-validation (KB-P01..KB-P11)` và kết thúc bằng `PRERENDER OK` (build sẽ fail nếu thiếu `<h1>`, nội dung, metadata, hoặc sai canonical/sitemap). Có thể chạy `npm run preview` và kiểm tra trực tiếp `/knowledge` và `/knowledge/<slug>`.
-- Khi cấu hình hosting/Nginx production _(chưa có snippet kiểm chứng trên staging — theo dõi tại `KG-F6-20`)_, cấu hình cần đáp ứng và được kiểm thử trên staging cho 4 hành vi: (1) `/knowledge` phục vụ `dist/knowledge.html` (không lộ `.html`, không 301 sang `/knowledge/`); (2) `/knowledge/` phục vụ `dist/knowledge/index.html` (hoặc 301 về canonical `/knowledge`); (3) `/knowledge/<slug>` hợp lệ phục vụ `dist/knowledge/<slug>.html` (không trả nhầm SPA shell `dist/index.html`); (4) slug lạ `/knowledge/<unknown>` tại MVP chấp nhận soft-404 qua `dist/index.html` (kèm `robots="noindex"`), mục tiêu nâng cấp khi có Nginx staging là trả HTTP 404 thật nhưng vẫn hiển thị SPA `ArticleNotFound`. Khi build production, bắt buộc đặt `VITE_SITE_URL=https://<domain>` và `PRERENDER_STRICT=true`.
+- Trong quá trình `npm run build`, script tự chạy bộ tự kiểm `[prerender] Self-validation (KB-P01..KB-P11, LP-P01..LP-P06)` và kết thúc bằng `PRERENDER OK` (build sẽ fail nếu thiếu `<h1>`, nội dung, metadata, ảnh OG `1200×630` PNG, rò `og:image` vào KB, ô nhiễm `dist/index.html`, hoặc sai canonical/sitemap).
+- Yêu cầu định tuyến Nginx production _(chưa kiểm chứng trên staging — theo dõi tại `KG-F6-20`, xem chi tiết tại [Landing_Seo_Handoff.md](../docs/frontend/design/sprint6-m4/Landing_Seo_Handoff.md))_: (1) `location = /` phục vụ `dist/landing.html` nội bộ (HTTP 200, không 301, không lộ `.html`); (2) `/knowledge` và `/knowledge/` phục vụ `dist/knowledge.html` / `dist/knowledge/index.html`; (3) `/knowledge/<slug>` hợp lệ phục vụ `dist/knowledge/<slug>.html`; (4) tài nguyên tĩnh (`/assets/*`, `/fonts/*`, `/images/*`, `/og/*`) phục vụ trực tiếp với đúng MIME; (5) mọi route SPA khác và slug lạ rơi về `dist/index.html` trung tính (mục tiêu nâng cấp staging M6 cho slug lạ là trả HTTP 404 thật kèm SPA `ArticleNotFound`). Khi build production, bắt buộc đặt `VITE_SITE_URL=https://<domain>` và `PRERENDER_STRICT=true`.
 
 ## 12. Knowledge Base (Content & Prerender Workflow)
 
-- **Phạm vi render:** Chỉ `/knowledge` và `/knowledge/<slug>` được build-time prerender; mọi route còn lại (`/`, `/login`, `/register`, `/app/*`) giữ nguyên CSR. Chi tiết kiến trúc xem tại [Frontend_Architecture_Specification.md](../docs/frontend/Frontend_Architecture_Specification.md) (§5.1.1) và [Frontend_UI_Specification.md](../docs/frontend/Frontend_UI_Specification.md) (§11, §13, §14.1, §18.3).
+- **Phạm vi render:** Landing Page (`/`) và Knowledge Base (`/knowledge`, `/knowledge/<slug>`) được build-time prerender; mọi route còn lại (`/login`, `/register`, `/app/*`, `/privacy`, `/terms`) giữ nguyên CSR. Chi tiết kiến trúc xem tại [Frontend_Architecture_Specification.md](../docs/frontend/Frontend_Architecture_Specification.md) (§5.1.1), [Frontend_UI_Specification.md](../docs/frontend/Frontend_UI_Specification.md) (§11, §13, §14.1, §18.3) và [Landing_Seo_Handoff.md](../docs/frontend/design/sprint6-m4/Landing_Seo_Handoff.md).
 - **Không phải CMS:** Toàn bộ nội dung bài viết được quản lý trong Git (`src/features/knowledge-base/`), duyệt qua PR và cập nhật bằng cách build lại.
 - **Cấu trúc mã nguồn KB:**
   - `src/features/knowledge-base/index.ts`: Barrel public của feature (tuyệt đối không export `MarkdownRenderer` để cô lập chunk).
@@ -126,7 +129,7 @@ _Lưu ý: Dự án sử dụng Husky và lint-staged để tự động chạy l
   1. Tạo (hoặc sửa) file `src/features/knowledge-base/content/<category>/<slug>.md`. Không dùng các slug dành riêng `index`, `images`.
   2. Khai báo entry tương ứng trong `src/features/knowledge-base/model/manifest.ts` (`slug`, `title`, `category`, `summary` ≤ 160 ký tự, `order`, `updatedAt` dạng `YYYY-MM-DD`). Khi sửa nội dung bài có ý nghĩa, cập nhật thủ công `updatedAt`.
   3. Chạy kiểm thử toàn vẹn, lint nội dung và thuật ngữ: `npx vitest run src/features/knowledge-base src/prerender` (hoặc `npm run test`).
-  4. Chạy `npm run build` để kiểm tra biên dịch SSR, sinh HTML/sitemap và cổng tự kiểm `KB-P01..KB-P11`.
+  4. Chạy `npm run build` để kiểm tra biên dịch SSR, sinh HTML/sitemap và cổng tự kiểm `KB-P01..KB-P11`, `LP-P01..LP-P06`.
 
 ## 13. Project Structure
 
@@ -171,7 +174,7 @@ Dưới đây là danh sách các khiếm khuyết được ghi nhận, có ch�
 4. Chưa kích hoạt `eslint-plugin-boundaries` vì quy mô codebase hiện tại còn gọn, đang duy trì bằng review thủ công và test biên kiến trúc (`boundaries.test.ts`).
 5. AppLayout/MarketingLayout mobile menu chưa thay bằng Drawer thật + focus trap (Từ Backlog cũ M4).
 6. `Radio` variant card chưa hoàn thiện icon/layout (Từ Backlog cũ M5/M6).
-7. `<title>` và metadata động đã được hỗ trợ cho **Knowledge Base** qua `shared/hooks/usePageMeta.ts` (trang chi tiết lá số tự đặt `document.title`); `OQ-M8-1` vẫn mở cho các route còn lại.
+7. `<title>` và metadata động đã được hỗ trợ cho **Landing Page (`/`) và Knowledge Base (`/knowledge*`)** qua `shared/hooks/usePageMeta.ts` (trang chi tiết lá số tự đặt `document.title`); `OQ-M8-1` vẫn mở cho các route còn lại.
 8. Focus management chủ động sau khi điều hướng navigate (`OQ-M8-2`, DEFERRED).
 9. `Breadcrumb`, `PageHeader`, `ContentContainer`, `Toast` đã đặc tả nhưng chưa gán Milestone thực hiện.
 10. `usePosition` chưa hỗ trợ flip/collision detection.

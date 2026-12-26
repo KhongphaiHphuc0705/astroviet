@@ -1,0 +1,40 @@
+Source: https://github.com/KhongphaiHphuc0705/astroviet/actions/runs/51247215408/job/158297619233
+SHA: 25f0523136a032a2b60939f0f6afbc76d310bc07 | CI #598 | success | build-and-test (22.x)
+Steps (GitHub Actions):
+success Set up job
+success Initialize containers
+success Checkout repository
+success Set up Node.js 22.x
+success Install dependencies
+success Security Audit (Production Dependencies — Warning Only)
+success Setup Database
+success Lint and Format Check
+success Generate OpenAPI
+success Typecheck
+success Run tests with coverage
+success Build
+success Post Set up Node.js 22.x
+success Post Checkout repository
+success Stop containers
+success Complete job
+
+Selected log lines (UTC, ANSI stripped):
+2026-12-23T04:28:46.3377301Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +25f0523136a032a2b60939f0f6afbc76d310bc07:refs/remotes/origin/dev
+2026-12-23T04:28:48.4434930Z  * [new ref]         25f0523136a032a2b60939f0f6afbc76d310bc07 -> origin/dev
+2026-12-23T04:28:48.4543678Z 25f0523136a032a2b60939f0f6afbc76d310bc07
+2026-12-23T04:28:48.8672660Z 25f0523136a032a2b60939f0f6afbc76d310bc07
+2026-12-23T04:28:49.4790189Z node: v22.23.5
+2026-12-23T04:28:49.4790626Z npm: 10.9.9
+2026-12-23T04:28:49.6820891Z ##[group]Run npm ci
+2026-12-23T04:29:04.6202369Z 6 vulnerabilities (2 moderate, 4 high)
+2026-12-23T04:29:04.7136468Z   echo "::warning::Backend production dependency audit found high/critical vulnerabilities (S6.1.12 / D-S6-M1-05)."
+2026-12-23T04:29:06.5810212Z 5 vulnerabilities (1 moderate, 4 high)
+2026-12-23T04:29:06.6079970Z ##[warning]Backend production dependency audit found high/critical vulnerabilities (S6.1.12 / D-S6-M1-05).
+2026-12-23T04:29:06.6165373Z ##[group]Run npm run prisma:generate
+2026-12-23T04:29:09.3587716Z ##[group]Run npm run lint
+2026-12-23T04:29:23.1076780Z ##[group]Run npm run generate:openapi
+2026-12-23T04:29:23.8639875Z ##[group]Run npm run typecheck
+2026-12-23T04:29:24.4724185Z ##[group]Run npm run test:coverage
+2026-12-23T04:30:53.6206863Z  Test Files  114 passed (114)
+2026-12-23T04:30:53.6211198Z       Tests  809 passed (809)
+2026-12-23T04:30:53.8230680Z ##[group]Run npm run build

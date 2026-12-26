@@ -13,6 +13,16 @@ import {
   type KnowledgeArticleMetadata,
   type KnowledgeSeo,
 } from "@features/knowledge-base";
+import {
+  buildLandingSeo,
+  LANDING_CONTENT,
+  LANDING_DESCRIPTION,
+  LANDING_OG_IMAGE_ALT,
+  LANDING_OG_IMAGE_HEIGHT,
+  LANDING_OG_IMAGE_PATH,
+  LANDING_OG_IMAGE_WIDTH,
+  LANDING_TITLE,
+} from "@features/landing";
 
 import {
   BASE_TITLE_ATTR,
@@ -29,11 +39,18 @@ import {
  */
 export const MIN_ARTICLE_TEXT_LENGTH = 200;
 
+/** Maximum byte size for the static Landing Open Graph PNG asset (S6.4.3b / LP-P04). */
+export const MAX_LANDING_OG_IMAGE_BYTES = 300 * 1024;
+
+export const LANDING_HTML_PATH = "landing.html";
+
+const PNG_SIGNATURE = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a] as const;
+
 export interface InjectIntoTemplateInput {
   readonly templateHtml: string;
   readonly appHtml: string;
   readonly routePath: string;
-  readonly seo: KnowledgeSeo;
+  readonly seo: { readonly title: string };
   readonly headTags: string;
   readonly baseTitle?: string;
 }
@@ -107,7 +124,13 @@ export type PrerenderCheckId =
   | "KB-P08"
   | "KB-P09"
   | "KB-P10"
-  | "KB-P11";
+  | "KB-P11"
+  | "LP-P01"
+  | "LP-P02"
+  | "LP-P03"
+  | "LP-P04"
+  | "LP-P05"
+  | "LP-P06";
 
 export interface PrerenderValidationCheck {
   readonly id: PrerenderCheckId;
@@ -119,12 +142,18 @@ export interface PrerenderValidationInput {
   readonly siteUrl: string;
   readonly strict: boolean;
   readonly articles: readonly KnowledgeArticleMetadata[];
-  /** Relative paths under `dist/` using forward slashes (e.g. `"knowledge.html"`, `"knowledge/index.html"`, `"knowledge/<slug>.html"`). */
+  /** Relative paths under `dist/` using forward slashes (e.g. `"landing.html"`, `"knowledge.html"`, `"knowledge/index.html"`, `"knowledge/<slug>.html"`). */
   readonly htmlFiles: Readonly<Record<string, string>>;
   readonly sitemapXml: string;
   readonly robotsTxt: string;
   /** Optional complete inventory of generated files under `dist/knowledge*` to detect stale or nested `<slug>/index.html` files. */
   readonly allKnowledgeFiles?: readonly string[];
+  /** Optional neutral `dist/index.html` content to verify LP-P06 SPA-shell neutrality. */
+  readonly indexHtml?: string;
+  /** Optional raw bytes of `dist/og/astroviet-landing-1200x630.png` to verify LP-P04 PNG signature, dimensions, and size. */
+  readonly landingOgImageBytes?: Uint8Array | null;
+  /** Explicitly require Landing (`landing.html`) validation (LP-P01..LP-P06) even when `landing.html` is absent from `htmlFiles`. */
+  readonly includeLanding?: boolean;
 }
 
 export interface PrerenderValidationResult {
@@ -230,6 +259,70 @@ function hasPlaceholder(text: string): boolean {
   );
 }
 
+function hasAnyMetaPrefix(
+  html: string,
+  attrName: "name" | "property",
+  prefix: string,
+): boolean {
+  const tagRegex = /<meta\b[^>]*>/gi;
+  const normalizedPrefix = prefix.toLowerCase();
+  for (const match of html.matchAll(tagRegex)) {
+    const tag = match[0];
+    const keyMatch = new RegExp(`\\b${attrName}\\s*=\\s*"([^"]*)"`, "i").exec(
+      tag,
+    );
+    if (keyMatch?.[1]?.toLowerCase().startsWith(normalizedPrefix)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+interface PngInspectionResult {
+  readonly ok: boolean;
+  readonly width?: number;
+  readonly height?: number;
+  readonly byteLength: number;
+  readonly error?: string;
+}
+
+function inspectPngBytes(bytes: Uint8Array): PngInspectionResult {
+  const byteLength = bytes.byteLength;
+  if (byteLength < 24) {
+    return {
+      ok: false,
+      byteLength,
+      error: `OG image too small to be a valid PNG (${byteLength} bytes)`,
+    };
+  }
+  for (let i = 0; i < PNG_SIGNATURE.length; i += 1) {
+    if (bytes[i] !== PNG_SIGNATURE[i]) {
+      return {
+        ok: false,
+        byteLength,
+        error: "OG image does not start with valid PNG signature",
+      };
+    }
+  }
+  // IHDR chunk starts at byte 8 (4-byte length, 4-byte "IHDR", 4-byte width, 4-byte height)
+  if (
+    bytes[12] !== 0x49 ||
+    bytes[13] !== 0x48 ||
+    bytes[14] !== 0x44 ||
+    bytes[15] !== 0x52
+  ) {
+    return {
+      ok: false,
+      byteLength,
+      error: "OG image PNG missing IHDR header chunk",
+    };
+  }
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const width = view.getUint32(16, false);
+  const height = view.getUint32(20, false);
+  return { ok: true, width, height, byteLength };
+}
+
 /**
  * Pure self-validator implementing KB-P01..KB-P11 over prerendered outputs (F6 plan §9.2).
  */
@@ -317,7 +410,11 @@ export function validatePrerenderOutput(
       'Listing files "knowledge.html" and "knowledge/index.html" must have identical contents',
     );
   }
-  const actualInventory = input.allKnowledgeFiles ?? Object.keys(htmlFiles);
+  const actualInventory =
+    input.allKnowledgeFiles ??
+    Object.keys(htmlFiles).filter(
+      (relPath) => relPath.replace(/\\/g, "/") !== LANDING_HTML_PATH,
+    );
   for (const relPath of actualInventory) {
     const normalizedRel = relPath.replace(/\\/g, "/");
     if (
@@ -519,8 +616,335 @@ export function validatePrerenderOutput(
     "Minimal OG tags verified with 0 duplicates and 0 og:image",
   );
 
-  // KB-P05: sitemap.xml parity with manifest & generated files
+  // LP-P01..LP-P06: Landing Page prerender validation (M4 S6.4.3c)
+  const validateLanding =
+    input.includeLanding === true || htmlFiles[LANDING_HTML_PATH] !== undefined;
+  let landingAllValid = false;
+
+  if (validateLanding) {
+    const landingHtml = htmlFiles[LANDING_HTML_PATH];
+    const landingSeo = normalizedSiteUrl
+      ? buildLandingSeo(normalizedSiteUrl)
+      : buildLandingSeo();
+
+    const lp01Issues: string[] = [];
+    const lp02Issues: string[] = [];
+    const lp03Issues: string[] = [];
+    const lp04Issues: string[] = [];
+    const lp05Issues: string[] = [];
+    const lp06Issues: string[] = [];
+
+    if (landingHtml === undefined) {
+      lp01Issues.push(`Missing required prerender file "${LANDING_HTML_PATH}"`);
+      lp02Issues.push(`Missing required prerender file "${LANDING_HTML_PATH}"`);
+      lp03Issues.push(`Missing required prerender file "${LANDING_HTML_PATH}"`);
+      lp04Issues.push(`Missing required prerender file "${LANDING_HTML_PATH}"`);
+      lp05Issues.push(`Missing required prerender file "${LANDING_HTML_PATH}"`);
+    } else {
+      // LP-P01: title, description, canonical `${siteUrl}/`
+      const titles = extractTitles(landingHtml);
+      if (titles.length !== 1) {
+        lp01Issues.push(
+          `${LANDING_HTML_PATH}: expected 1 <title>, found ${titles.length}`,
+        );
+      } else if (titles[0] !== LANDING_TITLE) {
+        lp01Issues.push(
+          `${LANDING_HTML_PATH}: <title> mismatch ("${titles[0]}" !== "${LANDING_TITLE}")`,
+        );
+      }
+
+      const descriptions = extractMetaContents(
+        landingHtml,
+        "name",
+        "description",
+      );
+      if (descriptions.length !== 1) {
+        lp01Issues.push(
+          `${LANDING_HTML_PATH}: expected 1 meta description, found ${descriptions.length}`,
+        );
+      } else if (descriptions[0] !== LANDING_DESCRIPTION) {
+        lp01Issues.push(
+          `${LANDING_HTML_PATH}: meta description does not match approved K-08.2`,
+        );
+      }
+
+      const canonicals = extractCanonicalHrefs(landingHtml);
+      if (!normalizedSiteUrl) {
+        lp01Issues.push(
+          `${LANDING_HTML_PATH}: cannot validate canonical without valid siteUrl`,
+        );
+      } else if (canonicals.length !== 1) {
+        lp01Issues.push(
+          `${LANDING_HTML_PATH}: expected 1 canonical link, found ${canonicals.length}`,
+        );
+      } else {
+        const expectedCanonical = `${normalizedSiteUrl}/`;
+        const actualCanonical = canonicals[0] ?? "";
+        if (actualCanonical !== expectedCanonical) {
+          lp01Issues.push(
+            `${LANDING_HTML_PATH}: canonical mismatch ("${actualCanonical}" !== "${expectedCanonical}")`,
+          );
+        }
+        if (/[^:]\/\//.test(actualCanonical)) {
+          lp01Issues.push(
+            `${LANDING_HTML_PATH}: canonical contains double slash ("${actualCanonical}")`,
+          );
+        }
+      }
+
+      // LP-P02: Complete Open Graph tags (type/title/description/url/image/width/height/alt), 0 duplicates, 0 twitter:*
+      const expectedOgUrl = landingSeo.openGraph?.url;
+      const expectedOgImage = landingSeo.openGraph?.image;
+
+      const ogType = extractMetaContents(landingHtml, "property", "og:type");
+      const ogTitle = extractMetaContents(landingHtml, "property", "og:title");
+      const ogDesc = extractMetaContents(
+        landingHtml,
+        "property",
+        "og:description",
+      );
+      const ogUrl = extractMetaContents(landingHtml, "property", "og:url");
+      const ogImage = extractMetaContents(landingHtml, "property", "og:image");
+      const ogImageWidth = extractMetaContents(
+        landingHtml,
+        "property",
+        "og:image:width",
+      );
+      const ogImageHeight = extractMetaContents(
+        landingHtml,
+        "property",
+        "og:image:height",
+      );
+      const ogImageAlt = extractMetaContents(
+        landingHtml,
+        "property",
+        "og:image:alt",
+      );
+
+      if (ogType.length !== 1 || ogType[0] !== "website") {
+        lp02Issues.push(`${LANDING_HTML_PATH}: invalid or duplicate og:type`);
+      }
+      if (ogTitle.length !== 1 || ogTitle[0] !== LANDING_TITLE) {
+        lp02Issues.push(`${LANDING_HTML_PATH}: invalid or duplicate og:title`);
+      }
+      if (ogDesc.length !== 1 || ogDesc[0] !== LANDING_DESCRIPTION) {
+        lp02Issues.push(
+          `${LANDING_HTML_PATH}: invalid or duplicate og:description`,
+        );
+      }
+      if (!expectedOgUrl || ogUrl.length !== 1 || ogUrl[0] !== expectedOgUrl) {
+        lp02Issues.push(`${LANDING_HTML_PATH}: invalid or duplicate og:url`);
+      }
+      if (
+        !expectedOgImage ||
+        ogImage.length !== 1 ||
+        ogImage[0] !== expectedOgImage
+      ) {
+        lp02Issues.push(
+          `${LANDING_HTML_PATH}: missing, invalid, or duplicate og:image`,
+        );
+      }
+      if (
+        ogImageWidth.length !== 1 ||
+        ogImageWidth[0] !== String(LANDING_OG_IMAGE_WIDTH)
+      ) {
+        lp02Issues.push(
+          `${LANDING_HTML_PATH}: invalid or duplicate og:image:width`,
+        );
+      }
+      if (
+        ogImageHeight.length !== 1 ||
+        ogImageHeight[0] !== String(LANDING_OG_IMAGE_HEIGHT)
+      ) {
+        lp02Issues.push(
+          `${LANDING_HTML_PATH}: invalid or duplicate og:image:height`,
+        );
+      }
+      if (ogImageAlt.length !== 1 || ogImageAlt[0] !== LANDING_OG_IMAGE_ALT) {
+        lp02Issues.push(
+          `${LANDING_HTML_PATH}: invalid or duplicate og:image:alt`,
+        );
+      }
+      if (
+        hasAnyMetaPrefix(landingHtml, "name", "twitter:") ||
+        hasAnyMetaPrefix(landingHtml, "property", "twitter:")
+      ) {
+        lp02Issues.push(
+          `${LANDING_HTML_PATH}: forbidden twitter:* tag present (O-M4-07b)`,
+        );
+      }
+
+      // LP-P03: single <h1>, <main id="main-content">, real Landing content, no "Coming soon"
+      const h1Matches = landingHtml.match(/<h1\b[^>]*>[\s\S]*?<\/h1>/gi) ?? [];
+      if (h1Matches.length !== 1) {
+        lp03Issues.push(
+          `${LANDING_HTML_PATH}: expected exactly 1 <h1>, found ${h1Matches.length}`,
+        );
+      }
+      if (!landingHtml.includes('id="main-content"')) {
+        lp03Issues.push(
+          `${LANDING_HTML_PATH}: missing <main id="main-content">`,
+        );
+      }
+      if (/<div\b[^>]*\bid="root"[^>]*>\s*<\/div>/i.test(landingHtml)) {
+        lp03Issues.push(
+          `${LANDING_HTML_PATH}: #root is empty (SPA shell only)`,
+        );
+      }
+      if (!landingHtml.includes(LANDING_CONTENT.hero.title)) {
+        lp03Issues.push(
+          `${LANDING_HTML_PATH}: missing approved hero heading text`,
+        );
+      }
+      if (/coming\s+soon/i.test(landingHtml)) {
+        lp03Issues.push(
+          `${LANDING_HTML_PATH}: contains forbidden placeholder "Coming soon"`,
+        );
+      }
+
+      // LP-P04: OG image binary exists, valid PNG signature, 1200x630, <= 300 KB
+      if (
+        !input.landingOgImageBytes ||
+        input.landingOgImageBytes.byteLength === 0
+      ) {
+        lp04Issues.push(
+          `Missing or empty OG image asset at "${LANDING_OG_IMAGE_PATH}"`,
+        );
+      } else {
+        const png = inspectPngBytes(input.landingOgImageBytes);
+        if (!png.ok) {
+          lp04Issues.push(png.error ?? "Invalid PNG OG image asset");
+        } else {
+          if (
+            png.width !== LANDING_OG_IMAGE_WIDTH ||
+            png.height !== LANDING_OG_IMAGE_HEIGHT
+          ) {
+            lp04Issues.push(
+              `OG image dimensions ${png.width}x${png.height} !== ${LANDING_OG_IMAGE_WIDTH}x${LANDING_OG_IMAGE_HEIGHT}`,
+            );
+          }
+          if (png.byteLength > MAX_LANDING_OG_IMAGE_BYTES) {
+            lp04Issues.push(
+              `OG image size ${png.byteLength} bytes exceeds max ${MAX_LANDING_OG_IMAGE_BYTES} bytes`,
+            );
+          }
+        }
+      }
+      if (
+        expectedOgImage &&
+        (ogImage.length !== 1 || !ogImage[0]?.endsWith(LANDING_OG_IMAGE_PATH))
+      ) {
+        lp04Issues.push(
+          `${LANDING_HTML_PATH}: og:image must reference "${LANDING_OG_IMAGE_PATH}"`,
+        );
+      }
+
+      // LP-P05: #root prerender marker attributes for "/"
+      const rootTag = extractRootOpenTag(landingHtml);
+      if (!rootTag) {
+        lp05Issues.push(`${LANDING_HTML_PATH}: missing #root element`);
+      } else {
+        const isPrerendered = extractAttr(rootTag, PRERENDERED_ATTR);
+        const routeAttr = extractAttr(rootTag, PRERENDER_ROUTE_ATTR);
+        const versionAttr = extractAttr(rootTag, PRERENDER_VERSION_ATTR);
+        if (isPrerendered !== PRERENDERED_VALUE) {
+          lp05Issues.push(
+            `${LANDING_HTML_PATH}: missing or invalid ${PRERENDERED_ATTR}="${PRERENDERED_VALUE}"`,
+          );
+        }
+        if (routeAttr !== "/") {
+          lp05Issues.push(
+            `${LANDING_HTML_PATH}: ${PRERENDER_ROUTE_ATTR}="${routeAttr ?? ""}" !== "/"`,
+          );
+        }
+        if (versionAttr !== PRERENDER_VERSION) {
+          lp05Issues.push(
+            `${LANDING_HTML_PATH}: ${PRERENDER_VERSION_ATTR}="${versionAttr ?? ""}" !== "${PRERENDER_VERSION}"`,
+          );
+        }
+      }
+
+      // Placeholder scan on landing.html feeds KB-P08
+      if (hasPlaceholder(landingHtml)) {
+        p08Issues.push(`${LANDING_HTML_PATH}: contains placeholder domain/URL`);
+      }
+    }
+
+    // LP-P06: dist/index.html stays neutral SPA shell + 17 KB files have 0 og:image tags
+    if (input.indexHtml !== undefined) {
+      const indexTitles = extractTitles(input.indexHtml);
+      if (indexTitles.length !== 1 || indexTitles[0] !== SITE_NAME) {
+        lp06Issues.push(
+          `index.html: <title> must remain neutral "${SITE_NAME}" (found "${indexTitles[0] ?? ""}")`,
+        );
+      }
+      if (extractCanonicalHrefs(input.indexHtml).length > 0) {
+        lp06Issues.push('index.html: must not contain <link rel="canonical">');
+      }
+      if (hasAnyMetaPrefix(input.indexHtml, "property", "og:")) {
+        lp06Issues.push("index.html: must not contain Open Graph tags");
+      }
+      if (input.indexHtml.includes(PRERENDERED_ATTR)) {
+        lp06Issues.push(
+          `index.html: must not contain ${PRERENDERED_ATTR} marker`,
+        );
+      }
+    }
+    for (const spec of expectedSpecs) {
+      const kbHtml = htmlFiles[spec.relPath];
+      if (
+        kbHtml !== undefined &&
+        hasAnyMetaPrefix(kbHtml, "property", "og:image")
+      ) {
+        lp06Issues.push(
+          `${spec.relPath}: forbidden og:image* tag leaked into Knowledge Base HTML`,
+        );
+      }
+    }
+
+    record(
+      "LP-P01",
+      lp01Issues,
+      `Landing <title>, description, and canonical (${normalizedSiteUrl}/) verified`,
+    );
+    record(
+      "LP-P02",
+      lp02Issues,
+      "Landing Open Graph tags verified (type/title/description/url/image/width/height/alt, 0 duplicates, 0 twitter:*)",
+    );
+    record(
+      "LP-P03",
+      lp03Issues,
+      'Landing HTML contains single <h1>, <main id="main-content">, real copy, and 0 "Coming soon"',
+    );
+    record(
+      "LP-P04",
+      lp04Issues,
+      `Landing OG image verified (PNG ${LANDING_OG_IMAGE_WIDTH}x${LANDING_OG_IMAGE_HEIGHT}, ${input.landingOgImageBytes?.byteLength ?? 0} B <= ${MAX_LANDING_OG_IMAGE_BYTES} B)`,
+    );
+    record(
+      "LP-P05",
+      lp05Issues,
+      `Landing prerender marker (${PRERENDERED_ATTR}="${PRERENDERED_VALUE}", ${PRERENDER_ROUTE_ATTR}="/", ${PRERENDER_VERSION_ATTR}="${PRERENDER_VERSION}") verified`,
+    );
+    record(
+      "LP-P06",
+      lp06Issues,
+      `Neutral index.html shell and 0 og:image across ${expectedSpecs.length} KB files verified`,
+    );
+
+    landingAllValid =
+      lp01Issues.length === 0 &&
+      lp02Issues.length === 0 &&
+      lp03Issues.length === 0 &&
+      lp04Issues.length === 0 &&
+      lp05Issues.length === 0 &&
+      lp06Issues.length === 0;
+  }
+
+  // KB-P05: sitemap.xml parity with manifest & generated files (includes `/` iff Landing is present and valid)
   const p05Issues: string[] = [];
+  const expectHomeInSitemap = validateLanding && landingAllValid;
   if (!normalizedSiteUrl) {
     p05Issues.push("Cannot validate sitemap.xml without valid siteUrl");
   } else {
@@ -536,12 +960,21 @@ export function validatePrerenderOutput(
         p05Issues.push(`Duplicate <loc> in sitemap.xml: "${loc}"`);
       }
       seenLocs.add(loc);
-      if (loc === normalizedSiteUrl || loc === `${normalizedSiteUrl}/`) {
-        p05Issues.push(`Forbidden root home URL in sitemap.xml: "${loc}"`);
+      if (loc === normalizedSiteUrl) {
+        p05Issues.push(
+          `Forbidden bare root URL without trailing slash in sitemap.xml: "${loc}"`,
+        );
+      } else if (loc === `${normalizedSiteUrl}/` && !expectHomeInSitemap) {
+        p05Issues.push(
+          validateLanding
+            ? `sitemap.xml must not include root URL "${loc}" when landing.html is missing or invalid`
+            : `Forbidden root home URL in sitemap.xml: "${loc}"`,
+        );
       }
     }
 
     const expectedLocs = [
+      ...(expectHomeInSitemap ? [`${normalizedSiteUrl}/`] : []),
       `${normalizedSiteUrl}${KNOWLEDGE_LIST_PATH}`,
       ...articles.map(
         (a) => `${normalizedSiteUrl}${knowledgeArticlePath(a.slug)}`,
@@ -566,6 +999,7 @@ export function validatePrerenderOutput(
     const canonicalXml = buildSitemapXml({
       siteUrl: normalizedSiteUrl,
       articles,
+      includeHome: expectHomeInSitemap,
     });
     if (locs.length !== expectedLocs.length) {
       p05Issues.push(
@@ -578,7 +1012,9 @@ export function validatePrerenderOutput(
   record(
     "KB-P05",
     p05Issues,
-    `sitemap.xml verified (${articles.length + 1} URLs, exact manifest parity, no / or duplicates)`,
+    expectHomeInSitemap
+      ? `sitemap.xml verified (${articles.length + 2} URLs: / + /knowledge + ${articles.length} articles, 0 duplicates)`
+      : `sitemap.xml verified (${articles.length + 1} URLs, exact manifest parity, no / or duplicates)`,
   );
 
   // KB-P06: robots.txt
@@ -635,15 +1071,28 @@ export function validatePrerenderOutput(
     const localLeakPattern =
       /https?:\/\/(?:localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])(?::\d+)?/i;
     for (const [relPath, html] of Object.entries(htmlFiles)) {
-      const canonicals = extractCanonicalHrefs(html);
-      for (const href of canonicals) {
+      const urlsToCheck = [
+        ...extractCanonicalHrefs(html).map((url) => ({
+          label: "canonical",
+          url,
+        })),
+        ...extractMetaContents(html, "property", "og:url").map((url) => ({
+          label: "og:url",
+          url,
+        })),
+        ...extractMetaContents(html, "property", "og:image").map((url) => ({
+          label: "og:image",
+          url,
+        })),
+      ];
+      for (const { label, url } of urlsToCheck) {
         if (
-          !href.startsWith("https://") ||
-          localLeakPattern.test(href) ||
-          hasReservedUrlHost(href)
+          !url.startsWith("https://") ||
+          localLeakPattern.test(url) ||
+          hasReservedUrlHost(url)
         ) {
           p11Issues.push(
-            `${relPath}: strict mode forbids non-https/local/reserved canonical "${href}"`,
+            `${relPath}: strict mode forbids non-https/local/reserved ${label} "${url}"`,
           );
         }
       }

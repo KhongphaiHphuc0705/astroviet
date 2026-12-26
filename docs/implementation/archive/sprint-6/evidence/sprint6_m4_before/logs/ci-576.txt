@@ -1,0 +1,72 @@
+Source: https://github.com/KhongphaiHphuc0705/astroviet/actions/runs/51247215456/job/158297619430
+SHA: 25f0523136a032a2b60939f0f6afbc76d310bc07 | Frontend CI #576 | success | build
+Steps (GitHub Actions):
+success Set up job
+success Initialize containers
+success Run actions/checkout@v7
+success Use Node.js 22.x
+success Install frontend dependencies
+success Security Audit (Production Dependencies — Warning Only)
+success Setup frontend environment
+success Check Formatting
+success Lint
+success Typecheck
+success Test
+success Build
+success Install backend dependencies
+success Setup backend environment
+success Migrate database
+success Seed interpretation content
+success Build backend
+success Start backend server
+success Install Playwright Browsers
+success Run E2E Tests (Default Contract)
+success Restart backend with registration consent preview enabled
+success Run E2E Tests (Registration Consent Preview)
+skipped Upload backend log on failure
+skipped Upload Playwright report on failure
+success Post Use Node.js 22.x
+success Post Run actions/checkout@v7
+success Stop containers
+success Complete job
+
+Selected log lines (UTC, ANSI stripped):
+2026-12-23T04:28:51.1387899Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +25f0523136a032a2b60939f0f6afbc76d310bc07:refs/remotes/origin/dev
+2026-12-23T04:28:56.3299331Z  * [new ref]         25f0523136a032a2b60939f0f6afbc76d310bc07 -> origin/dev
+2026-12-23T04:28:56.3364100Z 25f0523136a032a2b60939f0f6afbc76d310bc07
+2026-12-23T04:28:56.7304168Z 25f0523136a032a2b60939f0f6afbc76d310bc07
+2026-12-23T04:28:59.4647934Z node: v22.23.5
+2026-12-23T04:28:59.4648248Z npm: 10.9.9
+2026-12-23T04:29:05.8010601Z ##[group]Run npm ci
+2026-12-23T04:29:12.9745574Z   echo "::warning::Frontend production dependency audit found high/critical vulnerabilities (S6.1.12 / D-S6-M1-05)."
+2026-12-23T04:29:13.3118596Z ##[group]Run npm run format:check
+2026-12-23T04:29:18.8778454Z ##[group]Run npm run lint
+2026-12-23T04:29:27.5282302Z ##[group]Run npm run typecheck
+2026-12-23T04:29:35.6493045Z ##[group]Run npm run test:coverage
+2026-12-23T04:31:22.4021700Z  Test Files  183 passed (183)
+2026-12-23T04:31:22.4027924Z       Tests  1578 passed (1578)
+2026-12-23T04:31:22.5290858Z ##[group]Run npm run build
+2026-12-23T04:31:30.9620360Z [prerender] Self-validation (KB-P01..KB-P11):
+2026-12-23T04:31:30.9620974Z   [PASS] KB-P09: Layout OK: 17 files (knowledge.html + knowledge/index.html + 15 article flat files, 0 stale)
+2026-12-23T04:31:30.9621592Z   [PASS] KB-P01: Unique <title> verified across 16 routes
+2026-12-23T04:31:30.9622108Z   [PASS] KB-P02: Meta description verified on all HTML files
+2026-12-23T04:31:30.9622689Z   [PASS] KB-P03: Canonical URLs verified (exact host, no trailing slash, no double slash)
+2026-12-23T04:31:30.9623304Z   [PASS] KB-P04: Minimal OG tags verified with 0 duplicates and 0 og:image
+2026-12-23T04:31:30.9624009Z   [PASS] KB-P05: sitemap.xml verified (16 URLs, exact manifest parity, no / or duplicates)
+2026-12-23T04:31:30.9624698Z   [PASS] KB-P06: robots.txt matches approved directives & Sitemap
+2026-12-23T04:31:30.9625362Z   [PASS] KB-P07: All prerendered files contain single <h1> and real content (>= 200 chars per article)
+2026-12-23T04:31:30.9626071Z   [PASS] KB-P08: Site URL valid (http://localhost:5173) with 0 placeholders
+2026-12-23T04:31:30.9626829Z   [PASS] KB-P10: Prerender markers (data-prerendered, data-prerender-route, data-prerender-version="1") verified
+2026-12-23T04:31:30.9628199Z   [PASS] KB-P11: PRERENDER_STRICT=false (non-strict local/CI mode)
+2026-12-23T04:31:30.9628605Z PRERENDER OK
+2026-12-23T04:31:30.9859676Z ##[group]Run npm ci
+2026-12-23T04:31:37.5663214Z 7 vulnerabilities (3 moderate, 4 high)
+2026-12-23T04:31:37.6185871Z ##[group]Run npm run prisma:generate
+2026-12-23T04:31:39.3849121Z ##[group]Run npm run prisma:seed:content
+2026-12-23T04:31:40.0662166Z ##[group]Run npm run build
+2026-12-23T04:31:42.5164713Z ##[group]Run npx playwright install --with-deps chromium
+2026-12-23T04:32:12.5162187Z ##[group]Run npm run test:e2e
+2026-12-23T04:34:25.5802781Z   1 skipped
+2026-12-23T04:34:25.5802997Z   79 passed (2.2m)
+2026-12-23T04:34:29.6816087Z ##[group]Run npx playwright test e2e/registration-consent.spec.ts
+2026-12-23T04:34:35.5213209Z   1 passed (5.3s)

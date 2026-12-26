@@ -28,7 +28,11 @@ export function registerAuthInfrastructure(): void {
     } catch (error) {
       if (useAuthStore.getState() === session) {
         session.clearSession();
-        queryClient.clear();
+        // Clear all user/private queries while preserving public static Knowledge Base
+        // articles preloaded for SSR hydration (prevents React #418 on anonymous refresh 401).
+        queryClient.removeQueries({
+          predicate: (query) => query.queryKey[0] !== "knowledge",
+        });
       }
       throw error;
     }

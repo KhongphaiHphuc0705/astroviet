@@ -1,10 +1,17 @@
 import { test, expect } from "@playwright/test";
 
-test("has placeholder text", async ({ page }) => {
+test("renders landing page without coming soon placeholder", async ({
+  page,
+}) => {
   await page.goto("/");
 
-  // Expect a title or text content
-  await expect(page.locator("text=AstroViet — Coming soon")).toBeVisible();
+  await expect(
+    page.getByRole("heading", {
+      level: 1,
+      name: "Khám phá bản đồ sao phương Tây của bạn",
+    }),
+  ).toBeVisible();
+  await expect(page.locator("text=Coming soon")).toHaveCount(0);
 });
 
 test("renders style guide", async ({ page }) => {

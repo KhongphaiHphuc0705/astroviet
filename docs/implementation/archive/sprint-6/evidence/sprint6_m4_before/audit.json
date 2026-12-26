@@ -1,0 +1,2262 @@
+{
+  "sha": "25f0523136a032a2b60939f0f6afbc76d310bc07",
+  "generatedAt": "2026-12-24T10:13:37.569Z",
+  "browser": "161.0.8219.4",
+  "baseUrl": "http://127.0.0.1:5187",
+  "theme": "localStorage + prefers-color-scheme",
+  "reducedMotion": "reduce",
+  "source": "git archive, Vite dev, default consent, simulated auth only on /app, all other sessions anonymous",
+  "comparison": "M3 stored PNG, RGB max channel change >16 over overlapping area, no rescaling. Header = first 64 CSS px. Null when absent.",
+  "captures": [
+    {
+      "route": "login",
+      "url": "/login",
+      "theme": "light",
+      "width": 1440,
+      "height": 1000,
+      "file": "sprint6_m4_login_light_1440.png",
+      "sha256": "4a155dfb00c6a347457eec02db6780a36280bf40a33e89fb764b3af844d5c659",
+      "themeApplied": "light",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 1000,
+      "overflow": false,
+      "mainCount": 1,
+      "h1Texts": [
+        "ĐĂNG NHẬP"
+      ],
+      "headerHeight": 92,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 155.3,
+          "h": 44
+        },
+        {
+          "label": "Giao diện tối",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 382,
+          "h": 44
+        }
+      ],
+      "comparison": {
+        "file": "sprint6_m3_login_light_1440.png",
+        "matchesAuditHash": true,
+        "heightM3": 1000,
+        "heightM4": 1000,
+        "deltaHeight": 0,
+        "overlapChangedPct": 0.515,
+        "top64ChangedPct": 1.393
+      }
+    },
+    {
+      "route": "login",
+      "url": "/login",
+      "theme": "light",
+      "width": 375,
+      "height": 884,
+      "file": "sprint6_m4_login_light_375.png",
+      "sha256": "b666a439b2a4bee823df721f481a79efde0a9cee9c1de6a6f84f1463eff084e3",
+      "themeApplied": "light",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "scrollHeight": 884,
+      "overflow": false,
+      "mainCount": 1,
+      "h1Texts": [
+        "ĐĂNG NHẬP"
+      ],
+      "headerHeight": 87.1875,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 120.8,
+          "h": 44
+        },
+        {
+          "label": "Giao diện tối",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 301,
+          "h": 44
+        }
+      ],
+      "comparison": {
+        "file": "sprint6_m3_login_light_375.png",
+        "matchesAuditHash": true,
+        "heightM3": 884,
+        "heightM4": 884,
+        "deltaHeight": 0,
+        "overlapChangedPct": 1.499,
+        "top64ChangedPct": 4.196
+      }
+    },
+    {
+      "route": "login",
+      "url": "/login",
+      "theme": "light",
+      "width": 320,
+      "height": 884,
+      "file": "sprint6_m4_login_light_320.png",
+      "sha256": "d8ad5890a4e64cc58ee7e80ed6726be6e8b9fea8110a3f8d9b7dfa7179c28cc9",
+      "themeApplied": "light",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "scrollHeight": 884,
+      "overflow": false,
+      "mainCount": 1,
+      "h1Texts": [
+        "ĐĂNG NHẬP"
+      ],
+      "headerHeight": 105.375,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 120.8,
+          "h": 44
+        },
+        {
+          "label": "Giao diện tối",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 246,
+          "h": 44
+        }
+      ],
+      "comparison": {
+        "file": "sprint6_m3_login_light_320.png",
+        "matchesAuditHash": true,
+        "heightM3": 884,
+        "heightM4": 884,
+        "deltaHeight": 0,
+        "overlapChangedPct": 1.776,
+        "top64ChangedPct": 4.233
+      }
+    },
+    {
+      "route": "register",
+      "url": "/register",
+      "theme": "light",
+      "width": 1440,
+      "height": 1000,
+      "file": "sprint6_m4_register_light_1440.png",
+      "sha256": "7553cd1c81a831aa19ec160b314cdcd11d35138bf14e94cab733099d2ddf89ab",
+      "themeApplied": "light",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 1000,
+      "overflow": false,
+      "mainCount": 1,
+      "h1Texts": [
+        "ĐĂNG KÝ"
+      ],
+      "headerHeight": 92,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 155.3,
+          "h": 44
+        },
+        {
+          "label": "Giao diện tối",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Đăng ký",
+          "w": 382,
+          "h": 44
+        }
+      ],
+      "comparison": {
+        "file": "sprint6_m3_register_light_1440.png",
+        "matchesAuditHash": true,
+        "heightM3": 1000,
+        "heightM4": 1000,
+        "deltaHeight": 0,
+        "overlapChangedPct": 0.809,
+        "top64ChangedPct": 1.394
+      }
+    },
+    {
+      "route": "register",
+      "url": "/register",
+      "theme": "light",
+      "width": 375,
+      "height": 884,
+      "file": "sprint6_m4_register_light_375.png",
+      "sha256": "361f24c00c3702209348d30129da9cef4d3d73a38383a10326315f32d9237fba",
+      "themeApplied": "light",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "scrollHeight": 884,
+      "overflow": false,
+      "mainCount": 1,
+      "h1Texts": [
+        "ĐĂNG KÝ"
+      ],
+      "headerHeight": 87.1875,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 120.8,
+          "h": 44
+        },
+        {
+          "label": "Giao diện tối",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Đăng ký",
+          "w": 301,
+          "h": 44
+        }
+      ],
+      "comparison": {
+        "file": "sprint6_m3_register_light_375.png",
+        "matchesAuditHash": true,
+        "heightM3": 884,
+        "heightM4": 884,
+        "deltaHeight": 0,
+        "overlapChangedPct": 2.788,
+        "top64ChangedPct": 4.196
+      }
+    },
+    {
+      "route": "register",
+      "url": "/register",
+      "theme": "light",
+      "width": 320,
+      "height": 884,
+      "file": "sprint6_m4_register_light_320.png",
+      "sha256": "7219ce5d17f7715714f6e0b7876960ddbd4356f520ee3106d79a2e4c89eb296f",
+      "themeApplied": "light",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "scrollHeight": 914,
+      "overflow": false,
+      "mainCount": 1,
+      "h1Texts": [
+        "ĐĂNG KÝ"
+      ],
+      "headerHeight": 105.375,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 120.8,
+          "h": 44
+        },
+        {
+          "label": "Giao diện tối",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Đăng ký",
+          "w": 246,
+          "h": 44
+        }
+      ],
+      "comparison": {
+        "file": "sprint6_m3_register_light_320.png",
+        "matchesAuditHash": true,
+        "heightM3": 914,
+        "heightM4": 914,
+        "deltaHeight": 0,
+        "overlapChangedPct": 3.156,
+        "top64ChangedPct": 4.214
+      }
+    },
+    {
+      "route": "dashboard",
+      "url": "/app",
+      "theme": "light",
+      "width": 1440,
+      "height": 1000,
+      "file": "sprint6_m4_dashboard_light_1440.png",
+      "sha256": "31a7429ae7ec254f6b609cf12d31e5998ffa4cff69dee7b5a53938ceb15b80d5",
+      "themeApplied": "light",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 1000,
+      "overflow": false,
+      "mainCount": 1,
+      "h1Texts": [
+        "Bảng điều khiển"
+      ],
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "Giao diện tối",
+          "w": 76,
+          "h": 44
+        },
+        {
+          "label": "Cài đặt",
+          "w": 98.7,
+          "h": 44
+        },
+        {
+          "label": "Đăng xuất",
+          "w": 98.7,
+          "h": 44
+        }
+      ],
+      "comparison": {
+        "file": "sprint6_m3_dashboard_light_1440.png",
+        "matchesAuditHash": true,
+        "heightM3": 1000,
+        "heightM4": 1000,
+        "deltaHeight": 0,
+        "overlapChangedPct": 0.015,
+        "top64ChangedPct": 0.035
+      }
+    },
+    {
+      "route": "dashboard",
+      "url": "/app",
+      "theme": "light",
+      "width": 375,
+      "height": 884,
+      "file": "sprint6_m4_dashboard_light_375.png",
+      "sha256": "043836fafb8a43c646965d2cebdcf69ea3e3edad53ba8d89628665d5b1ea8d86",
+      "themeApplied": "light",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "scrollHeight": 884,
+      "overflow": false,
+      "mainCount": 1,
+      "h1Texts": [
+        "Bảng điều khiển"
+      ],
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "Menu",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Giao diện tối",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Cài đặt",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Đăng xuất",
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "comparison": {
+        "file": "sprint6_m3_dashboard_light_375.png",
+        "matchesAuditHash": true,
+        "heightM3": 884,
+        "heightM4": 884,
+        "deltaHeight": 0,
+        "overlapChangedPct": 0.021,
+        "top64ChangedPct": 0.287
+      }
+    },
+    {
+      "route": "dashboard",
+      "url": "/app",
+      "theme": "light",
+      "width": 320,
+      "height": 884,
+      "file": "sprint6_m4_dashboard_light_320.png",
+      "sha256": "d1d8f2222deb6d7cf2c40bd885758b99314726e810e5ac88a2878d3d43033d2b",
+      "themeApplied": "light",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "scrollHeight": 884,
+      "overflow": false,
+      "mainCount": 1,
+      "h1Texts": [
+        "Bảng điều khiển"
+      ],
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "Menu",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Giao diện tối",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Cài đặt",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Đăng xuất",
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "comparison": {
+        "file": "sprint6_m3_dashboard_light_320.png",
+        "matchesAuditHash": true,
+        "heightM3": 884,
+        "heightM4": 884,
+        "deltaHeight": 0,
+        "overlapChangedPct": 0.024,
+        "top64ChangedPct": 0.337
+      }
+    },
+    {
+      "route": "home",
+      "url": "/",
+      "theme": "light",
+      "width": 1440,
+      "height": 1000,
+      "file": "sprint6_m4_home_light_1440.png",
+      "sha256": "41c490843a3a006a283719f5ba544a287fa706b8375d70f0c73b74d32e472e37",
+      "themeApplied": "light",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 1000,
+      "overflow": false,
+      "mainCount": 1,
+      "h1Texts": [
+        "Trang chủ"
+      ],
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 28.6
+        },
+        {
+          "label": "Trang chủ",
+          "w": 69.1,
+          "h": 24
+        },
+        {
+          "label": "Giới thiệu",
+          "w": 68.4,
+          "h": 24
+        },
+        {
+          "label": "Kiến thức",
+          "w": 66.2,
+          "h": 24
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 35.5
+        },
+        {
+          "label": "Đăng ký",
+          "w": 72.5,
+          "h": 35.5
+        }
+      ],
+      "comparison": {
+        "file": "sprint6_m3_home_light_1440.png",
+        "matchesAuditHash": true,
+        "heightM3": 1000,
+        "heightM4": 1000,
+        "deltaHeight": 0,
+        "overlapChangedPct": 0.001,
+        "top64ChangedPct": 0.016
+      }
+    },
+    {
+      "route": "home",
+      "url": "/",
+      "theme": "light",
+      "width": 375,
+      "height": 884,
+      "file": "sprint6_m4_home_light_375.png",
+      "sha256": "2da90d14d403560bc013705b8bf1b2f875b856923f852b5d316b4f056894ae6e",
+      "themeApplied": "light",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "scrollHeight": 884,
+      "overflow": false,
+      "mainCount": 1,
+      "h1Texts": [
+        "Trang chủ"
+      ],
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 28.6
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 35.5
+        },
+        {
+          "label": "Menu",
+          "w": 40,
+          "h": 40
+        }
+      ],
+      "comparison": {
+        "file": "sprint6_m3_home_light_375.png",
+        "matchesAuditHash": true,
+        "heightM3": 884,
+        "heightM4": 884,
+        "deltaHeight": 0,
+        "overlapChangedPct": 0,
+        "top64ChangedPct": 0
+      }
+    },
+    {
+      "route": "home",
+      "url": "/",
+      "theme": "light",
+      "width": 320,
+      "height": 884,
+      "file": "sprint6_m4_home_light_320.png",
+      "sha256": "fc85f72d4ed71b6ee38fc2594bcb96816e04141e523c76c20cd0b20bcad37b73",
+      "themeApplied": "light",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "scrollHeight": 884,
+      "overflow": false,
+      "mainCount": 1,
+      "h1Texts": [
+        "Trang chủ"
+      ],
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 28.6
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 35.5
+        },
+        {
+          "label": "Menu",
+          "w": 40,
+          "h": 40
+        }
+      ],
+      "comparison": null
+    },
+    {
+      "route": "knowledge",
+      "url": "/knowledge",
+      "theme": "light",
+      "width": 1440,
+      "height": 1000,
+      "file": "sprint6_m4_knowledge_light_1440.png",
+      "sha256": "c16a5831b52125692694fa9d6dcaabfba72b88910a725b251875938a73f8e8cb",
+      "themeApplied": "light",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 1794,
+      "overflow": false,
+      "mainCount": 1,
+      "h1Texts": [
+        "Kiến thức chiêm tinh"
+      ],
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 28.6
+        },
+        {
+          "label": "Trang chủ",
+          "w": 69.1,
+          "h": 24
+        },
+        {
+          "label": "Giới thiệu",
+          "w": 68.4,
+          "h": 24
+        },
+        {
+          "label": "Kiến thức",
+          "w": 68.8,
+          "h": 24
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 35.5
+        },
+        {
+          "label": "Đăng ký",
+          "w": 72.5,
+          "h": 35.5
+        }
+      ],
+      "comparison": {
+        "file": "sprint6_m3_knowledge_light_1440.png",
+        "matchesAuditHash": true,
+        "heightM3": 1794,
+        "heightM4": 1794,
+        "deltaHeight": 0,
+        "overlapChangedPct": 0.001,
+        "top64ChangedPct": 0.016
+      }
+    },
+    {
+      "route": "knowledge",
+      "url": "/knowledge",
+      "theme": "light",
+      "width": 375,
+      "height": 884,
+      "file": "sprint6_m4_knowledge_light_375.png",
+      "sha256": "a3f3065143e16794d6e5bb9bb876835560613bac654fd7118212ca7e91f8061c",
+      "themeApplied": "light",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "scrollHeight": 4813,
+      "overflow": false,
+      "mainCount": 1,
+      "h1Texts": [
+        "Kiến thức chiêm tinh"
+      ],
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 28.6
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 35.5
+        },
+        {
+          "label": "Menu",
+          "w": 40,
+          "h": 40
+        }
+      ],
+      "comparison": {
+        "file": "sprint6_m3_knowledge_light_375.png",
+        "matchesAuditHash": true,
+        "heightM3": 4813,
+        "heightM4": 4813,
+        "deltaHeight": 0,
+        "overlapChangedPct": 0.001,
+        "top64ChangedPct": 0
+      }
+    },
+    {
+      "route": "knowledge",
+      "url": "/knowledge",
+      "theme": "light",
+      "width": 320,
+      "height": 884,
+      "file": "sprint6_m4_knowledge_light_320.png",
+      "sha256": "84e03272259aa0a8e0d04a4ac6ce2f90ac1b73d04d4cdfdbd151d1484a57c7e9",
+      "themeApplied": "light",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "scrollHeight": 5169,
+      "overflow": false,
+      "mainCount": 1,
+      "h1Texts": [
+        "Kiến thức chiêm tinh"
+      ],
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 28.6
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 35.5
+        },
+        {
+          "label": "Menu",
+          "w": 40,
+          "h": 40
+        }
+      ],
+      "comparison": null
+    },
+    {
+      "route": "article",
+      "url": "/knowledge/what-is-astrology",
+      "theme": "light",
+      "width": 1440,
+      "height": 1000,
+      "file": "sprint6_m4_article_light_1440.png",
+      "sha256": "adf55fd3eaf8db8aba0fbda2ef231f35cef442ea7ed4895c67a848ec4b1727a2",
+      "themeApplied": "light",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 3727,
+      "overflow": false,
+      "mainCount": 1,
+      "h1Texts": [
+        "Chiêm tinh học là gì?"
+      ],
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 28.6
+        },
+        {
+          "label": "Trang chủ",
+          "w": 69.1,
+          "h": 24
+        },
+        {
+          "label": "Giới thiệu",
+          "w": 68.4,
+          "h": 24
+        },
+        {
+          "label": "Kiến thức",
+          "w": 68.8,
+          "h": 24
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 35.5
+        },
+        {
+          "label": "Đăng ký",
+          "w": 72.5,
+          "h": 35.5
+        }
+      ],
+      "comparison": {
+        "file": "sprint6_m3_article_light_1440.png",
+        "matchesAuditHash": true,
+        "heightM3": 3727,
+        "heightM4": 3727,
+        "deltaHeight": 0,
+        "overlapChangedPct": 0.001,
+        "top64ChangedPct": 0.016
+      }
+    },
+    {
+      "route": "article",
+      "url": "/knowledge/what-is-astrology",
+      "theme": "light",
+      "width": 375,
+      "height": 884,
+      "file": "sprint6_m4_article_light_375.png",
+      "sha256": "565b1e774ba416c570bd5ba03f2ab3164455cba78ff824dcf845504a18d65603",
+      "themeApplied": "light",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "scrollHeight": 5371,
+      "overflow": false,
+      "mainCount": 1,
+      "h1Texts": [
+        "Chiêm tinh học là gì?"
+      ],
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 28.6
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 35.5
+        },
+        {
+          "label": "Menu",
+          "w": 40,
+          "h": 40
+        }
+      ],
+      "comparison": {
+        "file": "sprint6_m3_article_light_375.png",
+        "matchesAuditHash": true,
+        "heightM3": 5371,
+        "heightM4": 5371,
+        "deltaHeight": 0,
+        "overlapChangedPct": 0.001,
+        "top64ChangedPct": 0
+      }
+    },
+    {
+      "route": "article",
+      "url": "/knowledge/what-is-astrology",
+      "theme": "light",
+      "width": 320,
+      "height": 884,
+      "file": "sprint6_m4_article_light_320.png",
+      "sha256": "dc35efd99f0f3c6833ba9aa632cd85310a48ffd702b6b3a0f66a9804c6fc8f76",
+      "themeApplied": "light",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "scrollHeight": 6134,
+      "overflow": false,
+      "mainCount": 1,
+      "h1Texts": [
+        "Chiêm tinh học là gì?"
+      ],
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 28.6
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 35.5
+        },
+        {
+          "label": "Menu",
+          "w": 40,
+          "h": 40
+        }
+      ],
+      "comparison": null
+    },
+    {
+      "route": "privacy",
+      "url": "/privacy",
+      "theme": "light",
+      "width": 1440,
+      "height": 1000,
+      "file": "sprint6_m4_privacy_light_1440.png",
+      "sha256": "d71e1c1e318bcac9242d34f8a7ea25a92f7581bf184d03a325ad94e0fe5a4eee",
+      "themeApplied": "light",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 1209,
+      "overflow": false,
+      "mainCount": 1,
+      "h1Texts": [
+        "Chính sách riêng tư"
+      ],
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 28.6
+        },
+        {
+          "label": "Trang chủ",
+          "w": 69.1,
+          "h": 24
+        },
+        {
+          "label": "Giới thiệu",
+          "w": 68.4,
+          "h": 24
+        },
+        {
+          "label": "Kiến thức",
+          "w": 66.2,
+          "h": 24
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 35.5
+        },
+        {
+          "label": "Đăng ký",
+          "w": 72.5,
+          "h": 35.5
+        }
+      ],
+      "comparison": {
+        "file": "sprint6_m3_privacy_light_1440.png",
+        "matchesAuditHash": true,
+        "heightM3": 1185,
+        "heightM4": 1209,
+        "deltaHeight": 24,
+        "overlapChangedPct": 0.688,
+        "top64ChangedPct": 0.016
+      }
+    },
+    {
+      "route": "privacy",
+      "url": "/privacy",
+      "theme": "light",
+      "width": 375,
+      "height": 884,
+      "file": "sprint6_m4_privacy_light_375.png",
+      "sha256": "20191e77fc37b9730ddd2255faebbb960335e1e611e30b265974d4fa88bca506",
+      "themeApplied": "light",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "scrollHeight": 1664,
+      "overflow": false,
+      "mainCount": 1,
+      "h1Texts": [
+        "Chính sách riêng tư"
+      ],
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 28.6
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 35.5
+        },
+        {
+          "label": "Menu",
+          "w": 40,
+          "h": 40
+        }
+      ],
+      "comparison": {
+        "file": "sprint6_m3_privacy_light_375.png",
+        "matchesAuditHash": true,
+        "heightM3": 1640,
+        "heightM4": 1664,
+        "deltaHeight": 24,
+        "overlapChangedPct": 1.625,
+        "top64ChangedPct": 0
+      }
+    },
+    {
+      "route": "privacy",
+      "url": "/privacy",
+      "theme": "light",
+      "width": 320,
+      "height": 884,
+      "file": "sprint6_m4_privacy_light_320.png",
+      "sha256": "757c5b7478aea9c5bde1c9a4b4472a8502d40feb6ee56a04d95b754c2c7f2da2",
+      "themeApplied": "light",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "scrollHeight": 1846,
+      "overflow": false,
+      "mainCount": 1,
+      "h1Texts": [
+        "Chính sách riêng tư"
+      ],
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 28.6
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 35.5
+        },
+        {
+          "label": "Menu",
+          "w": 40,
+          "h": 40
+        }
+      ],
+      "comparison": null
+    },
+    {
+      "route": "terms",
+      "url": "/terms",
+      "theme": "light",
+      "width": 1440,
+      "height": 1000,
+      "file": "sprint6_m4_terms_light_1440.png",
+      "sha256": "173d93146b1f484e78d2a462203fa7f6809800b8622a5cd6c9acee3fa80037a4",
+      "themeApplied": "light",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 1000,
+      "overflow": false,
+      "mainCount": 1,
+      "h1Texts": [
+        "Điều khoản sử dụng"
+      ],
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 28.6
+        },
+        {
+          "label": "Trang chủ",
+          "w": 69.1,
+          "h": 24
+        },
+        {
+          "label": "Giới thiệu",
+          "w": 68.4,
+          "h": 24
+        },
+        {
+          "label": "Kiến thức",
+          "w": 66.2,
+          "h": 24
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 35.5
+        },
+        {
+          "label": "Đăng ký",
+          "w": 72.5,
+          "h": 35.5
+        }
+      ],
+      "comparison": {
+        "file": "sprint6_m3_terms_light_1440.png",
+        "matchesAuditHash": true,
+        "heightM3": 1000,
+        "heightM4": 1000,
+        "deltaHeight": 0,
+        "overlapChangedPct": 0.001,
+        "top64ChangedPct": 0.016
+      }
+    },
+    {
+      "route": "terms",
+      "url": "/terms",
+      "theme": "light",
+      "width": 375,
+      "height": 884,
+      "file": "sprint6_m4_terms_light_375.png",
+      "sha256": "69aa759d712ef97b17392a95a18868042989bbca770d9f1a6d3ea9fe9343c6d5",
+      "themeApplied": "light",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "scrollHeight": 1045,
+      "overflow": false,
+      "mainCount": 1,
+      "h1Texts": [
+        "Điều khoản sử dụng"
+      ],
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 28.6
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 35.5
+        },
+        {
+          "label": "Menu",
+          "w": 40,
+          "h": 40
+        }
+      ],
+      "comparison": {
+        "file": "sprint6_m3_terms_light_375.png",
+        "matchesAuditHash": true,
+        "heightM3": 1045,
+        "heightM4": 1045,
+        "deltaHeight": 0,
+        "overlapChangedPct": 0,
+        "top64ChangedPct": 0
+      }
+    },
+    {
+      "route": "terms",
+      "url": "/terms",
+      "theme": "light",
+      "width": 320,
+      "height": 884,
+      "file": "sprint6_m4_terms_light_320.png",
+      "sha256": "14ffcf153b4aa59af5eabba3ba72f9e636f21eb9aafd921a13b8e90013295e7d",
+      "themeApplied": "light",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "scrollHeight": 1123,
+      "overflow": false,
+      "mainCount": 1,
+      "h1Texts": [
+        "Điều khoản sử dụng"
+      ],
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 28.6
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 35.5
+        },
+        {
+          "label": "Menu",
+          "w": 40,
+          "h": 40
+        }
+      ],
+      "comparison": null
+    },
+    {
+      "route": "login",
+      "url": "/login",
+      "theme": "dark",
+      "width": 1440,
+      "height": 1000,
+      "file": "sprint6_m4_login_dark_1440.png",
+      "sha256": "338f6f6d5f571725ec64a59fe950b82a4cfdb4e7fd2326072a9d4f2aa623a465",
+      "themeApplied": "dark",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 1000,
+      "overflow": false,
+      "mainCount": 1,
+      "h1Texts": [
+        "ĐĂNG NHẬP"
+      ],
+      "headerHeight": 92,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 155.3,
+          "h": 44
+        },
+        {
+          "label": "Giao diện tối",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 382,
+          "h": 44
+        }
+      ],
+      "comparison": {
+        "file": "sprint6_m3_login_dark_1440.png",
+        "matchesAuditHash": true,
+        "heightM3": 1000,
+        "heightM4": 1000,
+        "deltaHeight": 0,
+        "overlapChangedPct": 0.496,
+        "top64ChangedPct": 1.365
+      }
+    },
+    {
+      "route": "login",
+      "url": "/login",
+      "theme": "dark",
+      "width": 375,
+      "height": 884,
+      "file": "sprint6_m4_login_dark_375.png",
+      "sha256": "b88fbea616cfcfa1e4dc7f16d982040133bce0edb5221f8195e237ad14ca42ab",
+      "themeApplied": "dark",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "scrollHeight": 884,
+      "overflow": false,
+      "mainCount": 1,
+      "h1Texts": [
+        "ĐĂNG NHẬP"
+      ],
+      "headerHeight": 87.1875,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 120.8,
+          "h": 44
+        },
+        {
+          "label": "Giao diện tối",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 301,
+          "h": 44
+        }
+      ],
+      "comparison": {
+        "file": "sprint6_m3_login_dark_375.png",
+        "matchesAuditHash": true,
+        "heightM3": 884,
+        "heightM4": 884,
+        "deltaHeight": 0,
+        "overlapChangedPct": 1.392,
+        "top64ChangedPct": 4
+      }
+    },
+    {
+      "route": "login",
+      "url": "/login",
+      "theme": "dark",
+      "width": 320,
+      "height": 884,
+      "file": "sprint6_m4_login_dark_320.png",
+      "sha256": "62dfa80b4804a8c212c91fc0963bf7db9a0f2259196d6f6d37aaea774920a21f",
+      "themeApplied": "dark",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "scrollHeight": 884,
+      "overflow": false,
+      "mainCount": 1,
+      "h1Texts": [
+        "ĐĂNG NHẬP"
+      ],
+      "headerHeight": 105.375,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 120.8,
+          "h": 44
+        },
+        {
+          "label": "Giao diện tối",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 246,
+          "h": 44
+        }
+      ],
+      "comparison": {
+        "file": "sprint6_m3_login_dark_320.png",
+        "matchesAuditHash": true,
+        "heightM3": 884,
+        "heightM4": 884,
+        "deltaHeight": 0,
+        "overlapChangedPct": 1.644,
+        "top64ChangedPct": 4.067
+      }
+    },
+    {
+      "route": "register",
+      "url": "/register",
+      "theme": "dark",
+      "width": 1440,
+      "height": 1000,
+      "file": "sprint6_m4_register_dark_1440.png",
+      "sha256": "16ad592ce3a62bb352a80aa8f80255bbaecf88ad6d74dfa0af61997cd3f14d04",
+      "themeApplied": "dark",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 1000,
+      "overflow": false,
+      "mainCount": 1,
+      "h1Texts": [
+        "ĐĂNG KÝ"
+      ],
+      "headerHeight": 92,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 155.3,
+          "h": 44
+        },
+        {
+          "label": "Giao diện tối",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Đăng ký",
+          "w": 382,
+          "h": 44
+        }
+      ],
+      "comparison": {
+        "file": "sprint6_m3_register_dark_1440.png",
+        "matchesAuditHash": true,
+        "heightM3": 1000,
+        "heightM4": 1000,
+        "deltaHeight": 0,
+        "overlapChangedPct": 0.768,
+        "top64ChangedPct": 1.365
+      }
+    },
+    {
+      "route": "register",
+      "url": "/register",
+      "theme": "dark",
+      "width": 375,
+      "height": 884,
+      "file": "sprint6_m4_register_dark_375.png",
+      "sha256": "bb2833d0d21ecff635f20ec18e2493d6cb89aeb43c8202b77ead9cf61364eaf9",
+      "themeApplied": "dark",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "scrollHeight": 884,
+      "overflow": false,
+      "mainCount": 1,
+      "h1Texts": [
+        "ĐĂNG KÝ"
+      ],
+      "headerHeight": 87.1875,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 120.8,
+          "h": 44
+        },
+        {
+          "label": "Giao diện tối",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Đăng ký",
+          "w": 301,
+          "h": 44
+        }
+      ],
+      "comparison": {
+        "file": "sprint6_m3_register_dark_375.png",
+        "matchesAuditHash": true,
+        "heightM3": 884,
+        "heightM4": 884,
+        "deltaHeight": 0,
+        "overlapChangedPct": 2.56,
+        "top64ChangedPct": 4
+      }
+    },
+    {
+      "route": "register",
+      "url": "/register",
+      "theme": "dark",
+      "width": 320,
+      "height": 884,
+      "file": "sprint6_m4_register_dark_320.png",
+      "sha256": "8a0bd2daef2cef2e7f1c42abc54f94b5a34586a891ddf0f1c9b1e9b658c1de90",
+      "themeApplied": "dark",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "scrollHeight": 914,
+      "overflow": false,
+      "mainCount": 1,
+      "h1Texts": [
+        "ĐĂNG KÝ"
+      ],
+      "headerHeight": 105.375,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 120.8,
+          "h": 44
+        },
+        {
+          "label": "Giao diện tối",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Đăng ký",
+          "w": 246,
+          "h": 44
+        }
+      ],
+      "comparison": {
+        "file": "sprint6_m3_register_dark_320.png",
+        "matchesAuditHash": true,
+        "heightM3": 914,
+        "heightM4": 914,
+        "deltaHeight": 0,
+        "overlapChangedPct": 2.896,
+        "top64ChangedPct": 4.067
+      }
+    },
+    {
+      "route": "dashboard",
+      "url": "/app",
+      "theme": "dark",
+      "width": 1440,
+      "height": 1000,
+      "file": "sprint6_m4_dashboard_dark_1440.png",
+      "sha256": "b67218bab04cf163f307817f88c6ec00ee2ccb6dc09652e06f74aaa0dc728129",
+      "themeApplied": "dark",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 1000,
+      "overflow": false,
+      "mainCount": 1,
+      "h1Texts": [
+        "Bảng điều khiển"
+      ],
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "Giao diện tối",
+          "w": 76,
+          "h": 44
+        },
+        {
+          "label": "Cài đặt",
+          "w": 98.7,
+          "h": 44
+        },
+        {
+          "label": "Đăng xuất",
+          "w": 98.7,
+          "h": 44
+        }
+      ],
+      "comparison": {
+        "file": "sprint6_m3_dashboard_dark_1440.png",
+        "matchesAuditHash": true,
+        "heightM3": 1000,
+        "heightM4": 1000,
+        "deltaHeight": 0,
+        "overlapChangedPct": 0.013,
+        "top64ChangedPct": 0.02
+      }
+    },
+    {
+      "route": "dashboard",
+      "url": "/app",
+      "theme": "dark",
+      "width": 375,
+      "height": 884,
+      "file": "sprint6_m4_dashboard_dark_375.png",
+      "sha256": "c959ebfa13efa6a765346640bb4b46916c221b8c4ef87f939a9ff468eb0771c8",
+      "themeApplied": "dark",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "scrollHeight": 884,
+      "overflow": false,
+      "mainCount": 1,
+      "h1Texts": [
+        "Bảng điều khiển"
+      ],
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "Menu",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Giao diện tối",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Cài đặt",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Đăng xuất",
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "comparison": {
+        "file": "sprint6_m3_dashboard_dark_375.png",
+        "matchesAuditHash": true,
+        "heightM3": 884,
+        "heightM4": 884,
+        "deltaHeight": 0,
+        "overlapChangedPct": 0.024,
+        "top64ChangedPct": 0.325
+      }
+    },
+    {
+      "route": "dashboard",
+      "url": "/app",
+      "theme": "dark",
+      "width": 320,
+      "height": 884,
+      "file": "sprint6_m4_dashboard_dark_320.png",
+      "sha256": "bb21d403c33db79e760d2e393d22c6924f391b3ba78ee6882b895cc2b027efa5",
+      "themeApplied": "dark",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "scrollHeight": 884,
+      "overflow": false,
+      "mainCount": 1,
+      "h1Texts": [
+        "Bảng điều khiển"
+      ],
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "Menu",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Giao diện tối",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Cài đặt",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "label": "Đăng xuất",
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "comparison": {
+        "file": "sprint6_m3_dashboard_dark_320.png",
+        "matchesAuditHash": true,
+        "heightM3": 884,
+        "heightM4": 884,
+        "deltaHeight": 0,
+        "overlapChangedPct": 0.028,
+        "top64ChangedPct": 0.381
+      }
+    },
+    {
+      "route": "home",
+      "url": "/",
+      "theme": "dark",
+      "width": 1440,
+      "height": 1000,
+      "file": "sprint6_m4_home_dark_1440.png",
+      "sha256": "9491deb55b88cfc8bb49c521ea3ea2e088449fb61355d99f1cd05a4e4559e287",
+      "themeApplied": "dark",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 1000,
+      "overflow": false,
+      "mainCount": 1,
+      "h1Texts": [
+        "Trang chủ"
+      ],
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 28.6
+        },
+        {
+          "label": "Trang chủ",
+          "w": 69.1,
+          "h": 24
+        },
+        {
+          "label": "Giới thiệu",
+          "w": 68.4,
+          "h": 24
+        },
+        {
+          "label": "Kiến thức",
+          "w": 66.2,
+          "h": 24
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 35.5
+        },
+        {
+          "label": "Đăng ký",
+          "w": 72.5,
+          "h": 35.5
+        }
+      ],
+      "comparison": {
+        "file": "sprint6_m3_home_dark_1440.png",
+        "matchesAuditHash": true,
+        "heightM3": 1000,
+        "heightM4": 1000,
+        "deltaHeight": 0,
+        "overlapChangedPct": 0.001,
+        "top64ChangedPct": 0.015
+      }
+    },
+    {
+      "route": "home",
+      "url": "/",
+      "theme": "dark",
+      "width": 375,
+      "height": 884,
+      "file": "sprint6_m4_home_dark_375.png",
+      "sha256": "0577fedf15c4892840864f85f858f70c4c46a590ec76f10bc90ef955d1c67e23",
+      "themeApplied": "dark",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "scrollHeight": 884,
+      "overflow": false,
+      "mainCount": 1,
+      "h1Texts": [
+        "Trang chủ"
+      ],
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 28.6
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 35.5
+        },
+        {
+          "label": "Menu",
+          "w": 40,
+          "h": 40
+        }
+      ],
+      "comparison": {
+        "file": "sprint6_m3_home_dark_375.png",
+        "matchesAuditHash": true,
+        "heightM3": 884,
+        "heightM4": 884,
+        "deltaHeight": 0,
+        "overlapChangedPct": 0,
+        "top64ChangedPct": 0
+      }
+    },
+    {
+      "route": "home",
+      "url": "/",
+      "theme": "dark",
+      "width": 320,
+      "height": 884,
+      "file": "sprint6_m4_home_dark_320.png",
+      "sha256": "8a076fcb0fd417c0d88cc691382d814f3bfe5f686274927ddc072a76b79c1013",
+      "themeApplied": "dark",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "scrollHeight": 884,
+      "overflow": false,
+      "mainCount": 1,
+      "h1Texts": [
+        "Trang chủ"
+      ],
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 28.6
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 35.5
+        },
+        {
+          "label": "Menu",
+          "w": 40,
+          "h": 40
+        }
+      ],
+      "comparison": null
+    },
+    {
+      "route": "knowledge",
+      "url": "/knowledge",
+      "theme": "dark",
+      "width": 1440,
+      "height": 1000,
+      "file": "sprint6_m4_knowledge_dark_1440.png",
+      "sha256": "79be1179d7bb65cd703aeb7f9980b51b918d1d40114faa1a6bf894f69f09ec8d",
+      "themeApplied": "dark",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 1794,
+      "overflow": false,
+      "mainCount": 1,
+      "h1Texts": [
+        "Kiến thức chiêm tinh"
+      ],
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 28.6
+        },
+        {
+          "label": "Trang chủ",
+          "w": 69.1,
+          "h": 24
+        },
+        {
+          "label": "Giới thiệu",
+          "w": 68.4,
+          "h": 24
+        },
+        {
+          "label": "Kiến thức",
+          "w": 68.8,
+          "h": 24
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 35.5
+        },
+        {
+          "label": "Đăng ký",
+          "w": 72.5,
+          "h": 35.5
+        }
+      ],
+      "comparison": {
+        "file": "sprint6_m3_knowledge_dark_1440.png",
+        "matchesAuditHash": true,
+        "heightM3": 1794,
+        "heightM4": 1794,
+        "deltaHeight": 0,
+        "overlapChangedPct": 0.015,
+        "top64ChangedPct": 0.015
+      }
+    },
+    {
+      "route": "knowledge",
+      "url": "/knowledge",
+      "theme": "dark",
+      "width": 375,
+      "height": 884,
+      "file": "sprint6_m4_knowledge_dark_375.png",
+      "sha256": "b14741051e1b60caebd28d3cbfebc097ad4842dcf682756eb3e023f2e376417c",
+      "themeApplied": "dark",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "scrollHeight": 4813,
+      "overflow": false,
+      "mainCount": 1,
+      "h1Texts": [
+        "Kiến thức chiêm tinh"
+      ],
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 28.6
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 35.5
+        },
+        {
+          "label": "Menu",
+          "w": 40,
+          "h": 40
+        }
+      ],
+      "comparison": {
+        "file": "sprint6_m3_knowledge_dark_375.png",
+        "matchesAuditHash": true,
+        "heightM3": 4813,
+        "heightM4": 4813,
+        "deltaHeight": 0,
+        "overlapChangedPct": 0.021,
+        "top64ChangedPct": 0
+      }
+    },
+    {
+      "route": "knowledge",
+      "url": "/knowledge",
+      "theme": "dark",
+      "width": 320,
+      "height": 884,
+      "file": "sprint6_m4_knowledge_dark_320.png",
+      "sha256": "053dd415221aabae0f3782dcba5b2c978bcd9315ec70d679d332f7016c6a42fa",
+      "themeApplied": "dark",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "scrollHeight": 5169,
+      "overflow": false,
+      "mainCount": 1,
+      "h1Texts": [
+        "Kiến thức chiêm tinh"
+      ],
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 28.6
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 35.5
+        },
+        {
+          "label": "Menu",
+          "w": 40,
+          "h": 40
+        }
+      ],
+      "comparison": null
+    },
+    {
+      "route": "article",
+      "url": "/knowledge/what-is-astrology",
+      "theme": "dark",
+      "width": 1440,
+      "height": 1000,
+      "file": "sprint6_m4_article_dark_1440.png",
+      "sha256": "ada090f965440b38685f11e5cb850f1cdeeed5d09f2b795e71f26c2bcdc436f4",
+      "themeApplied": "dark",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 3727,
+      "overflow": false,
+      "mainCount": 1,
+      "h1Texts": [
+        "Chiêm tinh học là gì?"
+      ],
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 28.6
+        },
+        {
+          "label": "Trang chủ",
+          "w": 69.1,
+          "h": 24
+        },
+        {
+          "label": "Giới thiệu",
+          "w": 68.4,
+          "h": 24
+        },
+        {
+          "label": "Kiến thức",
+          "w": 68.8,
+          "h": 24
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 35.5
+        },
+        {
+          "label": "Đăng ký",
+          "w": 72.5,
+          "h": 35.5
+        }
+      ],
+      "comparison": {
+        "file": "sprint6_m3_article_dark_1440.png",
+        "matchesAuditHash": true,
+        "heightM3": 3727,
+        "heightM4": 3727,
+        "deltaHeight": 0,
+        "overlapChangedPct": 0.001,
+        "top64ChangedPct": 0.015
+      }
+    },
+    {
+      "route": "article",
+      "url": "/knowledge/what-is-astrology",
+      "theme": "dark",
+      "width": 375,
+      "height": 884,
+      "file": "sprint6_m4_article_dark_375.png",
+      "sha256": "6ef126b566252e3e9313bf1d7034ecf5e31e1e9fb69c8c2d490ba50fd561452f",
+      "themeApplied": "dark",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "scrollHeight": 5371,
+      "overflow": false,
+      "mainCount": 1,
+      "h1Texts": [
+        "Chiêm tinh học là gì?"
+      ],
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 28.6
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 35.5
+        },
+        {
+          "label": "Menu",
+          "w": 40,
+          "h": 40
+        }
+      ],
+      "comparison": {
+        "file": "sprint6_m3_article_dark_375.png",
+        "matchesAuditHash": true,
+        "heightM3": 5371,
+        "heightM4": 5371,
+        "deltaHeight": 0,
+        "overlapChangedPct": 0.001,
+        "top64ChangedPct": 0
+      }
+    },
+    {
+      "route": "article",
+      "url": "/knowledge/what-is-astrology",
+      "theme": "dark",
+      "width": 320,
+      "height": 884,
+      "file": "sprint6_m4_article_dark_320.png",
+      "sha256": "40486a8d1cec76747e1cadaf23bbf1faafbc0cfcaa7cf00a1e60c7097c5ffbc9",
+      "themeApplied": "dark",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "scrollHeight": 6134,
+      "overflow": false,
+      "mainCount": 1,
+      "h1Texts": [
+        "Chiêm tinh học là gì?"
+      ],
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 28.6
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 35.5
+        },
+        {
+          "label": "Menu",
+          "w": 40,
+          "h": 40
+        }
+      ],
+      "comparison": null
+    },
+    {
+      "route": "privacy",
+      "url": "/privacy",
+      "theme": "dark",
+      "width": 1440,
+      "height": 1000,
+      "file": "sprint6_m4_privacy_dark_1440.png",
+      "sha256": "4e55a3060567efdc765d7d4b27ad184f1971b4cd35951156fe0446cab8e2127b",
+      "themeApplied": "dark",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 1209,
+      "overflow": false,
+      "mainCount": 1,
+      "h1Texts": [
+        "Chính sách riêng tư"
+      ],
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 28.6
+        },
+        {
+          "label": "Trang chủ",
+          "w": 69.1,
+          "h": 24
+        },
+        {
+          "label": "Giới thiệu",
+          "w": 68.4,
+          "h": 24
+        },
+        {
+          "label": "Kiến thức",
+          "w": 66.2,
+          "h": 24
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 35.5
+        },
+        {
+          "label": "Đăng ký",
+          "w": 72.5,
+          "h": 35.5
+        }
+      ],
+      "comparison": {
+        "file": "sprint6_m3_privacy_dark_1440.png",
+        "matchesAuditHash": true,
+        "heightM3": 1185,
+        "heightM4": 1209,
+        "deltaHeight": 24,
+        "overlapChangedPct": 0.684,
+        "top64ChangedPct": 0.015
+      }
+    },
+    {
+      "route": "privacy",
+      "url": "/privacy",
+      "theme": "dark",
+      "width": 375,
+      "height": 884,
+      "file": "sprint6_m4_privacy_dark_375.png",
+      "sha256": "413b9c1182bf36f390ecb37079d4d77c9ba7dfe4c1cbbc3a839afc0a526d0bfb",
+      "themeApplied": "dark",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "scrollHeight": 1664,
+      "overflow": false,
+      "mainCount": 1,
+      "h1Texts": [
+        "Chính sách riêng tư"
+      ],
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 28.6
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 35.5
+        },
+        {
+          "label": "Menu",
+          "w": 40,
+          "h": 40
+        }
+      ],
+      "comparison": {
+        "file": "sprint6_m3_privacy_dark_375.png",
+        "matchesAuditHash": true,
+        "heightM3": 1640,
+        "heightM4": 1664,
+        "deltaHeight": 24,
+        "overlapChangedPct": 1.614,
+        "top64ChangedPct": 0
+      }
+    },
+    {
+      "route": "privacy",
+      "url": "/privacy",
+      "theme": "dark",
+      "width": 320,
+      "height": 884,
+      "file": "sprint6_m4_privacy_dark_320.png",
+      "sha256": "317eb746685cad30aa76611f383ebc9c58a1bf4313378999ccec34d8fd135b85",
+      "themeApplied": "dark",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "scrollHeight": 1846,
+      "overflow": false,
+      "mainCount": 1,
+      "h1Texts": [
+        "Chính sách riêng tư"
+      ],
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 28.6
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 35.5
+        },
+        {
+          "label": "Menu",
+          "w": 40,
+          "h": 40
+        }
+      ],
+      "comparison": null
+    },
+    {
+      "route": "terms",
+      "url": "/terms",
+      "theme": "dark",
+      "width": 1440,
+      "height": 1000,
+      "file": "sprint6_m4_terms_dark_1440.png",
+      "sha256": "5196f796e8c50ae89e4ea3252c58caf406eb4f4a872ae6afe0cf15ee2d9a8cf8",
+      "themeApplied": "dark",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 1000,
+      "overflow": false,
+      "mainCount": 1,
+      "h1Texts": [
+        "Điều khoản sử dụng"
+      ],
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 28.6
+        },
+        {
+          "label": "Trang chủ",
+          "w": 69.1,
+          "h": 24
+        },
+        {
+          "label": "Giới thiệu",
+          "w": 68.4,
+          "h": 24
+        },
+        {
+          "label": "Kiến thức",
+          "w": 66.2,
+          "h": 24
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 35.5
+        },
+        {
+          "label": "Đăng ký",
+          "w": 72.5,
+          "h": 35.5
+        }
+      ],
+      "comparison": {
+        "file": "sprint6_m3_terms_dark_1440.png",
+        "matchesAuditHash": true,
+        "heightM3": 1000,
+        "heightM4": 1000,
+        "deltaHeight": 0,
+        "overlapChangedPct": 0.001,
+        "top64ChangedPct": 0.015
+      }
+    },
+    {
+      "route": "terms",
+      "url": "/terms",
+      "theme": "dark",
+      "width": 375,
+      "height": 884,
+      "file": "sprint6_m4_terms_dark_375.png",
+      "sha256": "dd20adb58515a814bb4450616f68e396a7a8303c2b1b92671d60fd6114183fb3",
+      "themeApplied": "dark",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "scrollHeight": 1045,
+      "overflow": false,
+      "mainCount": 1,
+      "h1Texts": [
+        "Điều khoản sử dụng"
+      ],
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 28.6
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 35.5
+        },
+        {
+          "label": "Menu",
+          "w": 40,
+          "h": 40
+        }
+      ],
+      "comparison": {
+        "file": "sprint6_m3_terms_dark_375.png",
+        "matchesAuditHash": true,
+        "heightM3": 1045,
+        "heightM4": 1045,
+        "deltaHeight": 0,
+        "overlapChangedPct": 0.001,
+        "top64ChangedPct": 0
+      }
+    },
+    {
+      "route": "terms",
+      "url": "/terms",
+      "theme": "dark",
+      "width": 320,
+      "height": 884,
+      "file": "sprint6_m4_terms_dark_320.png",
+      "sha256": "aab39c62f14aa9c84182c3954ace7b0880227206a5e630f9e1f8097f289ae4b8",
+      "themeApplied": "dark",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "scrollHeight": 1123,
+      "overflow": false,
+      "mainCount": 1,
+      "h1Texts": [
+        "Điều khoản sử dụng"
+      ],
+      "headerHeight": 64,
+      "touchTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 28.6
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 35.5
+        },
+        {
+          "label": "Menu",
+          "w": 40,
+          "h": 40
+        }
+      ],
+      "comparison": null
+    }
+  ]
+}

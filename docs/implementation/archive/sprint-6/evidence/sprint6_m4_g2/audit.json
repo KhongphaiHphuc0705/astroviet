@@ -1,0 +1,785 @@
+{
+  "bundle": {
+    "entryChunk": {
+      "file": "index-CBHChm44.js",
+      "raw": 266196,
+      "gzip": 80760
+    },
+    "cssChunk": {
+      "file": "index-CMCQT3Gi.css",
+      "raw": 87765,
+      "gzip": 14552
+    },
+    "landingChunk": {
+      "file": "page-CtBOdsw5.js",
+      "raw": 21154,
+      "gzip": 5977,
+      "hasChartWheel": false,
+      "hasKbManifest": false
+    }
+  },
+  "captures": [
+    {
+      "file": "sprint6_m4_g2_home_light_1440.png",
+      "route": "home",
+      "theme": "light",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false,
+      "mainCount": 1,
+      "h1s": [
+        "Khám phá bản đồ sao phương Tây của bạn"
+      ],
+      "headerHeight": 64,
+      "headerTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 44
+        },
+        {
+          "label": "Trang chủ",
+          "w": 87.3,
+          "h": 44
+        },
+        {
+          "label": "Kiến thức",
+          "w": 82.2,
+          "h": 44
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 111.8,
+          "h": 44
+        },
+        {
+          "label": "Đăng ký",
+          "w": 91.7,
+          "h": 44
+        }
+      ],
+      "visibleImgs": [
+        {
+          "src": "/images/landing-chart-preview-light.png",
+          "complete": true,
+          "naturalWidth": 1144,
+          "naturalHeight": 848
+        }
+      ]
+    },
+    {
+      "file": "sprint6_m4_g2_home_light_375.png",
+      "route": "home",
+      "theme": "light",
+      "width": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow": false,
+      "mainCount": 1,
+      "h1s": [
+        "Khám phá bản đồ sao phương Tây của bạn"
+      ],
+      "headerHeight": 64,
+      "headerTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 44
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 44
+        },
+        {
+          "label": "Menu",
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "visibleImgs": [
+        {
+          "src": "/images/landing-chart-preview-light.png",
+          "complete": true,
+          "naturalWidth": 1144,
+          "naturalHeight": 848
+        }
+      ]
+    },
+    {
+      "file": "sprint6_m4_g2_home_light_320.png",
+      "route": "home",
+      "theme": "light",
+      "width": 320,
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "overflow": false,
+      "mainCount": 1,
+      "h1s": [
+        "Khám phá bản đồ sao phương Tây của bạn"
+      ],
+      "headerHeight": 64,
+      "headerTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 44
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 44
+        },
+        {
+          "label": "Menu",
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "visibleImgs": [
+        {
+          "src": "/images/landing-chart-preview-light.png",
+          "complete": true,
+          "naturalWidth": 1144,
+          "naturalHeight": 848
+        }
+      ]
+    },
+    {
+      "file": "sprint6_m4_g2_knowledge_light_1440.png",
+      "route": "knowledge",
+      "theme": "light",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false,
+      "mainCount": 1,
+      "h1s": [
+        "Kiến thức chiêm tinh"
+      ],
+      "headerHeight": 64,
+      "headerTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 44
+        },
+        {
+          "label": "Trang chủ",
+          "w": 85.1,
+          "h": 44
+        },
+        {
+          "label": "Kiến thức",
+          "w": 84.8,
+          "h": 44
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 111.8,
+          "h": 44
+        },
+        {
+          "label": "Đăng ký",
+          "w": 91.7,
+          "h": 44
+        }
+      ],
+      "visibleImgs": []
+    },
+    {
+      "file": "sprint6_m4_g2_knowledge_light_375.png",
+      "route": "knowledge",
+      "theme": "light",
+      "width": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow": false,
+      "mainCount": 1,
+      "h1s": [
+        "Kiến thức chiêm tinh"
+      ],
+      "headerHeight": 64,
+      "headerTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 44
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 44
+        },
+        {
+          "label": "Menu",
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "visibleImgs": []
+    },
+    {
+      "file": "sprint6_m4_g2_knowledge_light_320.png",
+      "route": "knowledge",
+      "theme": "light",
+      "width": 320,
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "overflow": false,
+      "mainCount": 1,
+      "h1s": [
+        "Kiến thức chiêm tinh"
+      ],
+      "headerHeight": 64,
+      "headerTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 44
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 44
+        },
+        {
+          "label": "Menu",
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "visibleImgs": []
+    },
+    {
+      "file": "sprint6_m4_g2_privacy_light_1440.png",
+      "route": "privacy",
+      "theme": "light",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false,
+      "mainCount": 1,
+      "h1s": [
+        "Chính sách riêng tư"
+      ],
+      "headerHeight": 64,
+      "headerTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 44
+        },
+        {
+          "label": "Trang chủ",
+          "w": 85.1,
+          "h": 44
+        },
+        {
+          "label": "Kiến thức",
+          "w": 82.2,
+          "h": 44
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 111.8,
+          "h": 44
+        },
+        {
+          "label": "Đăng ký",
+          "w": 91.7,
+          "h": 44
+        }
+      ],
+      "visibleImgs": []
+    },
+    {
+      "file": "sprint6_m4_g2_privacy_light_375.png",
+      "route": "privacy",
+      "theme": "light",
+      "width": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow": false,
+      "mainCount": 1,
+      "h1s": [
+        "Chính sách riêng tư"
+      ],
+      "headerHeight": 64,
+      "headerTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 44
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 44
+        },
+        {
+          "label": "Menu",
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "visibleImgs": []
+    },
+    {
+      "file": "sprint6_m4_g2_terms_light_1440.png",
+      "route": "terms",
+      "theme": "light",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false,
+      "mainCount": 1,
+      "h1s": [
+        "Điều khoản sử dụng"
+      ],
+      "headerHeight": 64,
+      "headerTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 44
+        },
+        {
+          "label": "Trang chủ",
+          "w": 85.1,
+          "h": 44
+        },
+        {
+          "label": "Kiến thức",
+          "w": 82.2,
+          "h": 44
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 111.8,
+          "h": 44
+        },
+        {
+          "label": "Đăng ký",
+          "w": 91.7,
+          "h": 44
+        }
+      ],
+      "visibleImgs": []
+    },
+    {
+      "file": "sprint6_m4_g2_terms_light_375.png",
+      "route": "terms",
+      "theme": "light",
+      "width": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow": false,
+      "mainCount": 1,
+      "h1s": [
+        "Điều khoản sử dụng"
+      ],
+      "headerHeight": 64,
+      "headerTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 44
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 44
+        },
+        {
+          "label": "Menu",
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "visibleImgs": []
+    },
+    {
+      "file": "sprint6_m4_g2_home_dark_1440.png",
+      "route": "home",
+      "theme": "dark",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false,
+      "mainCount": 1,
+      "h1s": [
+        "Khám phá bản đồ sao phương Tây của bạn"
+      ],
+      "headerHeight": 64,
+      "headerTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 44
+        },
+        {
+          "label": "Trang chủ",
+          "w": 87.3,
+          "h": 44
+        },
+        {
+          "label": "Kiến thức",
+          "w": 82.2,
+          "h": 44
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 111.8,
+          "h": 44
+        },
+        {
+          "label": "Đăng ký",
+          "w": 91.7,
+          "h": 44
+        }
+      ],
+      "visibleImgs": [
+        {
+          "src": "/images/landing-chart-preview-dark.png",
+          "complete": true,
+          "naturalWidth": 1144,
+          "naturalHeight": 848
+        }
+      ]
+    },
+    {
+      "file": "sprint6_m4_g2_home_dark_375.png",
+      "route": "home",
+      "theme": "dark",
+      "width": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow": false,
+      "mainCount": 1,
+      "h1s": [
+        "Khám phá bản đồ sao phương Tây của bạn"
+      ],
+      "headerHeight": 64,
+      "headerTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 44
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 44
+        },
+        {
+          "label": "Menu",
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "visibleImgs": [
+        {
+          "src": "/images/landing-chart-preview-dark.png",
+          "complete": true,
+          "naturalWidth": 1144,
+          "naturalHeight": 848
+        }
+      ]
+    },
+    {
+      "file": "sprint6_m4_g2_home_dark_320.png",
+      "route": "home",
+      "theme": "dark",
+      "width": 320,
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "overflow": false,
+      "mainCount": 1,
+      "h1s": [
+        "Khám phá bản đồ sao phương Tây của bạn"
+      ],
+      "headerHeight": 64,
+      "headerTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 44
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 44
+        },
+        {
+          "label": "Menu",
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "visibleImgs": [
+        {
+          "src": "/images/landing-chart-preview-dark.png",
+          "complete": true,
+          "naturalWidth": 1144,
+          "naturalHeight": 848
+        }
+      ]
+    },
+    {
+      "file": "sprint6_m4_g2_knowledge_dark_1440.png",
+      "route": "knowledge",
+      "theme": "dark",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false,
+      "mainCount": 1,
+      "h1s": [
+        "Kiến thức chiêm tinh"
+      ],
+      "headerHeight": 64,
+      "headerTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 44
+        },
+        {
+          "label": "Trang chủ",
+          "w": 85.1,
+          "h": 44
+        },
+        {
+          "label": "Kiến thức",
+          "w": 84.8,
+          "h": 44
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 111.8,
+          "h": 44
+        },
+        {
+          "label": "Đăng ký",
+          "w": 91.7,
+          "h": 44
+        }
+      ],
+      "visibleImgs": []
+    },
+    {
+      "file": "sprint6_m4_g2_knowledge_dark_375.png",
+      "route": "knowledge",
+      "theme": "dark",
+      "width": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow": false,
+      "mainCount": 1,
+      "h1s": [
+        "Kiến thức chiêm tinh"
+      ],
+      "headerHeight": 64,
+      "headerTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 44
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 44
+        },
+        {
+          "label": "Menu",
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "visibleImgs": []
+    },
+    {
+      "file": "sprint6_m4_g2_knowledge_dark_320.png",
+      "route": "knowledge",
+      "theme": "dark",
+      "width": 320,
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "overflow": false,
+      "mainCount": 1,
+      "h1s": [
+        "Kiến thức chiêm tinh"
+      ],
+      "headerHeight": 64,
+      "headerTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 44
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 44
+        },
+        {
+          "label": "Menu",
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "visibleImgs": []
+    },
+    {
+      "file": "sprint6_m4_g2_privacy_dark_1440.png",
+      "route": "privacy",
+      "theme": "dark",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false,
+      "mainCount": 1,
+      "h1s": [
+        "Chính sách riêng tư"
+      ],
+      "headerHeight": 64,
+      "headerTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 44
+        },
+        {
+          "label": "Trang chủ",
+          "w": 85.1,
+          "h": 44
+        },
+        {
+          "label": "Kiến thức",
+          "w": 82.2,
+          "h": 44
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 111.8,
+          "h": 44
+        },
+        {
+          "label": "Đăng ký",
+          "w": 91.7,
+          "h": 44
+        }
+      ],
+      "visibleImgs": []
+    },
+    {
+      "file": "sprint6_m4_g2_privacy_dark_375.png",
+      "route": "privacy",
+      "theme": "dark",
+      "width": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow": false,
+      "mainCount": 1,
+      "h1s": [
+        "Chính sách riêng tư"
+      ],
+      "headerHeight": 64,
+      "headerTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 44
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 44
+        },
+        {
+          "label": "Menu",
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "visibleImgs": []
+    },
+    {
+      "file": "sprint6_m4_g2_terms_dark_1440.png",
+      "route": "terms",
+      "theme": "dark",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false,
+      "mainCount": 1,
+      "h1s": [
+        "Điều khoản sử dụng"
+      ],
+      "headerHeight": 64,
+      "headerTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 44
+        },
+        {
+          "label": "Trang chủ",
+          "w": 85.1,
+          "h": 44
+        },
+        {
+          "label": "Kiến thức",
+          "w": 82.2,
+          "h": 44
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 111.8,
+          "h": 44
+        },
+        {
+          "label": "Đăng ký",
+          "w": 91.7,
+          "h": 44
+        }
+      ],
+      "visibleImgs": []
+    },
+    {
+      "file": "sprint6_m4_g2_terms_dark_375.png",
+      "route": "terms",
+      "theme": "dark",
+      "width": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow": false,
+      "mainCount": 1,
+      "h1s": [
+        "Điều khoản sử dụng"
+      ],
+      "headerHeight": 64,
+      "headerTargets": [
+        {
+          "label": "AstroViet",
+          "w": 94.9,
+          "h": 44
+        },
+        {
+          "label": "Đăng nhập",
+          "w": 88.9,
+          "h": 44
+        },
+        {
+          "label": "Menu",
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "visibleImgs": []
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "sha": "25f0523136a032a2b60939f0f6afbc76d310bc07",
+  "environment": "Windows, Node v22.18.0, npm run build, VITE_SITE_URL=http://localhost:5173, PRERENDER_STRICT=false",
+  "measurement": "Bytes, Node zlib.gzipSync default options, totals sum per-file measurements",
+  "html": [
+    "index.html",
+    "knowledge.html",
+    "knowledge/angular-succedent-cadent-houses.html",
+    "knowledge/astrological-houses-overview.html",
+    "knowledge/elements-and-modalities.html",
+    "knowledge/house-rulers.html",
+    "knowledge/how-to-read-a-natal-chart.html",
+    "knowledge/index.html",
+    "knowledge/major-aspects.html",
+    "knowledge/orbs-and-applying-separating.html",
+    "knowledge/personal-planets.html",
+    "knowledge/planets-signs-houses.html",
+    "knowledge/sign-rulerships.html",
+    "knowledge/social-and-outer-planets.html",
+    "knowledge/sun-moon-rising.html",
+    "knowledge/what-are-astrological-aspects.html",
+    "knowledge/what-is-astrology.html",
+    "knowledge/zodiac-signs-overview.html"
+  ],
+  "shell": {
+    "bytes": 2770,
+    "title": "<title>AstroViet</title>",
+    "headTags": [
+      "<link\r\n      rel=\"preload\"\r\n      as=\"font\"\r\n      type=\"font/woff2\"\r\n      crossorigin\r\n      href=\"/fonts/inter/inter-regular.woff2\"\r\n    />",
+      "<link rel=\"modulepreload\" crossorigin href=\"/assets/rolldown-runtime-BLXQ4ufn.js\">",
+      "<link rel=\"modulepreload\" crossorigin href=\"/assets/schemas-DdppeUnA.js\">",
+      "<link rel=\"modulepreload\" crossorigin href=\"/assets/jsx-runtime-gGIMCLGM.js\">",
+      "<link rel=\"modulepreload\" crossorigin href=\"/assets/report-error-ZyI_p6cK.js\">",
+      "<link rel=\"modulepreload\" crossorigin href=\"/assets/Button-GMiS1sed.js\">",
+      "<link rel=\"modulepreload\" crossorigin href=\"/assets/Container-RcKEg196.js\">",
+      "<link rel=\"modulepreload\" crossorigin href=\"/assets/x-DWK0RsWY.js\">",
+      "<link rel=\"modulepreload\" crossorigin href=\"/assets/constants-Ciw_9PsC.js\">",
+      "<link rel=\"modulepreload\" crossorigin href=\"/assets/SkipLink-FKEm_nCt.js\">",
+      "<link rel=\"modulepreload\" crossorigin href=\"/assets/responsiveMappings-Ci6d7TVA.js\">",
+      "<link rel=\"modulepreload\" crossorigin href=\"/assets/env-FTHUxtfD.js\">",
+      "<link rel=\"modulepreload\" crossorigin href=\"/assets/error-messages-CXcl6w9t.js\">"
+    ],
+    "landingExists": false
+  },
+  "locs": [
+    "http://localhost:5173/knowledge",
+    "http://localhost:5173/knowledge/what-is-astrology",
+    "http://localhost:5173/knowledge/how-to-read-a-natal-chart",
+    "http://localhost:5173/knowledge/planets-signs-houses",
+    "http://localhost:5173/knowledge/sun-moon-rising",
+    "http://localhost:5173/knowledge/personal-planets",
+    "http://localhost:5173/knowledge/social-and-outer-planets",
+    "http://localhost:5173/knowledge/zodiac-signs-overview",
+    "http://localhost:5173/knowledge/elements-and-modalities",
+    "http://localhost:5173/knowledge/sign-rulerships",
+    "http://localhost:5173/knowledge/astrological-houses-overview",
+    "http://localhost:5173/knowledge/angular-succedent-cadent-houses",
+    "http://localhost:5173/knowledge/house-rulers",
+    "http://localhost:5173/knowledge/what-are-astrological-aspects",
+    "http://localhost:5173/knowledge/major-aspects",
+    "http://localhost:5173/knowledge/orbs-and-applying-separating"
+  ],
+  "robots": "User-agent: *\nDisallow: /app/\n\nSitemap: http://localhost:5173/sitemap.xml\n",
+  "entryAndShared": [
+    {
+      "file": "assets/index-54ek9nmV.js",
+      "raw": 263736,
+      "gzip": 80245
+    },
+    {
+      "file": "assets/index-C-RbOomu.css",
+      "raw": 72886,
+      "gzip": 12667
+    },
+    {
+      "file": "assets/schemas-DdppeUnA.js",
+      "raw": 185178,
+      "gzip": 55983
+    }
+  ],
+  "assets": {
+    "count": 65,
+    "raw": 1183079,
+    "gzip": 375451
+  },
+  "fonts": {
+    "count": 7,
+    "raw": 176684,
+    "gzip": 175806
+  }
+}

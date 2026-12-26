@@ -396,4 +396,125 @@ describe("usePageMeta (KB-U45, KB-U46, KB-U47, KB-U48, D-F6.4-02)", () => {
     unmount();
     expect(document.head.querySelector('meta[name="robots"]')).toBeNull();
   });
+
+  it("supports opt-in og:image* tags for Landing without duplicating or leaking into KB/other routes (S6.4.3a, O-M4-07)", () => {
+    const landingMeta: PageMeta = {
+      title: "AstroViet — Bản đồ sao phương Tây và kiến thức chiêm tinh",
+      description: "Mô tả Landing.",
+      canonicalUrl: "https://astroviet.vn/",
+      openGraph: {
+        type: "website",
+        title: "AstroViet — Bản đồ sao phương Tây và kiến thức chiêm tinh",
+        description: "Mô tả Landing.",
+        url: "https://astroviet.vn/",
+        image: "https://astroviet.vn/og/astroviet-landing-1200x630.png",
+        imageWidth: 1200,
+        imageHeight: 630,
+        imageAlt: "Ảnh OG AstroViet",
+      },
+    };
+    const kbMeta: PageMeta = {
+      title: "Kiến thức chiêm tinh — AstroViet",
+      description: "Mô tả KB.",
+      canonicalUrl: "https://astroviet.vn/knowledge",
+      openGraph: {
+        type: "website",
+        title: "Kiến thức chiêm tinh — AstroViet",
+        description: "Mô tả KB.",
+        url: "https://astroviet.vn/knowledge",
+      },
+    };
+
+    const { rerender, unmount } = renderHook(
+      ({ value }) => usePageMeta(value),
+      {
+        initialProps: { value: landingMeta as PageMeta | null },
+      },
+    );
+
+    expect(
+      document.head
+        .querySelector('meta[property="og:image"]')
+        ?.getAttribute("content"),
+    ).toBe("https://astroviet.vn/og/astroviet-landing-1200x630.png");
+    expect(
+      document.head
+        .querySelector('meta[property="og:image:width"]')
+        ?.getAttribute("content"),
+    ).toBe("1200");
+    expect(
+      document.head
+        .querySelector('meta[property="og:image:height"]')
+        ?.getAttribute("content"),
+    ).toBe("630");
+    expect(
+      document.head
+        .querySelector('meta[property="og:image:alt"]')
+        ?.getAttribute("content"),
+    ).toBe("Ảnh OG AstroViet");
+
+    // Re-rendering with equivalent object does not duplicate og:image tags
+    rerender({
+      value: { ...landingMeta, openGraph: { ...landingMeta.openGraph! } },
+    });
+    expect(
+      document.head.querySelectorAll('meta[property="og:image"]'),
+    ).toHaveLength(1);
+    expect(
+      document.head.querySelectorAll('meta[property="og:image:width"]'),
+    ).toHaveLength(1);
+
+    // Navigating Landing -> KB removes all og:image* tags so KB keeps 0 og:image (D-F6-D1)
+    rerender({ value: kbMeta });
+    expect(document.head.querySelector('meta[property="og:image"]')).toBeNull();
+    expect(
+      document.head.querySelector('meta[property="og:image:width"]'),
+    ).toBeNull();
+    expect(
+      document.head.querySelector('meta[property="og:image:height"]'),
+    ).toBeNull();
+    expect(
+      document.head.querySelector('meta[property="og:image:alt"]'),
+    ).toBeNull();
+
+    unmount();
+    expect(document.title).toBe("AstroViet");
+  });
+
+  it("adopts prerendered og:image* tags and removes them cleanly on unmount (S6.4.3a)", () => {
+    const ogImg = document.createElement("meta");
+    ogImg.setAttribute("property", "og:image");
+    ogImg.setAttribute(
+      "content",
+      "https://astroviet.vn/og/astroviet-landing-1200x630.png",
+    );
+    ogImg.setAttribute("data-prerendered", "1");
+    document.head.appendChild(ogImg);
+
+    const { unmount } = renderHook(() =>
+      usePageMeta({
+        title: "Landing — AstroViet",
+        openGraph: {
+          type: "website",
+          title: "Landing — AstroViet",
+          description: "Desc",
+          image: "https://astroviet.vn/og/astroviet-landing-1200x630.png",
+          imageWidth: 1200,
+          imageHeight: 630,
+          imageAlt: "Alt",
+        },
+      }),
+    );
+
+    expect(
+      document.head.querySelectorAll('meta[property="og:image"]'),
+    ).toHaveLength(1);
+    expect(ogImg.hasAttribute("data-prerendered")).toBe(false);
+
+    unmount();
+    expect(document.head.querySelector('meta[property="og:image"]')).toBeNull();
+    expect(
+      document.head.querySelector('meta[property="og:image:width"]'),
+    ).toBeNull();
+  });
 });

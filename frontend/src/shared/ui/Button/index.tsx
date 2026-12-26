@@ -62,7 +62,7 @@ export const Button = forwardRef<HTMLElement, ButtonProps>(
           !iconOnly && size === "sm" && "h-9 rounded-md px-3 py-2 text-body-sm",
           !iconOnly &&
             size === "md" &&
-            "h-11 rounded-md px-4 py-2 text-body-md auth:h-hit-area",
+            "h-11 rounded-md px-4 py-2 text-body-md auth:h-hit-area marketing:h-hit-area",
           !iconOnly &&
             size === "lg" &&
             "h-14 rounded-lg px-6 py-2 text-body-lg",
@@ -70,27 +70,27 @@ export const Button = forwardRef<HTMLElement, ButtonProps>(
           iconOnly && size === "sm" && "h-9 w-9 rounded-md",
           iconOnly &&
             size === "md" &&
-            "h-11 w-11 rounded-md auth:h-hit-area auth:w-hit-area",
+            "h-11 w-11 rounded-md auth:h-hit-area auth:w-hit-area marketing:h-hit-area marketing:w-hit-area",
           iconOnly && size === "lg" && "h-14 w-14 rounded-lg",
           // Variant
           variant === "primary" &&
-            "bg-accent-action text-on-accent hover:opacity-90 active:opacity-80 auth:hover:opacity-100 auth:focus-visible:ring-offset-2 auth:focus-visible:ring-offset-surface auth:active:opacity-100 auth:disabled:opacity-100",
+            "bg-accent-action text-on-accent hover:opacity-90 active:opacity-80 auth:hover:opacity-100 auth:focus-visible:ring-offset-2 auth:focus-visible:ring-offset-surface auth:active:opacity-100 auth:disabled:opacity-100 marketing:hover:opacity-100 marketing:focus-visible:ring-offset-2 marketing:focus-visible:ring-offset-surface marketing:active:opacity-100 marketing:disabled:opacity-100",
           variant === "primary" &&
             !disabled &&
             !isLoading &&
-            "auth:hover:bg-auth-action-hover auth:active:bg-auth-action-pressed",
+            "auth:hover:bg-auth-action-hover auth:active:bg-auth-action-pressed marketing:hover:bg-marketing-action-hover marketing:active:bg-marketing-action-pressed",
           variant === "primary" &&
             disabled &&
             !isLoading &&
-            "auth:bg-surface-hover auth:text-secondary",
+            "auth:bg-surface-hover auth:text-secondary marketing:bg-surface-hover marketing:text-secondary",
           variant === "secondary" &&
-            "border border-strong bg-surface text-primary hover:bg-surface-raised",
+            "border border-strong bg-surface text-primary hover:bg-surface-raised marketing:border-input-boundary marketing:hover:bg-surface-hover marketing:focus-visible:ring-offset-2 marketing:focus-visible:ring-offset-surface",
           variant === "ghost" &&
-            "bg-transparent text-primary hover:bg-surface-raised",
+            "bg-transparent text-primary hover:bg-surface-raised marketing:hover:bg-surface-hover marketing:focus-visible:ring-offset-2 marketing:focus-visible:ring-offset-surface",
           variant === "danger" &&
             "bg-danger text-on-accent hover:opacity-90 active:opacity-80",
           variant === "link" &&
-            "bg-transparent text-accent-action underline-offset-4 hover:underline auth:hover:text-auth-action-hover auth:focus-visible:underline auth:active:text-auth-action-pressed",
+            "bg-transparent text-accent-action underline-offset-4 hover:underline auth:hover:text-auth-action-hover auth:focus-visible:underline auth:active:text-auth-action-pressed marketing:hover:text-marketing-action-hover marketing:focus-visible:underline marketing:active:text-marketing-action-pressed",
           className,
         )}
         {...props}

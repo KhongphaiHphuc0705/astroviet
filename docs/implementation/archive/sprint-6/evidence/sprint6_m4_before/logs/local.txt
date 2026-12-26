@@ -1,0 +1,130 @@
+Baseline dev 25f0523136a032a2b60939f0f6afbc76d310bc07 | Windows | local | UTC+07:00
+Selected output, ANSI stripped. Each .exit record contains start, end, cwd, run label, command and status.
+Initial runs: Node 22.18.0 / npm 10.9.3. test-repeat, e2e-repeat and hydration: Node 22.23.5 / npm 10.9.3.
+Playwright 1.66.1 Chromium 161.0.8219.4. E2E experiments: CI=true, both preview flags off except e2e-preview.
+PostgreSQL 16 disposable database. Only capture used a simulated session. No environment dumps or request bodies.
+
+frontend | npm ci --prefer-offline | exit=0
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'jsdom@31.3.0',
+npm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },
+npm warn EBADENGINE   current: { node: 'v22.18.0', npm: '10.9.3' }
+npm warn EBADENGINE }
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'undici@8.14.1',
+npm warn EBADENGINE   required: { node: '>=22.19.0' },
+npm warn EBADENGINE   current: { node: 'v22.18.0', npm: '10.9.3' }
+npm warn EBADENGINE }
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'w3c-xmlserializer@6.0.0',
+npm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },
+npm warn EBADENGINE   current: { node: 'v22.18.0', npm: '10.9.3' }
+npm warn EBADENGINE }
+HUSKY=0 skip install
+added 667 packages, and audited 674 packages in 2m
+1 moderate severity vulnerability
+
+backend | npm ci --prefer-offline | exit=0
+HUSKY=0 skip install
+added 603 packages, and audited 610 packages in 2m
+6 vulnerabilities (2 moderate, 4 high)
+
+2026-12-24T17:04:31.9861242+07:00 | 2026-12-24T17:06:02.6700345+07:00 | frontend | format-check | npm run format:check | exit=0
+> frontend@0.5.0 format:check
+> prettier --check .
+All matched files use Prettier code style!
+
+2026-12-24T17:05:54.8785341+07:00 | 2026-12-24T17:06:09.0468593+07:00 | backend | be-prisma-generate | npm run prisma:generate | exit=0
+> astroviet-backend@0.4.0 prisma:generate
+> prisma generate
+✔ Generated Prisma Client (7.10.1) to .\src\shared\prisma\generated in 691ms
+
+2026-12-24T17:06:02.7667992+07:00 | 2026-12-24T17:07:07.8081065+07:00 | frontend | lint | npm run lint | exit=0
+> frontend@0.5.0 lint
+> eslint .
+
+2026-12-24T17:06:09.1036860+07:00 | 2026-12-24T17:06:22.5097668+07:00 | backend | be-prisma-deploy | npm run prisma:deploy | exit=0
+> astroviet-backend@0.4.0 prisma:deploy
+> prisma migrate deploy
+All migrations have been successfully applied.
+
+2026-12-24T17:06:22.5404069+07:00 | 2026-12-24T17:06:29.2300174+07:00 | backend | be-prisma-seed-content | npm run prisma:seed:content | exit=0
+> astroviet-backend@0.4.0 prisma:seed:content
+> tsx prisma/seed-content.ts
+Validation passed!
+Coverage: 252/252
+Placeholder count: 0
+Seed successful! Outcome: inserted, Count: 252
+
+2026-12-24T17:06:29.2699185+07:00 | 2026-12-24T17:06:37.7207213+07:00 | backend | be-build | npm run build | exit=0
+> astroviet-backend@0.4.0 build
+> node ./node_modules/typescript7/bin/tsc -p tsconfig.json
+
+2026-12-24T17:07:08.0154230+07:00 | 2026-12-24T17:08:18.2720849+07:00 | frontend | typecheck | npm run typecheck | exit=0
+> frontend@0.5.0 typecheck
+> tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.node.json --noEmit
+
+2026-12-24T17:07:34.2309207+07:00 | 2026-12-24T17:20:12.0330553+07:00 | frontend | e2e-default | npm run test:e2e | exit=1
+> frontend@0.5.0 test:e2e
+> playwright test
+Running 80 tests using 1 worker
+  1) [chromium] › e2e\knowledge-base.spec.ts:604:3 › Knowledge Base Article Detail (/knowledge/:slug) › Scenario D (F6.6.6 T6.2, KB-AC-37): Data-driven detail check across all 15 manifest articles
+    Test timeout of 30000ms exceeded.
+    Error: page.goto: Test timeout of 30000ms exceeded.
+    > 624 |       await page.goto(`/knowledge/${meta.slug}`);
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+    Test timeout of 30000ms exceeded.
+    Error: expect(locator).toHaveCount(expected) failed
+    > 630 |       await expect(h1s).toHaveCount(1);
+    Retry #2 ───────────────────────────────────────────────────────────────────────────────────────
+    Test timeout of 30000ms exceeded.
+    Error: expect(page).toHaveTitle(expected) failed
+    Error: Test timeout of 30000ms exceeded.
+    > 661 |       await expect(page).toHaveTitle(`${meta.title} — AstroViet`);
+  2) [chromium] › e2e\account-delete.spec.ts:5:1 › deletes the current account and rejects login and refresh with its old credentials
+    Error: expect(page).toHaveURL(expected) failed
+    Timeout: 5000ms
+    > 16 |   await expect(page).toHaveURL(/\/login$/);
+  1 failed
+    [chromium] › e2e\knowledge-base.spec.ts:604:3 › Knowledge Base Article Detail (/knowledge/:slug) › Scenario D (F6.6.6 T6.2, KB-AC-37): Data-driven detail check across all 15 manifest articles
+  1 flaky
+    [chromium] › e2e\account-delete.spec.ts:5:1 › deletes the current account and rejects login and refresh with its old credentials
+  1 skipped
+  77 passed (12.5m)
+
+2026-12-24T17:08:18.2965453+07:00 | 2026-12-24T17:22:28.3559159+07:00 | frontend | test | npm test | exit=1
+> frontend@0.5.0 test
+> vitest run --passWithNoTests
+ ❯ src/app/router.test.tsx (25 tests | 3 failed) 43952ms
+     × R1: Protected chart detail route (/app/charts/:chartId) renders in AppLayout when authenticated 5481ms
+       × KB-U-route-1: unauthenticated guest renders MarketingLayout with nav, main#main-content, and h1 'Kiến thức chiêm tinh' without redirect to /login 5614ms
+       × KB-U-route-4: unknown article slug /knowledge/abc renders ArticleNotFound inside MarketingLayout (KB-AC-05) 5386ms
+ ❯ src/app/chart-flow.integration.test.tsx (3 tests | 2 failed) 23376ms
+     × I1: happy path across routes: /app/profiles -> dialog -> Whole Sign -> 201 -> Shell without GET 11592ms
+     × I2: error path: POST 422 INVALID_DATETIME -> Alert -> remains on profiles -> retry 201 -> Shell 9346ms
+ FAIL  src/app/chart-flow.integration.test.tsx > Chart Flow Integration Tests (I1 - I3) > I1: happy path across routes: /app/profiles -> dialog -> Whole Sign -> 201 -> Shell without GET
+TestingLibraryElementError: Unable to find role="button" and name `/tính lá số cho hồ sơ/i`
+ ❯ src/app/chart-flow.integration.test.tsx:65:34
+ FAIL  src/app/chart-flow.integration.test.tsx > Chart Flow Integration Tests (I1 - I3) > I2: error path: POST 422 INVALID_DATETIME -> Alert -> remains on profiles -> retry 201 -> Shell
+TestingLibraryElementError: Unable to find role="heading" and name "Lá số sinh"
+ ❯ src/app/chart-flow.integration.test.tsx:173:20
+ FAIL  src/app/router.test.tsx > Router Integration Tests > R1: Protected chart detail route (/app/charts/:chartId) renders in AppLayout when authenticated
+TestingLibraryElementError: Unable to find role="heading" and name "Lá số sinh"
+ ❯ src/app/router.test.tsx:168:20
+ FAIL  src/app/router.test.tsx > Router Integration Tests > Knowledge Base Route (/knowledge) (KB-U-route, KB-AC-01, KB-AC-03) > KB-U-route-1: unauthenticated guest renders MarketingLayout with nav, main#main-content, and h1 'Kiến thức chiêm tinh' without redirect to /login
+TestingLibraryElementError: Unable to find role="heading" and name "Kiến thức chiêm tinh"
+ ❯ src/app/router.test.tsx:316:22
+ FAIL  src/app/router.test.tsx > Router Integration Tests > Knowledge Base Route (/knowledge) (KB-U-route, KB-AC-01, KB-AC-03) > KB-U-route-4: unknown article slug /knowledge/abc renders ArticleNotFound inside MarketingLayout (KB-AC-05)
+TestingLibraryElementError: Unable to find role="heading" and name "Không tìm thấy bài viết"
+ ❯ src/app/router.test.tsx:367:22
+ Test Files  2 failed | 181 passed (183)
+      Tests  5 failed | 1573 passed (1578)
+   Duration  840.14s (transform 106.25s, setup 1839.00s, import 1465.02s, tests 891.02s, environment 4432.20s)
+
+2026-12-24T17:13:22.6513981+07:00 | 2026-12-24T17:18:44.3742035+07:00 | frontend | capture | Playwright capture + PNG comparison | exit=0
+sprint6_m4_login_light_1440.png 1440 1000 ĐĂNG NHẬP 0.515
+sprint6_m4_terms_dark_320.png 320 1123 Điều khoản sử dụng undefined
+
+2026-12-24T17:20:23.0130463+07:00 | 2026-12-24T17:21:36.2509696+07:00 | frontend | e2e-preview | npx playwright test e2e/registration-consent.spec.ts | exit=0
+Running 1 test using 1 worker
+  1 passed (50.5s)
