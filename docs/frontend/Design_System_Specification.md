@@ -44,22 +44,22 @@ AstroViet Design System được đối xử như **1 sản phẩm có vòng đ�
 
 Triết lý thị giác đầy đủ ("Ephemeris Instrument", "The Ring", 6 nguyên tắc cốt lõi) đã được đặc tả tại **UI Spec §1** — tài liệu này không lặp lại, chỉ trích xuất **hệ quả quản trị** của triết lý đó:
 
-| Nguyên tắc UI Spec §1 | Hệ quả quản trị (Design System) |
-|---|---|
-| "Dữ liệu là trung tâm" | Mọi Component Foundation (mục 10) ưu tiên khả năng hiển thị dữ liệu chính xác hơn hiệu ứng thị giác — token số liệu (mono, tabular) là công dân hạng nhất, không phải ngoại lệ |
-| "Ít màu, có chủ đích" | Semantic Color Role (mục 3) giới hạn nghiêm ngặt số lượng vai trò màu — thêm 1 màu mới vào hệ thống phải qua Token Governance (mục 17), không phải quyết định tùy hứng khi làm 1 component |
+| Nguyên tắc UI Spec §1              | Hệ quả quản trị (Design System)                                                                                                                                                                                |
+| ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| "Dữ liệu là trung tâm"             | Mọi Component Foundation (mục 10) ưu tiên khả năng hiển thị dữ liệu chính xác hơn hiệu ứng thị giác — token số liệu (mono, tabular) là công dân hạng nhất, không phải ngoại lệ                                 |
+| "Ít màu, có chủ đích"              | Semantic Color Role (mục 3) giới hạn nghiêm ngặt số lượng vai trò màu — thêm 1 màu mới vào hệ thống phải qua Token Governance (mục 17), không phải quyết định tùy hứng khi làm 1 component                     |
 | "Không sao chép, chỉ học triết lý" | Component Lifecycle (mục 16) yêu cầu mọi component mới phải giải thích **tại sao token/component hiện có không đủ** trước khi được duyệt — chống "mượn tạm" ý tưởng từ nơi khác mà không tích hợp vào hệ thống |
 
 ### 1.3. Sáu trụ cột
 
-| Trụ cột | Định nghĩa vận hành trong AstroViet |
-|---|---|
-| **Consistency** | 1 khái niệm (spacing, màu, radius...) chỉ có 1 tên token duy nhất trong toàn hệ thống — không có 2 token khác tên cùng giá trị, không có giá trị hardcode song song với token đã tồn tại |
-| **Accessibility** | Accessibility là **thuộc tính bắt buộc của baseline component** (mục 10.1), không phải checklist thêm vào cuối — 1 component chưa đạt baseline a11y coi như chưa hoàn thành, không phải "hoàn thành, cần polish thêm" |
-| **Reusability** | Tỷ lệ tái sử dụng đo bằng "component ở tầng Primitive có bao nhiêu nơi gọi" — component chỉ dùng đúng 1 chỗ duy nhất là tín hiệu nó nên ở tầng Feature-specific, không nên vào Design System |
-| **Scalability** | Thêm 1 theme mới, 1 platform mới, hay hàng chục component domain mới (Chart, Interpretation...) không được đòi hỏi sửa lại token/component nền tảng đã có — chỉ được **thêm**, không **sửa cấu trúc** |
-| **Maintainability** | Mọi quyết định thiết kế có lý do bằng văn bản (đúng tinh thần Architecture Spec §1.3) — Design System không có quy tắc "vì trước giờ vẫn làm vậy" mà không truy được nguồn gốc |
-| **Predictability** *(bổ sung ngoài 5 mục yêu cầu, vì đây là hệ quả trực tiếp của Reusability+Consistency)* | Người thiết kế/code 1 component mới có thể **đoán đúng** tên token, tên variant, cấu trúc state cần dùng chỉ bằng cách nhìn component tương tự đã có — không cần hỏi lại |
+| Trụ cột                                                                                                    | Định nghĩa vận hành trong AstroViet                                                                                                                                                                                   |
+| ---------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Consistency**                                                                                            | 1 khái niệm (spacing, màu, radius...) chỉ có 1 tên token duy nhất trong toàn hệ thống — không có 2 token khác tên cùng giá trị, không có giá trị hardcode song song với token đã tồn tại                              |
+| **Accessibility**                                                                                          | Accessibility là **thuộc tính bắt buộc của baseline component** (mục 10.1), không phải checklist thêm vào cuối — 1 component chưa đạt baseline a11y coi như chưa hoàn thành, không phải "hoàn thành, cần polish thêm" |
+| **Reusability**                                                                                            | Tỷ lệ tái sử dụng đo bằng "component ở tầng Primitive có bao nhiêu nơi gọi" — component chỉ dùng đúng 1 chỗ duy nhất là tín hiệu nó nên ở tầng Feature-specific, không nên vào Design System                          |
+| **Scalability**                                                                                            | Thêm 1 theme mới, 1 platform mới, hay hàng chục component domain mới (Chart, Interpretation...) không được đòi hỏi sửa lại token/component nền tảng đã có — chỉ được **thêm**, không **sửa cấu trúc**                 |
+| **Maintainability**                                                                                        | Mọi quyết định thiết kế có lý do bằng văn bản (đúng tinh thần Architecture Spec §1.3) — Design System không có quy tắc "vì trước giờ vẫn làm vậy" mà không truy được nguồn gốc                                        |
+| **Predictability** _(bổ sung ngoài 5 mục yêu cầu, vì đây là hệ quả trực tiếp của Reusability+Consistency)_ | Người thiết kế/code 1 component mới có thể **đoán đúng** tên token, tên variant, cấu trúc state cần dùng chỉ bằng cách nhìn component tương tự đã có — không cần hỏi lại                                              |
 
 ---
 
@@ -81,12 +81,12 @@ Component Tokens      — áp dụng cho 1 component cụ thể khi semantic kh�
 
 **Cấu trúc bắt buộc**: `--{layer-hint}-{category}-{concept}-{modifier?}`
 
-| Quy tắc | Ví dụ đúng | Ví dụ sai và lý do |
-|---|---|---|
-| Semantic token đặt tên theo **vai trò**, không theo **giá trị** | `color-accent-primary` | `color-brass` (rò rỉ giá trị Global vào tên Semantic — nếu sau này đổi màu accent sang không phải brass nữa, tên token trở nên sai nghĩa) |
-| Global token đặt tên theo **chất liệu/nguồn cảm hứng**, không theo **số thứ tự vô nghĩa** | `brass-500` | `color-1`, `primary-3` (không tự giải thích, không nhất quán với triết lý §1.2) |
-| Component token chỉ tồn tại khi Semantic **thực sự không đủ** — không tạo mặc định | `button-bg-primary-pressed` (nếu trạng thái `pressed` cần giá trị khác biệt riêng không suy ra được từ semantic) | Tạo `card-padding` riêng khi `space-6` (Semantic/Global) đã hoàn toàn đủ dùng |
-| Modifier (state/variant) luôn ở cuối, dùng từ vựng chung (mục 10.1), không tự chế | `input-border-error` | `input-border-red-warning-ish` |
+| Quy tắc                                                                                   | Ví dụ đúng                                                                                                       | Ví dụ sai và lý do                                                                                                                        |
+| ----------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Semantic token đặt tên theo **vai trò**, không theo **giá trị**                           | `color-accent-primary`                                                                                           | `color-brass` (rò rỉ giá trị Global vào tên Semantic — nếu sau này đổi màu accent sang không phải brass nữa, tên token trở nên sai nghĩa) |
+| Global token đặt tên theo **chất liệu/nguồn cảm hứng**, không theo **số thứ tự vô nghĩa** | `brass-500`                                                                                                      | `color-1`, `primary-3` (không tự giải thích, không nhất quán với triết lý §1.2)                                                           |
+| Component token chỉ tồn tại khi Semantic **thực sự không đủ** — không tạo mặc định        | `button-bg-primary-pressed` (nếu trạng thái `pressed` cần giá trị khác biệt riêng không suy ra được từ semantic) | Tạo `card-padding` riêng khi `space-6` (Semantic/Global) đã hoàn toàn đủ dùng                                                             |
+| Modifier (state/variant) luôn ở cuối, dùng từ vựng chung (mục 10.1), không tự chế         | `input-border-error`                                                                                             | `input-border-red-warning-ish`                                                                                                            |
 
 ### 2.3. Vì sao 3 lớp, không phải 2 hay 4
 
@@ -101,19 +101,19 @@ Component Tokens      — áp dụng cho 1 component cụ thể khi semantic kh�
 
 Đây là **lớp hợp đồng vai trò** (semantic role contract) — cách gọi tên chuẩn ngành cho hệ thống màu, ánh xạ xuống token cụ thể đã chọn ở UI Spec §3. Mọi component **chỉ được phép** tham chiếu tới **cột "Vai trò"**, không bao giờ tham chiếu trực tiếp tên Global Token (`brass-500`) — đây là ranh giới quan trọng nhất của mục này.
 
-| Vai trò | Ánh xạ tới UI Spec §3 | Ghi chú ngữ nghĩa |
-|---|---|---|
-| **Primary** | `color-accent-primary` (`brass-500`/`brass-400` Dark) | Hành động chính, CTA, điểm nhấn số liệu quan trọng nhất trên màn hình |
-| **Secondary** | `color-accent-secondary` (`indigo-600`/`indigo-400` Dark) | Hành động phụ, link, trạng thái selected — **không** phải "Primary nhạt hơn", mà là 1 vai trò độc lập |
-| **Accent** | *Không tách biệt khỏi Primary trong AstroViet* | Xem 3.2 — quyết định có chủ đích, không phải thiếu sót |
-| **Neutral** | Ramp `slate-*`, `ink-*` | Text, border, icon mặc định — chiếm phần lớn diện tích giao diện (đúng nguyên tắc "ít màu") |
-| **Surface** | `color-bg-surface`, `color-bg-surface-raised` | Nền của Card/Modal/Dropdown — luôn tương phản 1 bậc với Background |
-| **Background** | `color-bg-canvas` | Nền toàn trang, ở dưới cùng của Surface |
-| **Border** | `color-border-subtle`, `color-border-strong` | 2 cường độ — `subtle` cho phân tách nhẹ, `strong` cho ranh giới cần chú ý (input focus-adjacent, table header) |
-| **Success** | `color-success` | Xác nhận, hoàn thành |
-| **Warning** | `color-warning` | Cảnh báo, cần chú ý nhưng chưa chặn |
-| **Error** (Danger) | `color-danger` | Lỗi, hành động phá hủy |
-| **Info** | `color-info` | Thông tin trung tính |
+| Vai trò            | Ánh xạ tới UI Spec §3                                     | Ghi chú ngữ nghĩa                                                                                              |
+| ------------------ | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| **Primary**        | `color-accent-primary` (`brass-500`/`brass-400` Dark)     | Hành động chính, CTA, điểm nhấn số liệu quan trọng nhất trên màn hình                                          |
+| **Secondary**      | `color-accent-secondary` (`indigo-600`/`indigo-400` Dark) | Hành động phụ, link, trạng thái selected — **không** phải "Primary nhạt hơn", mà là 1 vai trò độc lập          |
+| **Accent**         | _Không tách biệt khỏi Primary trong AstroViet_            | Xem 3.2 — quyết định có chủ đích, không phải thiếu sót                                                         |
+| **Neutral**        | Ramp `slate-*`, `ink-*`                                   | Text, border, icon mặc định — chiếm phần lớn diện tích giao diện (đúng nguyên tắc "ít màu")                    |
+| **Surface**        | `color-bg-surface`, `color-bg-surface-raised`             | Nền của Card/Modal/Dropdown — luôn tương phản 1 bậc với Background                                             |
+| **Background**     | `color-bg-canvas`                                         | Nền toàn trang, ở dưới cùng của Surface                                                                        |
+| **Border**         | `color-border-subtle`, `color-border-strong`              | 2 cường độ — `subtle` cho phân tách nhẹ, `strong` cho ranh giới cần chú ý (input focus-adjacent, table header) |
+| **Success**        | `color-success`                                           | Xác nhận, hoàn thành                                                                                           |
+| **Warning**        | `color-warning`                                           | Cảnh báo, cần chú ý nhưng chưa chặn                                                                            |
+| **Error** (Danger) | `color-danger`                                            | Lỗi, hành động phá hủy                                                                                         |
+| **Info**           | `color-info`                                              | Thông tin trung tính                                                                                           |
 
 > Bảng này **không** liệt lại giá trị hex (xem UI Spec §3.3–3.4) — mục đích duy nhất là cố định **tên vai trò chuẩn** để mọi thảo luận thiết kế trong tương lai (kể cả khi mở rộng team) dùng chung 1 từ vựng, tránh tình trạng người gọi "màu chính", người gọi "màu thương hiệu", người gọi "màu cam" cho cùng 1 token.
 
@@ -139,11 +139,11 @@ UI Spec §3.5 và §12.11 định nghĩa 2 bộ màu **mã hóa dữ liệu doma
 
 ### 4.1. Vai trò 3 họ font (nhắc khung, xem UI Spec §4.1 cho font cụ thể và fallback stack)
 
-| Vai trò trừu tượng | Áp dụng cho |
-|---|---|
-| **Display** | Tiêu đề, số liệu hero — ưu tiên tính cách thương hiệu hơn tính trung tính |
-| **UI** | Toàn bộ giao diện, body text — ưu tiên độ đọc, trung tính tuyệt đối |
-| **Data** | Số liệu cần căn cột chính xác — ưu tiên tabular, độ rộng ký tự đều |
+| Vai trò trừu tượng | Áp dụng cho                                                               |
+| ------------------ | ------------------------------------------------------------------------- |
+| **Display**        | Tiêu đề, số liệu hero — ưu tiên tính cách thương hiệu hơn tính trung tính |
+| **UI**             | Toàn bộ giao diện, body text — ưu tiên độ đọc, trung tính tuyệt đối       |
+| **Data**           | Số liệu cần căn cột chính xác — ưu tiên tabular, độ rộng ký tự đều        |
 
 **Quy tắc quản trị**: 1 họ font chỉ được thêm vào hệ thống khi phục vụ **1 trong 3 vai trò trên và không vai trò nào hiện có đáp ứng được** — không thêm font vì lý do thẩm mỹ đơn lẻ cho 1 component.
 
@@ -180,11 +180,11 @@ Toàn bộ spacing dựa trên **lưới 4px** — mọi khoảng cách trong h�
 
 "Rhythm" trong Design System nghĩa là: **cùng 1 cấp độ quan hệ giữa các phần tử luôn dùng cùng 1 khoảng cách**, xuyên suốt toàn hệ thống — không phải mỗi trang tự quyết định khoảng cách riêng. AstroViet định nghĩa 3 cấp nhịp điệu cố định:
 
-| Cấp nhịp điệu | Khoảng cách | Áp dụng |
-|---|---|---|
-| **Micro** (bên trong 1 component) | `space-1`–`space-4` | Padding nội bộ Button/Input/Badge |
-| **Meso** (giữa các phần tử liên quan trong 1 nhóm) | `space-4`–`space-6` | Khoảng cách giữa field trong cùng 1 form section |
-| **Macro** (giữa các section độc lập trên trang) | `space-12`–`space-24` | Khoảng cách giữa `PageHeader` và nội dung, giữa 2 section |
+| Cấp nhịp điệu                                      | Khoảng cách           | Áp dụng                                                   |
+| -------------------------------------------------- | --------------------- | --------------------------------------------------------- |
+| **Micro** (bên trong 1 component)                  | `space-1`–`space-4`   | Padding nội bộ Button/Input/Badge                         |
+| **Meso** (giữa các phần tử liên quan trong 1 nhóm) | `space-4`–`space-6`   | Khoảng cách giữa field trong cùng 1 form section          |
+| **Macro** (giữa các section độc lập trên trang)    | `space-12`–`space-24` | Khoảng cách giữa `PageHeader` và nội dung, giữa 2 section |
 
 **Quy tắc quan trọng nhất của mục này**: khoảng cách **không bao giờ giảm dần khi đi từ Macro xuống Micro một cách tùy tiện** — nếu 1 thiết kế mới cần khoảng cách "ở giữa" 2 cấp (ví dụ 8px giữa 2 section, thay vì tối thiểu 48px của Macro), đây luôn là dấu hiệu 2 phần tử đó thực ra thuộc cùng 1 nhóm Meso, cần thiết kế lại thành 1 khối, không phải hạ cấp khoảng cách Macro xuống.
 
@@ -198,13 +198,13 @@ Toàn bộ spacing dựa trên **lưới 4px** — mọi khoảng cách trong h�
 
 ### 6.1. Thang đo Radius (định nghĩa mới — chưa có trong UI Spec)
 
-| Token | Giá trị | Triết lý |
-|---|---|---|
-| `radius-none` | 0px | Bảng dữ liệu dày đặc (`PlanetTable`/`AspectTable` ở chế độ bảng thật, không phải card mobile) — giữ cảm giác lưới số liệu chính xác |
-| `radius-sm` | 4px | Input, Badge, Button `sm` — đủ mềm để không "sắc" như broadsheet báo in, nhưng vẫn giữ tinh thần instrument |
-| `radius-md` | 8px | Button mặc định, Card, Modal, Dropdown — **giá trị mặc định của hệ thống** khi không có lý do dùng bậc khác |
-| `radius-lg` | 12px | Card `raised` nổi bật (Pattern Card, UI Spec §12.7), Popover |
-| `radius-full` | 9999px | Avatar, Switch track, Pill Badge/Tab — chỉ dùng cho hình khối có chủ đích tròn hoàn toàn, không dùng như "radius lớn nhất có thể" cho hình chữ nhật |
+| Token         | Giá trị | Triết lý                                                                                                                                            |
+| ------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `radius-none` | 0px     | Bảng dữ liệu dày đặc (`PlanetTable`/`AspectTable` ở chế độ bảng thật, không phải card mobile) — giữ cảm giác lưới số liệu chính xác                 |
+| `radius-sm`   | 4px     | Input, Badge, Button `sm` — đủ mềm để không "sắc" như broadsheet báo in, nhưng vẫn giữ tinh thần instrument                                         |
+| `radius-md`   | 8px     | Button mặc định, Card, Modal, Dropdown — **giá trị mặc định của hệ thống** khi không có lý do dùng bậc khác                                         |
+| `radius-lg`   | 12px    | Card `raised` nổi bật (Pattern Card, UI Spec §12.7), Popover                                                                                        |
+| `radius-full` | 9999px  | Avatar, Switch track, Pill Badge/Tab — chỉ dùng cho hình khối có chủ đích tròn hoàn toàn, không dùng như "radius lớn nhất có thể" cho hình chữ nhật |
 
 ### 6.2. Nguyên tắc chọn bậc radius
 
@@ -220,15 +220,15 @@ AstroViet **cố tình không dùng radius lớn** (16px+) ở bất kỳ đâu 
 
 Shadow trong AstroViet biểu thị **độ cao (elevation)**, tương ứng trực tiếp với thang z-index đã định nghĩa — mỗi mức z-index có đúng 1 mức shadow đi kèm, không tách rời:
 
-| Elevation | Shadow (giá trị tham khảo) | Ứng với z-index (Architecture Spec §16.3) | Component |
-|---|---|---|---|
-| **Level 0** — Flat | *Không shadow, chỉ `border-subtle`* | — | Card `default`, Input, mọi phần tử nằm phẳng trên Canvas/Surface |
-| **Level 1** — Raised | `0 1px 3px rgba(27,32,54,0.08)` | `z-dropdown` (1000) | Card `raised`, Dropdown menu |
-| **Level 2** — Floating | `0 4px 12px rgba(27,32,54,0.10)` | `z-drawer`/`z-popover` (1200/1400) | Popover, Tooltip, Drawer |
-| **Level 3** — Overlaid | `0 8px 24px rgba(27,32,54,0.14)` | `z-modal` (1310) | Modal |
-| **Level 4** — Alert | `0 12px 32px rgba(27,32,54,0.18)` | `z-toast` (1500) | Toast |
+| Elevation              | Shadow (giá trị tham khảo)          | Ứng với z-index (Architecture Spec §16.3) | Component                                                        |
+| ---------------------- | ----------------------------------- | ----------------------------------------- | ---------------------------------------------------------------- |
+| **Level 0** — Flat     | _Không shadow, chỉ `border-subtle`_ | —                                         | Card `default`, Input, mọi phần tử nằm phẳng trên Canvas/Surface |
+| **Level 1** — Raised   | `0 1px 3px rgba(27,32,54,0.08)`     | `z-dropdown` (1000)                       | Card `raised`, Dropdown menu                                     |
+| **Level 2** — Floating | `0 4px 12px rgba(27,32,54,0.10)`    | `z-drawer`/`z-popover` (1200/1400)        | Popover, Tooltip, Drawer                                         |
+| **Level 3** — Overlaid | `0 8px 24px rgba(27,32,54,0.14)`    | `z-modal` (1310)                          | Modal                                                            |
+| **Level 4** — Alert    | `0 12px 32px rgba(27,32,54,0.18)`   | `z-toast` (1500)                          | Toast                                                            |
 
-*(Giá trị `rgba` ở Dark Mode dùng alpha cao hơn tương ứng — `rgba(0,0,0,...)` với opacity tăng ~1.5 lần mỗi bậc, vì shadow ít nhìn thấy hơn trên nền tối; giá trị chính xác thuộc phạm vi implementation, không chốt cứng ở tài liệu governance này.)*
+_(Giá trị `rgba` ở Dark Mode dùng alpha cao hơn tương ứng — `rgba(0,0,0,...)` với opacity tăng ~1.5 lần mỗi bậc, vì shadow ít nhìn thấy hơn trên nền tối; giá trị chính xác thuộc phạm vi implementation, không chốt cứng ở tài liệu governance này.)_
 
 ### 7.2. Nguyên tắc
 
@@ -253,10 +253,10 @@ Shadow trong AstroViet biểu thị **độ cao (elevation)**, tương ứng tr�
 
 ### 8.3. Loading Animation — 2 ngôn ngữ riêng biệt, không hoán đổi cho nhau
 
-| Ngôn ngữ | Dùng khi | Không dùng khi |
-|---|---|---|
-| **Skeleton** (shimmer/pulse, giữ nguyên hình dạng layout — UI Spec §9.3, §18.2) | Đã biết trước **hình dạng** nội dung sắp tới (bảng, card, text nhiều dòng) | Không biết trước hình dạng, hoặc thời gian chờ quá ngắn (< 300ms — dưới ngưỡng này Skeleton gây nháy hình khó chịu hơn là hữu ích) |
-| **Spinner** (The Ring quay — UI Spec §9.3) | Hành động rời rạc (submit, chuyển trang) không có "hình dạng nội dung" để giữ chỗ | Vùng nội dung lớn có thể phác thảo trước layout (khi đó luôn ưu tiên Skeleton) |
+| Ngôn ngữ                                                                        | Dùng khi                                                                          | Không dùng khi                                                                                                                     |
+| ------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| **Skeleton** (shimmer/pulse, giữ nguyên hình dạng layout — UI Spec §9.3, §18.2) | Đã biết trước **hình dạng** nội dung sắp tới (bảng, card, text nhiều dòng)        | Không biết trước hình dạng, hoặc thời gian chờ quá ngắn (< 300ms — dưới ngưỡng này Skeleton gây nháy hình khó chịu hơn là hữu ích) |
+| **Spinner** (The Ring quay — UI Spec §9.3)                                      | Hành động rời rạc (submit, chuyển trang) không có "hình dạng nội dung" để giữ chỗ | Vùng nội dung lớn có thể phác thảo trước layout (khi đó luôn ưu tiên Skeleton)                                                     |
 
 **Quy tắc governance**: Skeleton là **mặc định ưu tiên** — Spinner chỉ là fallback khi Skeleton không khả thi (đúng thứ tự ưu tiên đã ngầm định ở UI Spec §18.2, nay nêu tường minh thành quy tắc bắt buộc, không phải lựa chọn ngang hàng).
 
@@ -276,14 +276,14 @@ Lucide React là nguồn **duy nhất** cho icon giao diện; ký hiệu chiêm 
 
 Để tránh "trôi nghĩa icon" (icon drift — cùng 1 icon dùng cho 2 nghĩa khác nhau ở 2 nơi, hoặc 2 icon khác nhau dùng cho cùng 1 hành động), AstroViet cố định 1 bộ ánh xạ **hành động → icon**, áp dụng cho mọi component/feature tương lai:
 
-| Hành động/Khái niệm | Icon cố định | Không dùng cho việc khác |
-|---|---|---|
-| Xóa (destructive) | `trash` | Không dùng cho "loại bỏ khỏi danh sách yêu thích" (dùng `x` hoặc toggle riêng) |
-| Đóng overlay (Modal/Drawer/Toast) | `x` | Không dùng cho "Xóa dữ liệu" |
-| Mở rộng/thu gọn (Accordion, Dropdown chỉ báo) | `chevron-down` (xoay 180° khi mở) | Không dùng `arrow-down` (dành riêng cho "sắp xếp giảm dần") |
-| Cảnh báo | `alert-triangle` | Không dùng cho Error (dùng `alert-circle` hoặc `x-circle`, tách biệt Warning/Error dù cùng họ "alert") |
-| Thông tin thêm (Tooltip/Popover trigger, UI Spec §12.5) | `info` (icon tròn "i") | — |
-| Nghịch hành (Retrograde) | **Không phải icon Lucide** — ký hiệu domain `℞` (glyph, cùng họ với glyph hành tinh) | Không thay bằng icon "rotate"/"refresh" của Lucide dù ẩn dụ gần đúng — giữ nhất quán với nhóm ký hiệu domain (mục 9.1) |
+| Hành động/Khái niệm                                     | Icon cố định                                                                         | Không dùng cho việc khác                                                                                               |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| Xóa (destructive)                                       | `trash`                                                                              | Không dùng cho "loại bỏ khỏi danh sách yêu thích" (dùng `x` hoặc toggle riêng)                                         |
+| Đóng overlay (Modal/Drawer/Toast)                       | `x`                                                                                  | Không dùng cho "Xóa dữ liệu"                                                                                           |
+| Mở rộng/thu gọn (Accordion, Dropdown chỉ báo)           | `chevron-down` (xoay 180° khi mở)                                                    | Không dùng `arrow-down` (dành riêng cho "sắp xếp giảm dần")                                                            |
+| Cảnh báo                                                | `alert-triangle`                                                                     | Không dùng cho Error (dùng `alert-circle` hoặc `x-circle`, tách biệt Warning/Error dù cùng họ "alert")                 |
+| Thông tin thêm (Tooltip/Popover trigger, UI Spec §12.5) | `info` (icon tròn "i")                                                               | —                                                                                                                      |
+| Nghịch hành (Retrograde)                                | **Không phải icon Lucide** — ký hiệu domain `℞` (glyph, cùng họ với glyph hành tinh) | Không thay bằng icon "rotate"/"refresh" của Lucide dù ẩn dụ gần đúng — giữ nhất quán với nhóm ký hiệu domain (mục 9.1) |
 
 Từ điển này **mở rộng được** (thêm hành động mới khi phát sinh) nhưng **không sửa ánh xạ đã có** mà không qua Token/Component Governance (mục 16–17) — vì đổi nghĩa 1 icon đã dùng rộng rãi là thay đổi phá vỡ (breaking change) về mặt nhận thức người dùng, tương đương đổi giá trị 1 token màu.
 
@@ -295,14 +295,14 @@ Từ điển này **mở rộng được** (thêm hành động mới khi phát 
 
 ### 10.1. Universal Component Contract (áp dụng cho MỌI component tương tác)
 
-| Hạng mục | Yêu cầu baseline |
-|---|---|
-| **State bắt buộc tối thiểu** | `default`, `hover`, `focus-visible`, `disabled` — component nào thiếu bất kỳ state nào trong 4 state này (khi state đó có ý nghĩa với component — ví dụ `Badge` không tương tác nên miễn `hover`/`focus`) coi như chưa đạt baseline |
-| **State bổ sung có điều kiện** | `loading` (nếu component có hành động bất đồng bộ), `error`/`success` (nếu component nhận input), `selected` (nếu component thuộc nhóm lựa chọn) |
-| **Sizing scale dùng chung** | `sm`/`md`/`lg` — mọi component có khái niệm "kích thước" phải dùng đúng 3 tên này theo đúng thứ tự tăng dần, không tự đặt tên khác (`small`/`large`, `compact`/`spacious`...) |
-| **Variant vocabulary dùng chung** | `primary`/`secondary`/`ghost`/`outline`/`danger` — component nào cần phân biệt biến thể trực quan phải chọn từ danh sách này trước, chỉ thêm tên mới khi không khái niệm nào ở trên diễn tả đúng ý nghĩa (governance mục 16) |
-| **Accessibility baseline** | Dùng đúng phần tử ngữ nghĩa gốc (native element) khi có; ARIA chỉ bổ sung khi ngữ nghĩa gốc không đủ (nguyên tắc "First Rule of ARIA" — nhắc lại ở mục 14.4); `focus-visible` luôn dùng `color-focus-ring` (mục 3.1), không component nào tự định nghĩa focus ring riêng |
-| **Token compliance** | Không hardcode giá trị màu/spacing/radius/shadow — 100% qua token (mục 2–7); vi phạm là điều kiện **chặn** Component Lifecycle review (mục 16.3), không phải góp ý |
+| Hạng mục                          | Yêu cầu baseline                                                                                                                                                                                                                                                         |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **State bắt buộc tối thiểu**      | `default`, `hover`, `focus-visible`, `disabled` — component nào thiếu bất kỳ state nào trong 4 state này (khi state đó có ý nghĩa với component — ví dụ `Badge` không tương tác nên miễn `hover`/`focus`) coi như chưa đạt baseline                                      |
+| **State bổ sung có điều kiện**    | `loading` (nếu component có hành động bất đồng bộ), `error`/`success` (nếu component nhận input), `selected` (nếu component thuộc nhóm lựa chọn)                                                                                                                         |
+| **Sizing scale dùng chung**       | `sm`/`md`/`lg` — mọi component có khái niệm "kích thước" phải dùng đúng 3 tên này theo đúng thứ tự tăng dần, không tự đặt tên khác (`small`/`large`, `compact`/`spacious`...)                                                                                            |
+| **Variant vocabulary dùng chung** | `primary`/`secondary`/`ghost`/`outline`/`danger` — component nào cần phân biệt biến thể trực quan phải chọn từ danh sách này trước, chỉ thêm tên mới khi không khái niệm nào ở trên diễn tả đúng ý nghĩa (governance mục 16)                                             |
+| **Accessibility baseline**        | Dùng đúng phần tử ngữ nghĩa gốc (native element) khi có; ARIA chỉ bổ sung khi ngữ nghĩa gốc không đủ (nguyên tắc "First Rule of ARIA" — nhắc lại ở mục 14.4); `focus-visible` luôn dùng `color-focus-ring` (mục 3.1), không component nào tự định nghĩa focus ring riêng |
+| **Token compliance**              | Không hardcode giá trị màu/spacing/radius/shadow — 100% qua token (mục 2–7); vi phạm là điều kiện **chặn** Component Lifecycle review (mục 16.3), không phải góp ý                                                                                                       |
 
 ### 10.2. Composition Rules chung
 
@@ -312,26 +312,26 @@ Từ điển này **mở rộng được** (thêm hành động mới khi phát 
 
 ### 10.3. Ghi chú theo từng component (chỉ ngoại lệ/composition đặc thù — xem UI Spec §9 cho đặc tả đầy đủ)
 
-| Component | Ghi chú governance (không lặp UI Spec) |
-|---|---|
-| **Button** | Nguồn variant chuẩn cho toàn hệ thống — mọi component khác có khái niệm "variant màu" phải tham chiếu đúng 5 tên đã dùng ở Button (mục 10.1), không phát minh biến thể riêng |
-| **Input** | Baseline "error/success state" của mọi Form Control kế thừa từ đây — `Textarea`/`Select` không định nghĩa lại cách hiển thị lỗi, chỉ tái sử dụng pattern của `Input` |
-| **Textarea** | Kế thừa 100% governance của `Input` (mục 4.4 sàn line-height áp dụng nghiêm ngặt hơn vì nội dung nhiều dòng) |
-| **Select** | Là component **duy nhất** được phép tồn tại ở 2 hình thái hiển thị khác nhau tùy nền tảng (`native` trên mobile, custom trên desktop — UI Spec §9.2) — ngoại lệ có chủ đích với nguyên tắc "1 component = 1 hình thái", vì tận dụng UI hệ điều hành cho danh sách dài quan trọng hơn tính nhất quán thị giác tuyệt đối ở đây |
-| **Checkbox** | Hit-area tối thiểu 44×44px là baseline accessibility bắt buộc cho **mọi control chọn nhỏ** (Radio, Switch cũng kế thừa quy tắc này), không riêng Checkbox |
-| **Radio** | Biến thể `card` (UI Spec §9.2) là ví dụ điển hình của "Component Token" (mục 2.1) — khi Semantic không đủ (radio thường quá nhỏ để làm nổi bật lựa chọn quan trọng như House System), thêm 1 biến thể trực quan mới thay vì phá cấu trúc Radio gốc |
-| **Switch** | Không bao giờ dùng khi hành động cần bước xác nhận (Submit) — ranh giới rõ với `Checkbox` trong Form: `Switch` = hiệu lực ngay, `Checkbox` = 1 phần của form chờ submit; nhầm lẫn 2 khái niệm này là lỗi composition, không phải lỗi thẩm mỹ |
-| **Card** | Container trung lập nhất hệ thống — **không** được thêm ý nghĩa ngữ nghĩa domain vào chính `Card` (ý nghĩa domain luôn nằm ở tầng Composite bọc ngoài, ví dụ `PatternCard`, không sửa `Card` gốc để "biết" nó đang hiển thị Pattern) |
-| **Badge** | Không tương tác — nếu 1 nhu cầu thiết kế muốn Badge "bấm được", đó không còn là Badge, phải dùng `Button variant="ghost" size="sm"` với hình thức tương tự, giữ đúng ranh giới "Badge = thông tin, Button = hành động" |
-| **Alert** | Gắn liền trong luồng nội dung — không bao giờ dùng thay Toast (governance ranh giới rõ ở UI Spec §9.4, nhắc lại: Alert = cần chú ý nhưng người dùng vẫn chủ động ở lại trang, Toast = xảy ra 1 lần, tự biến mất) |
-| **Modal** | Xem 10.4 — quan hệ với "Dialog" |
-| **Dialog** | Xem 10.4 |
-| **Toast** | Duy nhất trong hệ thống có `aria-live` khác nhau theo mức nghiêm trọng (`polite` mặc định, `assertive` cho `danger`) — không component Feedback nào khác có hành vi `aria-live` thay đổi động như vậy |
-| **Tooltip** | Component **duy nhất** trong toàn hệ thống bị **ẩn hoàn toàn trên touch device** (UI Spec §9.5) — đây là ngoại lệ nền tảng lớn nhất trong Design System, ghi nhận rõ ở đây để không ai "sửa lại cho hiện trên mobile" mà không hiểu lý do (nội dung phải có đường dẫn thay thế qua Popover) |
-| **Avatar** | Fallback `initials` không phải "trang trí thay ảnh" — nó mang thông tin thật (tên viết tắt), nên vẫn phải tuân `aria-label` đầy đủ như thể có ảnh (baseline accessibility, không miễn trừ) |
-| **Divider** | Component duy nhất có biến thể mang tính "signature" (`ring`, mục 1.2 UI Spec §1.3) — quy tắc quản trị: biến thể `ring` **giới hạn tối đa 1 lần/màn hình** là ràng buộc cứng do Component Lifecycle enforce (mục 16.3), không phải gợi ý phong cách |
-| **Spinner** | Hình dạng "The Ring" là **tài sản thương hiệu**, không phải style tùy chọn — không component loading nào khác được dùng hình dạng vòng tròn đầy đủ generic thay thế |
-| **Skeleton** | Bắt buộc giữ đúng kích thước layout nội dung thật (mục 8.3) — 1 Skeleton không khớp kích thước nội dung thật sau khi load là lỗi Component Lifecycle review, gây Cumulative Layout Shift |
+| Component    | Ghi chú governance (không lặp UI Spec)                                                                                                                                                                                                                                                                                       |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Button**   | Nguồn variant chuẩn cho toàn hệ thống — mọi component khác có khái niệm "variant màu" phải tham chiếu đúng 5 tên đã dùng ở Button (mục 10.1), không phát minh biến thể riêng                                                                                                                                                 |
+| **Input**    | Baseline "error/success state" của mọi Form Control kế thừa từ đây — `Textarea`/`Select` không định nghĩa lại cách hiển thị lỗi, chỉ tái sử dụng pattern của `Input`                                                                                                                                                         |
+| **Textarea** | Kế thừa 100% governance của `Input` (mục 4.4 sàn line-height áp dụng nghiêm ngặt hơn vì nội dung nhiều dòng)                                                                                                                                                                                                                 |
+| **Select**   | Là component **duy nhất** được phép tồn tại ở 2 hình thái hiển thị khác nhau tùy nền tảng (`native` trên mobile, custom trên desktop — UI Spec §9.2) — ngoại lệ có chủ đích với nguyên tắc "1 component = 1 hình thái", vì tận dụng UI hệ điều hành cho danh sách dài quan trọng hơn tính nhất quán thị giác tuyệt đối ở đây |
+| **Checkbox** | Hit-area tối thiểu 44×44px là baseline accessibility bắt buộc cho **mọi control chọn nhỏ** (Radio, Switch cũng kế thừa quy tắc này), không riêng Checkbox                                                                                                                                                                    |
+| **Radio**    | Biến thể `card` (UI Spec §9.2) là ví dụ điển hình của "Component Token" (mục 2.1) — khi Semantic không đủ (radio thường quá nhỏ để làm nổi bật lựa chọn quan trọng như House System), thêm 1 biến thể trực quan mới thay vì phá cấu trúc Radio gốc                                                                           |
+| **Switch**   | Không bao giờ dùng khi hành động cần bước xác nhận (Submit) — ranh giới rõ với `Checkbox` trong Form: `Switch` = hiệu lực ngay, `Checkbox` = 1 phần của form chờ submit; nhầm lẫn 2 khái niệm này là lỗi composition, không phải lỗi thẩm mỹ                                                                                 |
+| **Card**     | Container trung lập nhất hệ thống — **không** được thêm ý nghĩa ngữ nghĩa domain vào chính `Card` (ý nghĩa domain luôn nằm ở tầng Composite bọc ngoài, ví dụ `PatternCard`, không sửa `Card` gốc để "biết" nó đang hiển thị Pattern)                                                                                         |
+| **Badge**    | Không tương tác — nếu 1 nhu cầu thiết kế muốn Badge "bấm được", đó không còn là Badge, phải dùng `Button variant="ghost" size="sm"` với hình thức tương tự, giữ đúng ranh giới "Badge = thông tin, Button = hành động"                                                                                                       |
+| **Alert**    | Gắn liền trong luồng nội dung — không bao giờ dùng thay Toast (governance ranh giới rõ ở UI Spec §9.4, nhắc lại: Alert = cần chú ý nhưng người dùng vẫn chủ động ở lại trang, Toast = xảy ra 1 lần, tự biến mất)                                                                                                             |
+| **Modal**    | Xem 10.4 — quan hệ với "Dialog"                                                                                                                                                                                                                                                                                              |
+| **Dialog**   | Xem 10.4                                                                                                                                                                                                                                                                                                                     |
+| **Toast**    | Duy nhất trong hệ thống có `aria-live` khác nhau theo mức nghiêm trọng (`polite` mặc định, `assertive` cho `danger`) — không component Feedback nào khác có hành vi `aria-live` thay đổi động như vậy                                                                                                                        |
+| **Tooltip**  | Component **duy nhất** trong toàn hệ thống bị **ẩn hoàn toàn trên touch device** (UI Spec §9.5) — đây là ngoại lệ nền tảng lớn nhất trong Design System, ghi nhận rõ ở đây để không ai "sửa lại cho hiện trên mobile" mà không hiểu lý do (nội dung phải có đường dẫn thay thế qua Popover)                                  |
+| **Avatar**   | Fallback `initials` không phải "trang trí thay ảnh" — nó mang thông tin thật (tên viết tắt), nên vẫn phải tuân `aria-label` đầy đủ như thể có ảnh (baseline accessibility, không miễn trừ)                                                                                                                                   |
+| **Divider**  | Component duy nhất có biến thể mang tính "signature" (`ring`, mục 1.2 UI Spec §1.3) — quy tắc quản trị: biến thể `ring` **giới hạn tối đa 1 lần/màn hình** là ràng buộc cứng do Component Lifecycle enforce (mục 16.3), không phải gợi ý phong cách                                                                          |
+| **Spinner**  | Hình dạng "The Ring" là **tài sản thương hiệu**, không phải style tùy chọn — không component loading nào khác được dùng hình dạng vòng tròn đầy đủ generic thay thế                                                                                                                                                          |
+| **Skeleton** | Bắt buộc giữ đúng kích thước layout nội dung thật (mục 8.3) — 1 Skeleton không khớp kích thước nội dung thật sau khi load là lỗi Component Lifecycle review, gây Cumulative Layout Shift                                                                                                                                     |
 
 ### 10.4. Modal và Dialog — làm rõ quan hệ
 
@@ -345,10 +345,10 @@ Từ điển này **mở rộng được** (thêm hành động mới khi phát 
 
 ### 11.1. Phân loại 2 nhóm Layout
 
-| Nhóm | Thành viên | Đặc điểm |
-|---|---|---|
-| **Layout Primitives** (trung lập, không có hình dạng cố định) | `Container`, `Stack`, `Grid` | Dùng để **dựng** mọi Layout Component khác — không tự có style thị giác (không border, không background) |
-| **Layout Components** (có hình dạng, vị trí cố định trong App Shell) | `Section`, `Header` (Navbar), `Sidebar`, `Footer`, `Page Layout` (App Shell tổng, UI Spec §8.2) | Có vị trí và vai trò cố định trong cấu trúc trang, được **dựng từ** Layout Primitives |
+| Nhóm                                                                 | Thành viên                                                                                      | Đặc điểm                                                                                                 |
+| -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| **Layout Primitives** (trung lập, không có hình dạng cố định)        | `Container`, `Stack`, `Grid`                                                                    | Dùng để **dựng** mọi Layout Component khác — không tự có style thị giác (không border, không background) |
+| **Layout Components** (có hình dạng, vị trí cố định trong App Shell) | `Section`, `Header` (Navbar), `Sidebar`, `Footer`, `Page Layout` (App Shell tổng, UI Spec §8.2) | Có vị trí và vai trò cố định trong cấu trúc trang, được **dựng từ** Layout Primitives                    |
 
 ### 11.2. Quy tắc lồng ghép bắt buộc
 
@@ -470,14 +470,14 @@ Bất kỳ nhu cầu component mới nào phải trả lời bằng văn bản 3
 
 ### 16.3. Design → Review — Checklist chấp nhận (Definition of Done ở cấp Design System)
 
-| Tiêu chí | Bắt buộc đạt |
-|---|---|
-| Token compliance (mục 10.1) | 100% — không hardcode |
-| Universal Component Contract (mục 10.1) | Đủ state/size/variant baseline theo đúng vai trò component |
-| Accessibility (mục 14) | WCAG AA, đã test bàn phím + ít nhất 1 screen reader (kế thừa Architecture Spec §14, DoD đã có ở UI Spec §17.3 — nhắc lại ở cấp component mới) |
-| Cả 2 theme (mục 15.3) | Semantic Token khai báo đủ Light + Dark |
-| Không trùng lặp | Không có Primitive/Composite hiện tại nào giải quyết được cùng nhu cầu (đối chiếu câu hỏi Propose #1) |
-| Naming | Đúng từ vựng chung (mục 10.1 variant vocabulary, mục 9.3 icon dictionary nếu áp dụng) |
+| Tiêu chí                                | Bắt buộc đạt                                                                                                                                  |
+| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Token compliance (mục 10.1)             | 100% — không hardcode                                                                                                                         |
+| Universal Component Contract (mục 10.1) | Đủ state/size/variant baseline theo đúng vai trò component                                                                                    |
+| Accessibility (mục 14)                  | WCAG AA, đã test bàn phím + ít nhất 1 screen reader (kế thừa Architecture Spec §14, DoD đã có ở UI Spec §17.3 — nhắc lại ở cấp component mới) |
+| Cả 2 theme (mục 15.3)                   | Semantic Token khai báo đủ Light + Dark                                                                                                       |
+| Không trùng lặp                         | Không có Primitive/Composite hiện tại nào giải quyết được cùng nhu cầu (đối chiếu câu hỏi Propose #1)                                         |
+| Naming                                  | Đúng từ vựng chung (mục 10.1 variant vocabulary, mục 9.3 icon dictionary nếu áp dụng)                                                         |
 
 Component **không đạt dù chỉ 1 tiêu chí** không được coi là "hoàn thành, nợ lại sau" — quay về giai đoạn Design.
 
@@ -489,11 +489,11 @@ Với quy mô hiện tại (1 developer — Architecture Spec bối cảnh dự 
 
 Design System được version hóa như 1 gói độc lập (Semantic Versioning: `MAJOR.MINOR.PATCH`), dù chưa publish thành package riêng biệt tách khỏi codebase chính:
 
-| Loại thay đổi | Bậc version |
-|---|---|
-| Thêm Component/variant/size mới, không đổi API/token cũ | `MINOR` |
-| Sửa lỗi thị giác/accessibility, không đổi API | `PATCH` |
-| Đổi tên token/prop, đổi hành vi mặc định, xóa variant | `MAJOR` (kèm ghi chú Migration ở mục 17.3) |
+| Loại thay đổi                                           | Bậc version                                |
+| ------------------------------------------------------- | ------------------------------------------ |
+| Thêm Component/variant/size mới, không đổi API/token cũ | `MINOR`                                    |
+| Sửa lỗi thị giác/accessibility, không đổi API           | `PATCH`                                    |
+| Đổi tên token/prop, đổi hành vi mặc định, xóa variant   | `MAJOR` (kèm ghi chú Migration ở mục 17.3) |
 
 ### 16.6. Deprecate
 
@@ -505,12 +505,12 @@ Component/token bị deprecate **không bị xóa ngay** — đánh dấu deprec
 
 ### 17.1. Nguyên tắc cốt lõi: Additive an toàn, Sửa đổi rủi ro, Xóa nguy hiểm nhất
 
-| Loại thay đổi token | Rủi ro | Quy trình |
-|---|---|---|
-| **Thêm token mới** (Global/Semantic/Component) | Thấp — không ảnh hưởng gì đang tồn tại | Qua checklist mục 16.3 (contrast, cả 2 theme), không cần quy trình đặc biệt thêm |
-| **Đổi TÊN token** (giá trị giữ nguyên) | Trung bình — mọi nơi tham chiếu tên cũ phải cập nhật | Bắt buộc giữ **alias** (tên cũ trỏ sang tên mới) tối thiểu 1 chu kỳ `MINOR` trước khi xóa alias ở `MAJOR` kế tiếp (mục 16.6) |
-| **Đổi GIÁ TRỊ token** (tên giữ nguyên) | **Cao nhất** — thay đổi thị giác âm thầm lan ra mọi nơi dùng token đó mà không ai chủ động sửa gì | Bắt buộc **visual review toàn hệ thống** (không chỉ nơi "định đổi cho") trước khi merge — vì đây là thay đổi tên vẫn giữ nguyên nhưng ý nghĩa/thị giác đổi, dễ bị đánh giá thấp mức độ ảnh hưởng nhất |
-| **Xóa token** | Cao — vỡ mọi nơi còn tham chiếu | Bắt buộc **audit sử dụng** (tìm toàn bộ tham chiếu trong codebase) trả về 0 kết quả mới được xóa; không xóa "vì nghĩ là không ai dùng" |
+| Loại thay đổi token                            | Rủi ro                                                                                            | Quy trình                                                                                                                                                                                             |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Thêm token mới** (Global/Semantic/Component) | Thấp — không ảnh hưởng gì đang tồn tại                                                            | Qua checklist mục 16.3 (contrast, cả 2 theme), không cần quy trình đặc biệt thêm                                                                                                                      |
+| **Đổi TÊN token** (giá trị giữ nguyên)         | Trung bình — mọi nơi tham chiếu tên cũ phải cập nhật                                              | Bắt buộc giữ **alias** (tên cũ trỏ sang tên mới) tối thiểu 1 chu kỳ `MINOR` trước khi xóa alias ở `MAJOR` kế tiếp (mục 16.6)                                                                          |
+| **Đổi GIÁ TRỊ token** (tên giữ nguyên)         | **Cao nhất** — thay đổi thị giác âm thầm lan ra mọi nơi dùng token đó mà không ai chủ động sửa gì | Bắt buộc **visual review toàn hệ thống** (không chỉ nơi "định đổi cho") trước khi merge — vì đây là thay đổi tên vẫn giữ nguyên nhưng ý nghĩa/thị giác đổi, dễ bị đánh giá thấp mức độ ảnh hưởng nhất |
+| **Xóa token**                                  | Cao — vỡ mọi nơi còn tham chiếu                                                                   | Bắt buộc **audit sử dụng** (tìm toàn bộ tham chiếu trong codebase) trả về 0 kết quả mới được xóa; không xóa "vì nghĩ là không ai dùng"                                                                |
 
 ### 17.2. Backward Compatibility — nguyên tắc "Additive over Mutative"
 
@@ -547,6 +547,9 @@ Các quy ước as-built sau đây đã được xác minh trên cả Light và 
    - **Không** dùng `opacity-90`/`opacity-80` cho hover/active của nút chữ trắng trên nền sáng (làm contrast tụt xuống `~4,18:1` và `~3,45:1`).
    - **Không** dùng `text-muted` (`2,54:1` Light / `3,53:1` Dark) cho nhãn điều khiển, tên người dùng hay văn bản cần đọc; chỉ dùng `text-secondary` trở lên.
    - **Không** thêm animation/motion mới mà thiếu cơ chế tắt hoàn toàn ở `@media (prefers-reduced-motion: reduce)` (`animation-name: none; transition-property: none`), và tránh thêm animation chạy vô hạn chưa đo chi phí GPU/pin trên mobile (theo dõi tại `KG-S6-21`).
+6. **Mở rộng additive đã thực thi tại Sprint 6 M4 (`O-M4-05`, `O-M4-12`):**
+   - Áp dụng §17.2 (Additive over Mutative), M4 bổ sung scope `[data-marketing-layout]` trong `frontend/src/app/styles/tokens.css` với `--color-marketing-action` (`#94651F` Light / `#D4A05E` Dark), `--color-marketing-action-hover` (`#865A1C` / `#DFAE74`), `--color-marketing-action-pressed` (`#754B15` / `#C58F4D`), và `--color-marketing-instrument-line` (`#CBD2E0` / `#2F3A5E`), cùng biến thể Tailwind `marketing:` song song `auth:` trên `Button` (API props không đổi; nút ngoài hai scope giữ nguyên token cũ, khoá bằng `tokens.test.ts` và `Button.test.tsx`).
+   - Toàn bộ chuyển động của Landing được khoanh vùng trong `[data-landing-page]`: chỉ dùng one-shot entrance, micro-interactions và `IntersectionObserver` scroll reveal (`≤ 600 ms`, `0` animation vô hạn, `0` dependency mới), tắt hoàn toàn dưới `prefers-reduced-motion: reduce`.
 
 ---
 
@@ -556,12 +559,12 @@ Các quy ước as-built sau đây đã được xác minh trên cả Light và 
 
 Architecture Spec §15 đánh giá sẵn sàng ở cấp **tổ chức code**; mục này đánh giá sẵn sàng ở cấp **có đủ Primitive/Composite thị giác hay chưa**.
 
-| Hạng mục tương lai | Mức sẵn sàng | Ghi chú |
-|---|---|---|
-| **Natal Chart / Chart Viewer** | ✅ Sẵn sàng đầy đủ | Toàn bộ Composite cần thiết (`ChartWheel`, `PlanetTable`, `HouseTable`, `AspectTable`...) đã đặc tả chi tiết UI Spec §12 — không cần Primitive mới, chỉ cần Component Lifecycle "Implement" |
-| **Interpretation Viewer** | ✅ Sẵn sàng đầy đủ | `InterpretationPanel` (UI Spec §12.6) với các disclosure item độc lập theo WAI-ARIA, tích hợp trong `ChartViewerShell` tại Sprint F5 |
-| **Dashboard** ("Chart của tôi", UI Spec §13 mục 6) | ✅ Sẵn sàng đầy đủ | `Grid` + `Card interactive` + `EmptyState` (mục 18.3 UI Spec) đã đủ — không phát sinh Primitive mới |
-| **Admin** | ⚠️ **Chưa sẵn sàng — khoảng trống thực sự** | Xem 18.2 |
+| Hạng mục tương lai                                 | Mức sẵn sàng                                | Ghi chú                                                                                                                                                                                     |
+| -------------------------------------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Natal Chart / Chart Viewer**                     | ✅ Sẵn sàng đầy đủ                          | Toàn bộ Composite cần thiết (`ChartWheel`, `PlanetTable`, `HouseTable`, `AspectTable`...) đã đặc tả chi tiết UI Spec §12 — không cần Primitive mới, chỉ cần Component Lifecycle "Implement" |
+| **Interpretation Viewer**                          | ✅ Sẵn sàng đầy đủ                          | `InterpretationPanel` (UI Spec §12.6) với các disclosure item độc lập theo WAI-ARIA, tích hợp trong `ChartViewerShell` tại Sprint F5                                                        |
+| **Dashboard** ("Chart của tôi", UI Spec §13 mục 6) | ✅ Sẵn sàng đầy đủ                          | `Grid` + `Card interactive` + `EmptyState` (mục 18.3 UI Spec) đã đủ — không phát sinh Primitive mới                                                                                         |
+| **Admin**                                          | ⚠️ **Chưa sẵn sàng — khoảng trống thực sự** | Xem 18.2                                                                                                                                                                                    |
 
 ### 18.2. Khoảng trống: Admin
 
@@ -575,4 +578,4 @@ Khác các mục trên (chỉ cần ghép Primitive/Composite có sẵn), khu v�
 
 ---
 
-*Hết tài liệu. Design System Specification này, cùng Frontend UI Specification và Frontend Architecture Specification, tạo thành bộ ba tài liệu nền tảng của AstroViet Frontend. Ba tài liệu không lặp lại nội dung của nhau — mỗi tài liệu trả lời đúng 1 câu hỏi (trông ra sao / tổ chức thế nào / quản trị theo quy tắc gì) — và phải được cập nhật đồng bộ khi có thay đổi kiến trúc/thiết kế lớn.*
+_Hết tài liệu. Design System Specification này, cùng Frontend UI Specification và Frontend Architecture Specification, tạo thành bộ ba tài liệu nền tảng của AstroViet Frontend. Ba tài liệu không lặp lại nội dung của nhau — mỗi tài liệu trả lời đúng 1 câu hỏi (trông ra sao / tổ chức thế nào / quản trị theo quy tắc gì) — và phải được cập nhật đồng bộ khi có thay đổi kiến trúc/thiết kế lớn._

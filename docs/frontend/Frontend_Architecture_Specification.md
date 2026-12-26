@@ -11,13 +11,13 @@
 
 ## Bối cảnh dự án tại thời điểm viết tài liệu
 
-| Hạng mục | Trạng thái |
-|---|---|
-| Backend Sprint 0 (Bootstrap) | ✅ Hoàn thành |
-| Backend Sprint 1 (Identity Module) | ✅ Hoàn thành |
-| Backend Sprint 2 (Birth Profile Module) | ✅ Hoàn thành |
-| Backend Architecture / REST API Spec / OpenAPI Spec / Database Design | 🔒 Đã đóng băng (frozen) |
-| Frontend | Chưa có code — đang ở giai đoạn đặc tả kiến trúc trước khi bootstrap project |
+| Hạng mục                                                              | Trạng thái                                                                   |
+| --------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Backend Sprint 0 (Bootstrap)                                          | ✅ Hoàn thành                                                                |
+| Backend Sprint 1 (Identity Module)                                    | ✅ Hoàn thành                                                                |
+| Backend Sprint 2 (Birth Profile Module)                               | ✅ Hoàn thành                                                                |
+| Backend Architecture / REST API Spec / OpenAPI Spec / Database Design | 🔒 Đã đóng băng (frozen)                                                     |
+| Frontend                                                              | Chưa có code — đang ở giai đoạn đặc tả kiến trúc trước khi bootstrap project |
 
 Vì Backend đã đóng băng ở mức API contract, Frontend Architecture được thiết kế để **tiêu thụ (consume)** contract đó một cách tường minh, có kiểm soát type-safety, thay vì giả định cấu trúc dữ liệu — chi tiết ở mục 8.
 
@@ -54,21 +54,21 @@ Thay vào đó, Frontend áp dụng triết lý **"Feature-Sliced, Layered by Re
 
 ### 1.2. Mục tiêu kiến trúc
 
-| Mục tiêu | Cách đạt được |
-|---|---|
-| **Scalability** (mở rộng khi thêm Chart type, thêm module) | Feature module độc lập, không có "God folder" (`components/`, `utils/` phình to vô hạn) — mục 3, 4 |
-| **Maintainability** | Ranh giới import rõ ràng, enforce bằng lint rule (không phải chỉ quy ước bằng lời) — mục 4.4 |
-| **Reusability** | Phân tách rõ Primitive (dùng lại 100%) khỏi Feature-specific (dùng lại 0%) — mục 9 |
-| **Separation of Concerns** | Data-fetching (hooks) tách khỏi Presentation (component) tách khỏi Orchestration (page) — mục 9.3 |
-| **Feature-first Organization** | Tìm code theo "tôi đang sửa tính năng gì" chứ không phải "đây là loại file gì" — mục 3 |
-| **Composition over Inheritance** | Không class component, không HOC lồng nhau — dùng custom hook + render composition + slot props — mục 9.4 |
+| Mục tiêu                                                   | Cách đạt được                                                                                             |
+| ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| **Scalability** (mở rộng khi thêm Chart type, thêm module) | Feature module độc lập, không có "God folder" (`components/`, `utils/` phình to vô hạn) — mục 3, 4        |
+| **Maintainability**                                        | Ranh giới import rõ ràng, enforce bằng lint rule (không phải chỉ quy ước bằng lời) — mục 4.4              |
+| **Reusability**                                            | Phân tách rõ Primitive (dùng lại 100%) khỏi Feature-specific (dùng lại 0%) — mục 9                        |
+| **Separation of Concerns**                                 | Data-fetching (hooks) tách khỏi Presentation (component) tách khỏi Orchestration (page) — mục 9.3         |
+| **Feature-first Organization**                             | Tìm code theo "tôi đang sửa tính năng gì" chứ không phải "đây là loại file gì" — mục 3                    |
+| **Composition over Inheritance**                           | Không class component, không HOC lồng nhau — dùng custom hook + render composition + slot props — mục 9.4 |
 
 ### 1.3. Nguyên tắc không thỏa hiệp (Non-negotiable)
 
 1. **Một chiều phụ thuộc** (xem mục 2.2) — lớp thấp không bao giờ import lớp cao hơn nó, kể cả khi "tiện".
 2. **Type-safety xuyên suốt biên API** — không có `any` ở ranh giới giao tiếp Backend↔Frontend (mục 8).
 3. **Không business logic trong Page component** — Page chỉ orchestration (compose feature + layout), logic luôn nằm trong `features/*/hooks` hoặc `features/*/lib`.
-4. **Mọi quyết định kiến trúc có lý do bằng văn bản** — tài liệu này ghi rõ *tại sao*, không chỉ *là gì*, để version sau không lặp lại tranh luận đã giải quyết (đúng tinh thần Backend Coding Standards đã áp dụng).
+4. **Mọi quyết định kiến trúc có lý do bằng văn bản** — tài liệu này ghi rõ _tại sao_, không chỉ _là gì_, để version sau không lặp lại tranh luận đã giải quyết (đúng tinh thần Backend Coding Standards đã áp dụng).
 
 ---
 
@@ -118,12 +118,12 @@ Chi tiết từng lớp ở mục 3–4.
 
 ### 2.3. Tích hợp với Backend đã đóng băng
 
-| Backend đã chốt | Hệ quả kiến trúc Frontend |
-|---|---|
-| REST, JSON, RFC7807 error format | Lớp API Integration (mục 8) và Error Handling (mục 10) build trực tiếp trên 2 chuẩn này, không cần lớp adapter đa giao thức (không cần chuẩn bị cho GraphQL/gRPC). |
-| JWT (Access + Refresh Token, HS256) | Kiến trúc Auth (mục 12) xoay quanh vòng đời 2 token, không phải session cookie thuần túy. |
-| Modular Monolith, mỗi module có REST resource riêng (`/auth/*`, `/birth-profiles/*`...) | Feature module Frontend ánh xạ gần như 1:1 với Backend module (`features/auth`, `features/birth-profile`...) — dễ định vị code khi cross-reference với Backend. |
-| OpenAPI Spec đã đóng băng cho Sprint 0–2 | Frontend có thể generate type ngay từ đầu Sprint 1 Frontend mà không lo contract đổi giữa chừng cho các module đã xong; module tương lai (Chart) sẽ generate lại khi Backend đóng băng spec tương ứng. |
+| Backend đã chốt                                                                         | Hệ quả kiến trúc Frontend                                                                                                                                                                              |
+| --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| REST, JSON, RFC7807 error format                                                        | Lớp API Integration (mục 8) và Error Handling (mục 10) build trực tiếp trên 2 chuẩn này, không cần lớp adapter đa giao thức (không cần chuẩn bị cho GraphQL/gRPC).                                     |
+| JWT (Access + Refresh Token, HS256)                                                     | Kiến trúc Auth (mục 12) xoay quanh vòng đời 2 token, không phải session cookie thuần túy.                                                                                                              |
+| Modular Monolith, mỗi module có REST resource riêng (`/auth/*`, `/birth-profiles/*`...) | Feature module Frontend ánh xạ gần như 1:1 với Backend module (`features/auth`, `features/birth-profile`...) — dễ định vị code khi cross-reference với Backend.                                        |
+| OpenAPI Spec đã đóng băng cho Sprint 0–2                                                | Frontend có thể generate type ngay từ đầu Sprint 1 Frontend mà không lo contract đổi giữa chừng cho các module đã xong; module tương lai (Chart) sẽ generate lại khi Backend đóng băng spec tương ứng. |
 
 ---
 
@@ -196,16 +196,16 @@ frontend/
 
 ### 3.2. Trách nhiệm từng thư mục cấp cao nhất
 
-| Thư mục | Trách nhiệm | KHÔNG được chứa |
-|---|---|---|
-| `app/` | Khởi tạo ứng dụng: gắn Provider, khởi tạo Router, load style toàn cục | Bất kỳ component nghiệp vụ hay hook fetch data nào |
-| `pages/` | Map 1:1 với route trong UI Spec §14, compose Widget + Feature thành 1 màn hình hoàn chỉnh | Business logic, gọi API trực tiếp (phải qua `features/*/hooks`) |
-| `widgets/` | Bố cục khung lặp lại trên nhiều page (Navbar, Sidebar, Footer) | Logic đặc thù 1 feature nghiệp vụ |
-| `features/` | Toàn bộ hành vi nghiệp vụ: gọi API, quản lý state cục bộ, form, validation | Component thuần hiển thị dùng lại được ở nhiều feature (phải đẩy xuống `entities`/`shared`) |
-| `entities/` | Component hiển thị domain (biết khái niệm "hành tinh", "cung", "aspect" nhưng không biết "đăng ký", "lưu chart") | Gọi API, side-effect, form state |
-| `shared/` | Không biết bất kỳ khái niệm nghiệp vụ AstroViet nào — có thể tái sử dụng cho 1 dự án hoàn toàn khác | Bất cứ thứ gì nhắc tới "planet", "chart", "birth profile" |
-| `locales/` | Bản dịch, tổ chức theo namespace | Logic |
-| `test/` | Hạ tầng test dùng chung | Test case cụ thể (test case nằm cạnh code nó test, mục 14.4) |
+| Thư mục     | Trách nhiệm                                                                                                      | KHÔNG được chứa                                                                             |
+| ----------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `app/`      | Khởi tạo ứng dụng: gắn Provider, khởi tạo Router, load style toàn cục                                            | Bất kỳ component nghiệp vụ hay hook fetch data nào                                          |
+| `pages/`    | Map 1:1 với route trong UI Spec §14, compose Widget + Feature thành 1 màn hình hoàn chỉnh                        | Business logic, gọi API trực tiếp (phải qua `features/*/hooks`)                             |
+| `widgets/`  | Bố cục khung lặp lại trên nhiều page (Navbar, Sidebar, Footer)                                                   | Logic đặc thù 1 feature nghiệp vụ                                                           |
+| `features/` | Toàn bộ hành vi nghiệp vụ: gọi API, quản lý state cục bộ, form, validation                                       | Component thuần hiển thị dùng lại được ở nhiều feature (phải đẩy xuống `entities`/`shared`) |
+| `entities/` | Component hiển thị domain (biết khái niệm "hành tinh", "cung", "aspect" nhưng không biết "đăng ký", "lưu chart") | Gọi API, side-effect, form state                                                            |
+| `shared/`   | Không biết bất kỳ khái niệm nghiệp vụ AstroViet nào — có thể tái sử dụng cho 1 dự án hoàn toàn khác              | Bất cứ thứ gì nhắc tới "planet", "chart", "birth profile"                                   |
+| `locales/`  | Bản dịch, tổ chức theo namespace                                                                                 | Logic                                                                                       |
+| `test/`     | Hạ tầng test dùng chung                                                                                          | Test case cụ thể (test case nằm cạnh code nó test, mục 14.4)                                |
 
 ---
 
@@ -215,15 +215,15 @@ frontend/
 
 `shared/` là lớp **domain-agnostic** — quy tắc kiểm tra đơn giản: đổi tên "AstroViet" thành 1 sản phẩm bất kỳ khác, code trong `shared/` vẫn dùng được nguyên vẹn.
 
-| Sub-module | Nội dung |
-|---|---|
-| `shared/ui` | Toàn bộ 28 component Design System Phase 1 (UI Spec §9) — mỗi component 1 thư mục con, có `index.tsx` + `ComponentName.test.tsx` |
-| `shared/api` | `client.ts` (Axios/fetch instance + interceptor gắn Access Token, mục 8.1, 12.1), type generate từ OpenAPI |
-| `shared/lib` | Hàm thuần không side-effect: `formatDegree(decimal): "15°23'47″"`, `cn()` (classnames merge), `dateUtils` |
-| `shared/hooks` | `useMediaQuery`, `useDebounce`, `useLocalStorage`, `useClickOutside` — không liên quan chiêm tinh |
-| `shared/stores` | 3 Zustand store cấp ứng dụng (mục 7.3) — **không** thêm store thứ 4 mà không có lý do kiến trúc rõ ràng |
+| Sub-module      | Nội dung                                                                                                                                                             |
+| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `shared/ui`     | Toàn bộ 28 component Design System Phase 1 (UI Spec §9) — mỗi component 1 thư mục con, có `index.tsx` + `ComponentName.test.tsx`                                     |
+| `shared/api`    | `client.ts` (Axios/fetch instance + interceptor gắn Access Token, mục 8.1, 12.1), type generate từ OpenAPI                                                           |
+| `shared/lib`    | Hàm thuần không side-effect: `formatDegree(decimal): "15°23'47″"`, `cn()` (classnames merge), `dateUtils`                                                            |
+| `shared/hooks`  | `useMediaQuery`, `useDebounce`, `useLocalStorage`, `useClickOutside` — không liên quan chiêm tinh                                                                    |
+| `shared/stores` | 3 Zustand store cấp ứng dụng (mục 7.3) — **không** thêm store thứ 4 mà không có lý do kiến trúc rõ ràng                                                              |
 | `shared/config` | `env.ts` — nơi **duy nhất** đọc `import.meta.env`, validate bằng Zod, export object đã type-safe; phần còn lại của app không bao giờ đọc `import.meta.env` trực tiếp |
-| `shared/types` | Type generate tự động (không sửa tay, mục 8.1) + type thủ công thật sự dùng chung (ví dụ `Locale`, `ThemeMode`) |
+| `shared/types`  | Type generate tự động (không sửa tay, mục 8.1) + type thủ công thật sự dùng chung (ví dụ `Locale`, `ThemeMode`)                                                      |
 
 ### 4.2. Feature Modules (`features/`)
 
@@ -241,11 +241,11 @@ features/<feature-name>/
 
 **Danh sách feature ở Sprint 1 Frontend** (ánh xạ Backend module đã đóng băng + nhu cầu UI ngay lập tức):
 
-| Feature | Ánh xạ Backend | Ghi chú |
-|---|---|---|
-| `features/auth` | Identity Module | Register, Login, Refresh, Logout, `useAuthGuard` |
-| `features/birth-profile` | Birth Profile Module | CRUD hồ sơ sinh (UI Spec §13, trang `/app/profiles`) |
-| `features/theme-preference` | *(không có Backend, thuần Client)* | Toggle theme, density mode — persist local, không gọi API |
+| Feature                     | Ánh xạ Backend                     | Ghi chú                                                   |
+| --------------------------- | ---------------------------------- | --------------------------------------------------------- |
+| `features/auth`             | Identity Module                    | Register, Login, Refresh, Logout, `useAuthGuard`          |
+| `features/birth-profile`    | Birth Profile Module               | CRUD hồ sơ sinh (UI Spec §13, trang `/app/profiles`)      |
+| `features/theme-preference` | _(không có Backend, thuần Client)_ | Toggle theme, density mode — persist local, không gọi API |
 
 > Feature cho **Chart Generation/Viewer/Interpretation** (UI Spec §12) sẽ được thêm khi Backend Sprint 3 (Swiss Ephemeris Integration) đóng băng contract tương ứng — cấu trúc thư mục đã có chỗ dự phòng (mục 3.1) nhưng **không tạo module rỗng trước** (tránh dead code, đúng YAGNI).
 
@@ -253,11 +253,11 @@ features/<feature-name>/
 
 Ranh giới giữa 2 lớp này là điểm dễ nhầm nhất — quy tắc phân biệt:
 
-| Câu hỏi | `shared/ui` | `entities/astrology` |
-|---|---|---|
-| Component có biết khái niệm "hành tinh"/"cung"/"nhà" không? | Không bao giờ | Luôn luôn |
-| Có thể copy sang dự án khác (ví dụ app quản lý task) không? | Có | Không |
-| Ví dụ | `Badge`, `Table` (nếu có), `Card` | `PlanetBadge` (dùng `Badge` bên trong), `PlanetTable` (dùng `Card`/`Table` bên trong) |
+| Câu hỏi                                                     | `shared/ui`                       | `entities/astrology`                                                                  |
+| ----------------------------------------------------------- | --------------------------------- | ------------------------------------------------------------------------------------- |
+| Component có biết khái niệm "hành tinh"/"cung"/"nhà" không? | Không bao giờ                     | Luôn luôn                                                                             |
+| Có thể copy sang dự án khác (ví dụ app quản lý task) không? | Có                                | Không                                                                                 |
+| Ví dụ                                                       | `Badge`, `Table` (nếu có), `Card` | `PlanetBadge` (dùng `Badge` bên trong), `PlanetTable` (dùng `Card`/`Table` bên trong) |
 
 `entities/astrology` **được phép** import từ `shared/ui` (đúng hướng phụ thuộc mục 2.2: `entities` nằm bên phải `shared`... — lưu ý: theo sơ đồ `pages → widgets → features → entities → shared`, `shared` là lớp trong cùng nên **mọi lớp** đều được import từ `shared`, còn `entities` chỉ được import từ `shared`, không từ `features` trở lên).
 
@@ -267,13 +267,13 @@ Ranh giới giữa 2 lớp này là điểm dễ nhầm nhất — quy tắc ph�
 
 ### 4.5. Providers (`app/providers/`)
 
-| Provider | Trách nhiệm | Thứ tự lồng (ngoài → trong) |
-|---|---|---|
-| `ErrorBoundaryProvider` | Bắt lỗi render cấp root (mục 10.3) | 1 (ngoài cùng) |
-| `QueryClientProvider` (TanStack Query) | Cấu hình `QueryClient` toàn cục: `staleTime` mặc định, `retry`, global `onError` (mục 10.2) | 2 |
-| `ThemeProvider` | Đọc `themeStore`, set `data-theme` (UI Spec §16.1) | 3 |
-| `I18nextProvider` | Cấu hình i18next instance, namespace loading (mục 15.3) | 4 |
-| `RouterProvider` | React Router (mục 6) | 5 (trong cùng) |
+| Provider                               | Trách nhiệm                                                                                 | Thứ tự lồng (ngoài → trong) |
+| -------------------------------------- | ------------------------------------------------------------------------------------------- | --------------------------- |
+| `ErrorBoundaryProvider`                | Bắt lỗi render cấp root (mục 10.3)                                                          | 1 (ngoài cùng)              |
+| `QueryClientProvider` (TanStack Query) | Cấu hình `QueryClient` toàn cục: `staleTime` mặc định, `retry`, global `onError` (mục 10.2) | 2                           |
+| `ThemeProvider`                        | Đọc `themeStore`, set `data-theme` (UI Spec §16.1)                                          | 3                           |
+| `I18nextProvider`                      | Cấu hình i18next instance, namespace loading (mục 15.3)                                     | 4                           |
+| `RouterProvider`                       | React Router (mục 6)                                                                        | 5 (trong cùng)              |
 
 Thứ tự này đảm bảo: lỗi ở bất kỳ tầng nào trong (Router, Theme, i18n) đều được `ErrorBoundaryProvider` bắt được; `QueryClient` sẵn sàng trước khi bất kỳ route nào cố gắng fetch.
 
@@ -297,38 +297,34 @@ AstroViet Frontend sử dụng **CSR làm chiến lược mặc định** (Vite 
 - 1 developer duy nhất — độ phức tạp vận hành thêm của SSR (hydration mismatch, data-fetching waterfall phía server) không tương xứng lợi ích ở quy mô MVP.
 - Giữ khả năng chuyển sang SSR sau này (mục 15.5) bằng cách **không khóa kiến trúc vào API chỉ-chạy-được-trên-browser** (ví dụ không dùng `window`/`document` trong logic data-fetching của `features/*/hooks`, chỉ trong `shared/ui` component thực sự cần, có guard).
 
-### 5.1.1. Ngoại lệ có phạm vi hẹp: Build-time Prerender cho Knowledge Base (Sprint F6, `D-F6-K`)
+### 5.1.1. Ngoại lệ có phạm vi hẹp: Build-time Prerender cho Knowledge Base (Sprint F6, `D-F6-K`) & Landing Page (Sprint 6 M4, `O-M4-06`)
 
-Kể từ Sprint F6, kiến trúc bổ sung một **ngoại lệ có phạm vi hẹp** phục vụ SEO cho riêng phân hệ Knowledge Base mà **không** chuyển đổi toàn bộ ứng dụng sang SSR/SSG:
+Kể từ Sprint F6 và mở rộng có kiểm soát tại Sprint 6 M4 (`O-M4-06`, `O-M4-07`, `O-M4-08`), kiến trúc áp dụng một **ngoại lệ có phạm vi hẹp** phục vụ SEO cho các trang công khai trọng yếu mà **không** chuyển đổi toàn bộ ứng dụng sang SSR/SSG:
 
-1. **CSR mặc định vs Prerender phạm vi KB:** Toàn bộ ứng dụng (`/`, `/login`, `/register`, `/app/*`, `*`) vẫn chạy CSR như cũ. Chỉ riêng các route công khai thuộc Knowledge Base (`/knowledge` và 15 route `/knowledge/<slug>`) được prerender tĩnh lúc build.
-2. **Không phải ứng dụng SSR/SSG toàn phần:** Pipeline không dựng server runtime hay framework SSR (không Next.js/Remix); kết quả chỉ gồm **17 file HTML tĩnh** (`dist/knowledge.html`, `dist/knowledge/index.html`, và 15 file `dist/knowledge/<slug>.html`) cùng `dist/sitemap.xml` (16 URL công khai, không bao gồm `/`) và `dist/robots.txt`. Mọi route khác tiếp tục đi qua SPA shell `dist/index.html`.
-3. **Tách biệt hoàn toàn SSR Entry khỏi CSR Entry:** Pipeline sử dụng một **dedicated Knowledge SSR entry** riêng là `src/prerender/entry-server.tsx` (`StaticRouter` + `renderToString`, **không** import `app/router.tsx` hay `app/App.tsx`; output biên dịch nằm tại `dist-ssr/` và **không deploy**), tách biệt với CSR entry `src/main.tsx`.
+1. **CSR mặc định vs Prerender phạm vi công khai:** Các route tương tác/riêng tư (`/login`, `/register`, `/app/*`, `/privacy`, `/terms`, `*`) vẫn chạy CSR như cũ. Chỉ riêng **Landing Page (`/`)** và **Knowledge Base (`/knowledge` và 15 route `/knowledge/<slug>`)** được prerender tĩnh lúc build.
+2. **Không phải ứng dụng SSR/SSG toàn phần:** Pipeline không dựng server runtime hay framework SSR (không Next.js/Remix); kết quả gồm **18 file HTML prerender** (`dist/landing.html`, `dist/knowledge.html`, `dist/knowledge/index.html`, và 15 file `dist/knowledge/<slug>.html` — tổng **19 file `.html`** tính cả SPA shell trung tính `dist/index.html`), cùng `dist/og/astroviet-landing-1200x630.png` (chỉ cho Landing theo `O-M4-07` P1; 17 file KB giữ nguyên `0 og:image` theo `D-F6-D1`), `dist/sitemap.xml` (**17 URL công khai**: `/` đầu tiên + `/knowledge` + 15 bài, sửa có chủ đích từ `D-F6-S1` khi Landing không còn là stub) và `dist/robots.txt`. Mọi route khác tiếp tục đi qua SPA shell `dist/index.html` trung tính (không bao giờ bị ghi đè).
+3. **Tách biệt hoàn toàn SSR Entry khỏi CSR Entry:** Pipeline sử dụng một **dedicated SSR entry** riêng là `src/prerender/entry-server.tsx` (`StaticRouter` + `renderToString`, **không** import `app/router.tsx` hay `app/App.tsx`; output biên dịch nằm tại `dist-ssr/` và **không deploy**), tách biệt với CSR entry `src/main.tsx`.
 4. **Quy trình Build & Conditional Hydration:**
-   - **Build-time (`npm run build`):** `tsc -p tsconfig.app.json --noEmit` → `vite build` (client bundle) → `npm run build:prerender` (`vite build --ssr src/prerender/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs`). Script đọc `dist/index.html` đã build, chèn HTML prerender + metadata vào từng file output, sinh `sitemap.xml` & `robots.txt`, và chạy cổng tự kiểm **`KB-P01..KB-P11`** (làm fail build nếu thiếu `<h1>`/nội dung/metadata hoặc lỗi canonical/sitemap).
-   - **Runtime (`src/main.tsx` → `src/app/hydrate.ts`, `D-F6-A1`):** Trên các route KB có marker `data-prerendered="1"`, sau khi kiểm đủ 7 điều kiện trong `shouldHydrate` (cờ bật, `#root` tồn tại, có marker `data-prerendered="1"`, route là `/knowledge` hoặc `/knowledge/<slug>` hợp lệ, khớp `data-prerender-version` & `data-prerender-route`, có đúng 1 `<h1>`), ứng dụng nạp sẵn dữ liệu bài viết vào `queryClient` rồi mới gọi `hydrateRoot`.
-5. **Route CSR không thay đổi:** Mọi route ngoài Knowledge Base (và slug KB không tồn tại) không thỏa `shouldHydrate` và tiếp tục khởi chạy trực tiếp bằng `createRoot` như trước F6.
+   - **Build-time (`npm run build`):** `tsc -p tsconfig.app.json --noEmit` → `vite build` (client bundle) → `npm run build:prerender` (`vite build --ssr src/prerender/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs`). Script đọc `dist/index.html` đã build, chèn HTML prerender + metadata (và preload `newsreader-semibold.woff2` riêng cho `dist/landing.html`) vào từng file output, sinh `sitemap.xml` & `robots.txt`, và chạy cổng tự kiểm **`KB-P01..KB-P11`** + **`LP-P01..LP-P06`** (làm fail build nếu thiếu `<h1>`/nội dung/metadata, thiếu/lỗi ảnh OG `1200×630` PNG, rò `og:image` sang KB, ô nhiễm `dist/index.html`, hoặc sai canonical/sitemap).
+   - **Runtime (`src/main.tsx` → `src/app/hydrate.ts`, `D-F6-A1`, M4 `S6.4.3c`):** Trên các route có marker `data-prerendered="1"`, sau khi kiểm đủ 7 điều kiện trong `shouldHydrate` (cờ bật, `#root` tồn tại, có marker `data-prerendered="1"`, route là `/`, `/knowledge` hoặc `/knowledge/<slug>` hợp lệ, khớp `data-prerender-version` & `data-prerender-route`, có đúng 1 `<h1>`), ứng dụng nạp sẵn dữ liệu bài viết vào `queryClient` (nếu là bài KB) rồi mới gọi `hydrateRoot`.
+5. **Route CSR không thay đổi:** Mọi route ngoài `/` và `/knowledge*` (và slug KB không tồn tại) không thỏa `shouldHydrate` và tiếp tục khởi chạy trực tiếp bằng `createRoot`. Nếu môi trường hosting chưa bật rule `location = / → landing.html`, `/` nhận `dist/index.html` trung tính và suy giảm an toàn về CSR `createRoot` không lỗi.
 6. **Cơ chế Fallback Hydration (đúng hiện thực `src/app/hydrate.ts`):**
-   - Nếu cờ `VITE_ENABLE_HYDRATION=false` (công tắc tắt / kill-switch tại build-time; mặc định bật sau khi cổng kiểm chứng cục bộ F6.5.8/F6.6.7 đạt PASS) hoặc bất kỳ điều kiện nào của `shouldHydrate` không thỏa ⇒ gọi `createRoot` ngay từ đầu (**không** có teardown/remount, **không** bao giờ khởi tạo hai root trên cùng `#root`).
+   - Nếu cờ `VITE_ENABLE_HYDRATION=false` (công tắc tắt / kill-switch tại build-time; mặc định bật) hoặc bất kỳ điều kiện nào của `shouldHydrate` không thỏa ⇒ gọi `createRoot` ngay từ đầu (**không** có teardown/remount, **không** bao giờ khởi tạo hai root trên cùng `#root`).
    - Nếu `hydrateRoot` đã chạy và gặp sai lệch markup (hydration mismatch) ⇒ callback `onRecoverableError` ghi nhận lỗi qua `reportError` và React tự phục hồi bằng cách render phía client cho boundary bị ảnh hưởng.
 7. **Ranh giới Build-time vs Runtime:**
-   - *Build-time:* Nạp manifest & file `.md` tĩnh trong repo, render HTML đầy đủ (`MarketingLayout` + nội dung trang), chèn `<title>`/`meta description`/`canonical`/OG tối thiểu (không sinh `og:image`, `D-F6-D1`), xuất `sitemap.xml` & `robots.txt`, chạy tự kiểm `KB-P01..KB-P11`.
-   - *Runtime:* Thực hiện conditional hydration, cập nhật và dọn dẹp thẻ metadata khi điều hướng SPA qua `shared/hooks/usePageMeta.ts` (kể cả `robots="noindex"` cho `ArticleNotFound`), và xử lý tương tác client (lọc danh mục, điều hướng SPA giữa các bài).
-8. **Không phụ thuộc Backend hay tính toán chiêm tinh:** Toàn bộ pipeline prerender KB chỉ đọc tài nguyên tĩnh trong repo (`manifest.ts` và `content/**/*.md`), không gọi API Backend và không đụng tới tính toán lá số. *(Lưu ý kỹ thuật: biến `VITE_API_BASE_URL` vẫn cần có lúc build vì SSR bundle nạp layout/store kéo theo `shared/config/env.ts`.)*
+   - _Build-time:_ Nạp nội dung Landing (`features/landing`) và manifest + file `.md` tĩnh của KB, render HTML đầy đủ (`MarketingLayout` + nội dung trang), chèn `<title>`/`meta description`/`canonical`/OG (Landing có `og:image*` `1200×630` và `0 twitter:*`; KB giữ OG tối thiểu `0 og:image` theo `D-F6-D1`), xuất `sitemap.xml` (17 URL) & `robots.txt`, chạy tự kiểm `KB-P01..KB-P11` và `LP-P01..LP-P06`.
+   - _Runtime:_ Thực hiện conditional hydration, cập nhật và dọn dẹp thẻ metadata khi điều hướng SPA qua `shared/hooks/usePageMeta.ts` (kể cả `og:image*` cho Landing và `robots="noindex"` cho `ArticleNotFound`), và xử lý tương tác client.
+8. **Không phụ thuộc Backend hay tính toán chiêm tinh:** Toàn bộ pipeline prerender chỉ đọc tài nguyên tĩnh trong repo (`features/landing`, `manifest.ts` và `content/**/*.md`), không gọi API Backend và không đụng tới tính toán lá số. _(Lưu ý kỹ thuật: biến `VITE_API_BASE_URL` vẫn cần có lúc build vì SSR bundle nạp layout/store kéo theo `shared/config/env.ts`.)_
 
-- **Layout file & yêu cầu hosting (`D-F6-P5`, `D-F6-P5b`, `D-F6-A3`, `D-F6.5-01`, `D-F6-H`, `KG-F6-20`):** Build xuất **cả hai** file `dist/knowledge.html` (bản chính cho `/knowledge`) và `dist/knowledge/index.html` (nội dung giống hệt, canonical `/knowledge` cho `/knowledge/`) để phục vụ đúng trên `vite preview` (nếu thiếu `knowledge.html`, `/knowledge` bị rơi về SPA shell). Trên Nginx production (chưa có cấu hình kiểm chứng thực tế — không kèm snippet chưa test, xem `KG-F6-20`), cần đáp ứng và kiểm chứng trên staging các yêu cầu sau:
-  - `/knowledge` trả về `dist/knowledge.html` (HTTP 200, không lộ `.html`, không redirect 301 sang `/knowledge/`).
-  - `/knowledge/` trả về `dist/knowledge/index.html` (hoặc redirect 301 về canonical `/knowledge` — chốt khi dựng staging).
-  - `/knowledge/<slug>` (slug hợp lệ) trả về `dist/knowledge/<slug>.html` (HTTP 200, không lộ `.html`, không trả nhầm SPA shell `dist/index.html`).
-  - Slug lạ `/knowledge/<unknown>`: tại MVP rơi về SPA shell `dist/index.html` (soft-404: HTTP 200 kèm `robots="noindex"` từ `ArticleNotFound`); mục tiêu khi thiết lập Nginx staging là trả **HTTP 404 thật** mà vẫn giữ giao diện SPA `ArticleNotFound`.
-- **Chính sách URL & Strict Mode (`D-F6-P4`, `D-F6-P4b`, `D-F6-A2`, `D-F6-A4`):** `VITE_SITE_URL` là nguồn duy nhất cho canonical, OG URL và sitemap. Khi `PRERENDER_STRICT=true` (production), build bắt buộc URL hợp lệ dùng `https:` và từ chối `localhost`, IP nội bộ và tên miền dành riêng theo RFC 2606/6761 (`.example`, `.test`, `.invalid`, `example.com/org/net`). Ở chế độ non-strict mặc định, chỉ trường hợp *thiếu* biến mới fallback về `http://localhost:5173` kèm cảnh báo; URL sai cú pháp hoặc giá trị `PRERENDER_STRICT` không hợp lệ luôn làm build fail.
-- **Quyết định tham chiếu:** `D-F6-K`, `D-F6-P1`–`D-F6-P5b`, `D-F6-S1`, `D-F6-D1`, `D-F6-A1`–`D-F6-A4`, `D-F6.5-01`–`D-F6.5-11`.
+- **Layout file & yêu cầu hosting (`D-F6-P5`, `D-F6-P5b`, `D-F6-A3`, `D-F6.5-01`, `D-F6-H`, `O-M4-06`, `KG-F6-20`):** Build xuất `dist/landing.html` (cho `/`), `dist/knowledge.html` và `dist/knowledge/index.html` (cho `/knowledge` và `/knowledge/`), 15 file phẳng `dist/knowledge/<slug>.html`, và giữ nguyên `dist/index.html` làm SPA shell trung tính. Chi tiết yêu cầu cấu hình Nginx (bao gồm `location = /` → `landing.html`, kiểm chứng `HEAD /og/astroviet-landing-1200x630.png` và `curl` HTML thô trên staging M6) xem tại [Landing_Seo_Handoff.md](design/sprint6-m4/Landing_Seo_Handoff.md).
+- **Chính sách URL & Strict Mode (`D-F6-P4`, `D-F6-P4b`, `D-F6-A2`, `D-F6-A4`, `O-M4-09`):** `VITE_SITE_URL` là nguồn duy nhất cho canonical (`${origin}/` cho Landing, không trailing slash cho KB), OG URL, `og:image` và sitemap. Khi `PRERENDER_STRICT=true` (production), build bắt buộc URL hợp lệ dùng `https:` và từ chối `localhost`, IP nội bộ và tên miền dành riêng theo RFC 2606/6761 (`.example`, `.test`, `.invalid`, `example.com/org/net`). Ở chế độ non-strict mặc định, chỉ trường hợp _thiếu_ biến mới fallback về `http://localhost:5173` kèm cảnh báo; URL sai cú pháp hoặc giá trị `PRERENDER_STRICT` không hợp lệ luôn làm build fail.
+- **Quyết định tham chiếu:** `D-F6-K`, `D-F6-P1`–`D-F6-P5b`, `D-F6-S1` _(cập nhật có chủ đích tại M4 `O-M4-08`)_, `D-F6-D1`, `D-F6-A1`–`D-F6-A4`, `D-F6.5-01`–`D-F6.5-11`, `O-M4-06`–`O-M4-09`.
 
 ### 5.2. Lazy Loading & Route-level Code Splitting
 
 - Mọi component trong `pages/` được `React.lazy()` hóa tại nơi khai báo route (mục 6), **không** lazy hóa `widgets/` (layout cần sẵn sàng ngay để tránh layout shift) hay `entities/`/`shared/ui` (quá nhỏ để tách chunk, overhead HTTP request không đáng).
 - Ngưỡng lazy hóa bổ sung trong 1 page (không phải route-level): component **> 40KB gzip ước tính** hoặc phụ thuộc thư viện nặng dùng không thường xuyên — ứng viên rõ nhất là `ChartWheel` (SVG phức tạp + có thể kèm Framer Motion) nếu đo được vượt ngưỡng, tách lazy độc lập khỏi phần còn lại của `chart-viewer` feature.
-- `vite.config.ts` cấu hình `manualChunks` tách riêng: `vendor-react` (react/react-dom/react-router), `vendor-query` (TanStack Query), `vendor-charts` (Recharts khi tích hợp) — tránh 1 vendor chunk khổng lồ chứa mọi thư viện. *(Ghi chú Sprint F4: Recharts và Framer Motion chưa được cài đặt trong dependencies của F4 theo quy định chất lượng; các cấu hình chunk này phục vụ lộ trình tích hợp thư viện ở phase sau)*.
+- `vite.config.ts` cấu hình `manualChunks` tách riêng: `vendor-react` (react/react-dom/react-router), `vendor-query` (TanStack Query), `vendor-charts` (Recharts khi tích hợp) — tránh 1 vendor chunk khổng lồ chứa mọi thư viện. _(Ghi chú Sprint F4: Recharts và Framer Motion chưa được cài đặt trong dependencies của F4 theo quy định chất lượng; các cấu hình chunk này phục vụ lộ trình tích hợp thư viện ở phase sau)_.
 
 ### 5.3. Suspense
 
@@ -338,11 +334,11 @@ Kể từ Sprint F6, kiến trúc bổ sung một **ngoại lệ có phạm vi h
 
 ### 5.4. Tương thích SSR tương lai (thiết kế phòng ngừa, không triển khai)
 
-| Rủi ro SSR | Cách kiến trúc hiện tại đã phòng ngừa |
-|---|---|
-| Zustand không tự isomorphic | Nguyên tắc phòng ngừa đề xuất khởi tạo store qua factory function thay vì singleton. *(Ghi chú as-built F6.7, `D-F6.7-05`: hiện thực hiện tại trong `authStore.ts`, `uiStore.ts`, `preferenceStore.ts` vẫn dùng singleton module-level `create(...)`; build-time prerender KB ở mục 5.1.1 hoạt động an toàn vì chỉ đọc trạng thái khởi tạo một lần trong tiến trình Node không chứa phiên người dùng. Nếu chuyển sang dynamic SSR đa request sau này, cần tái cấu trúc sang per-request store factory.)* |
-| `window`/`localStorage` truy cập trực tiếp | Chỉ truy cập trong `shared/hooks` có guard `typeof window !== 'undefined'`, không rải rác trong feature code |
-| Data-fetching gắn chặt `useEffect` client-only | TanStack Query hook trong `features/*/hooks` đã theo pattern có thể prefetch phía server (`queryOptions` factory, mục 8.3) nếu sau này cần |
+| Rủi ro SSR                                     | Cách kiến trúc hiện tại đã phòng ngừa                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Zustand không tự isomorphic                    | Nguyên tắc phòng ngừa đề xuất khởi tạo store qua factory function thay vì singleton. _(Ghi chú as-built F6.7, `D-F6.7-05`: hiện thực hiện tại trong `authStore.ts`, `uiStore.ts`, `preferenceStore.ts` vẫn dùng singleton module-level `create(...)`; build-time prerender KB ở mục 5.1.1 hoạt động an toàn vì chỉ đọc trạng thái khởi tạo một lần trong tiến trình Node không chứa phiên người dùng. Nếu chuyển sang dynamic SSR đa request sau này, cần tái cấu trúc sang per-request store factory.)_ |
+| `window`/`localStorage` truy cập trực tiếp     | Chỉ truy cập trong `shared/hooks` có guard `typeof window !== 'undefined'`, không rải rác trong feature code                                                                                                                                                                                                                                                                                                                                                                                             |
+| Data-fetching gắn chặt `useEffect` client-only | TanStack Query hook trong `features/*/hooks` đã theo pattern có thể prefetch phía server (`queryOptions` factory, mục 8.3) nếu sau này cần                                                                                                                                                                                                                                                                                                                                                               |
 
 Đây **không** phải cam kết triển khai SSR — chỉ là nguyên tắc "không đóng cửa" khi viết code hiện tại.
 
@@ -384,11 +380,11 @@ Tách `ProtectedRoute` (logic guard) khỏi `AppLayout` (bố cục hiển thị
 
 `ProtectedRoute` đọc trạng thái từ `authStore` (mục 7.3) và có **3 trạng thái**, không phải chỉ 2 (đã login/chưa login):
 
-| Trạng thái `authStore` | Hành vi `ProtectedRoute` |
-|---|---|
+| Trạng thái `authStore`                                                  | Hành vi `ProtectedRoute`                                                                                           |
+| ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
 | `status: 'resolving'` (đang silent-refresh lúc khởi động app, mục 12.2) | Render `Spinner` full-page — **không** redirect vội (tránh flash về `/login` rồi bật lại `/app` gây giật màn hình) |
-| `status: 'authenticated'` | Render `<Outlet />` |
-| `status: 'unauthenticated'` | `<Navigate to={`/login?redirect=${currentPath}`} replace />` |
+| `status: 'authenticated'`                                               | Render `<Outlet />`                                                                                                |
+| `status: 'unauthenticated'`                                             | `<Navigate to={`/login?redirect=${currentPath}`} replace />`                                                       |
 
 Trạng thái thứ 3 (`resolving`) là quyết định kiến trúc quan trọng thường bị bỏ sót trong thiết kế route guard đơn giản — bắt buộc đưa vào từ đầu vì AstroViet dùng Access Token in-memory (mục 12.1), luôn cần silent-refresh mỗi lần tải lại trang.
 
@@ -409,7 +405,7 @@ Route `*` (catch-all, không khớp path nào) render `NotFoundPage` — khác v
 
 ## 7. State Management Architecture
 
-> Frontend UI Specification §15 đã định nghĩa **bảng ánh xạ** "loại state nào dùng công cụ nào" (Server/Client/Form/URL State → TanStack Query/Zustand/React Hook Form/Router). Mục này **không lặp lại bảng đó** — nó giải thích **kiến trúc phân lớp** đằng sau mỗi loại, tức là *code tổ chức ra sao* để việc phân loại đó thực sự được giữ vững khi hệ thống lớn lên.
+> Frontend UI Specification §15 đã định nghĩa **bảng ánh xạ** "loại state nào dùng công cụ nào" (Server/Client/Form/URL State → TanStack Query/Zustand/React Hook Form/Router). Mục này **không lặp lại bảng đó** — nó giải thích **kiến trúc phân lớp** đằng sau mỗi loại, tức là _code tổ chức ra sao_ để việc phân loại đó thực sự được giữ vững khi hệ thống lớn lên.
 
 ### 7.1. Server State — kiến trúc phân lớp trong `features/*`
 
@@ -428,19 +424,19 @@ Component (trong `pages/`, `widgets/`, `entities/` khi cần) **chỉ** import t
 
 Không phải mọi state không-tới-từ-server đều lên Zustand. Quy tắc quyết định:
 
-| Câu hỏi | Kết luận |
-|---|---|
-| State chỉ 1 component (và con trực tiếp của nó) cần biết? | `useState`/`useReducer` cục bộ — không đẩy lên Zustand |
-| State cần chia sẻ giữa ≥ 2 component **không có quan hệ cha-con gần**? | Ứng viên cho Zustand |
-| State cần tồn tại qua nhiều lần unmount/remount (đổi route)? | Ứng viên cho Zustand (hoặc URL State nếu cần share link — mục 7.4) |
+| Câu hỏi                                                                | Kết luận                                                           |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| State chỉ 1 component (và con trực tiếp của nó) cần biết?              | `useState`/`useReducer` cục bộ — không đẩy lên Zustand             |
+| State cần chia sẻ giữa ≥ 2 component **không có quan hệ cha-con gần**? | Ứng viên cho Zustand                                               |
+| State cần tồn tại qua nhiều lần unmount/remount (đổi route)?           | Ứng viên cho Zustand (hoặc URL State nếu cần share link — mục 7.4) |
 
 ### 7.3. Kiến trúc 3 Zustand Store (không phải 1 store khổng lồ, không phải store-per-feature vô hạn)
 
-| Store | Slice chứa | Ai được ghi (write) |
-|---|---|---|
-| `authStore` | `status` (`resolving`/`authenticated`/`unauthenticated`), `accessToken` (in-memory), `user` (thông tin cơ bản từ JWT payload) | **Chỉ** `features/auth/hooks` (login/logout/refresh) — không component nào khác gọi `setState` của store này trực tiếp |
-| `uiStore` | `sidebarCollapsed`, `activeModalId` (nếu cần quản lý modal tập trung) | `widgets/app-layout`, các component Modal-trigger |
-| `preferenceStore` | `theme`, `locale`, `densityMode` (persist `localStorage` qua middleware `persist`, UI Spec §16.1) | `features/theme-preference`, Settings page |
+| Store             | Slice chứa                                                                                                                    | Ai được ghi (write)                                                                                                    |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `authStore`       | `status` (`resolving`/`authenticated`/`unauthenticated`), `accessToken` (in-memory), `user` (thông tin cơ bản từ JWT payload) | **Chỉ** `features/auth/hooks` (login/logout/refresh) — không component nào khác gọi `setState` của store này trực tiếp |
+| `uiStore`         | `sidebarCollapsed`, `activeModalId` (nếu cần quản lý modal tập trung)                                                         | `widgets/app-layout`, các component Modal-trigger                                                                      |
+| `preferenceStore` | `theme`, `locale`, `densityMode` (persist `localStorage` qua middleware `persist`, UI Spec §16.1)                             | `features/theme-preference`, Settings page                                                                             |
 
 **Tại sao 3, không phải 1**: mỗi store có **vòng đời và độ nhạy cảm khác nhau** — `authStore` không persist (bảo mật, mục 12.1), `preferenceStore` persist toàn bộ, `uiStore` không persist và reset khi reload (đúng ý nghĩa "trạng thái UI phiên hiện tại"). Gộp chung 1 store buộc phải xử lý logic persist chọn-lọc-từng-field phức tạp không cần thiết.
 
@@ -480,11 +476,11 @@ Feature Components
 
 Có 2 trường phái phổ biến: (a) generate toàn bộ client (hàm gọi API tự động, kiểu `openapi-generator`), (b) chỉ generate type, tự viết hàm gọi API mỏng bằng tay. AstroViet chọn **(b)**:
 
-| Lý do chọn (b) | Đánh đổi chấp nhận |
-|---|---|
-| Hàm gọi API thủ công trong `features/*/api/` giữ được chỗ để xử lý riêng từng endpoint (ví dụ endpoint search location cần debounce ở tầng hook, không phải tầng API) mà không phải "đấu tranh" với code generate | Phải tự viết wrapper (tốn thời gain đầu, nhưng khối lượng nhỏ vì backend hiện có ít endpoint — Identity + Birth Profile) |
-| 1 Axios instance duy nhất (`shared/api/client.ts`) dễ gắn interceptor JWT (mục 12.1) và error normalize (mục 10.1) tại 1 điểm | Nếu Backend endpoint tăng nhanh (hàng trăm), chi phí viết tay tăng theo — đánh giá lại ở Sprint có > ~30 endpoint (mục 16) |
-| Type vẫn 100% tự động, không lệch contract | — |
+| Lý do chọn (b)                                                                                                                                                                                                    | Đánh đổi chấp nhận                                                                                                         |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Hàm gọi API thủ công trong `features/*/api/` giữ được chỗ để xử lý riêng từng endpoint (ví dụ endpoint search location cần debounce ở tầng hook, không phải tầng API) mà không phải "đấu tranh" với code generate | Phải tự viết wrapper (tốn thời gain đầu, nhưng khối lượng nhỏ vì backend hiện có ít endpoint — Identity + Birth Profile)   |
+| 1 Axios instance duy nhất (`shared/api/client.ts`) dễ gắn interceptor JWT (mục 12.1) và error normalize (mục 10.1) tại 1 điểm                                                                                     | Nếu Backend endpoint tăng nhanh (hàng trăm), chi phí viết tay tăng theo — đánh giá lại ở Sprint có > ~30 endpoint (mục 16) |
+| Type vẫn 100% tự động, không lệch contract                                                                                                                                                                        | —                                                                                                                          |
 
 ### 8.3. Cấu trúc 1 API Service điển hình
 
@@ -496,11 +492,11 @@ Mỗi hàm trong `features/*/api/` nhận input đã validate (Zod, từ `model/
 
 Backend DTO (định dạng JSON qua REST) và Frontend Model (định dạng dùng trong component/state) **không phải lúc nào cũng giống hệt nhau** — lớp `model/mapper.ts` trong mỗi feature chịu trách nhiệm chuyển đổi, ví dụ:
 
-| Backend DTO (theo REST/OpenAPI Spec) | Frontend Model | Lý do cần map |
-|---|---|---|
-| Tọa độ hành tinh dạng số thập phân độ (`degree: 154.3961`) | Object `{ sign, degreeInSign, minute, second }` | UI Spec §4.5 yêu cầu hiển thị dạng `15°23'47″` theo cung — tính toán chuyển đổi 1 lần ở biên, không lặp lại logic này trong từng component hiển thị |
-| ISO 8601 timestamp | `Date` object hoặc giữ nguyên string tùy nơi dùng (`dayjs`/`date-fns` nếu cần format phức tạp — công cụ cụ thể là Open Question, mục 16) | Tránh parse rải rác |
-| Field theo naming convention Backend (xác nhận là `camelCase` dựa trên Coding Standards đã chốt) | Giữ nguyên tên field nếu convention khớp — **không map lại tên chỉ vì thói quen**, chỉ map khi hình dạng dữ liệu thực sự cần đổi |
+| Backend DTO (theo REST/OpenAPI Spec)                                                             | Frontend Model                                                                                                                           | Lý do cần map                                                                                                                                       |
+| ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Tọa độ hành tinh dạng số thập phân độ (`degree: 154.3961`)                                       | Object `{ sign, degreeInSign, minute, second }`                                                                                          | UI Spec §4.5 yêu cầu hiển thị dạng `15°23'47″` theo cung — tính toán chuyển đổi 1 lần ở biên, không lặp lại logic này trong từng component hiển thị |
+| ISO 8601 timestamp                                                                               | `Date` object hoặc giữ nguyên string tùy nơi dùng (`dayjs`/`date-fns` nếu cần format phức tạp — công cụ cụ thể là Open Question, mục 16) | Tránh parse rải rác                                                                                                                                 |
+| Field theo naming convention Backend (xác nhận là `camelCase` dựa trên Coding Standards đã chốt) | Giữ nguyên tên field nếu convention khớp — **không map lại tên chỉ vì thói quen**, chỉ map khi hình dạng dữ liệu thực sự cần đổi         |
 
 **Nguyên tắc quan trọng**: chỉ map khi có lý do thực sự (hình dạng dữ liệu khác, cần tính toán, cần gộp nhiều field). Map "cho có" 1-1 không đổi gì là chi phí bảo trì thừa — nhiều field DTO có thể dùng thẳng làm Model.
 
@@ -526,12 +522,12 @@ Page        →  pages/*                (orchestration thuần)
 
 ### 9.2. Trách nhiệm và ràng buộc từng tầng
 
-| Tầng | Được phép | Không được phép |
-|---|---|---|
-| **Primitive** | Nhận props, quản lý state UI cực nhỏ (ví dụ `open` của Dropdown nếu uncontrolled) | Biết bất kỳ khái niệm domain hay gọi hook feature nào |
-| **Composite** | Compose nhiều Primitive, nhận data đã chuẩn hóa qua props, có thể có state hiển thị cục bộ (ví dụ hover state trong `ChartWheel`) | Tự gọi API, tự đọc Zustand store nghiệp vụ (nhận mọi thứ qua props từ Feature/Page gọi nó) |
-| **Feature** | Gọi hook từ `features/*/hooks`, quản lý form state, xử lý side-effect (submit, navigate sau thành công) | Định nghĩa lại style/token (luôn dùng Primitive/Composite có sẵn) |
-| **Page** | Compose Widget + Feature theo layout của 1 route, đọc route param | Chứa bất kỳ logic nghiệp vụ nào dài hơn vài dòng orchestration — nếu logic phức tạp lên, nó thuộc về 1 hook trong `features/*/hooks`, Page chỉ gọi hook đó |
+| Tầng          | Được phép                                                                                                                         | Không được phép                                                                                                                                            |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Primitive** | Nhận props, quản lý state UI cực nhỏ (ví dụ `open` của Dropdown nếu uncontrolled)                                                 | Biết bất kỳ khái niệm domain hay gọi hook feature nào                                                                                                      |
+| **Composite** | Compose nhiều Primitive, nhận data đã chuẩn hóa qua props, có thể có state hiển thị cục bộ (ví dụ hover state trong `ChartWheel`) | Tự gọi API, tự đọc Zustand store nghiệp vụ (nhận mọi thứ qua props từ Feature/Page gọi nó)                                                                 |
+| **Feature**   | Gọi hook từ `features/*/hooks`, quản lý form state, xử lý side-effect (submit, navigate sau thành công)                           | Định nghĩa lại style/token (luôn dùng Primitive/Composite có sẵn)                                                                                          |
+| **Page**      | Compose Widget + Feature theo layout của 1 route, đọc route param                                                                 | Chứa bất kỳ logic nghiệp vụ nào dài hơn vài dòng orchestration — nếu logic phức tạp lên, nó thuộc về 1 hook trong `features/*/hooks`, Page chỉ gọi hook đó |
 
 ### 9.3. Container/Presentational tách theo tầng, không tách theo file-suffix
 
@@ -539,12 +535,12 @@ AstroViet **không** dùng quy ước đặt tên `*.container.tsx` / `*.present
 
 ### 9.4. Composition Pattern cụ thể
 
-| Pattern | Dùng khi | Ví dụ trong AstroViet |
-|---|---|---|
-| **Slot props** (children hoặc named slot prop) | Composite cần Feature "bơm" nội dung tùy biến vào 1 vị trí cố định | `Card` nhận `header`/`footer` slot (UI Spec §9.3); `PageHeader` nhận `actions` slot (UI Spec §11.5) |
-| **Render prop / function-as-children** | Composite cần chia sẻ *state nội bộ* ra ngoài cho phần render tùy biến | Hiếm dùng trong hệ thống hiện tại — chỉ cân nhắc nếu 1 Composite (ví dụ `ChartWheel`) cần cho Feature tùy biến tooltip nội dung theo dữ liệu hover mà Composite tự quản lý |
-| **Compound Components** (component cha export nhiều sub-component cùng chia sẻ context nội bộ) | Nhóm component luôn đi cùng nhau, có quan hệ ngầm | `Tabs`/`Tabs.List`/`Tabs.Panel` nếu Design System (UI Spec §9.6) triển khai theo hướng này thay vì prop `items` phẳng — quyết định cụ thể để lại cho lúc code hóa Design System, không chốt cứng ở tài liệu kiến trúc |
-| **Custom Hook làm đơn vị composition chính** | Chia sẻ logic (không phải UI) giữa nhiều Feature component | `useAuthGuard`, `useAspectTableFilters` (mục 7.5) — đây là cơ chế "tái sử dụng logic" chính thay thế hoàn toàn HOC/Mixin |
+| Pattern                                                                                        | Dùng khi                                                               | Ví dụ trong AstroViet                                                                                                                                                                                                 |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Slot props** (children hoặc named slot prop)                                                 | Composite cần Feature "bơm" nội dung tùy biến vào 1 vị trí cố định     | `Card` nhận `header`/`footer` slot (UI Spec §9.3); `PageHeader` nhận `actions` slot (UI Spec §11.5)                                                                                                                   |
+| **Render prop / function-as-children**                                                         | Composite cần chia sẻ _state nội bộ_ ra ngoài cho phần render tùy biến | Hiếm dùng trong hệ thống hiện tại — chỉ cân nhắc nếu 1 Composite (ví dụ `ChartWheel`) cần cho Feature tùy biến tooltip nội dung theo dữ liệu hover mà Composite tự quản lý                                            |
+| **Compound Components** (component cha export nhiều sub-component cùng chia sẻ context nội bộ) | Nhóm component luôn đi cùng nhau, có quan hệ ngầm                      | `Tabs`/`Tabs.List`/`Tabs.Panel` nếu Design System (UI Spec §9.6) triển khai theo hướng này thay vì prop `items` phẳng — quyết định cụ thể để lại cho lúc code hóa Design System, không chốt cứng ở tài liệu kiến trúc |
+| **Custom Hook làm đơn vị composition chính**                                                   | Chia sẻ logic (không phải UI) giữa nhiều Feature component             | `useAuthGuard`, `useAspectTableFilters` (mục 7.5) — đây là cơ chế "tái sử dụng logic" chính thay thế hoàn toàn HOC/Mixin                                                                                              |
 
 ### 9.5. Tại sao "Composition over Inheritance" cụ thể nghĩa là gì ở đây
 
@@ -572,14 +568,14 @@ ApiError {
 
 ### 10.2. Global Error Handling (tầng TanStack Query)
 
-`QueryClient` (mục 4.5) cấu hình `defaultOptions.mutations.onError`/`queries.onError` **mặc định** hiện `Toast variant="danger"` (UI Spec §9.4) với message dịch từ `errorCode` qua từ điển (mục 10.5) — đây là **fallback**, không phải hành vi duy nhất. Từng `useMutation`/`useQuery` cụ thể trong `features/*/hooks` có thể override `onError` khi cần xử lý khác (ví dụ lỗi Login hiện `Alert` inline thay vì Toast, mục 10.4 dưới đây — UI Spec §10.3 đã mô tả hành vi thị giác, ở đây là *nơi* logic đó được đặt: trong hook của feature `auth`, không phải trong interceptor toàn cục).
+`QueryClient` (mục 4.5) cấu hình `defaultOptions.mutations.onError`/`queries.onError` **mặc định** hiện `Toast variant="danger"` (UI Spec §9.4) với message dịch từ `errorCode` qua từ điển (mục 10.5) — đây là **fallback**, không phải hành vi duy nhất. Từng `useMutation`/`useQuery` cụ thể trong `features/*/hooks` có thể override `onError` khi cần xử lý khác (ví dụ lỗi Login hiện `Alert` inline thay vì Toast, mục 10.4 dưới đây — UI Spec §10.3 đã mô tả hành vi thị giác, ở đây là _nơi_ logic đó được đặt: trong hook của feature `auth`, không phải trong interceptor toàn cục).
 
 ### 10.3. Error Boundary — 2 cấp, không phải 1
 
-| Cấp | Vị trí | Bắt lỗi gì | Fallback UI |
-|---|---|---|---|
-| **Root** | `app/providers/ErrorBoundaryProvider` (mục 4.5), bọc ngoài cùng `RouterProvider` | Lỗi render không route nào lường trước (bug thật sự, không phải lỗi API) | `PageErrorState` toàn màn hình (UI Spec §18.4) + nút reload |
-| **Route-level** | `errorElement` của từng route (mục 6.6) | Lỗi cục bộ trong 1 page (ví dụ `chartId` không hợp lệ khi parse param) | `PageErrorState` trong `ContentContainer`, Navbar/Sidebar vẫn sống (UI Spec §11.7) |
+| Cấp             | Vị trí                                                                           | Bắt lỗi gì                                                               | Fallback UI                                                                        |
+| --------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------- |
+| **Root**        | `app/providers/ErrorBoundaryProvider` (mục 4.5), bọc ngoài cùng `RouterProvider` | Lỗi render không route nào lường trước (bug thật sự, không phải lỗi API) | `PageErrorState` toàn màn hình (UI Spec §18.4) + nút reload                        |
+| **Route-level** | `errorElement` của từng route (mục 6.6)                                          | Lỗi cục bộ trong 1 page (ví dụ `chartId` không hợp lệ khi parse param)   | `PageErrorState` trong `ContentContainer`, Navbar/Sidebar vẫn sống (UI Spec §11.7) |
 
 **Không** đặt Error Boundary ở cấp từng Feature component nhỏ lẻ (ví dụ quanh từng `InterpretationItem`) — các trường hợp dữ liệu bất thường hoặc thiếu mục được xử lý bằng **data-driven rendering và trạng thái model**, không dùng exception (diễn giải nằm trong `ChartResponse`, lỗi API chart hiển thị Error View của route; các trường hợp unmapped item được cô lập an toàn tại tầng parser domain và báo qua `reportError`, đúng UI Spec §12.6).
 
@@ -606,16 +602,16 @@ Kiến trúc chừa 1 điểm cắm duy nhất — `shared/lib/report-error.ts` 
 
 Memoization (`React.memo`, `useMemo`, `useCallback`) **không** áp dụng mặc định cho mọi component — chi phí đọc code tăng lên không tương xứng lợi ích ở component nhẹ. Áp dụng bắt buộc chỉ khi:
 
-| Trường hợp | Kỹ thuật |
-|---|---|
-| Component nằm trong danh sách lặp lớn (`PlanetTable` row, `Grid` item) và props ổn định giữa các render cha | `React.memo` |
-| Tính toán nặng lặp lại mỗi render (chuyển đổi tọa độ hành tinh sang path SVG trong `ChartWheel`, mục 8.4) | `useMemo` |
-| Callback truyền xuống component đã `React.memo` hóa (tránh phá vỡ memo do reference đổi mỗi render) | `useCallback` |
+| Trường hợp                                                                                                         | Kỹ thuật                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Component nằm trong danh sách lặp lớn (`PlanetTable` row, `Grid` item) và props ổn định giữa các render cha        | `React.memo`                                                                                                |
+| Tính toán nặng lặp lại mỗi render (chuyển đổi tọa độ hành tinh sang path SVG trong `ChartWheel`, mục 8.4)          | `useMemo`                                                                                                   |
+| Callback truyền xuống component đã `React.memo` hóa (tránh phá vỡ memo do reference đổi mỗi render)                | `useCallback`                                                                                               |
 | Phần **tĩnh** của `ChartWheel` (vòng cung hoàng đạo, vòng nhà — không đổi khi hover/chọn hành tinh, UI Spec §20.2) | Tách thành sub-component riêng + `React.memo`, tách biệt hoàn toàn khỏi phần động (đường Aspect, highlight) |
 
 ### 11.2. Bundle Splitting — trách nhiệm phân theo tầng
 
-Kế thừa mục 5.2 (route-level splitting) và bổ sung ở mức **thư viện**: `vite.config.ts` `manualChunks` tách vendor theo nhóm sử dụng (`vendor-charts` chỉ load khi vào page có `ChartWheel`/`ElementChart` — nhờ route-level lazy loading kéo theo, không cần cấu hình tách thủ công phức tạp nếu import đúng chỗ; *(Ghi chú Sprint F4: Recharts/Framer Motion chưa cài đặt ở F4)*). Nguyên tắc: **import thư viện nặng (Recharts, Framer Motion) chỉ trong file thực sự dùng nó** (`entities/astrology/chart-wheel`, không import lại ở `index.ts` barrel file của `entities/astrology` nếu barrel export khiến bundler không tree-shake được — xem 11.5).
+Kế thừa mục 5.2 (route-level splitting) và bổ sung ở mức **thư viện**: `vite.config.ts` `manualChunks` tách vendor theo nhóm sử dụng (`vendor-charts` chỉ load khi vào page có `ChartWheel`/`ElementChart` — nhờ route-level lazy loading kéo theo, không cần cấu hình tách thủ công phức tạp nếu import đúng chỗ; _(Ghi chú Sprint F4: Recharts/Framer Motion chưa cài đặt ở F4)_). Nguyên tắc: **import thư viện nặng (Recharts, Framer Motion) chỉ trong file thực sự dùng nó** (`entities/astrology/chart-wheel`, không import lại ở `index.ts` barrel file của `entities/astrology` nếu barrel export khiến bundler không tree-shake được — xem 11.5).
 
 ### 11.3. Asset Optimization
 
@@ -675,11 +671,11 @@ Nếu Refresh Token dùng `HttpOnly Cookie` (giả định mục 12.2), endpoint
 
 ### 13.1. Enforcement tại tầng công cụ
 
-| Công cụ | Vị trí | Vai trò |
-|---|---|---|
-| ESLint `eslint-plugin-jsx-a11y` | Toàn bộ `src/`, đặc biệt bắt buộc nghiêm ngặt cho `shared/ui` và `entities/astrology` | Bắt lỗi tĩnh (thiếu `alt`, `aria-*` sai) ngay lúc viết code, trước khi tới runtime test |
-| `vitest-axe` (hoặc tương đương) | Component Test (mục 14.2) của mọi component trong `shared/ui`/`entities/astrology` | Definition of Done bắt buộc (UI Spec §17.3) — CI fail nếu thiếu |
-| Storybook a11y addon | Storybook instance (roadmap Project Summary — Component → Storybook → MSW) | Kiểm tra trực quan nhanh trong lúc phát triển component cô lập, trước khi tích hợp vào feature |
+| Công cụ                         | Vị trí                                                                                | Vai trò                                                                                        |
+| ------------------------------- | ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| ESLint `eslint-plugin-jsx-a11y` | Toàn bộ `src/`, đặc biệt bắt buộc nghiêm ngặt cho `shared/ui` và `entities/astrology` | Bắt lỗi tĩnh (thiếu `alt`, `aria-*` sai) ngay lúc viết code, trước khi tới runtime test        |
+| `vitest-axe` (hoặc tương đương) | Component Test (mục 14.2) của mọi component trong `shared/ui`/`entities/astrology`    | Definition of Done bắt buộc (UI Spec §17.3) — CI fail nếu thiếu                                |
+| Storybook a11y addon            | Storybook instance (roadmap Project Summary — Component → Storybook → MSW)            | Kiểm tra trực quan nhanh trong lúc phát triển component cô lập, trước khi tích hợp vào feature |
 
 ### 13.2. Trách nhiệm theo tầng kiến trúc (mục 9)
 
@@ -704,11 +700,11 @@ Ngoại lệ: **E2E test** (Playwright) nằm ở `e2e/` cấp root (ngang hàng
 
 ### 14.2. Ranh giới Unit / Component / Integration Test
 
-| Tầng | Ví dụ | Render gì | Mock gì |
-|---|---|---|---|
-| **Unit** | `formatDegree()`, `birthProfileMapper()` | Không render DOM | Không cần mock (hàm thuần) |
-| **Component** | `<PlanetTable planets={mockData} />` | 1 component cô lập qua custom `render()` (mục 14.3) | Không gọi API thật — data truyền thẳng qua props (mục 9.2, Composite không tự fetch) |
-| **Integration** | `<ChartDetailPage />` toàn bộ, hoặc 1 Feature (`features/birth-profile`) với router thật | Nhiều component ghép lại, qua route thật | **MSW** chặn network layer (mục 14.5) — đây là điểm khác biệt cốt lõi so với Component Test: Integration Test cho phép data-fetching thật chạy, chỉ mock ở biên HTTP |
+| Tầng            | Ví dụ                                                                                    | Render gì                                           | Mock gì                                                                                                                                                              |
+| --------------- | ---------------------------------------------------------------------------------------- | --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Unit**        | `formatDegree()`, `birthProfileMapper()`                                                 | Không render DOM                                    | Không cần mock (hàm thuần)                                                                                                                                           |
+| **Component**   | `<PlanetTable planets={mockData} />`                                                     | 1 component cô lập qua custom `render()` (mục 14.3) | Không gọi API thật — data truyền thẳng qua props (mục 9.2, Composite không tự fetch)                                                                                 |
+| **Integration** | `<ChartDetailPage />` toàn bộ, hoặc 1 Feature (`features/birth-profile`) với router thật | Nhiều component ghép lại, qua route thật            | **MSW** chặn network layer (mục 14.5) — đây là điểm khác biệt cốt lõi so với Component Test: Integration Test cho phép data-fetching thật chạy, chỉ mock ở biên HTTP |
 
 Vì kiến trúc Composite (`entities/`) **không tự fetch data** (mục 9.2), phần lớn Component Test không cần MSW — đây là hệ quả trực tiếp của quyết định kiến trúc mục 9, không phải may mắn: tách "component nhận props" khỏi "component tự fetch" giúp bản thân việc test rẻ hơn nhiều.
 
@@ -780,4 +776,4 @@ Danh sách quyết định kiến trúc **cố ý để ngỏ**, cần chốt tr
 
 ---
 
-*Hết tài liệu. Frontend Architecture Specification này cùng Frontend UI Specification tạo thành bộ đôi tài liệu bắt buộc đọc trước khi bootstrap `frontend/` project. Mọi thay đổi kiến trúc phát sinh trong quá trình code hóa phải được cập nhật ngược lại tài liệu này trước khi merge, theo đúng nguyên tắc Single Source of Truth.*
+_Hết tài liệu. Frontend Architecture Specification này cùng Frontend UI Specification tạo thành bộ đôi tài liệu bắt buộc đọc trước khi bootstrap `frontend/` project. Mọi thay đổi kiến trúc phát sinh trong quá trình code hóa phải được cập nhật ngược lại tài liệu này trước khi merge, theo đúng nguyên tắc Single Source of Truth._

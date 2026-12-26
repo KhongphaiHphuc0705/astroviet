@@ -44,9 +44,10 @@ The backend is designed as a **Modular Monolith**, allowing future evolution if 
 - **User & Birth Profile Management**
   - Registration, Login, Logout, JWT Access Token + HTTP-only Refresh Token Rotation
   - Birth Profile CRUD with GeoNames location autocomplete (with short-lived TTL cache) and historical timezone resolution (`geo-tz`)
-- **Knowledge Base (MVP)**
+- **Public Landing Page & Knowledge Base (MVP)**
+  - Public Vietnamese Landing Page (`/`) with static Light/Dark chart preview, session-aware CTAs, self-hosted `1200×630` Open Graph image (`public/og/astroviet-landing-1200x630.png`), and dedicated prerendered `dist/landing.html`
   - 15 Vietnamese astrology articles across 5 categories (`fundamentals`, `planets`, `signs`, `houses`, `aspects`)
-  - Build-time Static Prerender SSR (`17` HTML files + `sitemap.xml` + `robots.txt`) with hydration verification
+  - Build-time Static Prerender SSR (`18` prerendered HTML files: `landing.html` + `17` Knowledge Base files, plus neutral `index.html`, `sitemap.xml` with `17` URLs, and `robots.txt`) with `KB-P01..P11` / `LP-P01..P06` validation and hydration verification
 - **Security & API Hardening**
   - In-memory rate limiting across sensitive endpoints (`HTTP 429` + `RATE_LIMIT_EXCEEDED` + `Retry-After`)
   - Environment-configurable Express `TRUST_PROXY` (defaults to `false`)
@@ -113,11 +114,11 @@ astroviet/
 │   ├── scripts/                 # Static prerender & hydration verification scripts
 │   └── src/
 │       ├── app/                 # Routing, providers, styles
-│       ├── features/            # auth, birth-profile, chart, knowledge-base (15 MD articles)
-│       ├── pages/               # Home, auth, app/profiles, app/charts, knowledge
+│       ├── features/            # auth, birth-profile, chart, knowledge-base (15 MD articles), landing
+│       ├── pages/               # Home (Landing), auth, legal, app/profiles, app/charts, app/settings, knowledge
 │       ├── widgets/             # AppLayout, AuthLayout, MarketingLayout, UserMenu
 │       ├── shared/              # API client + 429-safe refresh coordinator, stores, UI primitives
-│       └── prerender/           # SSR entry & validation (KB-P01..P11)
+│       └── prerender/           # SSR entry & validation (KB-P01..P11, LP-P01..P06)
 └── docs/                        # Product, API, architecture, database, frontend, legal & sprint specs
 ```
 
