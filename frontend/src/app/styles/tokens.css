@@ -210,6 +210,10 @@
     --color-auth-action-pressed: #754b15;
     --color-auth-input-boundary: var(--color-slate-500);
     --color-auth-orbit-line: #bfc5d6;
+    --color-marketing-action: var(--color-auth-action);
+    --color-marketing-action-hover: var(--color-auth-action-hover);
+    --color-marketing-action-pressed: var(--color-auth-action-pressed);
+    --color-marketing-instrument-line: var(--color-auth-orbit-line);
     --color-header-brand: #94651f;
     --auth-backdrop-gradient:
       radial-gradient(
@@ -235,6 +239,10 @@
     --color-auth-action-pressed: #c58f4d;
     --color-auth-input-boundary: var(--color-slate-400);
     --color-auth-orbit-line: #2d385c;
+    --color-marketing-action: var(--color-auth-action);
+    --color-marketing-action-hover: var(--color-auth-action-hover);
+    --color-marketing-action-pressed: var(--color-auth-action-pressed);
+    --color-marketing-instrument-line: var(--color-auth-orbit-line);
     --color-header-brand: var(--color-brass-400);
     --auth-backdrop-gradient:
       radial-gradient(
@@ -263,6 +271,12 @@
     --color-input-boundary: var(--color-auth-input-boundary);
     --color-input-hint: var(--color-text-secondary);
   }
+
+  [data-marketing-layout] {
+    --color-accent-action: var(--color-marketing-action);
+    --color-input-boundary: var(--color-auth-input-boundary);
+    --color-input-hint: var(--color-text-secondary);
+  }
 }
 
 @layer components {
@@ -272,6 +286,26 @@
 
   .auth-link {
     @apply rounded-sm text-accent-action underline-offset-4 hover:text-auth-action-hover hover:underline focus-visible:underline focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none active:text-auth-action-pressed;
+  }
+
+  .marketing-link {
+    @apply rounded-sm text-accent-action underline-offset-4 hover:text-marketing-action-hover hover:underline focus-visible:underline focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none active:text-marketing-action-pressed;
+  }
+
+  .landing-preview-light {
+    display: block;
+  }
+
+  .landing-preview-dark {
+    display: none;
+  }
+
+  [data-theme="dark"] .landing-preview-light {
+    display: none;
+  }
+
+  [data-theme="dark"] .landing-preview-dark {
+    display: block;
   }
 
   [data-auth-layout] .auth-tint-danger {

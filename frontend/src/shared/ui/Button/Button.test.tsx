@@ -7,7 +7,7 @@ import { axe } from "vitest-axe";
 import { Button } from "./index";
 
 describe("Button", () => {
-  it("scopes solid action states to Auth and preserves opacity elsewhere", () => {
+  it("scopes solid action states to Auth and Marketing while preserving opacity elsewhere", () => {
     render(<Button>Submit</Button>);
     expect(screen.getByRole("button")).toHaveClass(
       "bg-accent-action",
@@ -18,6 +18,11 @@ describe("Button", () => {
       "auth:active:opacity-100",
       "auth:hover:bg-auth-action-hover",
       "auth:active:bg-auth-action-pressed",
+      "marketing:hover:opacity-100",
+      "marketing:active:opacity-100",
+      "marketing:hover:bg-marketing-action-hover",
+      "marketing:active:bg-marketing-action-pressed",
+      "marketing:h-hit-area",
     );
   });
 
@@ -35,6 +40,9 @@ describe("Button", () => {
       "auth:hover:text-auth-action-hover",
       "auth:active:text-auth-action-pressed",
       "auth:focus-visible:underline",
+      "marketing:hover:text-marketing-action-hover",
+      "marketing:active:text-marketing-action-pressed",
+      "marketing:focus-visible:underline",
     );
     expect(screen.getByRole("button")).toHaveClass(
       "bg-danger",

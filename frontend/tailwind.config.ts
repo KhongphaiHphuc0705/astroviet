@@ -23,6 +23,8 @@ export default {
       "accent-action": "var(--color-accent-action)",
       "auth-action-hover": "var(--color-auth-action-hover)",
       "auth-action-pressed": "var(--color-auth-action-pressed)",
+      "marketing-action-hover": "var(--color-marketing-action-hover)",
+      "marketing-action-pressed": "var(--color-marketing-action-pressed)",
       "input-boundary": "var(--color-input-boundary)",
       "input-hint": "var(--color-input-hint)",
       "header-brand": "var(--color-header-brand)",
@@ -143,6 +145,7 @@ export default {
   plugins: [
     plugin(({ addVariant }) => {
       addVariant("auth", "[data-auth-layout] &");
+      addVariant("marketing", "[data-marketing-layout] &");
     }),
   ],
 } satisfies Config;

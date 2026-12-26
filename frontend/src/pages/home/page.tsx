@@ -1,8 +1,28 @@
+import {
+  ChartPreview,
+  FinalCta,
+  HowItWorks,
+  KnowledgeTeaser,
+  LandingDisclaimer,
+  LandingHero,
+  ValueCards,
+} from "@features/landing";
+import { useAuthStore } from "@shared/stores/authStore";
+
 export default function HomePage() {
+  const authStatus = useAuthStore((state) => state.status);
+
   return (
-    <div className="flex flex-col items-center justify-center p-8 text-center">
-      <h1 className="text-display-sm font-semibold">Trang chủ</h1>
-      <p className="text-body-base mt-4 text-subtle">AstroViet — Coming soon</p>
+    <div className="space-y-10 py-2 sm:space-y-12 lg:space-y-14">
+      <LandingHero authStatus={authStatus} />
+      <ChartPreview />
+      <ValueCards />
+      <KnowledgeTeaser />
+      <HowItWorks />
+      <div className="space-y-6">
+        <FinalCta authStatus={authStatus} />
+        <LandingDisclaimer />
+      </div>
     </div>
   );
 }

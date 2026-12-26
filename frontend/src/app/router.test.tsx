@@ -72,8 +72,14 @@ describe("Router Integration Tests", () => {
 
     // Lazy route resolves đúng component sau khi import() promise resolve
     expect(
-      await screen.findByText(/AstroViet — Coming soon/i),
+      await screen.findByRole("heading", {
+        level: 1,
+        name: /Khám phá bản đồ sao phương Tây của bạn/i,
+      }),
     ).toBeInTheDocument();
+    expect(
+      screen.queryByText(/AstroViet — Coming soon/i),
+    ).not.toBeInTheDocument();
   });
 
   it("Guest route (/login) render đúng AuthLayout khi authStore = unauthenticated", async () => {
@@ -528,9 +534,14 @@ describe("Router Integration Tests", () => {
       await user.click(brandLinks[0]!);
 
       expect(
-        await screen.findByText(/AstroViet — Coming soon/i, undefined, {
-          timeout: 5000,
-        }),
+        await screen.findByRole(
+          "heading",
+          {
+            level: 1,
+            name: /Khám phá bản đồ sao phương Tây của bạn/i,
+          },
+          { timeout: 5000 },
+        ),
       ).toBeInTheDocument();
       await waitFor(() => {
         expect(document.title).toBe("AstroViet");

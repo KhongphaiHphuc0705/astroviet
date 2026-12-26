@@ -6,10 +6,11 @@ import { describe, expect, it } from "vitest";
 
 const css = parse(readFileSync(join(__dirname, "tokens.css"), "utf8"));
 
-function palette(theme: string, auth = false) {
+function palette(theme: string, scope?: "auth" | "marketing") {
   const values = new Map<string, string>();
   const selectors = [":root", theme];
-  if (auth) selectors.push("[data-auth-layout]");
+  if (scope === "auth") selectors.push("[data-auth-layout]");
+  if (scope === "marketing") selectors.push("[data-marketing-layout]");
   for (const selector of new Set(selectors)) {
     css.walkRules((rule) => {
       if (!rule.selectors.includes(selector)) return;
@@ -51,14 +52,20 @@ describe.each([":root", '[data-theme="light"]', '[data-theme="dark"]'])(
   (theme) => {
     const dark = theme === '[data-theme="dark"]';
     const base = palette(theme);
-    const auth = palette(theme, true);
+    const auth = palette(theme, "auth");
+    const marketing = palette(theme, "marketing");
     const actions = [
       "accent-action",
       "auth-action-hover",
       "auth-action-pressed",
     ].map(auth);
+    const marketingActions = [
+      "accent-action",
+      "marketing-action-hover",
+      "marketing-action-pressed",
+    ].map(marketing);
 
-    it("keeps the original palette outside AuthLayout", () => {
+    it("keeps the original palette outside AuthLayout and MarketingLayout", () => {
       expect(base("accent-primary")).toBe(dark ? "#d4a05e" : "#c08a3e");
       expect(base("text-muted")).toBe(dark ? "#6b7280" : "#9ca3af");
       expect(base("accent-action")).toBe(base("accent-primary"));
@@ -66,28 +73,41 @@ describe.each([":root", '[data-theme="light"]', '[data-theme="dark"]'])(
       expect(base("input-hint")).toBe(base("text-muted"));
     });
 
-    it("matches the approved Auth palette", () => {
-      expect(actions).toEqual(
-        dark
-          ? ["#d4a05e", "#dfae74", "#c58f4d"]
-          : ["#94651f", "#865a1c", "#754b15"],
-      );
+    it("matches the approved Auth and Marketing palettes", () => {
+      const expectedActions = dark
+        ? ["#d4a05e", "#dfae74", "#c58f4d"]
+        : ["#94651f", "#865a1c", "#754b15"];
+      expect(actions).toEqual(expectedActions);
+      expect(marketingActions).toEqual(expectedActions);
       expect(auth("input-boundary")).toBe(dark ? "#9ca3af" : "#6b7280");
+      expect(marketing("input-boundary")).toBe(dark ? "#9ca3af" : "#6b7280");
       expect(auth("input-hint")).toBe(dark ? "#9ca3af" : "#4b5563");
+      expect(marketing("input-hint")).toBe(dark ? "#9ca3af" : "#4b5563");
       expect(auth("auth-orbit-line")).toBe(dark ? "#2d385c" : "#bfc5d6");
+      expect(marketing("marketing-instrument-line")).toBe(
+        dark ? "#2d385c" : "#bfc5d6",
+      );
       expect(base("header-brand")).toBe(dark ? "#d4a05e" : "#94651f");
       expect(
         contrast(base("header-brand"), base("bg-surface")),
       ).toBeGreaterThanOrEqual(4.5);
     });
 
-    it("meets contrast thresholds on the card, footer and controls", () => {
+    it("meets contrast thresholds on the card, footer, marketing actions and controls", () => {
       for (const action of actions) {
         expect(contrast(auth("text-on-accent"), action)).toBeGreaterThanOrEqual(
           4.5,
         );
         for (const bg of ["bg-surface", "bg-canvas"]) {
           expect(contrast(action, auth(bg))).toBeGreaterThanOrEqual(4.5);
+        }
+      }
+      for (const action of marketingActions) {
+        expect(
+          contrast(marketing("text-on-accent"), action),
+        ).toBeGreaterThanOrEqual(4.5);
+        for (const bg of ["bg-surface", "bg-canvas"]) {
+          expect(contrast(action, marketing(bg))).toBeGreaterThanOrEqual(4.5);
         }
       }
       for (const bg of ["bg-surface", "bg-canvas", "bg-surface-hover"]) {

@@ -282,4 +282,112 @@ describe("MarketingLayout", () => {
       ).toHaveAttribute("href", GEONAMES_URL);
     });
   });
+
+  describe("M4 Marketing Scope, Navigation & Touch Targets (S6.4.2b/c, O-M4-03/04/05)", () => {
+    it("applies data-marketing-layout scope and removes duplicate 'Giới thiệu' link", () => {
+      const { container } = renderWithProviders(
+        <MarketingLayout>Home</MarketingLayout>,
+        { initialEntries: ["/"] },
+      );
+
+      expect(
+        container.querySelector("[data-marketing-layout]"),
+      ).toBeInTheDocument();
+      expect(
+        screen.queryByRole("link", { name: "Giới thiệu", hidden: true }),
+      ).not.toBeInTheDocument();
+    });
+
+    it("marks 'Trang chủ' NavLink active on / and inactive on /knowledge", () => {
+      const { unmount } = renderWithProviders(
+        <MarketingLayout>Home</MarketingLayout>,
+        { initialEntries: ["/"] },
+      );
+
+      const desktopNav = screen.getByRole("navigation", {
+        name: "Điều hướng chính",
+        hidden: true,
+      });
+      const mobileNav = screen.getByRole("navigation", {
+        name: "Điều hướng chính (Mobile)",
+        hidden: true,
+      });
+      const desktopHomeLink = within(desktopNav).getByRole("link", {
+        name: "Trang chủ",
+        hidden: true,
+      });
+      const desktopKbLink = within(desktopNav).getByRole("link", {
+        name: "Kiến thức",
+        hidden: true,
+      });
+      expect(desktopHomeLink).toHaveAttribute("aria-current", "page");
+      expect(desktopHomeLink).toHaveClass("border-b-2", "border-accent-action");
+      expect(desktopKbLink).toHaveClass("border-b-2", "border-transparent");
+      expect(
+        within(mobileNav).getByRole("link", {
+          name: "Trang chủ",
+          hidden: true,
+        }),
+      ).toHaveAttribute("aria-current", "page");
+      unmount();
+
+      renderWithProviders(<MarketingLayout>KB</MarketingLayout>, {
+        initialEntries: ["/knowledge"],
+      });
+      const kbDesktopNav = screen.getByRole("navigation", {
+        name: "Điều hướng chính",
+        hidden: true,
+      });
+      expect(
+        within(kbDesktopNav).getByRole("link", {
+          name: "Trang chủ",
+          hidden: true,
+        }),
+      ).not.toHaveAttribute("aria-current");
+    });
+
+    it("closes mobile drawer when clicking 'Trang chủ' and preserves >=44px hit-area classes", () => {
+      useUiStore.setState({ mobileDrawerOpen: true });
+      renderWithProviders(<MarketingLayout>Home</MarketingLayout>, {
+        initialEntries: ["/"],
+      });
+
+      expect(screen.getByLabelText("Menu")).toHaveClass(
+        "h-hit-area",
+        "w-hit-area",
+      );
+      expect(screen.getByLabelText("Đóng menu")).toHaveClass(
+        "h-hit-area",
+        "w-hit-area",
+      );
+
+      const mobileNav = screen.getByRole("navigation", {
+        name: "Điều hướng chính (Mobile)",
+        hidden: true,
+      });
+      const homeLink = within(mobileNav).getByRole("link", {
+        name: "Trang chủ",
+        hidden: true,
+      });
+      expect(homeLink).toHaveClass("min-h-hit-area");
+      fireEvent.click(homeLink);
+      expect(useUiStore.getState().mobileDrawerOpen).toBe(false);
+    });
+
+    it("renders layout-preserving placeholders when auth status is resolving", () => {
+      useAuthStore.setState({
+        status: "resolving",
+        accessToken: null,
+        user: null,
+      });
+      renderWithProviders(<MarketingLayout>Home</MarketingLayout>);
+
+      expect(
+        screen.getByTestId("marketing-header-cta-placeholder"),
+      ).toHaveAttribute("aria-hidden", "true");
+      expect(
+        screen.getByTestId("marketing-mobile-cta-placeholder"),
+      ).toHaveAttribute("aria-hidden", "true");
+    });
+  });
 });
