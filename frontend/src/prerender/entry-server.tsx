@@ -47,6 +47,12 @@ import {
 
 export const LANDING_ROUTE_PATH = "/";
 export const LANDING_HTML_FILENAME = "landing.html";
+/**
+ * Landing-only font preload for hero `<h1>` and section headings (M4 S6.4.4 / O-M4-10).
+ * Injected solely into `dist/landing.html` (never into neutral `dist/index.html` or KB HTML).
+ */
+export const LANDING_DISPLAY_FONT_PRELOAD =
+  '<link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/newsreader/newsreader-semibold.woff2" />';
 
 export type PrerenderRoute =
   | {
@@ -188,7 +194,10 @@ export function buildHead(
     const seo = buildLandingSeo(siteUrl);
     return {
       seo,
-      headTags: serializeLandingHeadTags(seo, { marker: true }),
+      headTags: [
+        LANDING_DISPLAY_FONT_PRELOAD,
+        serializeLandingHeadTags(seo, { marker: true }),
+      ].join("\n"),
     };
   }
 

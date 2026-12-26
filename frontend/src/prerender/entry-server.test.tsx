@@ -130,10 +130,14 @@ describe("Dedicated SSR Entry — entry-server.tsx (KB-U-ssr, D-F6-P1, D-F6.5-05
     expect(landingHead.headTags).toContain(
       `property="og:image:alt" content="${LANDING_OG_IMAGE_ALT}"`,
     );
+    expect(landingHead.headTags).toContain(
+      'rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/newsreader/newsreader-semibold.woff2"',
+    );
     expect(landingHead.headTags).not.toContain("twitter:");
 
     const listHead = buildHead({ kind: "list", url: "/knowledge" }, siteUrl);
     expect(listHead.headTags).not.toContain("og:image");
+    expect(listHead.headTags).not.toContain("newsreader-semibold.woff2");
   });
 
   it("should render /knowledge listing with single h1, filter group, main#main-content, and article cards (Scenario 1)", async () => {

@@ -231,17 +231,23 @@ Môi trường đo: Windows, `Node v22.18.0`, `npm run build`, `VITE_SITE_URL=ht
 | Tổng `dist/assets/`     | `65` file                             | `1,183,079` | `375,451`    | Tổng cộng từng file                                                                     |
 | Font tự host (`woff2`)  | `7` file                              | `176,684`   | `175,806`    | `font-display: swap`                                                                    |
 
-### 14.2 So sánh bundle tạm thời sau S6.4.2 (`dev@f7de356`) & Đo thủ công (`S6.4.4`)
+### 14.2 So sánh bundle sau S6.4.3c / S6.4.4 (`a12eff2` + preload `landing.html`) & Đo thủ công (`S6.4.4`)
 
-So sánh cùng môi trường Windows (`Node v22.18.0`, `Node zlib.gzipSync`) giữa mốc S6.4.0 (`25f0523`) và S6.4.2 (`f7de356`):
+So sánh cùng môi trường Windows (`Node v22.18.0`, `Node zlib.gzipSync`) giữa mốc S6.4.0 (`25f0523`, [build.json](evidence/sprint6_m4_before/build.json)) và S6.4.4 ([perf-metrics.json](evidence/sprint6_m4_performance/perf-metrics.json), [README.md](evidence/sprint6_m4_performance/README.md)):
 
-| Hạng mục      | Mốc S6.4.0 (`25f0523`) | Sau S6.4.2 (`f7de356`)        | Chênh lệch gzip | Ngân sách `O-M4-10`    | Trạng thái                                               |
-| ------------- | ---------------------- | ----------------------------- | --------------- | ---------------------- | -------------------------------------------------------- |
-| JS entry      | `80,245 B` gzip        | `80,760 B` gzip (`266,196 B`) | **`+515 B`**    | `≤ +2,048 B` (`2 KB`)  | **Đạt**                                                  |
-| CSS chính     | `12,667 B` gzip        | `14,552 B` gzip (`87,765 B`)  | **`+1,885 B`**  | `≤ +3,072 B` (`3 KB`)  | **Đạt**                                                  |
-| Chunk Landing | _(stub)_               | `5,977 B` gzip (`21,154 B`)   | `5,977 B`       | `≤ 15,360 B` (`15 KB`) | **Đạt** (`hasChartWheel: false`, `hasKbManifest: false`) |
+| Hạng mục                     | Mốc S6.4.0 (`25f0523`)                       | Sau S6.4.4 (`a12eff2` + preload)                      | Chênh lệch gzip | Ngân sách `O-M4-10`    | Trạng thái                                                                               |
+| ---------------------------- | -------------------------------------------- | ----------------------------------------------------- | --------------- | ---------------------- | ---------------------------------------------------------------------------------------- |
+| JS entry                     | `80,245 B` gzip (`263,736 B`)                | `80,790 B` gzip (`266,280 B`)                         | **`+545 B`**    | `≤ +2,048 B` (`2 KB`)  | **Đạt**                                                                                  |
+| CSS chính                    | `12,667 B` gzip (`72,886 B`)                 | `14,552 B` gzip (`87,765 B`)                          | **`+1,885 B`**  | `≤ +3,072 B` (`3 KB`)  | **Đạt**                                                                                  |
+| Chunk Landing                | _(stub)_                                     | `6,909 B` gzip (`23,519 B`)                           | `6,909 B`       | `≤ 15,360 B` (`15 KB`) | **Đạt** (`containsChartWheel: false`, `containsKbContent: false`)                        |
+| Shared chunk `schemas`       | `55,983 B` gzip (`185,178 B`)                | `55,983 B` gzip (`185,178 B`)                         | `0 B`           | Ngoài phạm vi M4 (M7)  | Không đổi                                                                                |
+| Tổng `dist/assets/`          | `65` file · `375,451 B` gzip (`1,183,079 B`) | `66` file · `384,816 B` gzip (`1,224,851 B`)          | `+9,365 B`      | —                      | Đã ghi nhận                                                                              |
+| CLS `verify:hydration` (`/`) | _(chưa có `landing.html`)_                   | `0.0003` (`1280×800`) / `0` (`375×667`), max `0.0003` | —               | `< 0,1`                | **Đạt** ([hydration-report.json](evidence/sprint6_m4_performance/hydration-report.json)) |
 
-- **Số đo chốt sau S6.4.3c + Đo thủ công DevTools/Lighthouse (`S6.4.4`):** `NOT VERIFIED — HUMAN CONFIRMATION REQUIRED` _(không ghi số liệu Lighthouse/LCP/CLS khi chưa đo ở S6.4.4)_.
+- **Tối ưu & kiểm chứng tự động (`PRELIMINARY`, xem chi tiết [sprint6_m4_performance/README.md](evidence/sprint6_m4_performance/README.md)):**
+  - Đã thêm preload `newsreader-semibold.woff2` **chỉ cho `dist/landing.html`** (`entry-server.tsx`, giữ nguyên `dist/index.html` và 17 file KB); trên 4G font tiêu đề hoàn tất trước FCP (`CLS = 0` mobile / `0.0002` desktop).
+  - `imgsMissingDimensions: 0`, `svgsMissingSizing: 0`, render-blocking chỉ `1` file CSS (`/assets/index-CMCQT3Gi.css`), `prefers-reduced-motion: reduce` có `0` animation đang chạy & `0` animation vô hạn (`KG-S6-21` giữ nguyên cho Auth M3).
+- **Đo thủ công DevTools/Lighthouse của Owner (4G throttling):** `NOT VERIFIED — HUMAN CONFIRMATION REQUIRED` _(không ghi bất kỳ điểm số Lighthouse nào khi chưa đo trực tiếp)_.
 
 ---
 

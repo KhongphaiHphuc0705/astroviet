@@ -152,10 +152,8 @@ export function readPrerenderMarker(
 }
 
 async function defaultPreloadArticle(slug: string): Promise<boolean> {
-  const [{ knowledgeContentService, knowledgeKeys }] = await Promise.all([
-    import("@features/knowledge-base"),
-    import("@pages/knowledge/detail/page"),
-  ]);
+  const { knowledgeContentService, knowledgeKeys } =
+    await import("@features/knowledge-base");
 
   const result = await knowledgeContentService.getArticle(slug);
   if (result.status !== "found") {

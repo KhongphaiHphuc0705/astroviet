@@ -1,0 +1,596 @@
+{
+  "timestamp": "2026-12-26T03:40:16.732Z",
+  "sha": "a12eff21ae7d9e8873fcbb0694dce91e101883c5",
+  "baselineSha": "25f0523136a032a2b60939f0f6afbc76d310bc07",
+  "environment": "Windows, Node v22.18.0, npm run build, VITE_SITE_URL=http://localhost:5173, PRERENDER_STRICT=false",
+  "measurement": "Bytes, Node zlib.gzipSync default options, totals sum per-file measurements",
+  "build": {
+    "htmlCount": 19,
+    "indexHtml": {
+      "raw": 2813,
+      "gzip": 1056
+    },
+    "landingHtml": {
+      "raw": 41308,
+      "gzip": 7521
+    },
+    "entryJs": {
+      "file": "assets/index-CFnhyV-o.js",
+      "raw": 266280,
+      "gzip": 80790
+    },
+    "mainCss": {
+      "file": "assets/index-CMCQT3Gi.css",
+      "raw": 87765,
+      "gzip": 14552
+    },
+    "landingChunk": {
+      "file": "assets/page-Dssq_jKJ.js",
+      "raw": 23519,
+      "gzip": 6909,
+      "containsChartWheel": false,
+      "containsKbContent": false
+    },
+    "schemasChunk": {
+      "file": "assets/schemas-DdppeUnA.js",
+      "raw": 185178,
+      "gzip": 55983
+    },
+    "assets": {
+      "count": 66,
+      "raw": 1224851,
+      "gzip": 384816
+    },
+    "fonts": {
+      "count": 7,
+      "raw": 176684,
+      "gzip": 175806
+    },
+    "media": {
+      "ogImage": {
+        "raw": 279076,
+        "gzip": 278931
+      },
+      "previewLight": {
+        "raw": 133111,
+        "gzip": 130324
+      },
+      "previewDark": {
+        "raw": 134496,
+        "gzip": 131425
+      }
+    },
+    "deltasVsBaseline": {
+      "entryJsGzipDelta": 545,
+      "entryJsBudgetGzip": 2048,
+      "entryJsWithinBudget": true,
+      "mainCssGzipDelta": 1885,
+      "mainCssBudgetGzip": 3072,
+      "mainCssWithinBudget": true,
+      "landingChunkGzip": 6909,
+      "landingChunkBudgetGzip": 15360,
+      "landingChunkWithinBudget": true,
+      "assetsRawDelta": 41772,
+      "assetsGzipDelta": 9365
+    }
+  },
+  "runtime": {
+    "desktopLocal": {
+      "bootMode": "hydrate",
+      "fcpMs": 1032,
+      "lcp": {
+        "startTime": 1040,
+        "size": 207831,
+        "tagName": "IMG",
+        "id": "",
+        "text": "",
+        "url": "http://localhost:4192/images/landing-chart-preview-light.png"
+      },
+      "cls": 0,
+      "clsEntries": [],
+      "blockingResources": [
+        {
+          "name": "/assets/index-CMCQT3Gi.css",
+          "initiatorType": "link",
+          "renderBlockingStatus": "blocking",
+          "transferSize": 88065,
+          "startTime": 55.3,
+          "responseEnd": 101.3,
+          "duration": 46
+        }
+      ],
+      "fontResources": [
+        {
+          "name": "/fonts/inter/inter-regular.woff2",
+          "initiatorType": "link",
+          "renderBlockingStatus": "non-blocking",
+          "transferSize": 25652,
+          "startTime": 52.8,
+          "responseEnd": 79.9,
+          "duration": 27.1
+        },
+        {
+          "name": "/fonts/newsreader/newsreader-semibold.woff2",
+          "initiatorType": "link",
+          "renderBlockingStatus": "non-blocking",
+          "transferSize": 29036,
+          "startTime": 55.6,
+          "responseEnd": 132.9,
+          "duration": 77.3
+        },
+        {
+          "name": "/fonts/ibm-plex-mono/ibm-plex-mono-regular.woff2",
+          "initiatorType": "css",
+          "renderBlockingStatus": "non-blocking",
+          "transferSize": 17212,
+          "startTime": 182.8,
+          "responseEnd": 191.1,
+          "duration": 8.3
+        }
+      ],
+      "loadedFonts": [
+        "Newsreader:600",
+        "IBM Plex Mono:400"
+      ],
+      "imgCount": 2,
+      "imgsMissingDimensions": [],
+      "imgs": [
+        {
+          "src": "/images/landing-chart-preview-light.png",
+          "widthAttr": "1144",
+          "heightAttr": "848",
+          "loading": "lazy",
+          "decoding": "async",
+          "hasExplicitDimensions": true
+        },
+        {
+          "src": "/images/landing-chart-preview-dark.png",
+          "widthAttr": "1144",
+          "heightAttr": "848",
+          "loading": "lazy",
+          "decoding": "async",
+          "hasExplicitDimensions": true
+        }
+      ],
+      "svgCount": 9,
+      "svgsMissingSizing": [],
+      "runningAnimations": [
+        "unnamed",
+        "unnamed",
+        "landing-badge-highlight",
+        "landing-astro-ring-counter",
+        "landing-astro-ticks-settle",
+        "landing-astro-triangle-draw",
+        "landing-astro-marker-in",
+        "landing-astro-marker-in"
+      ],
+      "pendingReveals": 4,
+      "invisibleRevealItems": 19
+    },
+    "mobileLocal": {
+      "bootMode": "hydrate",
+      "fcpMs": 228,
+      "lcp": {
+        "startTime": 228,
+        "size": 16192,
+        "tagName": "H1",
+        "id": "landing-hero-heading",
+        "text": "Khám phá bản đồ sao phương Tây của bạn",
+        "url": null
+      },
+      "cls": 0,
+      "clsEntries": [],
+      "blockingResources": [
+        {
+          "name": "/assets/index-CMCQT3Gi.css",
+          "initiatorType": "link",
+          "renderBlockingStatus": "blocking",
+          "transferSize": 88065,
+          "startTime": 19.2,
+          "responseEnd": 51.9,
+          "duration": 32.7
+        }
+      ],
+      "fontResources": [
+        {
+          "name": "/fonts/inter/inter-regular.woff2",
+          "initiatorType": "link",
+          "renderBlockingStatus": "non-blocking",
+          "transferSize": 25652,
+          "startTime": 17.3,
+          "responseEnd": 36.3,
+          "duration": 19
+        },
+        {
+          "name": "/fonts/newsreader/newsreader-semibold.woff2",
+          "initiatorType": "link",
+          "renderBlockingStatus": "non-blocking",
+          "transferSize": 29036,
+          "startTime": 19.4,
+          "responseEnd": 85.6,
+          "duration": 66.2
+        },
+        {
+          "name": "/fonts/ibm-plex-mono/ibm-plex-mono-regular.woff2",
+          "initiatorType": "css",
+          "renderBlockingStatus": "non-blocking",
+          "transferSize": 17212,
+          "startTime": 99.2,
+          "responseEnd": 216.2,
+          "duration": 117
+        }
+      ],
+      "loadedFonts": [
+        "Newsreader:600",
+        "IBM Plex Mono:400"
+      ],
+      "imgCount": 2,
+      "imgsMissingDimensions": [],
+      "imgs": [
+        {
+          "src": "/images/landing-chart-preview-light.png",
+          "widthAttr": "1144",
+          "heightAttr": "848",
+          "loading": "lazy",
+          "decoding": "async",
+          "hasExplicitDimensions": true
+        },
+        {
+          "src": "/images/landing-chart-preview-dark.png",
+          "widthAttr": "1144",
+          "heightAttr": "848",
+          "loading": "lazy",
+          "decoding": "async",
+          "hasExplicitDimensions": true
+        }
+      ],
+      "svgCount": 9,
+      "svgsMissingSizing": [],
+      "runningAnimations": [],
+      "pendingReveals": 4,
+      "invisibleRevealItems": 19
+    },
+    "desktop4g": {
+      "bootMode": "hydrate",
+      "fcpMs": 2600,
+      "lcp": {
+        "startTime": 4560,
+        "size": 207831,
+        "tagName": "IMG",
+        "id": "",
+        "text": "",
+        "url": "http://localhost:4192/images/landing-chart-preview-light.png"
+      },
+      "cls": 0.0002,
+      "clsEntries": [
+        {
+          "value": 0.0002,
+          "startTime": 4682.8
+        }
+      ],
+      "blockingResources": [
+        {
+          "name": "/assets/index-CMCQT3Gi.css",
+          "initiatorType": "link",
+          "renderBlockingStatus": "blocking",
+          "transferSize": 88065,
+          "startTime": 186,
+          "responseEnd": 2515.4,
+          "duration": 2329.4
+        }
+      ],
+      "fontResources": [
+        {
+          "name": "/fonts/inter/inter-regular.woff2",
+          "initiatorType": "link",
+          "renderBlockingStatus": "non-blocking",
+          "transferSize": 25652,
+          "startTime": 184.4,
+          "responseEnd": 899.5,
+          "duration": 715.1
+        },
+        {
+          "name": "/fonts/newsreader/newsreader-semibold.woff2",
+          "initiatorType": "link",
+          "renderBlockingStatus": "non-blocking",
+          "transferSize": 29036,
+          "startTime": 186,
+          "responseEnd": 2515.3,
+          "duration": 2329.3
+        },
+        {
+          "name": "/fonts/ibm-plex-mono/ibm-plex-mono-regular.woff2",
+          "initiatorType": "css",
+          "renderBlockingStatus": "non-blocking",
+          "transferSize": 17212,
+          "startTime": 2523.6,
+          "responseEnd": 3167.3,
+          "duration": 643.7
+        }
+      ],
+      "loadedFonts": [
+        "Newsreader:600",
+        "IBM Plex Mono:400"
+      ],
+      "imgCount": 2,
+      "imgsMissingDimensions": [],
+      "imgs": [
+        {
+          "src": "/images/landing-chart-preview-light.png",
+          "widthAttr": "1144",
+          "heightAttr": "848",
+          "loading": "lazy",
+          "decoding": "async",
+          "hasExplicitDimensions": true
+        },
+        {
+          "src": "/images/landing-chart-preview-dark.png",
+          "widthAttr": "1144",
+          "heightAttr": "848",
+          "loading": "lazy",
+          "decoding": "async",
+          "hasExplicitDimensions": true
+        }
+      ],
+      "svgCount": 9,
+      "svgsMissingSizing": [],
+      "runningAnimations": [],
+      "pendingReveals": 4,
+      "invisibleRevealItems": 19
+    },
+    "mobile4g": {
+      "bootMode": "hydrate",
+      "fcpMs": 2560,
+      "lcp": {
+        "startTime": 2560,
+        "size": 16192,
+        "tagName": "H1",
+        "id": "landing-hero-heading",
+        "text": "Khám phá bản đồ sao phương Tây của bạn",
+        "url": null
+      },
+      "cls": 0,
+      "clsEntries": [],
+      "blockingResources": [
+        {
+          "name": "/assets/index-CMCQT3Gi.css",
+          "initiatorType": "link",
+          "renderBlockingStatus": "blocking",
+          "transferSize": 88065,
+          "startTime": 188.3,
+          "responseEnd": 2486.9,
+          "duration": 2298.6
+        }
+      ],
+      "fontResources": [
+        {
+          "name": "/fonts/inter/inter-regular.woff2",
+          "initiatorType": "link",
+          "renderBlockingStatus": "non-blocking",
+          "transferSize": 25652,
+          "startTime": 186.7,
+          "responseEnd": 919,
+          "duration": 732.3
+        },
+        {
+          "name": "/fonts/newsreader/newsreader-semibold.woff2",
+          "initiatorType": "link",
+          "renderBlockingStatus": "non-blocking",
+          "transferSize": 29036,
+          "startTime": 188.3,
+          "responseEnd": 2486.7,
+          "duration": 2298.4
+        },
+        {
+          "name": "/fonts/ibm-plex-mono/ibm-plex-mono-regular.woff2",
+          "initiatorType": "css",
+          "renderBlockingStatus": "non-blocking",
+          "transferSize": 17212,
+          "startTime": 2494.4,
+          "responseEnd": 3128.9,
+          "duration": 634.5
+        }
+      ],
+      "loadedFonts": [
+        "Newsreader:600",
+        "IBM Plex Mono:400"
+      ],
+      "imgCount": 2,
+      "imgsMissingDimensions": [],
+      "imgs": [
+        {
+          "src": "/images/landing-chart-preview-light.png",
+          "widthAttr": "1144",
+          "heightAttr": "848",
+          "loading": "lazy",
+          "decoding": "async",
+          "hasExplicitDimensions": true
+        },
+        {
+          "src": "/images/landing-chart-preview-dark.png",
+          "widthAttr": "1144",
+          "heightAttr": "848",
+          "loading": "lazy",
+          "decoding": "async",
+          "hasExplicitDimensions": true
+        }
+      ],
+      "svgCount": 9,
+      "svgsMissingSizing": [],
+      "runningAnimations": [],
+      "pendingReveals": 4,
+      "invisibleRevealItems": 19
+    },
+    "desktopReduced": {
+      "bootMode": "hydrate",
+      "fcpMs": 140,
+      "lcp": {
+        "startTime": 160,
+        "size": 207831,
+        "tagName": "IMG",
+        "id": "",
+        "text": "",
+        "url": "http://localhost:4192/images/landing-chart-preview-light.png"
+      },
+      "cls": 0.0002,
+      "clsEntries": [
+        {
+          "value": 0.0002,
+          "startTime": 170.5
+        }
+      ],
+      "blockingResources": [
+        {
+          "name": "/assets/index-CMCQT3Gi.css",
+          "initiatorType": "link",
+          "renderBlockingStatus": "blocking",
+          "transferSize": 88065,
+          "startTime": 10.3,
+          "responseEnd": 30.6,
+          "duration": 20.3
+        }
+      ],
+      "fontResources": [
+        {
+          "name": "/fonts/inter/inter-regular.woff2",
+          "initiatorType": "link",
+          "renderBlockingStatus": "non-blocking",
+          "transferSize": 25652,
+          "startTime": 9.2,
+          "responseEnd": 19.9,
+          "duration": 10.7
+        },
+        {
+          "name": "/fonts/newsreader/newsreader-semibold.woff2",
+          "initiatorType": "link",
+          "renderBlockingStatus": "non-blocking",
+          "transferSize": 29036,
+          "startTime": 10.5,
+          "responseEnd": 42.7,
+          "duration": 32.2
+        },
+        {
+          "name": "/fonts/ibm-plex-mono/ibm-plex-mono-regular.woff2",
+          "initiatorType": "css",
+          "renderBlockingStatus": "non-blocking",
+          "transferSize": 17212,
+          "startTime": 66.8,
+          "responseEnd": 69.8,
+          "duration": 3
+        }
+      ],
+      "loadedFonts": [
+        "Newsreader:600",
+        "IBM Plex Mono:400"
+      ],
+      "imgCount": 2,
+      "imgsMissingDimensions": [],
+      "imgs": [
+        {
+          "src": "/images/landing-chart-preview-light.png",
+          "widthAttr": "1144",
+          "heightAttr": "848",
+          "loading": "lazy",
+          "decoding": "async",
+          "hasExplicitDimensions": true
+        },
+        {
+          "src": "/images/landing-chart-preview-dark.png",
+          "widthAttr": "1144",
+          "heightAttr": "848",
+          "loading": "lazy",
+          "decoding": "async",
+          "hasExplicitDimensions": true
+        }
+      ],
+      "svgCount": 9,
+      "svgsMissingSizing": [],
+      "runningAnimations": [],
+      "pendingReveals": 0,
+      "invisibleRevealItems": 0
+    },
+    "mobileReduced": {
+      "bootMode": "hydrate",
+      "fcpMs": 148,
+      "lcp": {
+        "startTime": 148,
+        "size": 24893,
+        "tagName": "P",
+        "id": "",
+        "text": "Nhập ngày sinh, nơi sinh và giờ sinh nếu biết để lập bản đồ sao cá nhân (lá số n",
+        "url": null
+      },
+      "cls": 0,
+      "clsEntries": [],
+      "blockingResources": [
+        {
+          "name": "/assets/index-CMCQT3Gi.css",
+          "initiatorType": "link",
+          "renderBlockingStatus": "blocking",
+          "transferSize": 88065,
+          "startTime": 11.2,
+          "responseEnd": 28.5,
+          "duration": 17.3
+        }
+      ],
+      "fontResources": [
+        {
+          "name": "/fonts/inter/inter-regular.woff2",
+          "initiatorType": "link",
+          "renderBlockingStatus": "non-blocking",
+          "transferSize": 25652,
+          "startTime": 9.9,
+          "responseEnd": 22,
+          "duration": 12.1
+        },
+        {
+          "name": "/fonts/newsreader/newsreader-semibold.woff2",
+          "initiatorType": "link",
+          "renderBlockingStatus": "non-blocking",
+          "transferSize": 29036,
+          "startTime": 11.3,
+          "responseEnd": 47.2,
+          "duration": 35.9
+        },
+        {
+          "name": "/fonts/ibm-plex-mono/ibm-plex-mono-regular.woff2",
+          "initiatorType": "css",
+          "renderBlockingStatus": "non-blocking",
+          "transferSize": 17212,
+          "startTime": 70.7,
+          "responseEnd": 73.7,
+          "duration": 3
+        }
+      ],
+      "loadedFonts": [
+        "Newsreader:600",
+        "IBM Plex Mono:400"
+      ],
+      "imgCount": 2,
+      "imgsMissingDimensions": [],
+      "imgs": [
+        {
+          "src": "/images/landing-chart-preview-light.png",
+          "widthAttr": "1144",
+          "heightAttr": "848",
+          "loading": "lazy",
+          "decoding": "async",
+          "hasExplicitDimensions": true
+        },
+        {
+          "src": "/images/landing-chart-preview-dark.png",
+          "widthAttr": "1144",
+          "heightAttr": "848",
+          "loading": "lazy",
+          "decoding": "async",
+          "hasExplicitDimensions": true
+        }
+      ],
+      "svgCount": 9,
+      "svgsMissingSizing": [],
+      "runningAnimations": [],
+      "pendingReveals": 0,
+      "invisibleRevealItems": 0
+    }
+  }
+}
