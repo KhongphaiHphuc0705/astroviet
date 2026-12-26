@@ -163,3 +163,91 @@ export function buildLandingSeo(siteUrl?: string): PageMeta {
     },
   };
 }
+
+function escapeLandingHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+export interface SerializeLandingHeadTagsOptions {
+  /** Stamps `data-prerendered="1"` onto every generated tag so `usePageMeta` reconciles without duplicates. */
+  readonly marker?: boolean;
+}
+
+/**
+ * Serializes Landing `PageMeta` into escaped `<meta>` and `<link>` HTML tags for `dist/landing.html` (S6.4.3c).
+ *
+ * - Emits `description`, `canonical`, `og:title`, `og:description`, `og:type`, `og:url`,
+ *   and `og:image` (+ `width`, `height`, `alt`) when present.
+ * - Intentionally never emits `twitter:*` tags (O-M4-07b).
+ * - Kept separate from Knowledge Base `serializeHeadTags` so KB's "0 og:image" invariant stays structural.
+ */
+export function serializeLandingHeadTags(
+  seo: PageMeta,
+  options?: SerializeLandingHeadTagsOptions,
+): string {
+  if (!seo.title || seo.title.trim().length === 0) {
+    throw new LandingSeoError(
+      "Landing SEO title must be non-empty",
+      "EMPTY_TITLE",
+    );
+  }
+  if (!seo.description || seo.description.trim().length === 0) {
+    throw new LandingSeoError(
+      "Landing SEO description must be non-empty",
+      "EMPTY_DESCRIPTION",
+    );
+  }
+
+  const markerAttr = options?.marker ? ' data-prerendered="1"' : "";
+  const tags: string[] = [
+    `<meta name="description" content="${escapeLandingHtml(seo.description)}"${markerAttr} />`,
+  ];
+
+  if (seo.canonicalUrl) {
+    tags.push(
+      `<link rel="canonical" href="${escapeLandingHtml(seo.canonicalUrl)}"${markerAttr} />`,
+    );
+  }
+
+  if (seo.openGraph) {
+    tags.push(
+      `<meta property="og:title" content="${escapeLandingHtml(seo.openGraph.title)}"${markerAttr} />`,
+      `<meta property="og:description" content="${escapeLandingHtml(seo.openGraph.description)}"${markerAttr} />`,
+      `<meta property="og:type" content="${escapeLandingHtml(seo.openGraph.type)}"${markerAttr} />`,
+    );
+
+    if (seo.openGraph.url) {
+      tags.push(
+        `<meta property="og:url" content="${escapeLandingHtml(seo.openGraph.url)}"${markerAttr} />`,
+      );
+    }
+
+    if (seo.openGraph.image) {
+      tags.push(
+        `<meta property="og:image" content="${escapeLandingHtml(seo.openGraph.image)}"${markerAttr} />`,
+      );
+      if (seo.openGraph.imageWidth !== undefined) {
+        tags.push(
+          `<meta property="og:image:width" content="${escapeLandingHtml(String(seo.openGraph.imageWidth))}"${markerAttr} />`,
+        );
+      }
+      if (seo.openGraph.imageHeight !== undefined) {
+        tags.push(
+          `<meta property="og:image:height" content="${escapeLandingHtml(String(seo.openGraph.imageHeight))}"${markerAttr} />`,
+        );
+      }
+      if (seo.openGraph.imageAlt) {
+        tags.push(
+          `<meta property="og:image:alt" content="${escapeLandingHtml(seo.openGraph.imageAlt)}"${markerAttr} />`,
+        );
+      }
+    }
+  }
+
+  return tags.join("\n");
+}

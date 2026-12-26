@@ -9,10 +9,18 @@ import {
   serializeHeadTags,
   type KnowledgeArticleMetadata,
 } from "@features/knowledge-base";
+import {
+  buildLandingSeo,
+  LANDING_CONTENT,
+  LANDING_OG_IMAGE_HEIGHT,
+  LANDING_OG_IMAGE_WIDTH,
+  serializeLandingHeadTags,
+} from "@features/landing";
 
 import { PRERENDER_VERSION } from "./marker";
 import {
   injectIntoTemplate,
+  MAX_LANDING_OG_IMAGE_BYTES,
   MIN_ARTICLE_TEXT_LENGTH,
   validatePrerenderOutput,
   type PrerenderValidationInput,
@@ -420,5 +428,290 @@ describe("validatePrerenderOutput (KB-P01..KB-P11)", () => {
     });
     const resEmptyNonStrict = validatePrerenderOutput(emptyNonStrict);
     expect(resEmptyNonStrict.ok).toBe(true);
+  });
+});
+
+function createSyntheticPng(
+  width: number,
+  height: number,
+  byteLength = 64,
+): Uint8Array {
+  const bytes = new Uint8Array(Math.max(24, byteLength));
+  // 8-byte PNG signature
+  bytes.set([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a], 0);
+  // 4-byte IHDR length (13)
+  bytes.set([0x00, 0x00, 0x00, 0x0d], 8);
+  // "IHDR"
+  bytes.set([0x49, 0x48, 0x44, 0x52], 12);
+  const view = new DataView(bytes.buffer);
+  view.setUint32(16, width, false);
+  view.setUint32(20, height, false);
+  return bytes;
+}
+
+function buildValidFixtureWithLanding(options?: {
+  siteUrl?: string;
+  strict?: boolean;
+  articles?: readonly KnowledgeArticleMetadata[];
+}): PrerenderValidationInput {
+  const siteUrl = options?.siteUrl ?? "https://astroviet.vn";
+  const strict = options?.strict ?? true;
+  const articles = options?.articles ?? SAMPLE_ARTICLES;
+  const base = buildValidFixture({ siteUrl, strict, articles });
+
+  const landingSeo = buildLandingSeo(siteUrl);
+  const landingHtml = injectIntoTemplate({
+    templateHtml: TEMPLATE_HTML,
+    appHtml: `<main id="main-content"><h1>${LANDING_CONTENT.hero.title}</h1><a href="/register">Tạo tài khoản</a></main>`,
+    routePath: "/",
+    seo: landingSeo,
+    headTags: serializeLandingHeadTags(landingSeo, { marker: true }),
+  });
+
+  return {
+    ...base,
+    htmlFiles: {
+      ...base.htmlFiles,
+      "landing.html": landingHtml,
+    },
+    sitemapXml: buildSitemapXml({ siteUrl, articles, includeHome: true }),
+    indexHtml: TEMPLATE_HTML,
+    landingOgImageBytes: createSyntheticPng(
+      LANDING_OG_IMAGE_WIDTH,
+      LANDING_OG_IMAGE_HEIGHT,
+      1024,
+    ),
+    includeLanding: true,
+  };
+}
+
+describe("validatePrerenderOutput — Landing LP-P01..LP-P06 & two-way negative cases (M4 S6.4.3c)", () => {
+  it("should PASS all 17 checks (KB-P01..KB-P11 + LP-P01..LP-P06) for valid KB + Landing output", () => {
+    const res = validatePrerenderOutput(buildValidFixtureWithLanding());
+    expect(res.ok).toBe(true);
+    expect(res.errors).toEqual([]);
+    expect(res.checks).toHaveLength(17);
+    expect(res.checks.every((c) => c.status === "pass")).toBe(true);
+  });
+
+  it("LP-P01 & LP-P02: should fail when Landing canonical, title, or og:image is missing or twitter:* is added", () => {
+    const fixture = buildValidFixtureWithLanding();
+    const withoutOgImage = fixture.htmlFiles["landing.html"]!.replace(
+      /<meta property="og:image"[^>]*\/>/,
+      "",
+    );
+    const resNoImage = validatePrerenderOutput({
+      ...fixture,
+      htmlFiles: { ...fixture.htmlFiles, "landing.html": withoutOgImage },
+    });
+    expect(resNoImage.ok).toBe(false);
+    expect(resNoImage.checks.find((c) => c.id === "LP-P02")?.status).toBe(
+      "fail",
+    );
+    expect(resNoImage.checks.find((c) => c.id === "LP-P04")?.status).toBe(
+      "fail",
+    );
+
+    const withTwitter = fixture.htmlFiles["landing.html"]!.replace(
+      "</head>",
+      '<meta name="twitter:card" content="summary_large_image" /></head>',
+    );
+    const resTwitter = validatePrerenderOutput({
+      ...fixture,
+      htmlFiles: { ...fixture.htmlFiles, "landing.html": withTwitter },
+    });
+    expect(resTwitter.checks.find((c) => c.id === "LP-P02")?.status).toBe(
+      "fail",
+    );
+
+    const wrongCanonical = fixture.htmlFiles["landing.html"]!.replace(
+      'rel="canonical" href="https://astroviet.vn/"',
+      'rel="canonical" href="https://astroviet.vn"',
+    );
+    const resCanonical = validatePrerenderOutput({
+      ...fixture,
+      htmlFiles: { ...fixture.htmlFiles, "landing.html": wrongCanonical },
+    });
+    expect(resCanonical.checks.find((c) => c.id === "LP-P01")?.status).toBe(
+      "fail",
+    );
+  });
+
+  it("LP-P03: should fail when landing.html contains Coming soon or wrong <h1> count", () => {
+    const fixture = buildValidFixtureWithLanding();
+    const withComingSoon = fixture.htmlFiles["landing.html"]!.replace(
+      "Tạo tài khoản",
+      "Coming soon",
+    );
+    const resComingSoon = validatePrerenderOutput({
+      ...fixture,
+      htmlFiles: { ...fixture.htmlFiles, "landing.html": withComingSoon },
+    });
+    expect(resComingSoon.checks.find((c) => c.id === "LP-P03")?.status).toBe(
+      "fail",
+    );
+
+    const twoH1 = fixture.htmlFiles["landing.html"]!.replace(
+      "</main>",
+      "<h1>Extra</h1></main>",
+    );
+    const resTwoH1 = validatePrerenderOutput({
+      ...fixture,
+      htmlFiles: { ...fixture.htmlFiles, "landing.html": twoH1 },
+    });
+    expect(resTwoH1.checks.find((c) => c.id === "LP-P03")?.status).toBe("fail");
+  });
+
+  it("LP-P04: should fail when OG image asset is missing, invalid PNG, wrong dimensions, or > 300 KB", () => {
+    const fixture = buildValidFixtureWithLanding();
+
+    const resMissing = validatePrerenderOutput({
+      ...fixture,
+      landingOgImageBytes: null,
+    });
+    expect(resMissing.checks.find((c) => c.id === "LP-P04")?.status).toBe(
+      "fail",
+    );
+
+    const resNotPng = validatePrerenderOutput({
+      ...fixture,
+      landingOgImageBytes: new TextEncoder().encode(
+        "not a png binary payload!!",
+      ),
+    });
+    expect(resNotPng.checks.find((c) => c.id === "LP-P04")?.status).toBe(
+      "fail",
+    );
+
+    const resWrongDim = validatePrerenderOutput({
+      ...fixture,
+      landingOgImageBytes: createSyntheticPng(800, 600, 1024),
+    });
+    expect(resWrongDim.checks.find((c) => c.id === "LP-P04")?.status).toBe(
+      "fail",
+    );
+
+    const resTooLarge = validatePrerenderOutput({
+      ...fixture,
+      landingOgImageBytes: createSyntheticPng(
+        LANDING_OG_IMAGE_WIDTH,
+        LANDING_OG_IMAGE_HEIGHT,
+        MAX_LANDING_OG_IMAGE_BYTES + 1,
+      ),
+    });
+    expect(resTooLarge.checks.find((c) => c.id === "LP-P04")?.status).toBe(
+      "fail",
+    );
+  });
+
+  it("LP-P05: should fail when #root prerender route or version on landing.html is wrong", () => {
+    const fixture = buildValidFixtureWithLanding();
+    const badRoute = fixture.htmlFiles["landing.html"]!.replace(
+      'data-prerender-route="/"',
+      'data-prerender-route="/home"',
+    );
+    const res = validatePrerenderOutput({
+      ...fixture,
+      htmlFiles: { ...fixture.htmlFiles, "landing.html": badRoute },
+    });
+    expect(res.checks.find((c) => c.id === "LP-P05")?.status).toBe("fail");
+  });
+
+  it("LP-P06 & KB-P04 (two-way negative): should fail when og:image leaks into KB HTML or canonical/OG leaks into index.html", () => {
+    const fixture = buildValidFixtureWithLanding();
+
+    // Direction 1: og:image leaked into a KB article file
+    const leakedKb = fixture.htmlFiles[
+      "knowledge/what-is-astrology.html"
+    ]!.replace(
+      "</head>",
+      '<meta property="og:image" content="https://astroviet.vn/og/astroviet-landing-1200x630.png" /></head>',
+    );
+    const resKbLeak = validatePrerenderOutput({
+      ...fixture,
+      htmlFiles: {
+        ...fixture.htmlFiles,
+        "knowledge/what-is-astrology.html": leakedKb,
+      },
+    });
+    expect(resKbLeak.checks.find((c) => c.id === "KB-P04")?.status).toBe(
+      "fail",
+    );
+    expect(resKbLeak.checks.find((c) => c.id === "LP-P06")?.status).toBe(
+      "fail",
+    );
+
+    // Direction 2: neutral index.html polluted with canonical / OG / prerender marker
+    const pollutedIndex = TEMPLATE_HTML.replace(
+      "</head>",
+      '<link rel="canonical" href="https://astroviet.vn/" /><meta property="og:title" content="Leak" /></head>',
+    );
+    const resIndexLeak = validatePrerenderOutput({
+      ...fixture,
+      indexHtml: pollutedIndex,
+    });
+    expect(resIndexLeak.checks.find((c) => c.id === "LP-P06")?.status).toBe(
+      "fail",
+    );
+  });
+
+  it("KB-P05 (sitemap parity): should fail when / is in sitemap without valid landing.html, duplicated, or missing trailing slash", () => {
+    const fixture = buildValidFixtureWithLanding();
+
+    // Case 1: sitemap has / while landing.html is missing
+    const withoutLanding = Object.fromEntries(
+      Object.entries(fixture.htmlFiles).filter(
+        ([key]) => key !== "landing.html",
+      ),
+    );
+    const resMissingLanding = validatePrerenderOutput({
+      ...fixture,
+      htmlFiles: withoutLanding,
+    });
+    expect(
+      resMissingLanding.checks.find((c) => c.id === "LP-P01")?.status,
+    ).toBe("fail");
+    expect(
+      resMissingLanding.checks.find((c) => c.id === "KB-P05")?.status,
+    ).toBe("fail");
+
+    // Case 2: duplicate / in sitemap
+    const dupRootSitemap = fixture.sitemapXml.replace(
+      "<url>\n    <loc>https://astroviet.vn/</loc>\n  </url>",
+      "<url>\n    <loc>https://astroviet.vn/</loc>\n  </url>\n  <url>\n    <loc>https://astroviet.vn/</loc>\n  </url>",
+    );
+    const resDupRoot = validatePrerenderOutput({
+      ...fixture,
+      sitemapXml: dupRootSitemap,
+    });
+    expect(resDupRoot.checks.find((c) => c.id === "KB-P05")?.status).toBe(
+      "fail",
+    );
+
+    // Case 3: bare origin without trailing slash
+    const bareRootSitemap = fixture.sitemapXml.replace(
+      "<loc>https://astroviet.vn/</loc>",
+      "<loc>https://astroviet.vn</loc>",
+    );
+    const resBareRoot = validatePrerenderOutput({
+      ...fixture,
+      sitemapXml: bareRootSitemap,
+    });
+    expect(resBareRoot.checks.find((c) => c.id === "KB-P05")?.status).toBe(
+      "fail",
+    );
+  });
+
+  it("KB-P11: should fail strict mode if landing.html contains http:// og:image", () => {
+    const fixture = buildValidFixtureWithLanding({ strict: true });
+    const httpOgImage = fixture.htmlFiles["landing.html"]!.replace(
+      "https://astroviet.vn/og/astroviet-landing-1200x630.png",
+      "http://astroviet.vn/og/astroviet-landing-1200x630.png",
+    );
+    const res = validatePrerenderOutput({
+      ...fixture,
+      htmlFiles: { ...fixture.htmlFiles, "landing.html": httpOgImage },
+    });
+    expect(res.checks.find((c) => c.id === "KB-P11")?.status).toBe("fail");
   });
 });

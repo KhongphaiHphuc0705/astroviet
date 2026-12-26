@@ -10,9 +10,11 @@ import {
   knowledgeKeys,
   SLUG_PATTERN,
 } from "@features/knowledge-base";
+import HomePage from "@pages/home/page";
 import KnowledgeArticlePage from "@pages/knowledge/detail/page";
 import KnowledgePage from "@pages/knowledge/page";
 import * as reportErrorModule from "@shared/lib/report-error";
+import { useAuthStore } from "@shared/stores/authStore";
 import { MarketingLayout } from "@widgets/marketing-layout";
 
 import { render as renderSsr } from "../prerender/entry-server";
@@ -81,6 +83,21 @@ describe("Conditional Hydration Gate & Integration (KB-U25, D-F6-P2, D-F6-A1, D-
         normalizedRoute: "/knowledge",
       });
 
+      expect(
+        shouldHydrate({
+          ...validBase,
+          pathname: "/",
+          marker: {
+            prerendered: PRERENDERED_VALUE,
+            route: "/",
+            version: PRERENDER_VERSION,
+          },
+        }),
+      ).toEqual({
+        hydrate: true,
+        normalizedRoute: "/",
+      });
+
       expect(SLUG_PATTERN.test("what-is-astrology")).toBe(true);
     });
 
@@ -110,7 +127,13 @@ describe("Conditional Hydration Gate & Integration (KB-U25, D-F6-P2, D-F6-A1, D-
         reason: "no-marker",
       });
 
+      // `/` is now prerenderable, so mismatching marker route ("/knowledge/what-is-astrology") triggers route-mismatch
       expect(shouldHydrate({ ...validBase, pathname: "/" })).toEqual({
+        hydrate: false,
+        reason: "route-mismatch",
+      });
+
+      expect(shouldHydrate({ ...validBase, pathname: "/login" })).toEqual({
         hydrate: false,
         reason: "not-knowledge-route",
       });
@@ -127,6 +150,37 @@ describe("Conditional Hydration Gate & Integration (KB-U25, D-F6-P2, D-F6-A1, D-
       ).toEqual({
         hydrate: false,
         reason: "not-knowledge-route",
+      });
+
+      expect(
+        shouldHydrate({
+          ...validBase,
+          pathname: "/",
+          marker: {
+            prerendered: PRERENDERED_VALUE,
+            route: "/",
+            version: "999",
+          },
+        }),
+      ).toEqual({
+        hydrate: false,
+        reason: "version-mismatch",
+      });
+
+      expect(
+        shouldHydrate({
+          ...validBase,
+          pathname: "/",
+          h1Count: 0,
+          marker: {
+            prerendered: PRERENDERED_VALUE,
+            route: "/",
+            version: PRERENDER_VERSION,
+          },
+        }),
+      ).toEqual({
+        hydrate: false,
+        reason: "invalid-markup",
       });
 
       expect(
@@ -341,6 +395,61 @@ describe("Conditional Hydration Gate & Integration (KB-U25, D-F6-P2, D-F6-A1, D-
         failRoot?.unmount();
       });
       consoleErrorSpy.mockRestore();
+    });
+
+    it("should hydrate SSR Landing HTML (/) with 0 recoverable errors when authStore is in resolving state (M4 S6.4.3c)", async () => {
+      const ssrResult = await renderSsr("/");
+      expect(ssrResult.route).toEqual({ kind: "landing", url: "/" });
+
+      useAuthStore.setState({
+        status: "resolving",
+        accessToken: null,
+        user: null,
+      });
+
+      const container = document.createElement("div");
+      container.innerHTML = ssrResult.html;
+      document.body.appendChild(container);
+
+      const reportSpy = vi.spyOn(reportErrorModule, "reportError");
+      const recoverableErrors: unknown[] = [];
+      let root: ReturnType<typeof hydrateRoot> | undefined;
+
+      await act(async () => {
+        root = hydrateRoot(
+          container,
+          <MemoryRouter initialEntries={["/"]}>
+            <Routes>
+              <Route
+                path="*"
+                element={
+                  <MarketingLayout>
+                    <Suspense fallback={null}>
+                      <Routes>
+                        <Route path="/" element={<HomePage />} />
+                      </Routes>
+                    </Suspense>
+                  </MarketingLayout>
+                }
+              />
+            </Routes>
+          </MemoryRouter>,
+          {
+            onRecoverableError: (err) => {
+              recoverableErrors.push(err);
+              reportErrorModule.reportError(err, "hydration:recoverable");
+            },
+          },
+        );
+      });
+
+      expect(recoverableErrors).toHaveLength(0);
+      expect(reportSpy).not.toHaveBeenCalled();
+      expect(container.querySelectorAll("h1")).toHaveLength(1);
+
+      await act(async () => {
+        root?.unmount();
+      });
     });
   });
 });

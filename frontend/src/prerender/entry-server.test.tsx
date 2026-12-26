@@ -10,6 +10,14 @@ import {
   KNOWLEDGE_LIST_TITLE,
   knowledgeContentService,
 } from "@features/knowledge-base";
+import {
+  LANDING_CONTENT,
+  LANDING_DESCRIPTION,
+  LANDING_OG_IMAGE_ALT,
+  LANDING_OG_IMAGE_PATH,
+  LANDING_TITLE,
+} from "@features/landing";
+import { useAuthStore } from "@shared/stores/authStore";
 import { RICH_FIXTURE_ARTICLE } from "@test/fixtures/knowledge-base/articles";
 
 import {
@@ -61,6 +69,71 @@ describe("Dedicated SSR Entry — entry-server.tsx (KB-U-ssr, D-F6-P1, D-F6.5-05
         "knowledge/what-is-astrology.html",
       ]);
     }
+
+    const landingRoute = routes.find((r) => r.kind === "landing");
+    expect(landingRoute).toEqual({
+      kind: "landing",
+      url: "/",
+      outputPaths: ["landing.html"],
+    });
+  });
+
+  it("should render Landing / with single h1, main#main-content, approved copy, no Coming soon, and resolving auth state (M4 S6.4.3c)", async () => {
+    // Pollute auth store beforehand to verify SSR resets it deterministically
+    useAuthStore.setState({
+      status: "authenticated",
+      accessToken: "token",
+      user: {
+        id: "u1",
+        email: "test@astroviet.vn",
+        displayName: "Tester",
+        role: "user",
+        createdAt: "2026-01-01T00:00:00Z",
+      },
+    });
+
+    const first = await render("/");
+    const second = await render("/");
+
+    expect(first.route).toEqual({ kind: "landing", url: "/" });
+    expect(first.html).toBe(second.html);
+    expect(first.html).toContain('id="main-content"');
+    expect(first.html).toContain(LANDING_CONTENT.hero.title);
+    expect(first.html).not.toMatch(/coming\s+soon/i);
+    expect(useAuthStore.getState().status).toBe("resolving");
+
+    const h1Matches = first.html.match(/<h1\b[^>]*>[\s\S]*?<\/h1>/g) ?? [];
+    expect(h1Matches).toHaveLength(1);
+    expect(h1Matches[0]).toContain(LANDING_CONTENT.hero.title);
+  });
+
+  it("should build Landing head with og:image metadata while keeping KB head free of og:image", () => {
+    const siteUrl = "https://astroviet.vn/";
+    const landingHead = buildHead({ kind: "landing", url: "/" }, siteUrl);
+
+    expect(landingHead.seo.title).toBe(LANDING_TITLE);
+    expect(landingHead.seo.description).toBe(LANDING_DESCRIPTION);
+    expect(landingHead.seo.canonicalUrl).toBe("https://astroviet.vn/");
+    expect(landingHead.headTags).toContain('data-prerendered="1"');
+    expect(landingHead.headTags).toContain(
+      'rel="canonical" href="https://astroviet.vn/"',
+    );
+    expect(landingHead.headTags).toContain(
+      `property="og:image" content="https://astroviet.vn${LANDING_OG_IMAGE_PATH}"`,
+    );
+    expect(landingHead.headTags).toContain(
+      'property="og:image:width" content="1200"',
+    );
+    expect(landingHead.headTags).toContain(
+      'property="og:image:height" content="630"',
+    );
+    expect(landingHead.headTags).toContain(
+      `property="og:image:alt" content="${LANDING_OG_IMAGE_ALT}"`,
+    );
+    expect(landingHead.headTags).not.toContain("twitter:");
+
+    const listHead = buildHead({ kind: "list", url: "/knowledge" }, siteUrl);
+    expect(listHead.headTags).not.toContain("og:image");
   });
 
   it("should render /knowledge listing with single h1, filter group, main#main-content, and article cards (Scenario 1)", async () => {

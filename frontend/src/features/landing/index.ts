@@ -12,7 +12,9 @@ export {
   LandingSeoError,
   normalizeLandingSiteUrl,
   resolveLandingSiteUrl,
+  serializeLandingHeadTags,
   type LandingSiteUrlResolution,
+  type SerializeLandingHeadTagsOptions,
 } from "./model/seo";
 export {
   useLandingSiteUrl,

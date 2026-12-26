@@ -385,6 +385,25 @@ describe("Knowledge Base SEO Helpers (KB-U18, KB-U19, KB-U20, KB-U21, KB-U28)", 
       expect(xml).not.toContain("<lastmod>");
     });
 
+    it("should prepend root home / with trailing slash when includeHome is true (M4 S6.4.3c)", () => {
+      const xml = buildSitemapXml({
+        siteUrl: "https://astroviet.com/",
+        articles,
+        includeHome: true,
+      });
+
+      const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+      expect(locs).toEqual([
+        "https://astroviet.com/",
+        "https://astroviet.com/knowledge",
+        "https://astroviet.com/knowledge/what-is-astrology",
+        "https://astroviet.com/knowledge/sun-in-astrology",
+      ]);
+      expect(
+        locs.filter((loc) => loc === "https://astroviet.com/"),
+      ).toHaveLength(1);
+    });
+
     it("should reject duplicate slugs, invalid slugs, and invalid siteUrl", () => {
       expect(() =>
         buildSitemapXml({

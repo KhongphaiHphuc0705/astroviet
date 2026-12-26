@@ -250,13 +250,20 @@ export function serializeHeadTags(
 export interface BuildSitemapXmlInput {
   readonly siteUrl: string;
   readonly articles: readonly KnowledgeArticleMetadata[];
+  /**
+   * When `true`, prepends root Landing URL `${siteUrl}/` (M4 S6.4.3c / O-M4-06).
+   * Defaults to `false` so KB-only callers preserve D-F6-S1 behavior.
+   */
+  readonly includeHome?: boolean;
 }
 
 /**
- * Builds deterministic `sitemap.xml` covering `/knowledge` and all manifest articles (D-F6-S1, KB-AC-29).
+ * Builds deterministic `sitemap.xml` covering `/knowledge` and all manifest articles (D-F6-S1, KB-AC-29),
+ * and optionally root Landing `${siteUrl}/` when `includeHome: true` (M4 S6.4.3c).
  *
- * - Never includes `/` (home route).
- * - Listing `<url>` appears first with `lastmod` = latest article `updatedAt` (omitted if 0 articles).
+ * - Omits `/` by default (`includeHome` unset or `false`).
+ * - When `includeHome: true`, emits `${siteUrl}/` first with trailing slash (O-M4-08).
+ * - Listing `<url>` appears before articles with `lastmod` = latest article `updatedAt` (omitted if 0 articles).
  * - Articles are sorted deterministically via `compareManifestEntries`.
  * - Rejects invalid/duplicate slugs.
  */
@@ -287,6 +294,16 @@ export function buildSitemapXml(input: BuildSitemapXmlInput): string {
   }
 
   const entries: string[] = [];
+
+  if (input.includeHome) {
+    entries.push(
+      [
+        "  <url>",
+        `    <loc>${escapeXml(`${normalizedSiteUrl}/`)}</loc>`,
+        "  </url>",
+      ].join("\n"),
+    );
+  }
 
   const listingLines = [
     "  <url>",

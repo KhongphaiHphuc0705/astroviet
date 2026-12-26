@@ -23,7 +23,8 @@ import {
 export const HYDRATION_ENABLED =
   import.meta.env.VITE_ENABLE_HYDRATION !== "false";
 
-// Kept local to avoid statically importing `@features/knowledge-base` into the entry bundle.
+// Kept local to avoid statically importing `@features/knowledge-base` or `@features/landing` into the entry bundle.
+const LANDING_ROUTE = "/";
 const KNOWLEDGE_LIST_ROUTE = "/knowledge";
 const KNOWLEDGE_ARTICLE_SLUG_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
@@ -76,13 +77,13 @@ function recordBootMode(mode: AppBootMode): void {
 }
 
 /**
- * Pure decision gate for conditional Knowledge Base hydration (D-F6-P2, KB-U25).
+ * Pure decision gate for conditional Landing & Knowledge Base hydration (D-F6-P2, KB-U25, M4 S6.4.3c).
  *
  * Zero DOM or browser global access. Returns `{ hydrate: true }` only when ALL conditions hold:
  * 1. Feature flag `enabled` is true.
  * 2. `#root` exists (`hasRoot`).
  * 3. Prerender marker `data-prerendered="1"` is present.
- * 4. Normalized `pathname` is `/knowledge` or `/knowledge/<valid-slug>`.
+ * 4. Normalized `pathname` is `/`, `/knowledge`, or `/knowledge/<valid-slug>`.
  * 5. Marker `version` matches shared `PRERENDER_VERSION`.
  * 6. Normalized marker `route` matches normalized `pathname`.
  * 7. `#root` contains exactly one `<h1>` (`h1Count === 1`).
@@ -101,7 +102,10 @@ export function shouldHydrate(input: HydrationInput): HydrationDecision {
   const normalizedRoute = normalizePrerenderRoute(input.pathname);
   let slug: string | undefined;
 
-  if (normalizedRoute !== KNOWLEDGE_LIST_ROUTE) {
+  if (
+    normalizedRoute !== LANDING_ROUTE &&
+    normalizedRoute !== KNOWLEDGE_LIST_ROUTE
+  ) {
     const match = /^\/knowledge\/([^/]+)$/.exec(normalizedRoute);
     const candidate = match?.[1];
     if (!candidate || !KNOWLEDGE_ARTICLE_SLUG_PATTERN.test(candidate)) {
@@ -148,8 +152,10 @@ export function readPrerenderMarker(
 }
 
 async function defaultPreloadArticle(slug: string): Promise<boolean> {
-  const { knowledgeContentService, knowledgeKeys } =
-    await import("@features/knowledge-base");
+  const [{ knowledgeContentService, knowledgeKeys }] = await Promise.all([
+    import("@features/knowledge-base"),
+    import("@pages/knowledge/detail/page"),
+  ]);
 
   const result = await knowledgeContentService.getArticle(slug);
   if (result.status !== "found") {

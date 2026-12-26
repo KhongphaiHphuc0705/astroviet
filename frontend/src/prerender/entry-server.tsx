@@ -25,16 +25,28 @@ import {
   type KnowledgeArticleMetadata,
   type KnowledgeSeo,
 } from "@features/knowledge-base";
+import {
+  buildLandingSeo,
+  LANDING_OG_IMAGE_PATH,
+  serializeLandingHeadTags,
+} from "@features/landing";
+import HomePage from "@pages/home/page";
 import KnowledgeArticlePage from "@pages/knowledge/detail/page";
 import KnowledgePage from "@pages/knowledge/page";
+import type { PageMeta } from "@shared/hooks/usePageMeta";
+import { useAuthStore } from "@shared/stores/authStore";
 import { MarketingLayout } from "@widgets/marketing-layout";
 
 import { normalizePrerenderRoute, PRERENDER_VERSION } from "./marker";
 import {
   injectIntoTemplate,
+  MAX_LANDING_OG_IMAGE_BYTES,
   MIN_ARTICLE_TEXT_LENGTH,
   validatePrerenderOutput,
 } from "./validate";
+
+export const LANDING_ROUTE_PATH = "/";
+export const LANDING_HTML_FILENAME = "landing.html";
 
 export type PrerenderRoute =
   | {
@@ -48,9 +60,18 @@ export type PrerenderRoute =
       readonly slug: string;
       readonly article: KnowledgeArticleMetadata;
       readonly outputPaths: readonly [string];
+    }
+  | {
+      readonly kind: "landing";
+      readonly url: typeof LANDING_ROUTE_PATH;
+      readonly outputPaths: readonly [typeof LANDING_HTML_FILENAME];
     };
 
 export type RenderRouteInfo =
+  | {
+      readonly kind: "landing";
+      readonly url: typeof LANDING_ROUTE_PATH;
+    }
   | {
       readonly kind: "list";
       readonly url: typeof KNOWLEDGE_LIST_PATH;
@@ -72,7 +93,7 @@ export interface RenderResult {
 }
 
 export interface BuiltHead {
-  readonly seo: KnowledgeSeo;
+  readonly seo: KnowledgeSeo | PageMeta;
   readonly headTags: string;
 }
 
@@ -138,6 +159,13 @@ export function listPrerenderRoutes(): readonly PrerenderRoute[] {
     });
   }
 
+  // Landing route emits dedicated `landing.html` (never overwrites neutral `index.html`, O-M4-06).
+  routes.push({
+    kind: "landing",
+    url: LANDING_ROUTE_PATH,
+    outputPaths: [LANDING_HTML_FILENAME],
+  });
+
   return routes;
 }
 
@@ -150,12 +178,20 @@ export function listPrerenderArticles(): readonly KnowledgeArticleMetadata[] {
 
 /**
  * Builds SEO metadata and serialized `<head>` tags (stamped with `data-prerendered="1"`)
- * from the single `model/seo.ts` source of truth.
+ * from the single `model/seo.ts` source of truth (Landing or Knowledge Base).
  */
 export function buildHead(
   route: PrerenderRoute | RenderRouteInfo,
   siteUrl: string,
 ): BuiltHead {
+  if (route.kind === "landing") {
+    const seo = buildLandingSeo(siteUrl);
+    return {
+      seo,
+      headTags: serializeLandingHeadTags(seo, { marker: true }),
+    };
+  }
+
   let seo: KnowledgeSeo;
   if (route.kind === "list") {
     seo = buildKnowledgeListSeo({ siteUrl });
@@ -172,15 +208,51 @@ export function buildHead(
 }
 
 /**
- * Renders a Knowledge Base URL to HTML in pure Node without browser globals (D-F6-P1, D-F6.5-05).
+ * Renders a Landing or Knowledge Base URL to HTML in pure Node without browser globals
+ * (D-F6-P1, D-F6.5-05, M4 S6.4.3c).
  *
- * - Uses a fresh `QueryClient` per call to prevent cross-route state leakage.
- * - Pre-populates React Query cache for known articles before `renderToString`.
- * - Throws on `content-error` so broken articles fail the prerender build.
+ * - For `/` (Landing): renders `HomePage` inside `MarketingLayout` directly with default
+ *   `authStore` (`status: "resolving"`), avoiding unnecessary `QueryClient` overhead.
+ * - For KB routes: uses a fresh `QueryClient` per call to prevent cross-route state leakage,
+ *   pre-populates React Query cache for known articles, and throws on `content-error`.
  * - Unknown slugs render `ArticleNotFound` without throwing (not written to disk by script).
  */
 export async function render(url: string): Promise<RenderResult> {
   const normalizedUrl = normalizePrerenderRoute(url);
+
+  if (normalizedUrl === LANDING_ROUTE_PATH) {
+    // Ensure deterministic initial auth state matching pre-hydration client mount.
+    useAuthStore.setState({
+      status: "resolving",
+      accessToken: null,
+      user: null,
+    });
+
+    const html = renderToString(
+      <StaticRouter location={LANDING_ROUTE_PATH}>
+        <Routes>
+          <Route
+            path="*"
+            element={
+              <MarketingLayout>
+                <Suspense fallback={null}>
+                  <Routes>
+                    <Route path={LANDING_ROUTE_PATH} element={<HomePage />} />
+                  </Routes>
+                </Suspense>
+              </MarketingLayout>
+            }
+          />
+        </Routes>
+      </StaticRouter>,
+    );
+
+    return {
+      html,
+      route: { kind: "landing", url: LANDING_ROUTE_PATH },
+    };
+  }
+
   const queryClient = new QueryClient({
     defaultOptions: {
       queries: {
@@ -266,6 +338,8 @@ export {
   buildRobotsTxt,
   buildSitemapXml,
   injectIntoTemplate,
+  LANDING_OG_IMAGE_PATH,
+  MAX_LANDING_OG_IMAGE_BYTES,
   MIN_ARTICLE_TEXT_LENGTH,
   parseStrictFlag,
   PRERENDER_VERSION,

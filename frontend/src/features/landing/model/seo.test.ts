@@ -12,6 +12,7 @@ import {
   LandingSeoError,
   normalizeLandingSiteUrl,
   resolveLandingSiteUrl,
+  serializeLandingHeadTags,
 } from "./seo";
 
 describe("Landing SEO model (S6.4.3a · K-08, O-M4-07/08/09)", () => {
@@ -108,5 +109,63 @@ describe("Landing SEO model (S6.4.3a · K-08, O-M4-07/08/09)", () => {
     });
     expect(bad.siteUrl).toBeUndefined();
     expect(bad.invalidError).toBeInstanceOf(LandingSeoError);
+  });
+
+  it("serializes Landing head tags with og:image metadata, marker attribute, HTML escaping, and 0 twitter:*", () => {
+    const seo = buildLandingSeo("https://astroviet.vn/");
+    const html = serializeLandingHeadTags(seo, { marker: true });
+
+    expect(html).toContain(
+      `<meta name="description" content="${LANDING_DESCRIPTION}" data-prerendered="1" />`,
+    );
+    expect(html).toContain(
+      '<link rel="canonical" href="https://astroviet.vn/" data-prerendered="1" />',
+    );
+    expect(html).toContain(
+      `<meta property="og:title" content="${LANDING_TITLE}" data-prerendered="1" />`,
+    );
+    expect(html).toContain(
+      `<meta property="og:description" content="${LANDING_DESCRIPTION}" data-prerendered="1" />`,
+    );
+    expect(html).toContain(
+      '<meta property="og:type" content="website" data-prerendered="1" />',
+    );
+    expect(html).toContain(
+      '<meta property="og:url" content="https://astroviet.vn/" data-prerendered="1" />',
+    );
+    expect(html).toContain(
+      `<meta property="og:image" content="https://astroviet.vn${LANDING_OG_IMAGE_PATH}" data-prerendered="1" />`,
+    );
+    expect(html).toContain(
+      `<meta property="og:image:width" content="${LANDING_OG_IMAGE_WIDTH}" data-prerendered="1" />`,
+    );
+    expect(html).toContain(
+      `<meta property="og:image:height" content="${LANDING_OG_IMAGE_HEIGHT}" data-prerendered="1" />`,
+    );
+    expect(html).toContain(
+      `<meta property="og:image:alt" content="${LANDING_OG_IMAGE_ALT}" data-prerendered="1" />`,
+    );
+    expect(html).not.toContain("twitter:");
+
+    const escaped = serializeLandingHeadTags({
+      title: `AstroViet & "Sao" <1>`,
+      description: `Mô tả 'đặc biệt' & <script>`,
+      openGraph: {
+        type: "website",
+        title: `AstroViet & "Sao"`,
+        description: `Mô tả <1>`,
+      },
+    });
+    expect(escaped).toContain(
+      'content="Mô tả &#39;đặc biệt&#39; &amp; &lt;script&gt;"',
+    );
+    expect(escaped).not.toContain("<script>");
+
+    expect(() => serializeLandingHeadTags({ ...seo, title: "   " })).toThrow(
+      LandingSeoError,
+    );
+    expect(() => serializeLandingHeadTags({ ...seo, description: "" })).toThrow(
+      LandingSeoError,
+    );
   });
 });
