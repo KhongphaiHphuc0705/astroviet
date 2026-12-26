@@ -1,17 +1,25 @@
+import type { CSSProperties } from "react";
 import { Link } from "react-router-dom";
 
 import { Card } from "@shared/ui/Card";
 
 import { LANDING_CONTENT } from "../model/content";
+import { useScrollReveal } from "../model/useScrollReveal";
 
 export function HowItWorks() {
   const { howItWorks } = LANDING_CONTENT;
+  const { ref, revealState } = useScrollReveal<HTMLElement>();
 
   return (
-    <section aria-labelledby="landing-steps-heading" className="space-y-6">
+    <section
+      ref={ref}
+      data-reveal={revealState}
+      aria-labelledby="landing-steps-heading"
+      className="space-y-6"
+    >
       <h2
         id="landing-steps-heading"
-        className="font-display text-heading-md font-semibold text-primary sm:text-heading-lg"
+        className="landing-reveal-item font-display text-heading-md font-semibold text-primary sm:text-heading-lg"
       >
         {howItWorks.title}
       </h2>
@@ -24,8 +32,14 @@ export function HowItWorks() {
         />
 
         <ol className="relative z-[1] grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {howItWorks.steps.map((step) => (
-            <li key={step.number} className="flex">
+          {howItWorks.steps.map((step, index) => (
+            <li
+              key={step.number}
+              className="landing-reveal-item flex"
+              style={
+                { "--reveal-delay": `${55 * (index + 1)}ms` } as CSSProperties
+              }
+            >
               <Card
                 variant="default"
                 padding="md"
@@ -50,7 +64,8 @@ export function HowItWorks() {
 
       <div
         aria-label="Thông tin tài khoản và quyền riêng tư"
-        className="flex flex-wrap items-center gap-x-5 gap-y-2 rounded-md border border-subtle bg-surface px-4 py-3 text-body-sm text-secondary"
+        className="landing-reveal-item flex flex-wrap items-center gap-x-5 gap-y-2 rounded-md border border-subtle bg-surface px-4 py-3 text-body-sm text-secondary"
+        style={{ "--reveal-delay": "260ms" } as CSSProperties}
       >
         {howItWorks.trustHighlights.map((highlight) => (
           <span key={highlight} className="inline-flex items-center gap-2">
@@ -66,9 +81,9 @@ export function HowItWorks() {
             <Link
               key={link.to}
               to={link.to}
-              className="marketing-link inline-flex min-h-hit-area items-center text-body-sm font-medium"
+              className="marketing-link landing-underline-link inline-flex min-h-hit-area items-center text-body-sm font-medium"
             >
-              {link.label}
+              <span className="landing-underline-text">{link.label}</span>
             </Link>
           ))}
         </div>

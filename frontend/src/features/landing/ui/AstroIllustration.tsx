@@ -1,3 +1,7 @@
+import { useState, type CSSProperties } from "react";
+
+import { cn } from "@shared/lib/cn";
+
 const DEGREE_TICKS = Array.from({ length: 36 }, (_, i) => {
   const angle = i * 10;
   const isMajor = angle % 30 === 0;
@@ -15,11 +19,14 @@ const DEGREE_TICKS = Array.from({ length: 36 }, (_, i) => {
 });
 
 /**
- * Static astronomical-instrument illustration (S6.4.2d / O-M4-12).
- * Purely decorative: aria-hidden, fixed viewBox (no CLS),
+ * Astronomical-instrument illustration (S6.4.2d / O-M4-12 Option 2).
+ * Purely decorative: aria-hidden, one-shot entrance <= 600ms finishing in the
+ * exact static position (disabled under prefers-reduced-motion), fixed viewBox (no CLS),
  * hidden on narrow mobile viewports so H1 and primary CTAs stay above the fold.
  */
 export function AstroIllustration() {
+  const [isSettled, setIsSettled] = useState(false);
+
   return (
     <div
       aria-hidden="true"
@@ -31,7 +38,10 @@ export function AstroIllustration() {
         width={360}
         height={360}
         fill="none"
-        className="h-auto w-full max-w-[340px]"
+        className={cn(
+          "h-auto w-full max-w-[340px]",
+          isSettled && "landing-astro-settled",
+        )}
       >
         {/* Outer instrument rings */}
         <circle
@@ -56,6 +66,7 @@ export function AstroIllustration() {
           stroke="var(--color-marketing-instrument-line)"
           strokeWidth="1"
           strokeDasharray="3 5"
+          className="landing-astro-dashed-ring"
         />
         <circle
           cx="180"
@@ -66,23 +77,28 @@ export function AstroIllustration() {
           strokeWidth="1"
         />
 
-        {/* Degree & zodiac division ticks */}
-        {DEGREE_TICKS.map((tick) => (
-          <line
-            key={tick.angle}
-            x1={tick.x1}
-            y1={tick.y1}
-            x2={tick.x2}
-            y2={tick.y2}
-            stroke={
-              tick.isMajor
-                ? "var(--color-accent-primary)"
-                : "var(--color-marketing-instrument-line)"
-            }
-            strokeOpacity={tick.isMajor ? "0.7" : "0.8"}
-            strokeWidth={tick.isMajor ? "1.4" : "1"}
-          />
-        ))}
+        {/* Degree & zodiac division ticks (settles from -12deg to 0deg) */}
+        <g
+          className="landing-astro-ticks"
+          onAnimationEnd={() => setIsSettled(true)}
+        >
+          {DEGREE_TICKS.map((tick) => (
+            <line
+              key={tick.angle}
+              x1={tick.x1}
+              y1={tick.y1}
+              x2={tick.x2}
+              y2={tick.y2}
+              stroke={
+                tick.isMajor
+                  ? "var(--color-accent-primary)"
+                  : "var(--color-marketing-instrument-line)"
+              }
+              strokeOpacity={tick.isMajor ? "0.7" : "0.8"}
+              strokeWidth={tick.isMajor ? "1.4" : "1"}
+            />
+          ))}
+        </g>
 
         {/* Cardinal horizon & meridian axes */}
         <line
@@ -102,23 +118,41 @@ export function AstroIllustration() {
           strokeWidth="1"
         />
 
-        {/* Subtle geometric aspect chord */}
+        {/* Subtle geometric aspect chord (trine reference stroke draw) */}
         <polygon
           points="180,72 273.5,234 86.5,234"
+          pathLength={1}
           stroke="var(--color-accent-primary)"
           strokeOpacity="0.35"
           strokeWidth="1"
+          className="landing-astro-triangle"
         />
 
-        {/* Static brass markers on instrument circles */}
-        <circle cx="180" cy="72" r="4" fill="var(--color-accent-primary)" />
+        {/* Brass markers sequentially revealed onto instrument circles */}
+        <circle
+          cx="180"
+          cy="72"
+          r="4"
+          fill="var(--color-accent-primary)"
+          className="landing-astro-marker"
+          style={{ "--marker-delay": "220ms" } as CSSProperties}
+        />
         <circle
           cx="273.5"
           cy="234"
           r="3.5"
           fill="var(--color-accent-primary)"
+          className="landing-astro-marker"
+          style={{ "--marker-delay": "280ms" } as CSSProperties}
         />
-        <circle cx="86.5" cy="234" r="3.5" fill="var(--color-accent-primary)" />
+        <circle
+          cx="86.5"
+          cy="234"
+          r="3.5"
+          fill="var(--color-accent-primary)"
+          className="landing-astro-marker"
+          style={{ "--marker-delay": "340ms" } as CSSProperties}
+        />
         <circle
           cx="288"
           cy="180"
@@ -141,7 +175,14 @@ export function AstroIllustration() {
           strokeOpacity="0.65"
           strokeWidth="1.25"
         />
-        <circle cx="180" cy="180" r="4.5" fill="var(--color-accent-primary)" />
+        <circle
+          cx="180"
+          cy="180"
+          r="4.5"
+          fill="var(--color-accent-primary)"
+          className="landing-astro-marker"
+          style={{ "--marker-delay": "380ms" } as CSSProperties}
+        />
       </svg>
     </div>
   );

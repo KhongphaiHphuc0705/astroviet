@@ -1,4 +1,10 @@
 export { LANDING_CONTENT } from "./model/content";
+export {
+  useScrollReveal,
+  type RevealState,
+  type UseScrollRevealOptions,
+  type UseScrollRevealResult,
+} from "./model/useScrollReveal";
 export { AstroIllustration } from "./ui/AstroIllustration";
 export { ChartPreview } from "./ui/ChartPreview";
 export { FinalCta } from "./ui/FinalCta";

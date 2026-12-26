@@ -1,11 +1,20 @@
+import type { CSSProperties } from "react";
+
 import { LANDING_CONTENT } from "../model/content";
+import { useScrollReveal } from "../model/useScrollReveal";
 
 export function ChartPreview() {
   const { preview } = LANDING_CONTENT;
+  const { ref, revealState } = useScrollReveal<HTMLElement>();
 
   return (
-    <section aria-labelledby="landing-preview-heading" className="space-y-6">
-      <div className="max-w-3xl space-y-2">
+    <section
+      ref={ref}
+      data-reveal={revealState}
+      aria-labelledby="landing-preview-heading"
+      className="space-y-6"
+    >
+      <div className="landing-reveal-item max-w-3xl space-y-2">
         <h2
           id="landing-preview-heading"
           className="font-display text-heading-md font-semibold text-primary sm:text-heading-lg"
@@ -17,7 +26,11 @@ export function ChartPreview() {
         </p>
       </div>
 
-      <figure className="overflow-hidden rounded-lg border border-subtle bg-surface shadow-level-2">
+      {/* Only the outer figure container reveals; preview images stay strictly static */}
+      <figure
+        className="landing-reveal-item overflow-hidden rounded-lg border border-subtle bg-surface shadow-level-2"
+        style={{ "--reveal-delay": "60ms" } as CSSProperties}
+      >
         <div className="bg-canvas p-2 sm:p-4">
           <img
             src={preview.images.light}

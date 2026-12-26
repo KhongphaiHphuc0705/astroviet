@@ -1,22 +1,29 @@
 import { BookOpen } from "lucide-react";
+import type { CSSProperties } from "react";
 import { Link } from "react-router-dom";
 
 import { Button } from "@shared/ui/Button";
 import { Card } from "@shared/ui/Card";
 
 import { LANDING_CONTENT } from "../model/content";
+import { useScrollReveal } from "../model/useScrollReveal";
 
 export function KnowledgeTeaser() {
   const { knowledge } = LANDING_CONTENT;
+  const { ref, revealState } = useScrollReveal<HTMLElement>();
 
   return (
-    <section aria-labelledby="landing-knowledge-heading">
+    <section
+      ref={ref}
+      data-reveal={revealState}
+      aria-labelledby="landing-knowledge-heading"
+    >
       <Card
         variant="default"
         padding="lg"
         className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12"
       >
-        <div className="space-y-4 lg:col-span-7">
+        <div className="landing-reveal-item space-y-4 lg:col-span-7">
           <div className="inline-flex items-center gap-2 font-data text-label text-secondary">
             <BookOpen
               size={16}
@@ -43,14 +50,17 @@ export function KnowledgeTeaser() {
               to={knowledge.cta.to}
               variant="secondary"
               size="md"
-              className="w-full sm:w-auto"
+              className="landing-btn-lift w-full sm:w-auto"
             >
               {knowledge.cta.label}
             </Button>
           </div>
         </div>
 
-        <div className="rounded-md border border-subtle bg-canvas p-5 lg:col-span-5">
+        <div
+          className="landing-reveal-item rounded-md border border-subtle bg-canvas p-5 lg:col-span-5"
+          style={{ "--reveal-delay": "80ms" } as CSSProperties}
+        >
           <p className="mb-3 text-body-sm font-semibold text-primary">
             {knowledge.topicsHeading}
           </p>
@@ -58,7 +68,10 @@ export function KnowledgeTeaser() {
             {knowledge.topics.map((topic, index) => (
               <li
                 key={topic}
-                className="flex items-center gap-3 rounded-md border border-subtle bg-surface px-3 py-2.5 text-body-sm font-medium text-primary"
+                className="landing-reveal-item flex items-center gap-3 rounded-md border border-subtle bg-surface px-3 py-2.5 text-body-sm font-medium text-primary"
+                style={
+                  { "--reveal-delay": `${100 + index * 45}ms` } as CSSProperties
+                }
               >
                 <span
                   aria-hidden="true"

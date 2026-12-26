@@ -13,7 +13,10 @@ export default function HomePage() {
   const authStatus = useAuthStore((state) => state.status);
 
   return (
-    <div className="space-y-10 py-2 sm:space-y-12 lg:space-y-14">
+    <div
+      data-landing-page=""
+      className="space-y-10 py-2 sm:space-y-12 lg:space-y-14"
+    >
       <LandingHero authStatus={authStatus} />
       <ChartPreview />
       <ValueCards />

@@ -1,6 +1,6 @@
 import { Menu, X } from "lucide-react";
-import type { ReactNode } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
 
 import { useAuthStore } from "@shared/stores/authStore";
 import { useUiStore } from "@shared/stores/uiStore";
@@ -15,15 +15,54 @@ const navLinkFocusClass =
   "rounded-sm focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none";
 
 export function MarketingLayout({ children }: { children: ReactNode }) {
+  const { pathname } = useLocation();
+  const isLandingRoute = pathname === "/";
   const status = useAuthStore((state) => state.status);
   const mobileDrawerOpen = useUiStore((state) => state.mobileDrawerOpen);
   const setMobileDrawerOpen = useUiStore((state) => state.setMobileDrawerOpen);
+  const scrollSentinelRef = useRef<HTMLDivElement | null>(null);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    if (!isLandingRoute || typeof IntersectionObserver === "undefined") {
+      return;
+    }
+
+    const sentinel = scrollSentinelRef.current;
+    if (!sentinel) {
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry) {
+          setIsScrolled(!entry.isIntersecting);
+        }
+      },
+      { threshold: 0 },
+    );
+
+    observer.observe(sentinel);
+    return () => {
+      observer.disconnect();
+    };
+  }, [isLandingRoute]);
 
   return (
     <Stack
       data-marketing-layout=""
-      className="min-h-screen bg-canvas text-primary"
+      data-landing-page={isLandingRoute ? "" : undefined}
+      className="relative min-h-screen bg-canvas text-primary"
     >
+      {isLandingRoute && (
+        <div
+          ref={scrollSentinelRef}
+          aria-hidden="true"
+          data-testid="landing-scroll-sentinel"
+          className="pointer-events-none absolute top-0 left-0 h-[1px] w-full"
+        />
+      )}
       <SkipLink />
 
       {/* Navbar */}
@@ -32,7 +71,8 @@ export function MarketingLayout({ children }: { children: ReactNode }) {
         direction="horizontal"
         align="center"
         justify="between"
-        className="sticky top-0 z-sticky h-[64px] border-b border-subtle bg-surface px-4 md:px-8"
+        data-scrolled={isLandingRoute && isScrolled ? "true" : undefined}
+        className="landing-header sticky top-0 z-sticky h-[64px] border-b border-subtle bg-surface px-4 md:px-8"
       >
         <Link
           to="/"
@@ -50,7 +90,7 @@ export function MarketingLayout({ children }: { children: ReactNode }) {
             to="/"
             end
             className={({ isActive }) =>
-              `inline-flex min-h-hit-area items-center border-b-2 px-2 text-[16px] transition-colors hover:text-accent-action motion-reduce:transition-none ${navLinkFocusClass} ${
+              `landing-nav-link relative inline-flex min-h-hit-area items-center border-b-2 px-2 text-[16px] transition-colors hover:text-accent-action motion-reduce:transition-none ${navLinkFocusClass} ${
                 isActive
                   ? "border-accent-action font-semibold text-accent-action"
                   : "border-transparent text-primary"
@@ -62,7 +102,7 @@ export function MarketingLayout({ children }: { children: ReactNode }) {
           <NavLink
             to="/knowledge"
             className={({ isActive }) =>
-              `inline-flex min-h-hit-area items-center border-b-2 px-2 text-[16px] transition-colors hover:text-accent-action motion-reduce:transition-none ${navLinkFocusClass} ${
+              `landing-nav-link relative inline-flex min-h-hit-area items-center border-b-2 px-2 text-[16px] transition-colors hover:text-accent-action motion-reduce:transition-none ${navLinkFocusClass} ${
                 isActive
                   ? "border-accent-action font-semibold text-accent-action"
                   : "border-transparent text-primary"
@@ -86,7 +126,13 @@ export function MarketingLayout({ children }: { children: ReactNode }) {
               />
             )}
             {status === "authenticated" && (
-              <Button as={Link} to="/app" variant="primary" size="md">
+              <Button
+                as={Link}
+                to="/app"
+                variant="primary"
+                size="md"
+                className="landing-btn-lift"
+              >
                 Vào ứng dụng
               </Button>
             )}
@@ -95,7 +141,13 @@ export function MarketingLayout({ children }: { children: ReactNode }) {
                 <Button as={Link} to="/login" variant="ghost" size="md">
                   Đăng nhập
                 </Button>
-                <Button as={Link} to="/register" variant="primary" size="md">
+                <Button
+                  as={Link}
+                  to="/register"
+                  variant="primary"
+                  size="md"
+                  className="landing-btn-lift"
+                >
                   Đăng ký
                 </Button>
               </>

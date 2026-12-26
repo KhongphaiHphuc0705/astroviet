@@ -389,5 +389,30 @@ describe("MarketingLayout", () => {
         screen.getByTestId("marketing-mobile-cta-placeholder"),
       ).toHaveAttribute("aria-hidden", "true");
     });
+
+    it("scopes data-landing-page and header scroll sentinel strictly to / and not /knowledge", () => {
+      const { container, unmount } = renderWithProviders(
+        <MarketingLayout>Home</MarketingLayout>,
+        { initialEntries: ["/"] },
+      );
+
+      expect(
+        container.querySelector("[data-landing-page]"),
+      ).toBeInTheDocument();
+      expect(screen.getByTestId("landing-scroll-sentinel")).toBeInTheDocument();
+      unmount();
+
+      const { container: kbContainer } = renderWithProviders(
+        <MarketingLayout>KB</MarketingLayout>,
+        { initialEntries: ["/knowledge"] },
+      );
+
+      expect(
+        kbContainer.querySelector("[data-landing-page]"),
+      ).not.toBeInTheDocument();
+      expect(
+        screen.queryByTestId("landing-scroll-sentinel"),
+      ).not.toBeInTheDocument();
+    });
   });
 });

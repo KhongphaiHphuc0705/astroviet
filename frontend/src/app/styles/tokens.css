@@ -449,14 +449,422 @@
     }
   }
 
+  /* Landing one-shot astronomical motion & micro-interactions (O-M4-12 Option 2 · max 600ms, scoped to [data-landing-page]) */
+  @keyframes landing-fade-up {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 8px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes landing-badge-highlight {
+    0% {
+      opacity: 0.85;
+      border-color: var(--color-border-subtle);
+      box-shadow: 0 0 0 0 transparent;
+    }
+    45% {
+      opacity: 1;
+      border-color: color-mix(
+        in srgb,
+        var(--color-accent-primary) 55%,
+        var(--color-border-subtle)
+      );
+      box-shadow: 0 0 0 3px
+        color-mix(in srgb, var(--color-accent-primary) 14%, transparent);
+    }
+    100% {
+      opacity: 1;
+      border-color: var(--color-border-subtle);
+      box-shadow: 0 0 0 0 transparent;
+    }
+  }
+
+  @keyframes landing-badge-dot {
+    0% {
+      transform: scale(0.75);
+      opacity: 0.7;
+    }
+    50% {
+      transform: scale(1.2);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  @keyframes landing-astro-ticks-settle {
+    from {
+      opacity: 0.45;
+      transform: rotate(-12deg);
+    }
+    to {
+      opacity: 1;
+      transform: rotate(0deg);
+    }
+  }
+
+  @keyframes landing-astro-ring-counter {
+    from {
+      opacity: 0.35;
+      transform: rotate(12deg);
+    }
+    to {
+      opacity: 1;
+      transform: rotate(0deg);
+    }
+  }
+
+  @keyframes landing-astro-triangle-draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes landing-astro-marker-in {
+    from {
+      opacity: 0;
+      transform: scale(0.5);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes landing-nav-underline-in {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  /* 1. Header scroll shadow & animated navigation underline (Landing only) */
+  [data-landing-page] .landing-header {
+    transition:
+      box-shadow var(--duration-base) var(--ease-standard),
+      border-color var(--duration-base) var(--ease-standard);
+  }
+
+  [data-landing-page] .landing-header[data-scrolled="true"] {
+    box-shadow: var(--shadow-level-2);
+  }
+
+  [data-landing-page] .landing-nav-link {
+    border-bottom-color: transparent;
+  }
+
+  [data-landing-page] .landing-nav-link::after {
+    content: "";
+    position: absolute;
+    right: 8px;
+    bottom: -2px;
+    left: 8px;
+    height: 2px;
+    border-radius: var(--radius-full);
+    background-color: var(--color-accent-action);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform var(--duration-base) var(--ease-decelerate);
+  }
+
+  [data-landing-page] .landing-nav-link[aria-current="page"]::after {
+    transform: scaleX(1);
+    animation: landing-nav-underline-in var(--duration-slow)
+      var(--ease-decelerate) 1 both;
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    [data-landing-page] .landing-nav-link:hover::after,
+    [data-landing-page] .landing-nav-link:focus-visible::after {
+      transform: scaleX(1);
+    }
+  }
+
+  /* 2. Hero one-shot staggered entrance (H1 stays immediately visible) */
+  [data-landing-page] .landing-hero-badge {
+    animation: landing-badge-highlight var(--duration-deliberate)
+      var(--ease-decelerate) 1 both;
+  }
+
+  [data-landing-page] .landing-hero-badge-dot {
+    animation: landing-badge-dot 480ms var(--ease-decelerate) 1 both;
+  }
+
+  [data-landing-page] .landing-hero-enter {
+    animation-name: landing-fade-up;
+    animation-duration: var(--duration-slow);
+    animation-timing-function: var(--ease-decelerate);
+    animation-delay: var(--hero-delay, 0ms);
+    animation-iteration-count: 1;
+    animation-fill-mode: both;
+  }
+
+  /* 3. AstroIllustration one-shot settle (<= 600ms, ends at exact static position) */
+  [data-landing-page] .landing-astro-ticks {
+    transform-origin: 180px 180px;
+    animation: landing-astro-ticks-settle var(--duration-deliberate)
+      var(--ease-decelerate) 1 both;
+  }
+
+  [data-landing-page] .landing-astro-dashed-ring {
+    transform-origin: 180px 180px;
+    animation: landing-astro-ring-counter var(--duration-deliberate)
+      var(--ease-decelerate) 1 both;
+  }
+
+  [data-landing-page] .landing-astro-triangle {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    animation: landing-astro-triangle-draw 460ms var(--ease-decelerate) 100ms 1
+      both;
+  }
+
+  [data-landing-page] .landing-astro-marker {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation-name: landing-astro-marker-in;
+    animation-duration: 220ms;
+    animation-timing-function: var(--ease-decelerate);
+    animation-delay: var(--marker-delay, 220ms);
+    animation-iteration-count: 1;
+    animation-fill-mode: both;
+  }
+
+  /* Lock AstroIllustration permanently at its static resting state after one-shot settle */
+  [data-landing-page] .landing-astro-settled .landing-astro-ticks,
+  [data-landing-page] .landing-astro-settled .landing-astro-dashed-ring,
+  [data-landing-page] .landing-astro-settled .landing-astro-triangle,
+  [data-landing-page] .landing-astro-settled .landing-astro-marker {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  /* 4. Buttons hover lift & shadow (Landing only, solid hover/pressed + 0.98 press preserved) */
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    [data-landing-page] .landing-btn-lift:not([aria-disabled="true"]) {
+      transition-property:
+        transform, box-shadow, background-color, border-color, color;
+      transition-duration: var(--duration-base);
+      transition-timing-function: var(--ease-standard);
+    }
+
+    [data-landing-page] .landing-btn-lift:not([aria-disabled="true"]):hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-level-2);
+    }
+
+    [data-landing-page] .landing-btn-lift:not([aria-disabled="true"]):active {
+      transform: translateY(0) scale(0.98);
+      box-shadow: var(--shadow-level-1);
+    }
+  }
+
+  /* 5-9. Scroll-triggered bi-directional section reveals (600ms, 12px; visible by default when idle / no JS) */
+  [data-landing-page] [data-reveal="pending"] .landing-reveal-item {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+    transition: none;
+  }
+
+  [data-landing-page] [data-reveal="pending-top"] .landing-reveal-item {
+    opacity: 0;
+    transform: translate3d(0, -12px, 0);
+    transition: none;
+  }
+
+  [data-landing-page] [data-reveal="visible"] .landing-reveal-item {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition-property: opacity, transform;
+    transition-duration: var(--reveal-duration, var(--duration-deliberate));
+    transition-timing-function: var(--ease-decelerate);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  [data-landing-page] .landing-reveal-divider {
+    transform-origin: center;
+  }
+
+  [data-landing-page] [data-reveal="pending"] .landing-reveal-divider,
+  [data-landing-page] [data-reveal="pending-top"] .landing-reveal-divider {
+    opacity: 0;
+    transform: scaleX(0);
+    transition: none;
+  }
+
+  [data-landing-page] [data-reveal="visible"] .landing-reveal-divider {
+    opacity: 1;
+    transform: scaleX(1);
+    transition-property: opacity, transform;
+    transition-duration: var(--duration-deliberate);
+    transition-timing-function: var(--ease-decelerate);
+    transition-delay: 0ms;
+  }
+
+  [data-landing-page] [data-reveal="pending"] .landing-reveal-arc,
+  [data-landing-page] [data-reveal="pending-top"] .landing-reveal-arc {
+    opacity: 0;
+    transform: scale(0.94);
+    transition: none;
+  }
+
+  [data-landing-page] [data-reveal="visible"] .landing-reveal-arc {
+    opacity: 0.75;
+    transform: scale(1);
+    transition-property: opacity, transform;
+    transition-duration: var(--duration-deliberate);
+    transition-timing-function: var(--ease-decelerate);
+    transition-delay: 60ms;
+  }
+
+  /* One-shot orbital arc rotation on FinalCta reveal (600ms, zero infinite animation) */
+  [data-landing-page] .landing-cta-arc-spin,
+  [data-landing-page] .landing-cta-arc-spin-reverse {
+    transform-origin: 80px 80px;
+  }
+
+  [data-landing-page] [data-reveal="pending"] .landing-cta-arc-spin,
+  [data-landing-page] [data-reveal="pending-top"] .landing-cta-arc-spin {
+    transform: rotate(-18deg);
+    transition: none;
+  }
+
+  [data-landing-page] [data-reveal="pending"] .landing-cta-arc-spin-reverse,
+  [data-landing-page]
+    [data-reveal="pending-top"]
+    .landing-cta-arc-spin-reverse {
+    transform: rotate(18deg);
+    transition: none;
+  }
+
+  [data-landing-page] [data-reveal="visible"] .landing-cta-arc-spin,
+  [data-landing-page] [data-reveal="visible"] .landing-cta-arc-spin-reverse {
+    transform: rotate(0deg);
+    transition: transform var(--duration-deliberate) var(--ease-decelerate);
+  }
+
+  /* 6. Value Card individual icon hover micro-interactions (non-clickable cards) */
+  [data-landing-page] .landing-icon-compass,
+  [data-landing-page] .landing-icon-orbit {
+    transition: transform var(--duration-slow) var(--ease-decelerate);
+  }
+
+  [data-landing-page] .landing-icon-book {
+    transition: transform var(--duration-base) var(--ease-decelerate);
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    [data-landing-page] .landing-value-card:hover .landing-icon-compass {
+      transform: rotate(24deg);
+    }
+
+    [data-landing-page] .landing-value-card:hover .landing-icon-orbit {
+      transform: rotate(-30deg);
+    }
+
+    [data-landing-page] .landing-value-card:hover .landing-icon-book {
+      transform: translateY(-2px);
+    }
+  }
+
+  /* 10. Trust strip, Final CTA text links & Footer animated link underlines (Landing only) */
+  [data-landing-page] .landing-underline-link {
+    text-decoration: none;
+  }
+
+  [data-landing-page] .landing-underline-link:hover,
+  [data-landing-page] .landing-underline-link:focus-visible {
+    text-decoration: none;
+  }
+
+  [data-landing-page] .landing-underline-text,
+  [data-landing-page] footer nav a {
+    position: relative;
+  }
+
+  [data-landing-page] footer nav a:hover,
+  [data-landing-page] footer nav a:focus-visible {
+    text-decoration: none;
+  }
+
+  [data-landing-page] .landing-underline-text::after,
+  [data-landing-page] footer nav a::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: -2px;
+    left: 0;
+    height: 1.5px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform var(--duration-base) var(--ease-decelerate);
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    [data-landing-page]
+      .landing-underline-link:hover
+      .landing-underline-text::after,
+    [data-landing-page]
+      .landing-underline-link:focus-visible
+      .landing-underline-text::after,
+    [data-landing-page] footer nav a:hover::after,
+    [data-landing-page] footer nav a:focus-visible::after {
+      transform: scaleX(1);
+    }
+  }
+
+  /* Keyboard focus underline fallback even on non-hover devices */
+  [data-landing-page]
+    .landing-underline-link:focus-visible
+    .landing-underline-text::after,
+  [data-landing-page] footer nav a:focus-visible::after {
+    transform: scaleX(1);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     [data-auth-layout] *,
     [data-auth-layout] *::before,
-    [data-auth-layout] *::after {
+    [data-auth-layout] *::after,
+    [data-landing-page] *,
+    [data-landing-page] *::before,
+    [data-landing-page] *::after {
       animation-name: none !important;
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-property: none !important;
+    }
+
+    [data-landing-page] [data-reveal="pending"] .landing-reveal-item,
+    [data-landing-page] [data-reveal="pending-top"] .landing-reveal-item,
+    [data-landing-page] [data-reveal="pending"] .landing-reveal-divider,
+    [data-landing-page] [data-reveal="pending-top"] .landing-reveal-divider,
+    [data-landing-page] [data-reveal="pending"] .landing-reveal-arc,
+    [data-landing-page] [data-reveal="pending-top"] .landing-reveal-arc,
+    [data-landing-page] [data-reveal="pending"] .landing-cta-arc-spin,
+    [data-landing-page] [data-reveal="pending-top"] .landing-cta-arc-spin,
+    [data-landing-page] [data-reveal="pending"] .landing-cta-arc-spin-reverse,
+    [data-landing-page]
+      [data-reveal="pending-top"]
+      .landing-cta-arc-spin-reverse {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+
+    [data-landing-page] .landing-astro-triangle {
+      stroke-dashoffset: 0 !important;
     }
   }
 }
