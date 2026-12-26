@@ -70,6 +70,7 @@ describe("features/landing UI components (S6.4.6)", () => {
     expect(
       screen.getByText(LANDING_CONTENT.preview.caption),
     ).toBeInTheDocument();
+    expect(screen.getByText(LANDING_CONTENT.preview.meta)).toBeInTheDocument();
 
     const results = await axe(container);
     expect(results).toHaveNoViolations();

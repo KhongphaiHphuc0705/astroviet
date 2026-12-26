@@ -30,5 +30,8 @@ describe("LANDING_CONTENT invariants", () => {
     expect(LANDING_CONTENT.hero.title).toContain("bản đồ sao");
     expect(LANDING_CONTENT.hero.subheadline).toContain("(lá số natal)");
     expect(LANDING_CONTENT.preview.caption).toContain("Ví dụ minh hoạ");
+    expect(LANDING_CONTENT.preview.meta).toBe(
+      "Placidus · 10 hành tinh · 12 nhà",
+    );
   });
 });

@@ -54,7 +54,7 @@ export function ChartPreview() {
         <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-subtle bg-surface px-4 py-3 text-body-sm text-secondary">
           <span className="font-medium text-primary">{preview.caption}</span>
           <span className="font-data text-data-sm text-secondary">
-            Placidus · 10 hành tinh · 12 nhà
+            {preview.meta}
           </span>
         </figcaption>
       </figure>

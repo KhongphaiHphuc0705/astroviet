@@ -43,6 +43,7 @@ export const LANDING_CONTENT = {
     description:
       "Bánh xe lá số phương Tây kèm bảng hành tinh, 12 nhà và các góc chiếu chính — giao diện bạn sẽ thấy sau khi nhập hồ sơ sinh.",
     caption: "Ví dụ minh hoạ · Dữ liệu sinh hư cấu",
+    meta: "Placidus · 10 hành tinh · 12 nhà",
     alt: "Ảnh minh hoạ giao diện xem lá số trên AstroViet với dữ liệu giả: bánh xe lá số 12 cung hoàng đạo, vị trí các hành tinh, hệ nhà và bảng góc chiếu.",
     images: {
       light: "/images/landing-chart-preview-light.png",
