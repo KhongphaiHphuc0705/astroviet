@@ -7,7 +7,7 @@
 | Tiêu đề | Sprint 6 — M4b: Remaining Pages UI Redesign & UX Consistency |
 | Phiên bản | v1.1 · review P0/P1 · phương án B |
 | Ngày | 2026-12-27 |
-| Trạng thái | **S6.4b.0 — Owner đã xác nhận baseline ngày 2026-12-28**. Chưa qua G1. Xem [Evidence Matrix](archive/sprint-6/Sprint_6_M4b_Exit_Criteria_Evidence_Matrix.md). |
+| Trạng thái | **S6.4b.1 — Owner đã duyệt G1 ngày 2026-12-28**. Đủ điều kiện bắt đầu 2a. Xem [Evidence Matrix](archive/sprint-6/Sprint_6_M4b_Exit_Criteria_Evidence_Matrix.md). |
 | Đường dẫn đích trong repo | `docs/implementation/Sprint_6_M4b_Remaining_Pages_UI_Redesign_Plan.md` (file bàn giao qua chat cùng tên) |
 | Parent Plan | `docs/implementation/Sprint_6_Pre_Deploy_Hardening_Implementation_Plan.md` v1.5 (M4b **chưa tồn tại**; đề xuất tích hợp ở §3) |
 | Baseline thực tế | nhánh `dev`, HEAD **`aadd751`** (khớp mốc giao việc), trước audit chỉ có plan này untracked, đồng bộ `origin/dev`; `c60b06f` có trong lịch sử; plan tạm M4 đã xoá đúng quy trình; M5 chưa bắt đầu |
@@ -736,7 +736,7 @@ Checkpoints: baseline → G1 → 2a → G-C → G-A → G-B → G-D → 10 → G
 
 ### 16.1 Quyết định theo phương án B · 2026-12-27
 
-Theo yêu cầu Owner chốt blocking decisions khả thi theo B. D-M4B-xx kế thừa số O-M4B-xx. Cột Blocking và deadline ghi ràng buộc gốc, trạng thái bên dưới là kết luận hiện hành. RESOLVED chỉ chốt hướng triển khai. G1, nghiệm thu, ngoại lệ và đóng Known Gap vẫn cần xác nhận riêng.
+Theo yêu cầu Owner chốt blocking decisions khả thi theo B. D-M4B-xx kế thừa số O-M4B-xx. Cột Blocking và deadline ghi ràng buộc gốc, trạng thái bên dưới là kết luận hiện hành. RESOLVED chỉ chốt hướng triển khai. G1 đã được duyệt ngày 2026-12-28. Nghiệm thu, ngoại lệ và đóng Known Gap vẫn cần xác nhận riêng.
 
 | Quyết định | Trạng thái | Kết luận |
 |---|---|---|
@@ -749,7 +749,7 @@ Theo yêu cầu Owner chốt blocking decisions khả thi theo B. D-M4B-xx kế 
 | D-M4B-18 | RESOLVED | Dùng §10.2–10.3, ngoại lệ phải duyệt riêng. |
 | D-M4B-20 | RESOLVED | Manifest §10.1, tập chính trong repo ≤30 MB, chạy cô lập, kiểm diff lịch sử. |
 
-Các mục còn lại PROPOSED. O-M4B-14 giữ mặc định presentation-only cho tới khi có duyệt hành vi mới. O-M4B-24 áp dụng mốc đã sửa ở §14.5 khi lập lịch, không tự cắt scope.
+**Bổ sung G1 ngày 2026-12-28.** Owner đã duyệt toàn bộ [Design Direction và biên bản §6](../frontend/design/sprint6-m4b/Design_Direction.md#6-biên-bản-g1--s64b1c) cùng [Wireframes W01–17](../frontend/design/sprint6-m4b/Wireframes.md). D-M4B-04/07/08/10/12/13/14/15/16/22/24 chuyển sang RESOLVED theo B. D-M4B-14 chỉ cho phép thay đổi trình bày. D-M4B-16 không bắt buộc Stitch/Figma. D-M4B-17 dùng alias 18px. D-M4B-24 áp dụng §14.5, không tự cắt scope. Còn PROPOSED là O-M4B-19 trước 11 và O-M4B-21/23 trước 12. Dừng cho Owner duyệt sau 2a.
 
 | ID | Question | Context / evidence | Options | Lựa chọn gốc (kết luận ở trên) | Trade-offs | Blocking ban đầu? | Tasks | Deadline |
 |---|---|---|---|---|---|---|---|---|
@@ -834,5 +834,5 @@ Xem §4.1 (16 hàng, gồm regression-only).
 | Vòng phụ thuộc | Không (§8) |
 | AC đo được | §10 được chọn theo D-M4B-18. §12.2 là ngưỡng hiệu năng đề xuất. |
 | Tổng giờ | A 40,0 · B 61,0 · C 74,0 (§14); critical path 32,5 |
-| Trạng thái quyết định | Xem §16.1. Chưa ký G1 hoặc phê duyệt ngoại lệ. |
+| Trạng thái quyết định | Xem §16.1. Đã duyệt G1. Chưa phê duyệt ngoại lệ. |
 | Kết quả baseline và phần chưa xác minh | Đối chiếu Matrix §1–3, 7–16. Kiểm tra ESLint boundaries cho `features/dashboard` trước 3. |

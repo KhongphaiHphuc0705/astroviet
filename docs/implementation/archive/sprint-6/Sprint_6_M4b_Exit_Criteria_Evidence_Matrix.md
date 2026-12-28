@@ -1,9 +1,11 @@
 # Sprint 6 M4b · Exit Criteria Evidence Matrix
 
-**S6.4b.0 · PASS WITH KNOWN GAPS · Owner đã xác nhận ngày 2026-12-28**
+**S6.4b.1 · PASS · Owner đã duyệt G1 ngày 2026-12-28**
+
+S6.4b.0 · PASS WITH KNOWN GAPS · Owner đã xác nhận ngày 2026-12-28.
 Ngày 2026-12-27 (UTC+7). [Plan v1.1](../../Sprint_6_M4b_Remaining_Pages_UI_Redesign_Plan.md) · [Manifest 172 ảnh](evidence/sprint6_m4b_before/manifest.csv) · [Logs](evidence/sprint6_m4b_before/logs/) · [Bundle](evidence/sprint6_m4b_before/bundles.csv).
 
-Phạm vi lần ghi này chỉ gồm baseline và audit. Frontend CI chưa có run cho SHA này. Backend audit trả exit 1. Chưa duyệt G1, chưa thực hiện 1a, chưa nghiệm thu EC-S6-09B. Các mục của task tương lai mặc định **NOT VERIFIED — HUMAN CONFIRMATION REQUIRED**.
+Cập nhật 2026-12-28 (UTC+7) sau khi Owner duyệt thiết kế. Số liệu §1–2 và §7–16 thuộc baseline trừ các đoạn ghi riêng S6.4b.1. Frontend CI chưa có run cho SHA baseline. Backend audit trả exit 1. Đã duyệt G1, chưa nghiệm thu EC-S6-09B. Các mục của task tương lai mặc định **NOT VERIFIED — HUMAN CONFIRMATION REQUIRED**.
 
 ## 1. Baseline, SHA và môi trường
 
@@ -32,6 +34,12 @@ Phạm vi lần ghi này chỉ gồm baseline và audit. Frontend CI chưa có r
 
 E2E dùng CI=true, một worker, Chromium, backend thật và các fixture sẵn có trong suite. Khi lặp lại phải chờ build xong trước khi chạy Default. Các lần kiểm tra thử môi trường (npm offline thiếu cache, cổng Docker 5432 đang dùng) không phải lượt test sản phẩm.
 
+### S6.4b.1 · kiểm tra tài liệu và hồi quy cục bộ
+
+- [Kiểm tra cấu trúc](evidence/sprint6_m4b_design/verification.txt) · [Bảng màu](evidence/sprint6_m4b_design/contrast.csv) · [Trích log frontend](evidence/sprint6_m4b_design/frontend-checks.txt). Không có test ứng dụng mới cho 1a–1c. Chạy chung một lượt kiểm tra FE trong bản sao dc6577c, không có thay đổi source giữa các phần tài liệu.
+- npm ci, npm run format:check, npm run lint và npm run typecheck đều exit 0. npm test lượt đầu exit 1, 187/188 file vì bản sao chỉ có frontend, thiếu fixture interpretation. Bổ sung backend/prisma/content từ cùng SHA, chạy lại toàn bộ npm test exit 0, 188/188 file, 1 626/1 626 test. Cảnh báo engine Node và jsdom canvas/scrollTo vẫn còn. Không chạy lại E2E, build, hydration hoặc CI cho tài liệu.
+- Hai ảnh được render từ bảng Markdown bằng Playwright/Chromium. Đây là sơ đồ để duyệt thiết kế. Chưa có số đo UI sau triển khai.
+
 ## 3. AC theo task
 
 | S6.4b.0 | Bằng chứng | Trạng thái |
@@ -44,7 +52,13 @@ E2E dùng CI=true, một worker, Chromium, backend thật và các fixture sẵn
 | Xác nhận component, store, query | §11–12 | PASS cho audit |
 | Bảo toàn source và evidence cũ | §19 | PASS |
 
-Các task **1a–1c, 2a–2d, 3, 4a–4c, 5, 6a–6f, 7, 8a–8b, 9a–9b, 10–12** chưa bắt đầu. Bổ sung từng AC, lệnh, kết quả và liên kết khi triển khai. 8c ngoài B.
+| Task | Đối chiếu AC | Kết quả |
+|---|---|---|
+| 1a | [Design Direction](../../../frontend/design/sprint6-m4b/Design_Direction.md) §1–4. Năm nhóm, hai độ rộng, 17 file/36 lần, 2 biến, alias, scope App và portal, motion 6 cột, DS §17, 44px, trạng thái và hai theme. §9 có bảng đo. | PASS · Owner đã duyệt |
+| 1b | [Wireframes](../../../frontend/design/sprint6-m4b/Wireframes.md) W01–17. Đủ route trong phạm vi, hai viewport, focus và trạng thái, tách hành vi mới, giới hạn dữ liệu W02, giữ DOM W09. | PASS · Owner đã duyệt |
+| 1c | [Biên bản §6](../../../frontend/design/sprint6-m4b/Design_Direction.md#6-biên-bản-g1--s64b1c) gồm 5 khối và trạng thái 24 quyết định. Owner duyệt cả 5 khối ngày 2026-12-28, xem §5. | PASS |
+
+Các task **2a–2d, 3, 4a–4c, 5, 6a–6f, 7, 8a–8b, 9a–9b, 10–12** chưa bắt đầu. Bổ sung từng AC, lệnh, kết quả và liên kết khi triển khai. 8c ngoài B.
 
 ## 4. Route và UI coverage
 
@@ -57,9 +71,15 @@ Các task **1a–1c, 2a–2d, 3, 4a–4c, 5, 6a–6f, 7, 8a–8b, 9a–9b, 10–
 
 Dashboard tại HEAD chỉ có stub. Bốn trạng thái của Dashboard B sẽ được chụp sau task 3. Các ảnh không xác nhận hành vi cho UI tương lai.
 
+**S6.4b.1b** · [W01–08](evidence/sprint6_m4b_design/w01-08.png) shell và drawer, Dashboard, hồ sơ tạo/sửa và hai dialog, danh sách lá số. [W09–17](evidence/sprint6_m4b_design/w09-17.png) Viewer, Settings, KB list/detail/not-found, Privacy, Terms, 404 và lỗi router (hai trường hợp W16), Suspense. Mỗi nhóm có cột 1440 và 375. Landing/Auth/header/DEV chỉ hồi quy.
+
 ## 5. Phê duyệt thiết kế G1
 
-Owner yêu cầu áp dụng B và giải quyết các blocking decision khả thi. Xem [§16.1](../../Sprint_6_M4b_Remaining_Pages_UI_Redesign_Plan.md#161-quyết-định-theo-phương-án-b--2026-12-27). D-M4B-01/02/03/05/06/09/11/17/18/20 đã chốt hướng triển khai. G1 chờ Design Direction, Wireframes và biên bản của Owner. O-M4B-14 chỉ đổi trình bày theo mặc định.
+Owner yêu cầu áp dụng B và giải quyết các blocking decision khả thi. Xem [§16.1](../../Sprint_6_M4b_Remaining_Pages_UI_Redesign_Plan.md#161-quyết-định-theo-phương-án-b--2026-12-27). D-M4B-01/02/03/05/06/09/11/17/18/20 đã chốt hướng triển khai. Ngày 2026-12-28 (UTC+7), Owner AstroViet xác nhận qua chat theo [biên bản và lựa chọn](../../../frontend/design/sprint6-m4b/Design_Direction.md#6-biên-bản-g1--s64b1c). G1 **PASS**.
+
+- Đã duyệt toàn bộ Design Direction và W01–17 bản ngày 2026-12-28, gồm nền tảng (alias heading-xs 18px), Viewer (jump W09), shell và Dashboard, Profiles và Charts, Settings/Reading/System.
+- Chốt thêm O-M4B-04/07/08/10/12/13/14/15/16/22/24 theo B. Tổng 21 RESOLVED về phạm vi. Ba mục PROPOSED còn lại là O-M4B-19 trước 11, O-M4B-21/23 trước 12. Stitch dùng tham khảo theo yêu cầu sau duyệt, không phải điều kiện của 2a.
+- O-M4B-14 chỉ trình bày. Hai trang System độc lập hiện chưa có SkipLink. Rà yêu cầu DS §17 với Owner trước 9b nếu cần thêm điều hướng. KG-M6-08 chưa được duyệt ngoại lệ.
 
 ## 6. Duyệt thị giác
 
@@ -92,6 +112,8 @@ Form tạo bước 2 rộng 1 072px tại 1440, 311px tại 375 và 256px tại 
 [Audit F-01](evidence/sprint6_m4b_before/logs/typography.txt) trên frontend/src ghi 17 file, text-display-sm ×7, text-body-base ×10, text-h3 ×2, text-body-xs ×15, text-heading-xs ×2. Không có selector tương ứng trong CSS build. Biến --text-body-md/lg được tham chiếu nhưng không khai báo. Token thực là --font-size-body-md/lg. Probe trực tiếp ở body cho md/lg 16px, sm 13px. Giá trị lg trùng 16px chưa chứng minh biến hợp lệ. Dashboard h1 16px ở baseline.
 
 Chưa đo lại contrast toàn bộ. KG-M6-08 Light 2,56:1 là số lịch sử. Giữ OPEN, chờ đo và Owner quyết định nếu cần ngoại lệ. Kiểm thêm portal vì Modal dùng #modal-root bên ngoài AppLayout.
+
+**S6.4b.1a** · [Đối chiếu màu đặc](evidence/sprint6_m4b_design/contrast.csv) từ tokens.css, chưa thêm màu gốc. Trong 72 tổ hợp có 69 đạt ngưỡng và 3 bị loại khỏi thiết kế. Trên surface-hover, chữ action Light 4,445, pressed Dark 4,481 và danger Dark 4,083 đều dưới 4,5. Giữ nền surface dưới link và lỗi. Đo lại computed styles, portal và focus ở 2b, Wheel ở 6c. Bảng ánh xạ §2 Design Direction chưa áp dụng vào code.
 
 ## 10. Bàn phím và accessibility
 
@@ -138,16 +160,18 @@ KG-S6-12/13/14/15 chờ implementation, regression và Owner. KG-M6-08 và KG-F6
 
 GitHub Actions, truy vấn push với SHA đầy đủ ở §1. Một kết quả, [CI #609](https://github.com/KhongphaiHphuc0705/astroviet/actions/runs/51974029239), [job Backend](https://github.com/KhongphaiHphuc0705/astroviet/actions/runs/51974029239/job/160695192459) success. [Trích log có SHA](evidence/sprint6_m4b_before/logs/backend-ci-609.txt). Frontend CI **NOT VERIFIED**. Commit chỉ xoá tài liệu, ngoài paths của frontend-ci.yml. Không lấy run M4 làm run của M4b. SHA mã cuối, CI cuối và SHA evidence chưa có.
 
+S6.4b.1 dùng commit lưu baseline dc6577c9e5726c15bb69790b0adb1546c238d966. CI cho commit này **NOT VERIFIED**. Các lệnh ở §2 là kết quả local.
+
 ## 17. EC-S6-09B
 
 Mới là đề xuất. Đã có mốc so trước thay đổi. Các tiêu chí §12.1 về redesign, tính năng, a11y, hồi quy, CI cuối, tài liệu và Owner chưa nghiệm thu. EC-S6-05 vẫn **NOT VERIFIED**. Preview chỉ bật ở lượt test riêng.
 
 ## 18. Owner sign-off
 
-Ngày 2026-12-28 (UTC+7), Owner xác nhận S6.4b.0 trong chat và yêu cầu commit baseline rồi thực hiện S6.4b.1. Giữ nguyên các khoảng trống tại §1–17. G1 và G-E vẫn **NOT VERIFIED — HUMAN CONFIRMATION REQUIRED**.
+Ngày 2026-12-28 (UTC+7), Owner xác nhận S6.4b.0 trong chat và yêu cầu commit baseline rồi thực hiện S6.4b.1. Giữ nguyên các khoảng trống tại §1–17. Cùng ngày, Owner đã xác nhận riêng G1 cho S6.4b.1 (§5). G-E vẫn **NOT VERIFIED — HUMAN CONFIRMATION REQUIRED**.
 
 ## 19. Rủi ro và bàn giao
 
 - [Kiểm tra artifact](evidence/sprint6_m4b_before/logs/verification.txt). Giữ archive F5 và M1–M4 nguyên vẹn, chỉ có plan, Matrix và thư mục before mới tại thời điểm đo.
 - Trần chung 30 MB (30 000 000 byte). Bộ before và log đã dùng khoảng 16,7 MB. Trước 10 chọn tập after trong phần còn lại, lưu bản đầy đủ ngoài repo có manifest và xác nhận nơi lưu. Không tự loại ảnh bắt buộc.
-- Giữ G1 trước mọi thay đổi source. Đã đủ điều kiện bắt đầu 1a. Chưa triển khai M5.
+- Đã đủ G1 và O-M4B-17 cho 2a. Chưa sửa source. Dừng sau 2a để Owner duyệt trước 2b. Chưa triển khai M5.
