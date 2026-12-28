@@ -3,9 +3,9 @@
 **S6.4b.1 · PASS · Owner đã duyệt G1 ngày 2026-12-28**
 
 S6.4b.0 · PASS WITH KNOWN GAPS · Owner đã xác nhận ngày 2026-12-28.
-Ngày 2026-12-27 (UTC+7). [Plan v1.1](../../Sprint_6_M4b_Remaining_Pages_UI_Redesign_Plan.md) · [Manifest 172 ảnh](evidence/sprint6_m4b_before/manifest.csv) · [Logs](evidence/sprint6_m4b_before/logs/) · [Bundle](evidence/sprint6_m4b_before/bundles.csv).
+Ngày 2026-12-27 (UTC+7). [Plan v1.2](../../Sprint_6_M4b_Remaining_Pages_UI_Redesign_Plan.md) · [Manifest 172 ảnh](evidence/sprint6_m4b_before/manifest.csv) · [Logs](evidence/sprint6_m4b_before/logs/) · [Bundle](evidence/sprint6_m4b_before/bundles.csv).
 
-Cập nhật 2026-12-28 (UTC+7) sau khi Owner duyệt thiết kế. Số liệu §1–2 và §7–16 thuộc baseline trừ các đoạn ghi riêng S6.4b.1. Frontend CI chưa có run cho SHA baseline. Backend audit trả exit 1. Đã duyệt G1, chưa nghiệm thu EC-S6-09B. Các mục của task tương lai mặc định **NOT VERIFIED — HUMAN CONFIRMATION REQUIRED**.
+Cập nhật 2026-12-28 (UTC+7) sau khi Owner duyệt thiết kế. Số liệu §1–2 và §7–16 thuộc baseline trừ các đoạn ghi riêng S6.4b.1 và yêu cầu đo của phụ lục W09. Frontend CI chưa có run cho SHA baseline. Backend audit trả exit 1. Đã duyệt G1, chưa nghiệm thu EC-S6-09B. Các mục của task tương lai mặc định **NOT VERIFIED — HUMAN CONFIRMATION REQUIRED**.
 
 ## 1. Baseline, SHA và môi trường
 
@@ -55,8 +55,9 @@ E2E dùng CI=true, một worker, Chromium, backend thật và các fixture sẵn
 | Task | Đối chiếu AC | Kết quả |
 |---|---|---|
 | 1a | [Design Direction](../../../frontend/design/sprint6-m4b/Design_Direction.md) §1–4. Năm nhóm, hai độ rộng, 17 file/36 lần, 2 biến, alias, scope App và portal, motion 6 cột, DS §17, 44px, trạng thái và hai theme. §9 có bảng đo. | PASS · Owner đã duyệt |
-| 1b | [Wireframes](../../../frontend/design/sprint6-m4b/Wireframes.md) W01–17. Đủ route trong phạm vi, hai viewport, focus và trạng thái, tách hành vi mới, giới hạn dữ liệu W02, giữ DOM W09. | PASS · Owner đã duyệt |
+| 1b | [Wireframes](../../../frontend/design/sprint6-m4b/Wireframes.md) W01–17. Đủ route trong phạm vi, hai viewport, focus và trạng thái, tách hành vi mới, giới hạn dữ liệu W02, giữ DOM W09 tại G1 gốc (`8db8c78`). Xem thay đổi §5. | PASS · Owner đã duyệt |
 | 1c | [Biên bản §6](../../../frontend/design/sprint6-m4b/Design_Direction.md#6-biên-bản-g1--s64b1c) gồm 5 khối và trạng thái 24 quyết định. Owner duyệt cả 5 khối ngày 2026-12-28, xem §5. | PASS |
+| 1c · W09 | [G1 Amendment](../../../frontend/design/sprint6-m4b/G1_Amendment_W09.md) và [wireframe hiện hành](../../../frontend/design/sprint6-m4b/Wireframes.md#w09-viewer). Duyệt bổ sung riêng cho thiết kế. | PASS · Owner đã duyệt |
 
 Các task **2a–2d, 3, 4a–4c, 5, 6a–6f, 7, 8a–8b, 9a–9b, 10–12** chưa bắt đầu. Bổ sung từng AC, lệnh, kết quả và liên kết khi triển khai. 8c ngoài B.
 
@@ -80,6 +81,10 @@ Owner yêu cầu áp dụng B và giải quyết các blocking decision khả th
 - Đã duyệt toàn bộ Design Direction và W01–17 bản ngày 2026-12-28, gồm nền tảng (alias heading-xs 18px), Viewer (jump W09), shell và Dashboard, Profiles và Charts, Settings/Reading/System.
 - Chốt thêm O-M4B-04/07/08/10/12/13/14/15/16/22/24 theo B. Tổng 21 RESOLVED về phạm vi. Ba mục PROPOSED còn lại là O-M4B-19 trước 11, O-M4B-21/23 trước 12. Stitch dùng tham khảo theo yêu cầu sau duyệt, không phải điều kiện của 2a.
 - O-M4B-14 chỉ trình bày. Hai trang System độc lập hiện chưa có SkipLink. Rà yêu cầu DS §17 với Owner trước 9b nếu cần thêm điều hướng. KG-M6-08 chưa được duyệt ngoại lệ.
+
+### G1 Amendment · W09
+
+**PASS · thiết kế**. Ngày 2026-12-28 (UTC+7), sau G1 tại `8db8c78`, Owner xác nhận qua chat “Tôi duyệt các đề xuất trên cho W09.” [Phụ lục](../../../frontend/design/sprint6-m4b/G1_Amendment_W09.md) cập nhật D-M4B-09/10, giữ giới hạn D-M4B-11. Ghim theo chiều cao thực khi hai cột, chú giải ngay dưới Wheel, Diễn giải toàn vùng với cặp Theo cung và Theo nhà trong từng mục. Giữ nguyên ảnh W09–17 ở §4 làm bằng chứng lịch sử. Ba prompt Stitch A/B/C chỉ hỗ trợ dựng mẫu. Số quyết định và trạng thái các cổng khác giữ nguyên.
 
 ## 6. Duyệt thị giác
 
@@ -106,6 +111,17 @@ Không thấy overflow ngang cấp document ở 172 phép đo. Ảnh header dùn
 | 1440 | 587 | 2 673,39 | 4 870 |
 
 Form tạo bước 2 rộng 1 072px tại 1440, 311px tại 375 và 256px tại 320. Bài KB rộng 560,625px tại 1440 (max 65ch). Ô bảng đầu tiên 13px, hàng đầu 48,5px tại 1440. Khi so sau redesign dùng đúng selector và fixture. Cần đo ngưỡng 639/640 viewport, 1009/1010 container và cao 999/1000 ở 6b–6f.
+
+### W09 · Số đo cần bổ sung tại 6a–6f
+
+**NOT VERIFIED**. Dùng fixture và selector §7–8 cho cả Light và Dark. Ghi SHA, viewport, trạng thái sidebar, chiều rộng container, kích thước thực, expected/actual và đường dẫn ảnh hoặc log. Các giá trị dưới đây là mục tiêu.
+
+| Phép đo | Điều kiện đối chiếu | Sau triển khai |
+|---|---|---|
+| Đỉnh khung Wheel | 1440×1000 ready mặc định nhắm y=250–350px, 375×812 y≤596px | Chưa đo |
+| Layout | 639/640px bảng, 767/768px zoom, 1009/1010px container. 1280px mở/thu sidebar | Chưa đo |
+| Ghim | 1366×768, 1440×900, 1440×1000, cao 999/1000. Ghi H trái và H viewport. Chỉ ghim khi hai cột và H trái ≤ H viewport − 112px, top 88px, đáy chừa 24px. Thử vừa khít và thiếu 1px | Chưa đo |
+| Diễn giải | Panel toàn vùng. Thử 983/984px bên trong mục, đo chiều rộng từng phần, gap 24px, số ký tự mẫu, Inter 16px/1,6 và ≤65ch mỗi đoạn, kiểm zoom 200% | Chưa đo |
 
 ## 9. Contrast và typography
 
@@ -144,6 +160,17 @@ Zoom 200%, axe toàn bộ trang, NVDA/VoiceOver và biên bản bàn phím Owner
 - [uiStore](../../../../frontend/src/shared/stores/uiStore.ts) giữ sidebarCollapsed và mobileDrawerOpen. [AppLayout](../../../../frontend/src/widgets/app-layout/index.tsx) dùng toggleSidebar/setMobileDrawerOpen. Cả hai link Dashboard đang trỏ /. Chưa sửa menu, focus trap hoặc scroll lock.
 - [Default sau build](evidence/sprint6_m4b_before/logs/e2e-default-built.txt) có cả ca thật và fixture. Spec responsive đo panel tại 375×667 là 6 490px với fixture riêng, không thay số đo heading thật tại §8. Unknown birth time và no-house được kiểm trong suite. Chưa xác nhận riêng fixture vĩ độ cao. Không suy luận từ isHouseDataAvailable.
 
+**W09 · Bằng chứng G-C cần thu, NOT VERIFIED.** Thứ tự switch → legend → zoom → Wheel nêu trên là baseline. Lưu log theo lệnh và SHA tại §2, AC tại §3, ảnh cuộn trong viewport tại §7, số đo tại §8 và xác nhận Owner tại §6.
+
+| Task | Kiểm chứng sau triển khai | Trạng thái |
+|---|---|---|
+| 6a | Bảy trạng thái trang, focus h1 hoặc hash hợp lệ, metadata và engine không cắt | NOT VERIFIED |
+| 6b | Ghim/nhả khi đổi kích thước, sidebar, font và nội dung. Jump một chạm, lazy/hash, refresh, Back/Forward, focus không bị che, giữ zoom, lựa chọn và mục mở | NOT VERIFIED |
+| 6c | Switch → zoom → Wheel → chú giải → chi tiết khi có. Kiểm nhãn, nét, thứ tự Tab, zoom, diff `ChartWheel/*` rỗng và đo lại KG-M6-08 | NOT VERIFIED |
+| 6d | Ảnh đối chiếu qua hành tinh, cusp/góc và góc chiếu. Kiểm dữ liệu, hàng chọn ≥44px, chữ ≥14px, lọc và thiếu nhà | NOT VERIFIED |
+| 6e | Nhả ghim trước panel. Một/nhiều mục, hai phần/đơn/thiếu nội dung, disclaimer, focus hai chiều, bản hẹp và không tràn | NOT VERIFIED |
+| 6f | Log unit và E2E cô lập, bao phủ thay đổi guard sticky và cỡ chữ, kiểm diff archive F5 rỗng. G-C cần Owner duyệt riêng | NOT VERIFIED |
+
 ## 13. SEO, prerender và hydration
 
 [Build](evidence/sprint6_m4b_before/logs/build.txt) đạt KB-P01…11 và LP-P01…06. Sitemap 17 URL, 17 file KB không og:image, neutral index, Landing OG 1200×630, 279 076 B. [Hash 15 Markdown](evidence/sprint6_m4b_before/kb-content.csv) để so 8b. [Báo cáo hydration gốc](evidence/sprint6_m4b_before/logs/hydration-report.json) đạt KB_H01…05, 34 pre-JS, 38 runtime và 2 controls. Bản sao git archive không có metadata Git nên script cảnh báo HEAD và để các trường git null. Đối chiếu SHA bằng PAX và hash báo cáo ở §1. Không tự đóng KG-F6-21.
@@ -168,7 +195,7 @@ Mới là đề xuất. Đã có mốc so trước thay đổi. Các tiêu chí 
 
 ## 18. Owner sign-off
 
-Ngày 2026-12-28 (UTC+7), Owner xác nhận S6.4b.0 trong chat và yêu cầu commit baseline rồi thực hiện S6.4b.1. Giữ nguyên các khoảng trống tại §1–17. Cùng ngày, Owner đã xác nhận riêng G1 cho S6.4b.1 (§5). G-E vẫn **NOT VERIFIED — HUMAN CONFIRMATION REQUIRED**.
+Ngày 2026-12-28 (UTC+7), Owner xác nhận S6.4b.0 trong chat và yêu cầu commit baseline rồi thực hiện S6.4b.1. Giữ nguyên các khoảng trống tại §1–17. Cùng ngày, Owner đã xác nhận riêng G1 cho S6.4b.1 và duyệt bổ sung thiết kế W09 (§5). G-C và G-E vẫn **NOT VERIFIED — HUMAN CONFIRMATION REQUIRED**.
 
 ## 19. Rủi ro và bàn giao
 

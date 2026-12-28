@@ -116,28 +116,32 @@ S6.4b.1b · Owner đã duyệt G1 ngày 2026-12-28 · [Hướng thiết kế và
 
 **Trình bày.** Giữ resolveChartProfileLabel và lookup, skeleton tên khi đang tra, không bịa tên khi hồ sơ bị xoá. Skeleton thẻ khi tải. Rỗng → [Đến hồ sơ sinh]. Lỗi lần đầu → [Thử lại], [Về trang đầu] khi phù hợp. Lỗi đồng bộ giữ dữ liệu đệm + Thử lại. Trang vượt phạm vi → [Về trang cuối]. Focus từ hành động phục hồi nếu có → Xem lá số của từng thẻ → phân trang. Giữ effectivePageSize, vô hiệu khi chờ placeholder hoặc chạm biên, đánh dấu trang hiện tại bằng aria-current.
 
+<a id="w09-viewer"></a>
+
 ## W09 · Lá số sinh · `/app/charts/:chartId`
 
-| 1440px | 375px |
-|---|---|
-| [← Hồ sơ sinh] → Lá số sinh | [← Hồ sơ sinh] → Lá số sinh |
-| Status · [Chuyển tới bảng dữ liệu] | Status · [Chuyển tới bảng dữ liệu] |
-| Thông tin lá số · hệ nhà · tính lúc · engine | [Tổng quan] [Bánh xe] [Diễn giải?] |
-| Cảnh báo dữ liệu chưa đầy đủ? | [Hành tinh] [Nhà?] [Góc chiếu] |
-| Cột trái · 5fr ∥ Cột phải · 7fr | Hệ nhà · tính lúc → engine · cảnh báo? |
-| [Hiện đường góc chiếu]? ∥ Hành tinh | [Hiện đường góc chiếu]? → chú giải? |
-| Chú giải? → Wheel ∥ Nhà và các góc | [−] mức [+] [Đặt lại] → Wheel |
-| Chi tiết đang chọn ∥ Góc chiếu | Chi tiết đang chọn → Hành tinh |
-| Diễn giải? · nhóm → mục → nội dung | Nhà và các góc → Góc chiếu → Diễn giải? |
+**[G1 Amendment · 2026-12-28](G1_Amendment_W09.md)** thay riêng W09 trong ảnh W09–17 tại `8db8c78`. A, B và C là ba phần của cùng một trang. Các vùng trong hai cột có chiều cao độc lập.
+
+| Vùng | 1440×1000 · Viewer ≥1010px | 375×812 · Viewer <1010px |
+|---|---|---|
+| A · Đầu trang | [← Hồ sơ sinh] → Lá số sinh → status → [Chuyển tới bảng dữ liệu] | Cùng thứ tự |
+| A · Điều hướng | Không có thanh jump | [Tổng quan] [Bánh xe] [Diễn giải?] → [Hành tinh] [Nhà?] [Góc chiếu] |
+| A · Tổng quan | Hệ nhà · Tính lúc · Phiên bản engine trên một hàng nếu vừa → cảnh báo? | Metadata xuống dòng → cảnh báo? |
+| B · Đối chiếu | Trái 5fr · [Hiện đường góc chiếu]? → Wheel → chú giải? → Chi tiết đang chọn ∥ Phải 7fr · Vị trí hành tinh → Nhà và các góc → Góc chiếu | [Hiện đường góc chiếu]? → [−] mức [+] [Đặt lại] → Wheel → chú giải? → Chi tiết đang chọn → thẻ Hành tinh → Nhà và các góc → Góc chiếu |
+| C · Sau lưới | Diễn giải? toàn chiều rộng → tổng quan → liên kết nhóm → nhóm → mục | Diễn giải? sau tất cả thẻ, cùng thứ tự |
+| C · Một mục mở | Tiêu đề và trạng thái → disclaimer? → Theo cung ∥ Theo nhà · Nhà n? → [Xem trên biểu đồ]? | Tiêu đề và trạng thái → disclaimer? → Theo cung → Theo nhà · Nhà n? → [Xem trên biểu đồ]? |
+
+**Đối chiếu trên desktop.** Tính chiều rộng sau sidebar và padding. Giữ `minmax(448px,5fr) minmax(0,7fr)` và gap 24px. Tại 1440×1000 ready mặc định, nhắm y=250–350px cho đỉnh khung Wheel. Cuộn trang qua từng bảng, ghim cả cột trái tại 88px khi chiều cao tự nhiên ≤ chiều cao viewport trừ 112px (88 + 24). Tính lại sau resize, đổi sidebar, font, zoom, bật đường hoặc chọn hành tinh. Nếu chưa đo hoặc không vừa thì giữ hai cột cuộn tự nhiên. Không tạo cuộn dọc riêng. Nhả ghim ở cuối lưới trước Diễn giải.
 
 **Mới.** Chỉ khi container <1010px, thêm nav có tên sau skip nội bộ, trước tổng quan. Hiện đích Diễn giải ngay ở hàng đầu, không cần vuốt ngang hay mở menu. Thứ tự link khớp thứ tự hiển thị trong sơ đồ. Cho phép xuống dòng ở 320px. Dùng sticky bên dưới header 64px, bù chiều cao thực của cả hai bằng scroll-margin-top. Rút khoảng trắng tổng quan, đo lại y của Wheel ≤596 tại 375×812. Không ép chiều cao bằng cách cắt nội dung. Tiêu chí một thao tác tới heading Diễn giải khi có panel.
 
 **Đích và focus.** Dùng prefix `#chart-section-` với `overview`, `wheel`, `planets`, `houses`, `aspects`, `interpretation`. Liên kết chỉ xuất hiện khi đích render. Giữ skip cũ `#chart-data-tables`. Chuyển focus tới heading tương ứng có tabIndex=-1, hiển thị vòng focus và tên đích kể cả heading vốn ẩn thị giác. Sau lazy load, refresh và Back/Forward ưu tiên hash hợp lệ. Nếu không có đích, trả focus h1 theo cơ chế sẵn có. Không thêm route/search param, không cuộn mượt khi reduce.
 
-**Thứ tự DOM Viewer giữ nguyên.** [ChartViewerShell](../../../../frontend/src/features/chart/ui/ChartViewerShell/ChartViewerShell.tsx) có live region polite → skip nội bộ → (vị trí chèn nav) → tổng quan → cảnh báo partial nếu có → switch nếu có đường → legend khi bật → zoom dưới 768px → ChartWheel → SelectionDetail → PlanetTable → HouseTable → AspectTable → InterpretationPanel nếu có. Không chuyển panel lên trước bảng. Hai cột khi container ≥1010px, giữ minmax(448px,5fr) và minmax(0,7fr), cột Wheel sticky top 88px chỉ khi đủ hai cột và cao ≥1000px. Đo biên 1009/1010 và 999/1000, kiểm thêm 768/1024/1280 theo kích thước thực.
+**Thứ tự đọc sau sửa đổi.** [ChartViewerShell](../../../../frontend/src/features/chart/ui/ChartViewerShell/ChartViewerShell.tsx) giữ live region polite → skip nội bộ → nav nếu hẹp → tổng quan → cảnh báo partial nếu có → switch nếu có đường → zoom dưới 768px → ChartWheel → chú giải khi bật → SelectionDetail → PlanetTable → HouseTable → AspectTable → InterpretationPanel nếu có. Chỉ chuyển chú giải tĩnh xuống sau Wheel trong DOM của lớp bao. Cho các mẫu nét kèm nhãn, tính chất và mô tả xuống dòng, giữ đủ loại đang vẽ. Không thêm thao tác thu gọn.
 
 - **Bàn phím.** Link Hồ sơ sinh về `/app/profiles` → skip → jump nếu có → switch → zoom nếu có → điều khiển Wheel → Bỏ chọn/Đọc diễn giải khi khả dụng → các hàng tương tác và chip lọc → accordion hiện hữu. Legend và ô chỉ đọc không tạo tab stop. Giữ panelRef, onViewOnChart, selectedPlanetKey, expandedIds, zoom và lựa chọn khi nhảy. Không tabs, không unmount, không đổi thao tác SVG. Giữ focus hai chiều Đọc diễn giải và Xem trên biểu đồ.
-- **Trình bày.** Engine vẫn đọc được ở cấp phụ, chỉ hiện tên hồ sơ nếu có sẵn. Dưới 640px viewport chuyển bảng thành thẻ đủ giá trị. Từ 640px giữ caption, scope, cột số thẳng, giá trị ≥14px, hàng chọn được ≥44px. Giữ nghịch hành, cusp, góc chính, orb, trạng thái, chip và trạng thái không chọn. Khi thiếu nhà giữ HouseDataNotice và link Nhà nếu section vẫn render. Không suy luận giờ sinh. Không đổi disclaimer, nội dung, nút hoặc điều kiện hiện panel. Giới hạn văn bản khoảng 65ch, trạng thái chọn có dấu hiệu ngoài màu.
+- **Trình bày.** Engine vẫn đọc được ở cấp phụ, chỉ hiện tên hồ sơ nếu có sẵn. Dưới 640px viewport chuyển bảng thành thẻ đủ giá trị. Từ 640px giữ caption, scope, cột số thẳng, giá trị ≥14px, hàng chọn được ≥44px. Giữ nghịch hành, cusp, góc chính, orb, trạng thái, chip và trạng thái không chọn. Khi thiếu nhà giữ HouseDataNotice và link Nhà nếu section vẫn render. Không suy luận giờ sinh. Không đổi disclaimer, nội dung, nút hoặc điều kiện hiện panel. Trạng thái chọn có dấu hiệu ngoài màu.
+- **Diễn giải.** Trong mỗi mục mở có hai phần, thử hai cột bằng nhau từ 984px bên trong mục, cách 24px. Khi hẹp xếp dọc. Nếu thiếu phần nhà do `null` hoặc `HOUSE_DATA_UNAVAILABLE`, chỉ hiện Theo cung. Giữ “Chưa có nội dung cho mục này” theo logic hiện có. Inter 16px, line-height 1,6, tối đa 65ch mỗi đoạn. Không chia dòng liên tục qua hai cột, không cắt chữ.
 - **Bảy trạng thái.** loading → skeleton. not-found và forbidden → cùng thông báo “Không tìm thấy lá số” và [Về danh sách hồ sơ]. connection và server → thông báo tương ứng và [Thử lại]. invalid-data → [Thử lại] rồi [Về danh sách hồ sơ]. ready → sơ đồ trên, kể cả partial và bảng rỗng. Không thêm nguyên nhân lỗi.
 
 ## W10 · Cài đặt · `/app/settings`

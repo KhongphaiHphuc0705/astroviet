@@ -5,9 +5,9 @@
 | Trường | Giá trị |
 |---|---|
 | Tiêu đề | Sprint 6 — M4b: Remaining Pages UI Redesign & UX Consistency |
-| Phiên bản | v1.1 · review P0/P1 · phương án B |
-| Ngày | 2026-12-27 |
-| Trạng thái | **S6.4b.1 — Owner đã duyệt G1 ngày 2026-12-28**. Đủ điều kiện bắt đầu 2a. Xem [Evidence Matrix](archive/sprint-6/Sprint_6_M4b_Exit_Criteria_Evidence_Matrix.md). |
+| Phiên bản | v1.2 · phương án B · [G1 Amendment W09](../frontend/design/sprint6-m4b/G1_Amendment_W09.md) |
+| Ngày | 2026-12-27 · cập nhật W09 ngày 2026-12-28 |
+| Trạng thái | **S6.4b.1 — Owner đã duyệt G1 và phụ lục W09 ngày 2026-12-28**. Đủ điều kiện bắt đầu 2a. Xem [Evidence Matrix](archive/sprint-6/Sprint_6_M4b_Exit_Criteria_Evidence_Matrix.md). |
 | Đường dẫn đích trong repo | `docs/implementation/Sprint_6_M4b_Remaining_Pages_UI_Redesign_Plan.md` (file bàn giao qua chat cùng tên) |
 | Parent Plan | `docs/implementation/Sprint_6_Pre_Deploy_Hardening_Implementation_Plan.md` v1.5 (M4b **chưa tồn tại**; đề xuất tích hợp ở §3) |
 | Baseline thực tế | nhánh `dev`, HEAD **`aadd751`** (khớp mốc giao việc), trước audit chỉ có plan này untracked, đồng bộ `origin/dev`; `c60b06f` có trong lịch sử; plan tạm M4 đã xoá đúng quy trình; M5 chưa bắt đầu |
@@ -208,7 +208,7 @@ Ephemeris Instrument, Midnight Navy/Brass, Light+Dark, Newsreader (tiêu đề) 
 - **Profiles list:** thẻ có nhãn, nơi sinh và ngày; hành động chính "Tính lá số", phụ "Sửa", nguy hiểm "Xoá" tách biệt; lưới 1/2/3 cột; trạng thái loading/empty/error/success; hộp xoá dùng `Modal` hiện có (nội dung và logic giữ nguyên).
 - **Profile form:** cột form tối đa ≈ 40–45rem căn trái trong vùng nội dung; stepper hiển thị "Bước n/2" và tiêu đề `fieldset`; nhãn **đồng nhất** (một kiểu `label`), trợ giúp dưới ô, lỗi liên kết `aria-describedby` (giữ), checkbox "Tôi biết rõ giờ sinh" gần ô giờ; ô nơi sinh giữ hành vi `LocationSearchField` và timezone; không đổi validation/Zod, không đổi payload; `input date` giữ native (không thêm thư viện); nút Quay lại/Hoàn tất vùng chạm 44px.
 - **Charts list:** thẻ/hàng hiển thị tên hồ sơ, hệ nhà, thời điểm tính, hành động "Xem"; phân trang giữ logic (`effectivePageSize`); empty/error giữ nguyên nội dung nghiệp vụ.
-- **Chart Viewer:** xem §6.2.
+- **Chart Viewer W09** dùng hai cột để đối chiếu khi đủ rộng, một cột kèm jump links khi hẹp. Diễn giải toàn chiều rộng sau lưới, thân bài Inter 16px / 1,6 theo §6.2–6.3.
 - **Settings:** tiêu đề trang; nhóm "Tài khoản" (thông tin hiện có, không thêm tính năng) và **"Vùng nguy hiểm"** tách thị giác; xác nhận xoá inline giữ nguyên workflow (mật khẩu, tick "không thể hoàn tác", pending, lỗi 403/429), khôi phục focus khi huỷ/lỗi.
 - **KB:** header thư viện, bộ lọc nhóm kiểu "chip" nhưng giữ `role=group` + `aria-pressed` + thông báo `role=status`; card bài (nhóm, tiêu đề, mô tả, ngày); trang bài: cột đọc 65ch, metadata gọn, điều hướng sẵn có; mục lục là tuỳ chọn (O-M4B-13).
 - **Legal:** cột đọc hẹp, tiêu đề cấp rõ, mục lục ngắn tuỳ chọn không; **không** đổi copy, banner, version, `noindex`, liên kết.
@@ -232,7 +232,7 @@ Ephemeris Instrument, Midnight Navy/Brass, Light+Dark, Newsreader (tiêu đề) 
 
 **Khuyến nghị B.** Không tạo số liệu giả; mọi số đếm (nếu C) phải lấy từ `total` thực.
 
-### 6.2 Chart Viewer mobile — so sánh 3 phương án
+### 6.2 Chart Viewer — bố cục đối chiếu và điều hướng khi hẹp
 Ngưỡng hiện có `[Mã]`: 640px (bảng↔thẻ), 1010px (container, hai cột), sticky khi cao ≥1000px.
 
 | Tiêu chí | **1. Giữ cấu trúc, tối ưu spacing/hierarchy** | **2. Section navigation / jump links (khuyến nghị)** | **3. Tabs hoặc accordion** |
@@ -248,12 +248,14 @@ Ngưỡng hiện có `[Mã]`: 640px (bảng↔thẻ), 1010px (container, hai c�
 | Cải thiện "khoảng cuộn tới Interpretation" | thấp | **cao** (1 thao tác) | cao nhưng ẩn nội dung |
 | Phù hợp "không đổi business behavior" | cao | cao | thấp |
 
-**D-M4B-09:** **Phương án 2 kết hợp 1** — thanh jump links chỉ hiển thị dưới ngưỡng hai cột (container <1010px), cộng chỉnh hierarchy/spacing; **không** tabs. Accordion chỉ giữ ở cấp mục Interpretation hiện có (`expandedIds`). Tab/accordion cho cả section để lại như phương án thay thế nếu Owner muốn (O-M4B-09).
+**D-M4B-09 · G1 Amendment W09.** Dùng phương án 2 kết hợp 1 khi hẹp. Không tabs hay accordion cấp section. Giữ các mục mở hiện có và một luồng cuộn dọc của trang.
 
-Quyết định kèm theo: (a) giữ ngưỡng **1010px**, không đổi hình học cột (D-M9-04/05 từ F-sprint); đánh giá lại bằng đo thực tế ở S6.4b.6b; (b) với `sticky` chỉ khi cao ≥1000px: giữ; (c) thứ tự DOM giữ nguyên để không phá thứ tự focus/đọc.
+- Từ 1010px **chiều rộng container thực** sau sidebar và padding, giữ `minmax(448px,5fr) minmax(0,7fr)`, gap 24px. Trái là khối Wheel và chi tiết. Phải lần lượt là Vị trí hành tinh → Nhà và các góc → Góc chiếu. Đặt chú giải tĩnh ngay dưới Wheel theo 6c.
+- Thay điều kiện cao cố định của D-M9-05 **trong M4b**. Chỉ ghim ở lưới hai cột khi toàn bộ cột trái có chiều cao tự nhiên ≤ chiều cao viewport − 88px phía trên − 24px phía dưới. Ghim tại 88px và dừng ở cuối lưới. Tính lại khi nội dung hoặc không gian thay đổi. Chưa đo được hoặc không vừa thì cuộn tự nhiên, không co SVG hay tạo cuộn dọc lồng. Giữ hồ sơ KG-M9-01 của F4.
+- Dưới 1010px dùng một cột và jump links dưới header. Không ghim Wheel. Quy tắc bảng/thẻ theo viewport 640px và zoom dưới 768px độc lập với chiều rộng lưới.
 
 ### 6.3 Interpretation navigation
-Giữ logic hiện có (nhóm `h3`, mục mở/đóng, đồng bộ chọn hành tinh, "Xem trên biểu đồ"). Cải thiện: tiêu đề nhóm rõ, nhãn nút, khoảng cách, đọc lâu (độ rộng dòng, nhịp); **không** thêm mục lục nội bộ ngoài jump link cấp section; không đổi nội dung/diễn giải; không tạo cảnh báo mới về dữ liệu nhà.
+**D-M4B-10.** Giữ nhóm, mục mở/đóng, đồng bộ chọn hành tinh và “Xem trên biểu đồ”. Diễn giải chiếm toàn vùng Viewer sau lưới. Khi đủ chỗ, ghép Theo cung và Theo nhà của cùng mục mở thành hai cột đều nhau, gap 24px. Khi hẹp xếp dọc theo thứ tự đó. Phần duy nhất dùng một cột đọc. Giới hạn 65ch cho mỗi đoạn, không cắt chữ hoặc dàn một đoạn thành hai cột báo. Giữ nội dung và disclaimer. Không thêm mục lục hay cảnh báo về nhà.
 
 ### 6.4 AppLayout — navigation fix và drawer (KG-S6-12/13)
 - **KG-S6-12:** đổi `href="/"` thành điều hướng SPA tới `/app` với `NavLink end`, `aria-current` (cả sidebar và drawer). Đây là **thay đổi hành vi** → đã chốt theo D-M4B-05, kèm test điều hướng và đóng drawer.
@@ -313,7 +315,7 @@ Giữ logic hiện có (nhóm `h3`, mục mở/đóng, đồng bộ chọn hành
 17. Evidence: file + bảng đo. 18. `[docs] add m4b design direction`. 19. **1,5h**. 20. Áp dụng D-M4B-17, rà O-M4B-15/16 ở G1. Stop: cùng 1b.
 
 #### S6.4b.1b — Low-fidelity wireframes
-1. [DOC]. 2. Wireframe cho App shell, Dashboard, Profiles (list/form/dialog), Charts list, Viewer (desktop+mobile jump nav), Settings, KB, Legal, System. 3. Dep: 1a. 6. **Create:** `docs/frontend/design/sprint6-m4b/Wireframes.md` (+ ảnh trong `evidence/sprint6_m4b_design/`). 9. Steps: ASCII/markdown wireframe mỗi trang ở 1440 và 375; thứ tự focus; trạng thái loading/empty/error; Stitch/Figma chỉ khi Owner chọn (O-M4B-16). 10. Nêu rõ **thứ tự DOM Viewer giữ nguyên**. 11–12. Không thêm hành vi mới ngoài §6; edge: tên dài, tên có dấu, hồ sơ nhiều.
+1. [DOC]. 2. Wireframe cho App shell, Dashboard, Profiles (list/form/dialog), Charts list, Viewer (desktop+mobile jump nav), Settings, KB, Legal, System. 3. Dep: 1a. 6. **Create:** `docs/frontend/design/sprint6-m4b/Wireframes.md` (+ ảnh trong `evidence/sprint6_m4b_design/`). 9. Steps: ASCII/markdown wireframe mỗi trang ở 1440 và 375; thứ tự focus; trạng thái loading/empty/error; Stitch/Figma chỉ khi Owner chọn (O-M4B-16). 10. Ghi thứ tự DOM Viewer theo G1 gốc và ngoại lệ chuyển chú giải tĩnh trong phụ lục W09 (6c). 11–12. Không thêm hành vi mới ngoài §6; edge: tên dài, tên có dấu, hồ sơ nhiều.
 13–14. Không test. 16. **AC:** [ ] mỗi route §4.1 trong phạm vi có wireframe desktop+mobile; [ ] ghi rõ phần chỉ-trình-bày vs hành vi mới; [ ] ghi chú dữ liệu nào hiển thị/không (Dashboard). 17. Evidence: file. 18. `[docs] add m4b wireframes`. 19. **2,5h**. 20. Đối chiếu §16.1, xác nhận wireframe tại G1. Stop: cổng G1.
 
 #### S6.4b.1c — Owner approval gate G1
@@ -380,41 +382,44 @@ Giữ logic hiện có (nhóm `h3`, mục mở/đóng, đồng bộ chọn hành
 18. `[feat] redesign charts list`. 19. **2,5h**. 20. Stop: **G-B**.
 
 ### S6.4b.6 — Chart Viewer and Interpretation redesign `[FE]` (rủi ro cao nhất)
-Quy tắc bắt buộc cho 6a–6f: không sửa `ChartWheel/*`; không đổi props/logic của `onViewOnChart`, `panelRef`, `filterPlanetKey`, `zoom`, `userChoice`; không đổi thứ tự DOM; không tạo cảnh báo mới; không suy luận từ `isHouseDataAvailable=false`.
+**Ràng buộc 6a–6f theo [G1 Amendment](../frontend/design/sprint6-m4b/G1_Amendment_W09.md).** Giữ `ChartWheel/*`, props và logic của `onViewOnChart`, `panelRef`, `filterPlanetKey`, `zoom`, `userChoice`. Giữ thứ tự section và Tab. Ngoài chèn jump nav, chỉ di chuyển chú giải tĩnh trong lớp bao theo 6c. Không tạo cảnh báo hoặc suy luận từ `isHouseDataAvailable=false`.
 
 #### S6.4b.6a — Summary/header và trạng thái trang
 2. Header lá số rõ, trạng thái đầy đủ. 3. Dep: 2b. 5. Current: `detail/page.tsx` (`h1` ~258, states ~35/152–169), Card tổng quan ~260–280 (F-05). 7. Modify: `detail/page.tsx`, `ChartViewerShell.tsx` (khối tổng quan), test. 8. Preserve: `headingRef`+focus (~52, ~162), 404/lỗi/skeleton logic.
 9. Steps: gom metadata (hệ nhà, thời điểm tính, **tên hồ sơ nếu dữ liệu hiện có**) thành hàng gọn; "Phiên bản engine" đưa thành thông tin phụ nhỏ hơn (không xoá, theo O-M4B-10); liên kết quay lại (đích hiện tại "← Hồ sơ sinh" — **giữ đích**, chỉ đổi trình bày, ghi nhận đề xuất đổi đích là hành vi mới); focus ring của `h1` sau tải: giữ cơ chế, đảm bảo ring không "đóng khung gây hiểu nhầm" (dùng `focus-visible`/outline nhất quán, xác nhận không phá a11y). 12. Edge: 404, lỗi, partial data, tải chậm. 13. Tests: component states + `chart.spec.ts`.
-16. **AC:** [ ] 7 trạng thái có test (`loading`, `not-found`, `forbidden`, `connection`, `server`, `invalid-data`, `ready`); [ ] focus đến `h1` sau tải giữ nguyên; [ ] nhãn đạt contrast; [ ] không thêm thông báo dữ liệu mới.
+16. **AC:** [ ] 7 trạng thái có test (`loading`, `not-found`, `forbidden`, `connection`, `server`, `invalid-data`, `ready`); [ ] focus đến `h1` sau tải khi không có đích hash hợp lệ; [ ] nhãn đạt contrast; [ ] không thêm thông báo dữ liệu mới. [ ] Metadata gọn một hàng khi đủ chỗ, không cắt tên dài hay cảnh báo. Đo y khung Wheel trước và sau, xác nhận lại sau 6c.
 18. `[feat] redesign chart viewer summary and page states`. 19. **2,0h**.
 
 #### S6.4b.6b — Layout và mobile architecture (jump links)
-2. Giảm khoảng cuộn tới Interpretation trên mobile. 3. Dep: 6a. 4. Pre: **D-M4B-09 đã chốt, cần G1**. 5. Current: F-04; container 1010px. 7. Modify: `ChartViewerShell.tsx`, (tạo mới) `features/chart/ui/ChartSectionNav/ChartSectionNav.tsx` + test (**tên đề xuất**), `interpretation-responsive.spec.ts`. 8. Preserve: container query 1010px và tỉ lệ cột, `sticky` điều kiện cao, thứ tự DOM.
-9. Steps: gắn `id` ổn định cho section (Tổng quan, Bánh xe, Hành tinh, Nhà, Góc chiếu, Diễn giải); thanh jump links (hiện khi container <1010px) dạng `nav aria-label`; `scroll-margin-top` bù header 64px; sau khi nhảy, chuyển focus vào heading đích (`tabIndex=-1`) và tôn trọng reduced motion (không `smooth`); hash chỉ cục bộ (`#chart-section-…`), **không** route/search param mới; không unmount nội dung. 10. Design: đo ngưỡng 1010px — xác nhận tại 768/1024/1280 đúng một/hai cột; ghi bảng. 11. Không tabs. 12. Edge: dữ liệu nhà không có (ẩn mục "Nhà" **chỉ khi section không render theo code hiện có**; không tự suy luận), sau lazy load ưu tiên hash hợp lệ thay cho focus h1, nếu thiếu đích fallback h1, chỉ hiện link tới section có render, refresh với hash, Back/Forward, zoom bánh xe đang bật, lọc theo hành tinh. 13. Tests: component thanh; E2E 375px nhảy tới Diễn giải 1 thao tác, giữ `zoom`/chọn hành tinh/`expandedIds`.
-16. **AC:** [ ] tới Interpretation bằng **1 thao tác** (đo, so với baseline cuộn); [ ] focus đúng heading đích; [ ] refresh và Back/Forward giữ focus đúng khi section tải trễ hoặc vắng; [ ] state `zoom`, chọn hành tinh, mục mở không mất; [ ] không tràn ngang 320px; [ ] hash không đổi route; [ ] `interpretation-responsive.spec.ts` không giảm.
-17. Evidence: số đo khoảng cuộn trước/sau (px hoặc số thao tác), ảnh, log E2E. 18. `[feat] add section navigation to chart viewer on narrow layouts`. 19. **3,0h**. 20. D-M4B-09, rà O-M4B-10 tại G1.
+2. Đối chiếu Wheel và từng bảng khi đủ chỗ, tới Diễn giải nhanh khi hẹp. 3. Dep: 6a. 4. Pre: G1 và phụ lục W09 đã duyệt. 5. Current: F-04, ngưỡng cao cứng 1000px. 7. Modify: `ChartViewerShell.tsx`, `ChartViewerShell.test.tsx`, `interpretation-responsive.spec.ts`. Tạo `features/chart/ui/ChartSectionNav/ChartSectionNav.tsx` và test (tên đề xuất). 8. Giữ lưới §6.2 và thứ tự section.
+9. Đo khối trái không bị kéo giãn, gồm padding, switch, Wheel, chú giải và chi tiết. Áp dụng §6.2, đo lại sau resize, font load, đổi sidebar, zoom, bật/tắt đường hoặc thay lựa chọn. Tránh vòng lặp layout, dọn listener/observer khi unmount. Giữ cột phải trong luồng trang, không ghim riêng Wheel.
+Gắn `id` ổn định cho section (Tổng quan, Bánh xe, Hành tinh, Nhà, Góc chiếu, Diễn giải); thanh jump links (hiện khi container <1010px) dạng `nav aria-label` ghim dưới header 64px. Hàng đầu Tổng quan · Bánh xe · Diễn giải, hàng sau Hành tinh · Nhà · Góc chiếu. Cho wrap ở 320px. `scroll-margin-top` bù cả header và chiều cao nav thực. Sau khi nhảy, chuyển focus vào heading đích (`tabIndex=-1`) và tôn trọng reduced motion (không `smooth`); hash chỉ cục bộ (`#chart-section-…`), **không** route/search param mới; không unmount nội dung. 10. Design: đo ngưỡng 1010px — xác nhận tại 768/1024/1280 đúng một/hai cột; ghi bảng. 11. Không tabs. 12. Edge: dữ liệu nhà không có (ẩn mục "Nhà" **chỉ khi section không render theo code hiện có**; không tự suy luận), sau lazy load ưu tiên hash hợp lệ thay cho focus h1, nếu thiếu đích fallback h1, chỉ hiện link tới section có render, refresh với hash, Back/Forward, zoom bánh xe đang bật, lọc theo hành tinh. 13. Tests: component thanh; E2E 375px nhảy tới Diễn giải 1 thao tác, giữ `zoom`/chọn hành tinh/`expandedIds`.
+16. **AC:** [ ] tới Interpretation bằng **1 thao tác** (đo, so với baseline cuộn); [ ] focus đúng heading đích; [ ] refresh và Back/Forward giữ focus đúng khi section tải trễ hoặc vắng; [ ] state `zoom`, chọn hành tinh, mục mở không mất; [ ] không tràn ngang 320px; [ ] hash không đổi route; [ ] `interpretation-responsive.spec.ts` không giảm. [ ] Đúng hai nhánh vừa/không vừa, ghim/nhả đúng sau thay đổi nội dung và khi tới Diễn giải. Cập nhật RS-L1, kiểm thứ tự DOM và RS7/RS8 ngay tại 6b. Thay kiểm class `min-height:1000px` bằng kiểm hành vi tương đương theo §6.2, giữ kiểm hình học và thứ tự.
+17. Evidence: số đo khoảng cuộn trước/sau (px hoặc số thao tác), ảnh, log E2E. 18. `[feat] add section navigation to chart viewer on narrow layouts`. 19. **3,0h**. 20. D-M4B-09, D-M4B-10, phụ lục W09.
 
 #### S6.4b.6c — Wheel container, legend, zoom controls (chỉ trình bày)
-2. Tối ưu khung bánh xe. 3. Dep: 6b. 5. `AspectLegend` và `ChartZoomControls` đều ở `ChartWheel/*`. 7. Chỉ wrapper hiện có tại `ChartViewerShell.tsx` và test bên ngoài Wheel. 8. Giữ DOM, SVG, props, màu, zoom min/max, interaction và ARIA.
-9. Steps: padding/khoảng cách, giữ switch → legend (khi có) → zoom → wheel, đo hit area zoom ≥44px, kiểm tra legend mobile. 11. **Không đổi màu bánh xe** (O-M4B-11). 12. Edge: zoom 200%/trình duyệt, cuộn ngang có chủ đích trong khung zoom. 13. Tests: component + snapshot hình học **không đổi** (kiểm chứng bằng test hiện có của ChartWheel chạy xanh và diff không chạm thư mục).
-16. **AC:** [ ] `git diff` không chạm `ChartWheel/*`; [ ] test ChartWheel hiện có xanh; [ ] zoom hoạt động như baseline; [ ] KG-M6-08 đo lại cả hai theme. Nếu dưới 3:1 gửi Owner xem xét ngoại lệ riêng. Chỉ ghi ACCEPTED GAP khi có xác nhận.
+2. Tối ưu khung bánh xe. 3. Dep: 6b. 5. `AspectLegend` và `ChartZoomControls` đều ở `ChartWheel/*`. 7. Chỉ wrapper hiện có tại `ChartViewerShell.tsx` và test bên ngoài Wheel. 8. Giữ DOM nội bộ Wheel, SVG, props, màu, zoom min/max, interaction và ARIA.
+9. Steps: giảm padding thừa, đặt switch? → zoom? → Wheel → AspectLegend? → SelectionDetail theo DOM lớp bao. Dùng mẫu nét và nhãn sẵn có, cho wrap, giữ tính chất, mô tả và đủ loại đang vẽ khi bật. Không thêm nút. Đo hit area zoom ≥44px, kiểm tra legend mobile. 11. **Không đổi màu bánh xe** (O-M4B-11). 12. Edge: zoom 200%/trình duyệt, cuộn ngang có chủ đích trong khung zoom. 13. Tests: component + snapshot hình học **không đổi** (kiểm chứng bằng test hiện có của ChartWheel chạy xanh và diff không chạm thư mục).
+16. **AC:** [ ] `git diff` không chạm `ChartWheel/*`; [ ] test ChartWheel hiện có xanh; [ ] zoom hoạt động như baseline; [ ] KG-M6-08 đo lại cả hai theme. Nếu dưới 3:1 gửi Owner xem xét ngoại lệ riêng. Chỉ ghi ACCEPTED GAP khi có xác nhận. [ ] Kiểm thứ tự, switch bật/tắt và không có đường. Đo lại y theo §10.3, chiều cao và điều kiện ghim khi chú giải xuống dòng.
 18. `[feat] refine chart wheel container, legend and zoom presentation`. 19. **1,5h**.
 
 #### S6.4b.6d — Planet/House/Aspect tables
 2. Bảng/thẻ dễ đọc. 3. Dep: 6b. 5. Current: `PlanetTable`, `HouseTable`, `AspectTable`, `SelectionDetail`; `isTable` ở 640px. 7. Modify: các file này + test. 8. Preserve: chọn hàng/`selectedKey`, `layout="table|cards"`, dữ liệu, thứ tự cột, nhãn, `isHouseDataAvailable` xử lý hiện có.
 9. Steps: số liệu IBM Plex Mono `tabular-nums`, hàng kẻ nhẹ, căn cột, tiêu đề cột sticky chỉ nếu không phá cuộn; thẻ mobile giữ đủ thông tin; vùng chạm hàng ≥44px nếu có chọn; `scope`/`caption` đúng. 12. Edge: tên dài, nhiều góc chiếu, nghịch hành, không có dữ liệu nhà (**giữ đúng trạng thái đang hiển thị**, không giải thích nguyên nhân). 13. Tests: component + `chart.spec.ts`.
-16. **AC:** [ ] đủ cột/giá trị như baseline (test snapshot dữ liệu); [ ] chọn hàng đồng bộ wheel/interpretation (test cũ xanh); [ ] 320px không tràn ngang ngoài vùng cuộn chủ đích; [ ] contrast.
+16. **AC:** [ ] đủ cột/giá trị như baseline (test snapshot dữ liệu); [ ] chọn hàng đồng bộ wheel/interpretation (test cũ xanh); [ ] 320px không tràn ngang ngoài vùng cuộn chủ đích; [ ] contrast. [ ] Dữ liệu ≥14px, hàng chọn ≥44px. Đối chiếu Wheel khi cuộn lần lượt tới hành tinh, cusp/góc và góc chiếu, cả khi chọn/lọc làm đổi chiều cao.
 18. `[feat] improve chart data tables readability`. 19. **2,5h**.
 
 #### S6.4b.6e — Interpretation panel hierarchy
-2. Đọc dài dễ hơn, điều hướng giữ nguyên. 3. Dep: 6b. 5. Current: `InterpretationPanel.tsx`, `InterpretationOverview.tsx`, item components. 7. Modify: các file này + test. 8. Preserve: `expandedIds`, đồng bộ `selectedPlanetKey`, imperative handle, nội dung diễn giải, disclaimer đã duyệt.
-9. Steps: độ rộng dòng ~65ch, nhịp dòng, tiêu đề nhóm/mục, nút "Xem trên biểu đồ" rõ, trạng thái đang chọn không dựa duy nhất vào màu, tiêu đề `h2/h3` giữ cấp. 12. Edge: mục rất dài, nhiều mục mở, focus sau "Xem trên biểu đồ". 13. Tests: `interpretation.spec.ts` (không giảm), component.
-16. **AC:** [ ] không đổi nội dung (test so sánh chuỗi); [ ] disclaimer hiển thị như trước; [ ] focus/aria mục giữ; [ ] đo độ rộng dòng.
+2. Đọc dài dễ hơn, điều hướng giữ nguyên. 3. Dep: 6b. 5. Current: `InterpretationPanel.tsx`, `InterpretationOverview.tsx`, `InterpretationItem.tsx`. 7. Modify: các file này, `InterpretationItem.test.tsx` và test panel/E2E liên quan. 8. Preserve: `expandedIds`, đồng bộ `selectedPlanetKey`, imperative handle, nội dung diễn giải, disclaimer đã duyệt.
+9. Thực hiện §6.3 trong từng `dl`, dùng tiêu đề riêng và căn trên. Thử từ 984px **bên trong mục** sau padding (2 × 480 + 24), đo hai phía và xác nhận tại G-C. Giữ `h2/h3/h4`, nhãn chọn ngoài màu, hành động sau hai phần. Không tạo thẻ lồng hoặc ẩn bớt đoạn dài. 12. Giữ quy tắc `PartRow` với `byHouse=null` hoặc `HOUSE_DATA_UNAVAILABLE` ẩn phần nhà, các phần thiếu khác vẫn dùng `itemMissing` theo logic cũ. Giữ điều kiện disclaimer và focus sau “Xem trên biểu đồ”.
+13. Test component và `interpretation.spec.ts`, `interpretation-responsive.spec.ts` với một/nhiều mục mở, cặp đầy đủ, Cung Mọc, thiếu nhà, thiếu nội dung, đoạn dài và zoom 200%. Cập nhật guard 14px/leading-relaxed sang 16px/1,6, giữ guard 65ch và đo computed style.
+16. **AC:** [ ] không đổi nội dung (test so sánh chuỗi); [ ] disclaimer hiển thị như trước; [ ] focus/aria mục giữ; [ ] đo độ rộng dòng. [ ] Panel phủ chiều rộng Viewer, hai phần cạnh nhau khi vừa và xếp dọc khi hẹp. Một phần không để cột trống. Từng đoạn ≤65ch, Inter 16px/1,6, không cắt hoặc tràn.
 18. `[feat] improve interpretation panel readability`. 19. **2,5h**.
 
 #### S6.4b.6f — Viewer tests/E2E hardening
 2. Bảo vệ hồi quy Viewer. 3. Dep: 6a–6e. 7. Modify/Create: `ChartViewerShell.test.tsx`, `ChartSectionNav.test.tsx`, `e2e/chart.spec.ts`, `e2e/interpretation.spec.ts`, `e2e/interpretation-responsive.spec.ts`. 9. Steps: ca bổ sung cho jump nav, focus, state preservation, 320/375/768/1024/1440, unknown birth time, dữ liệu nhà không có (theo dữ liệu hiện có), vĩ độ cao (theo fixture hiện có nếu có; nếu không có fixture thì ghi `NOT VERIFIED`, **không** tự tạo logic). 13–14. Thêm ca hash, focus âm, ngưỡng 639/640 viewport, 1009/1010 container, chiều cao 999/1000, kiểm diff archive F5 rỗng. Chạy bản sao cô lập như 0. Chỉ tách output spec khi Owner cho phép. Targeted + group + E2E Default (Owner/CI).
 16. **AC:** [ ] test không giảm so với baseline; [ ] có ca âm cho thứ tự focus; [ ] E2E Viewer xanh.
+Kiểm 6b–6e cùng nhau ở hai theme. Đo cả 767/768 viewport, 1280 với sidebar mở/thu, 1366×768, 1440×900 và 1440×1000. Tại 999/1000 kiểm theo chiều cao thực. Thử chiều cao vừa khít, thiếu 1px, chuyển hai chiều sau đổi nội dung. Kiểm 983/984px bên trong mục, ghi ngưỡng cuối nếu cần điều chỉnh. [ ] Có ảnh và số đo §10.3, log focus, state, sticky và đọc trước G-C. Không ghi đè archive cũ.
 18. `[test] cover chart viewer navigation and responsive behavior`. 19. **2,0h**. 20. Stop: **G-C** (Owner duyệt Viewer bằng ảnh + thao tác thủ công).
 
 ### S6.4b.7 — Settings redesign `[FE]`
@@ -567,7 +572,7 @@ Phân biệt trong Matrix: *targeted* (từng task) · *group-level* · *full re
 ### 10.1 Ma trận ảnh (D-M4B-20, cả hai theme)
 - Mức 1. `/app`, `/app/profiles`, `/app/profiles/new` bước 1 và 2, `/app/profiles/:id/edit` bước 1 và 2, `/app/charts`, `/app/charts/:chartId`, `/app/settings`, `/knowledge`, `/knowledge/:slug`, `/privacy`, `/terms`, 404. Tổng 14 view × 3 viewport (1440/375/320) × 2 theme = 84 ảnh mỗi phase.
 - Mức 2. After Dashboard đủ 4 trạng thái × 3 viewport × 2 theme = 24 ảnh, trong đó data tính ở mức 1, thêm 18. Before chỉ có stub. Còn lại 15 trạng thái × 1440/375 × 2 theme = 60 ảnh khi tái hiện được. Profiles rỗng/lỗi/dialog xoá/dialog tính, Charts rỗng/phân trang, Viewer 404/lỗi/skeleton, Settings xác nhận/lỗi, KB không kết quả/ArticleNotFound, error boundary và drawer mở. Thay 1440 bằng 320 cho drawer chỉ có ở mobile. Ghi fixture, lý do thiếu và giới hạn, không dựng giả kết quả.
-- **Mức 3 — Viewer đặc thù:** 768 và 1024 (hai theme) trước/sau = 8 ảnh; ngưỡng 640 và 1010px được đo bằng `scrollWidth` và layout, ghi bảng.
+- **Mức 3 — Viewer đặc thù:** 768 và 1024 (hai theme) trước/sau = 8 ảnh; ngưỡng 640 và 1010px được đo bằng `scrollWidth` và layout, ghi bảng. Bổ sung ảnh viewport W09 khi cuộn qua ba bảng và khi vào Diễn giải theo 6f, tách khỏi số ảnh baseline. Ghi cả trường hợp cột trái không vừa và mục có một phần. Tuân thủ manifest và trần §10.1.
 - Mức 4. Hồi quy Landing, Login, Register và header đã đăng nhập ở 1440/375/320, hai theme (24 ảnh mỗi phase, có thể tham chiếu crop từ ảnh route tương ứng).
 - Kế hoạch trước loại trùng: 112 ảnh nền mỗi phase gồm 84 + 4 + 24. Cộng trạng thái khả dụng, tối đa 172 before và 190 after. Manifest theo từng ảnh là nguồn kiểm đếm. Ghi phase/route/state/step/theme/width/height, fixture, SHA, path, bytes, SHA-256, scrollWidth và innerWidth. Tên `m4b_<phase>_<route>_<state>_<step>_<theme>_<width>.png`. Không thay ảnh thiếu bằng ảnh khác. Chỉ dùng dữ liệu giả, không lưu token, credential, hồ sơ thật.
 - Tổng dung lượng evidence M4b trong Git ≤30 MB. Đo mẫu trước, giữ tập chính tại repo. Nếu vượt ngân sách, ghi đường dẫn và hash phần lưu ngoài, xác nhận nơi lưu bền vững trước đóng. Không lưu zip trùng bộ ảnh.
@@ -592,6 +597,9 @@ Phân biệt trong Matrix: *targeted* (từng task) · *group-level* · *full re
 | Chỉ số | Baseline (đo ở S6.4b.0) | Ngưỡng đã chọn |
 |---|---|---|
 | Chiều rộng form desktop (1440) | 1 072px (form bước 2) | ≤ 45rem (720px) |
+| Khung Wheel desktop ready mặc định | y=587px tại 1440×1000 | Mục tiêu y=250–350px. Ghi sai lệch và nguyên nhân tại G-C, giữ đầy đủ nhãn và chức năng. |
+| Đối chiếu Wheel với bảng | Ghim theo ngưỡng cố định 1000px | Ghim đúng điều kiện §6.2, top 88px, đáy cách ≥24px khi ghim, nhả trước Diễn giải, không cuộn dọc lồng |
+| Thân bài Diễn giải | 14px, max 65ch, phần đọc xếp dọc | Inter 16px / 1,6, ≤65ch mỗi đoạn. Đo bề rộng thực và số ký tự mẫu, kiểm cặp và một phần theo 6e. |
 | Vị trí đỉnh Chart Wheel trên mobile (375) | 596px tại 375×812 (khung scroll) | không thấp hơn baseline (không đẩy xuống) |
 | Số thao tác/khoảng cuộn tới Interpretation (375) | heading y ≈6 966px, 2 thao tác qua Mars và Đọc diễn giải | ≤ **1 thao tác** (jump link) |
 | Khả năng đọc bảng | ô dữ liệu đầu tiên 13px, hàng 48,5px tại 1440 | dữ liệu ≥14px, hàng chọn được ≥44px, không tràn ngang ngoài vùng cuộn chủ đích |
@@ -616,7 +624,7 @@ Phân biệt trong Matrix: *targeted* (từng task) · *group-level* · *full re
 | 2 | ảnh trước/sau mọi route bị ảnh hưởng bởi 2a; bảng contrast 2b; log test token; test Escape/trap/restore (2d); xác nhận đích `/app` (2c) |
 | 3 | before stub, after ảnh 4 trạng thái ×2 theme ×3 viewport; log Network (số request); test cache invalidate |
 | 4–5 | ảnh list/form/dialog; test không đổi payload; đo bề rộng form |
-| 6 | số đo khoảng cuộn/thao tác trước–sau; diff không chạm `ChartWheel/*`; log E2E responsive; bảng ngưỡng 640/1010 |
+| 6 | số đo khoảng cuộn/thao tác trước–sau; diff không chạm `ChartWheel/*`; log E2E responsive; bảng ngưỡng 640/768/1010, số đo hai cột, ghim và phần đọc, ảnh G-C theo 6f |
 | 7 | log E2E xoá tài khoản không đổi; ảnh danger zone |
 | 8 | log `KB-P01..P11`, hydration (Owner), so sánh nội dung bài không đổi (hash) |
 | 9 | diff văn bản legal = 0; ảnh banner; ảnh 404/lỗi |
@@ -635,7 +643,7 @@ Mỗi log theo schema ở §7.0 (mục 17). Chỉ dùng bốn trạng thái chu�
 - [ ] Dashboard không còn placeholder; chỉ dùng route và dữ liệu hiện có; không số liệu giả.
 - [ ] Utility class chết = 0 và có test bảo vệ.
 - [ ] Mục điều hướng "Bảng điều khiển" đúng và drawer đạt focus management.
-- [ ] Chart Viewer: `git diff` không chạm `ChartWheel/*`; thao tác/khoảng cuộn tới Interpretation đạt ngưỡng đã duyệt; state `zoom`/chọn hành tinh/mục mở được bảo toàn.
+- [ ] Chart Viewer: `git diff` không chạm `ChartWheel/*`; thao tác/khoảng cuộn tới Interpretation đạt ngưỡng đã duyệt; state `zoom`/chọn hành tinh/mục mở được bảo toàn. Kiểm ghim và nhả đúng, bố cục từng mục mở và số đo §10.3.
 - [ ] Contrast, overflow, zoom 200%, focus, vùng chạm đạt §10.2 ở cả hai theme (trừ ngoại lệ ghi `ACCEPTED GAP` có Owner duyệt).
 - [ ] KB: `KB-P01..P11` PASS, 17 file KB không `og:image`, sitemap 17 URL, hydration PASS (Owner).
 - [ ] Legal: diff văn bản = 0, banner và `noindex` còn.
@@ -658,7 +666,7 @@ Commit nhỏ; group commands xanh; test liên quan cập nhật/giữ; ảnh/bi�
 | ID | Rủi ro | Xác suất | Tác động | Phát hiện | Giảm thiểu | Fallback |
 |---|---|---|---|---|---|---|
 | R-01 | Sửa utility chết làm đổi giao diện mọi trang cùng lúc | Chắc chắn | Trung bình | ảnh trước/sau | Duyệt bảng thay thế ở G1; làm 2a độc lập, commit riêng | Revert commit 2a |
-| R-02 | Chart Viewer hồi quy (wheel, zoom, chọn hành tinh) | Trung bình | Cao | E2E + diff `ChartWheel/*` | Quy tắc cứng §7 (quy tắc bắt buộc của S6.4b.6); thứ tự DOM giữ; test state | Phương án 1 (spacing) |
+| R-02 | Chart Viewer hồi quy (wheel, zoom, chọn hành tinh) | Trung bình | Cao | E2E + diff `ChartWheel/*` | Quy tắc §7 nhóm 6, thứ tự đọc theo phụ lục, test state và resize | Cuộn tự nhiên khi không vừa, báo G-C nếu lệch mục tiêu |
 | R-03 | Jump links che bởi header sticky/focus sai | Trung bình | Trung bình | E2E 375 | `scroll-margin-top`, focus heading | Ẩn jump nav, giữ spacing |
 | R-04 | Drawer focus trap gây kẹt phím (Safari iOS) | Trung bình | Trung bình | E2E + thủ công | Dùng `useFocusTrap` đã có; kiểm Owner | Hoãn KG-S6-13 (không merge) |
 | R-05 | Dashboard thêm request/cache stale | Trung bình | Trung bình | Network + test | Phương án B giới hạn 2 query; kiểm invalidate | Phương án A (tĩnh) |
@@ -693,7 +701,7 @@ Commit nhỏ; group commands xanh; test liên quan cập nhật/giữ; ảnh/bi�
 | **Tổng ước lượng (gồm Owner)** | **~52** | **~80** | **~99** |
 
 - **A:** shell (không drawer), Dashboard tĩnh (phương án A), Profiles/Charts cơ bản, Viewer chỉ spacing, Settings/KB list/System tối thiểu, bỏ legal/article và chỉnh sâu.
-- **B:** toàn bộ §2.3 như §7, Dashboard phương án B, Viewer jump links, drawer + nav fix, không mục lục, không Figma.
+- **B:** toàn bộ §2.3 như §7, Dashboard phương án B, Viewer theo phụ lục W09 và jump links, drawer + nav fix, không mục lục, không Figma.
 - **C:** B + mục lục KB + Figma/Stitch + motion polish + screen reader protocol + Dashboard mở rộng.
 - **Nhận xét về ngân sách:** mục tiêu của Owner 55–60 giờ nằm giữa A và B. **B (61,0 giờ cơ sở) cao hơn khoảng 1–6 giờ so với mục tiêu và cao hơn nếu tính contingency/review.** Để vào ngân sách mà vẫn bao phủ toàn bộ trang: đòn bẩy `[Đề xuất]` — hoãn drawer 2d (−1,5), Dashboard phương án A (−1,5), 8b rút gọn (−1,0), 9a rút gọn (−0,5), 9b chỉ 404 (−1,0), ma trận ảnh giảm (−2,0) ⇒ ≈ 53,5 giờ cơ sở (≈ 61,5 với contingency), nhưng mất cải thiện KG-S6-13 và một phần hierarchy.
 
@@ -743,7 +751,8 @@ Theo yêu cầu Owner chốt blocking decisions khả thi theo B. D-M4B-xx kế 
 | D-M4B-01 | RESOLVED | B, 27 đầu việc, 61h cơ sở, khoảng 80h gồm dự phòng và review. Không thêm 8c hay yêu cầu Figma. Theo dõi §14.5. |
 | D-M4B-02/03 | RESOLVED | Dashboard B, hai hook có sẵn, ba mục gần nhất mỗi loại, không đổi global cache. Đo cold/warm, lỗi riêng và hồ sơ bị xoá. |
 | D-M4B-05/06 | RESOLVED | NavLink end tới /app và drawer có trap, Escape, restore, scroll lock. Giữ hai KG tới khi đủ test và Owner duyệt. |
-| D-M4B-09 | RESOLVED | Phương án 2 + 1, jump link và spacing, giữ DOM và state, không tabs. |
+| D-M4B-09 | RESOLVED | Theo §6.2 và phụ lục W09, đối chiếu hai cột, ghim khi vừa, chú giải dưới Wheel, jump khi hẹp, giữ state và thứ tự section. |
+| D-M4B-10 | RESOLVED | Engine cấp phụ, điều hướng cũ, panel toàn chiều rộng và ghép phần đọc theo §6.3. |
 | D-M4B-11 | RESOLVED về phạm vi | Đóng băng Wheel, wrapper only. KG-M6-08 vẫn mở. Ngoại lệ tương phản chờ đo và Owner quyết định. |
 | D-M4B-17 | RESOLVED | Theo §5 và 2a–2b, gồm alias tương thích Wheel, kiểm CSS variable, scope App và portal. |
 | D-M4B-18 | RESOLVED | Dùng §10.2–10.3, ngoại lệ phải duyệt riêng. |
@@ -761,8 +770,8 @@ Theo yêu cầu Owner chốt blocking decisions khả thi theo B. D-M4B-xx kế 
 | O-M4B-06 | **KG-S6-13** focus management drawer | `useFocusTrap` có sẵn | duyệt / hoãn | **Duyệt** | đổi hành vi bàn phím, cần test Safari | **Có** | 2d | trước 2d |
 | O-M4B-07 | Bố cục Profiles/form; định dạng date | F-06 | cột ≤45rem / giữ full-width; date native / tuỳ biến | Cột ≤45rem; date native | date native phụ thuộc locale | Không | 4a–4b | G1 |
 | O-M4B-08 | Trình bày Charts list | card vs bảng | thẻ / bảng | Thẻ (đã có `ChartListItem`) | — | Không | 5 | G1 |
-| O-M4B-09 | Kiến trúc Viewer mobile | §6.2 | 1 / **2** / 3 | **2 kết hợp 1** | tabs rủi ro cao | **Có** | 6b | G1 |
-| O-M4B-10 | Điều hướng Interpretation và hiển thị "Phiên bản engine" | F-05 | giữ logic; engine version giữ nhưng giảm nổi bật / ẩn | Giữ logic, giảm nổi bật | ẩn = đổi thông tin hiển thị | Không | 6a, 6e | G1 |
+| O-M4B-09 | Kiến trúc Viewer | §6.2 | 1 / **2** / 3 | **2 kết hợp 1**, ghim theo không gian thực khi hai cột | Tránh che chân cột | **Có** | 6b–6d | G1 + phụ lục W09 |
+| O-M4B-10 | Diễn giải và phiên bản engine | F-05, §6.3 | Đoạn kéo dài / hai phần độc lập | Ghép hai phần khi vừa, giữ điều hướng và engine cấp phụ | Đo độ rộng mỗi phần | Không | 6a, 6e | G1 + phụ lục W09 |
 | O-M4B-11 | Màu/contrast Chart Wheel (`KG-M6-08`) | tense 2,56:1 | không đổi / đổi riêng | **Không đổi** | tồn đọng KG | **Có** (nếu muốn đổi) | 6c | trước 6c |
 | O-M4B-12 | Filter và reading KB | F-09 | giữ state cục bộ / URL param | Giữ cục bộ | deep-link không có | Không | 8a | G1 |
 | O-M4B-13 | Mục lục bài (optional) | — | không / có | **Không** (chỉ phương án C) | +2,5h | Không | 8c | G1 |

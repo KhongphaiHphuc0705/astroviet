@@ -19,7 +19,9 @@ Tiếp nối Ephemeris Instrument của M3/M4. Midnight Navy phân cấp bề m�
 ### Hai độ rộng trong vùng nội dung
 
 - **Data** dùng hết bề rộng khả dụng đến `container-wide` (1440px), trừ sidebar và padding của shell. Áp dụng cho Dashboard, hai danh sách, Viewer. Thư viện dùng lưới trong MarketingLayout hiện có. Khoảng cách giữa khối 24px, giữa mục liên quan 16px, nhãn với trợ giúp 8px. Dùng thang spacing sẵn có. Gấp cột khi thiếu chỗ.
-- **Form/reading** tối đa 45rem (720px ở gốc 16px), rộng 100% nếu hẹp hơn. Căn trái form và Settings trong vùng App. Căn giữa trang đọc, giới hạn phần văn bản khoảng 65ch, mục tiêu 60–75 ký tự/dòng desktop. Giới hạn này cũng áp dụng bên trong cột Diễn giải. Chừa lề ngang tối thiểu 16px ở 375, tránh lồng nhiều lớp padding tại 320.
+- **Form/reading** tối đa 45rem (720px ở gốc 16px), rộng 100% nếu hẹp hơn. Căn trái form và Settings trong vùng App. Căn giữa trang đọc, giới hạn phần văn bản khoảng 65ch, mục tiêu 60–75 ký tự/dòng desktop. Riêng W09 dùng độ rộng Data cho cả panel Diễn giải và giới hạn 65ch cho từng đoạn. Chừa lề ngang tối thiểu 16px ở 375, tránh lồng nhiều lớp padding tại 320.
+- **W09 · Đối chiếu rồi đọc.** Từ 1010px chiều rộng Viewer, dùng hai cột 5fr/7fr, trái tối thiểu 448px, cách 24px. Ghim trọn cột trái ở 88px nếu còn ít nhất 24px phía dưới. Đo lại khi kích thước hoặc nội dung thay đổi. Nếu thiếu chiều cao, giữ lưới và cuộn tự nhiên. Dưới 1010px, xếp dọc với jump links. Dùng một luồng cuộn trang. Đặt chú giải tự xuống dòng ngay sau Wheel, trước chi tiết. Kết thúc ghim trước Diễn giải.
+- **W09 · Mục mở.** Ghép Theo cung và Theo nhà của cùng một mục thành hai cột đều nhau, cách 24px. Thử từ 984px bên trong mục ở 6e. Khi hẹp thì xếp dọc. Khi chỉ có một phần thì dùng một cột đọc. Giữ tiêu đề, disclaimer và hành động chung, không chia đoạn liên tục hoặc thêm thẻ lồng.
 - Mỗi trang ổn định có một h1, một main có `id=main-content` và `tabIndex=-1`, SkipLink đầu luồng trong các layout. Riêng System độc lập chưa có link, giữ giới hạn O-M4B-14 và ghi nhận chênh lệch SkipLink trước 9b. Kiểm landmark sẵn có trước khi thêm, tránh nhân đôi ở fallback. Header đã đăng nhập M3 giữ nguyên. Tên có dấu, nhãn dài được xuống dòng, chữ không mất khi zoom 200%. Chỉ cho cuộn ngang trong vùng bảng hoặc zoom cần thiết.
 
 ## 2. Thang chữ và kế hoạch 2a
@@ -31,6 +33,7 @@ Tiếp nối Ephemeris Instrument của M3/M4. Midnight Navy phân cấp bề m�
 | h3, legend | `text-heading-sm` | 1.125rem / 1.35 |
 | Nhãn trường, th, dt | `text-label` | 13px / 1.4 |
 | Nội dung, trợ giúp phụ, bài đọc | `text-body-md`, `text-body-sm`, `text-body-lg` | 14, 13, 16px / 1.5. Bài đọc ≥16px cả mobile. |
+| Thân bài Diễn giải W09 (6e) | `text-body-lg` với nhịp dòng riêng tại mục | Inter 16px / 1,6, tối đa 65ch mỗi đoạn ở cả hai theme. Không đổi token global ở 2a. |
 | Dữ liệu số | `text-data-md` và `tabular-nums` | 15px / 1.5. Giá trị dạng chữ ≥14px. |
 
 [Audit F-01](../../../implementation/archive/sprint-6/evidence/sprint6_m4b_before/logs/typography.txt) · 36 lần tại 17 file, đường dẫn từ `frontend/src/`. Số dòng tại baseline. Giữ phần tử ngữ nghĩa, copy, props và tên truy cập.
@@ -110,6 +113,8 @@ Dùng `--duration-fast` 120ms, `--duration-base` 200ms, `--duration-slow` 320ms 
 
 Đo lại cùng fixture và viewport tại các task FE. Giữ đỉnh vùng cuộn Wheel ở y ≤596px tại 375×812, tới heading Diễn giải trong một thao tác, hoàn thành luồng tạo hồ sơ → tính → mở diễn giải trong ≤12 thao tác. SkipLink đến main bằng một Tab + Enter. Thử 320, 375, 768, 1024, 1440 và zoom 200%, không tràn ngang tài liệu. Đo riêng từng hàng, vùng chạm, focus, bàn phím, axe và reduced motion. NVDA/VoiceOver và nghiệm thu thị giác cần biên bản Owner.
 
+**W09 tại G-C.** Đo đỉnh vùng cuộn Wheel tại 1440×1000, baseline y=587px, mục tiêu y=250–350px khi ready mặc định. Kiểm cột trái lúc vừa và thiếu chỗ qua cả ba bảng, khi mở Diễn giải và khi đổi sidebar. So ảnh 1366×768, 1440×900 và 1440×1000 với số đo thực. Kiểm cặp nội dung ở 983/984px, trường hợp chỉ có Theo cung và zoom 200%. Xem [phụ lục W09](G1_Amendment_W09.md).
+
 ## 6. Biên bản G1 · S6.4b.1c
 
 **PASS · Owner AstroViet xác nhận qua chat ngày 2026-12-28 (UTC+7).** Phạm vi duyệt theo phương án B gồm toàn bộ Design Direction và Wireframes W01–17 bản ngày 2026-12-28, cùng 11 quyết định PROPOSED đến hạn G1. Không có phê duyệt ngoại lệ tương phản hay đóng Known Gap trong lượt này.
@@ -150,3 +155,7 @@ G1 chốt thêm O-M4B-04/07/08/10/12/13/14/15/16/22/24. Tổng cộng 21 quyết
 | O-M4B-22 | RESOLVED | G1 → 2a → G-C → G-A → G-B → G-D → 10 → G-E | G1 |
 | O-M4B-23 | PROPOSED | Tích hợp EC-S6-09B vào Parent Plan | trước 12 |
 | O-M4B-24 | RESOLVED | Rà giờ 46, dừng việc mới muộn nhất giờ 48, giữ 13h cho 10–12. Chỉ cắt sau Owner duyệt | G1 |
+
+### G1 Amendment · W09 · 2026-12-28 (UTC+7)
+
+Sau biên bản gốc tại `8db8c78`, Owner duyệt riêng [phụ lục W09](G1_Amendment_W09.md) qua chat. O-M4B-09/10 vẫn RESOLVED. [W09 hiện hành](Wireframes.md#w09-viewer) thay quy tắc ghim theo chiều cao cố định, điều chỉnh vị trí chú giải tĩnh và ghép cặp phần đọc trong từng mục. O-M4B-11 vẫn giới hạn thay đổi ở lớp bao. G1 PASS cho thiết kế, chờ nghiệm thu triển khai tại G-C.
