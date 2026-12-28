@@ -1,0 +1,48 @@
+rg -n -o --no-heading "text-(display-sm|body-base|h3|body-xs|heading-xs)\b" frontend/src
+exit=0
+matches=36 unique files=17
+text-display-sm 7 CSS emitted=false
+text-body-base 10 CSS emitted=false
+text-h3 2 CSS emitted=false
+text-body-xs 15 CSS emitted=false
+text-heading-xs 2 CSS emitted=false
+--text-body-md declared=false referenced=true
+--text-body-lg declared=false referenced=true
+--font-size-body-md declared=true referenced=false
+--font-size-body-lg declared=true referenced=false
+frontend/src/app/router.tsx:57:text-display-sm
+frontend/src/app/router.tsx:60:text-body-base
+frontend/src/features/birth-profile/ui/BirthProfileForm/BirthProfileForm.tsx:71:text-h3
+frontend/src/features/birth-profile/ui/BirthProfileForm/BirthProfileForm.tsx:89:text-h3
+frontend/src/features/chart/ui/AspectTable/AspectFilterChip.tsx:45:text-body-xs
+frontend/src/features/chart/ui/AspectTable/AspectTable.tsx:110:text-body-xs
+frontend/src/features/chart/ui/AspectTable/AspectTable.tsx:275:text-body-xs
+frontend/src/features/chart/ui/AspectTable/AspectTable.tsx:291:text-body-xs
+frontend/src/features/chart/ui/ChartViewerShell/ChartViewerShell.tsx:267:text-body-base
+frontend/src/features/chart/ui/ChartViewerShell/ChartViewerShell.tsx:273:text-body-base
+frontend/src/features/chart/ui/ChartWheel/ChartZoomControls.tsx:48:text-heading-xs
+frontend/src/features/chart/ui/ChartWheel/ChartZoomControls.tsx:74:text-heading-xs
+frontend/src/features/chart/ui/HouseTable/HouseTable.tsx:129:text-body-xs
+frontend/src/features/chart/ui/HouseTable/HouseTable.tsx:145:text-body-xs
+frontend/src/features/chart/ui/HouseTable/HouseTable.tsx:161:text-body-base
+frontend/src/features/chart/ui/HouseTable/HouseTable.tsx:171:text-body-xs
+frontend/src/features/chart/ui/HouseTable/HouseTable.tsx:239:text-body-xs
+frontend/src/features/chart/ui/HouseTable/HouseTable.tsx:245:text-body-xs
+frontend/src/features/chart/ui/HouseTable/HouseTable.tsx:65:text-body-xs
+frontend/src/features/chart/ui/PlanetTable/PlanetTable.tsx:267:text-body-xs
+frontend/src/features/chart/ui/PlanetTable/PlanetTable.tsx:273:text-body-xs
+frontend/src/features/chart/ui/PlanetTable/PlanetTable.tsx:290:text-body-xs
+frontend/src/features/chart/ui/PlanetTable/PlanetTable.tsx:306:text-body-xs
+frontend/src/features/chart/ui/PlanetTable/PlanetTable.tsx:76:text-body-xs
+frontend/src/features/chart/ui/SelectionDetail/SelectionDetail.tsx:100:text-body-base
+frontend/src/features/chart/ui/SelectionDetail/SelectionDetail.tsx:217:text-body-base
+frontend/src/pages/app/charts/detail/page.tsx:261:text-display-sm
+frontend/src/pages/app/charts/page.tsx:212:text-display-sm
+frontend/src/pages/app/page.tsx:4:text-display-sm
+frontend/src/pages/app/page.tsx:5:text-body-base
+frontend/src/pages/app/profiles/edit/page.tsx:59:text-display-sm
+frontend/src/pages/app/profiles/new/page.tsx:29:text-display-sm
+frontend/src/pages/app/profiles/page.tsx:195:text-display-sm
+frontend/src/pages/app/profiles/page.tsx:208:text-body-base
+frontend/src/pages/legal/LegalDraft.tsx:15:text-body-base
+frontend/src/shared/ui/EmptyState/EmptyState.tsx:57:text-body-base

@@ -1,0 +1,414 @@
+2026-12-27T21:47:23.5531096+07:00 frontend> node node_modules/capture.cjs
+The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
+9:47:25 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+browser 161.0.8219.4
+9:47:26 PM [vite] (client) [optimizer] scanning dependencies...
+seeded profile and chart
+9:47:28 PM [vite] (client) [optimizer] bundling dependencies...
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) page reload dist-hydration/index.html
+9:47:30 PM [vite] (client) page reload dist-hydration/landing.html
+9:47:30 PM [vite] (client) page reload dist-hydration/knowledge.html
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) page reload dist-hydration/knowledge/angular-succedent-cadent-houses.html
+9:47:30 PM [vite] (client) page reload dist-hydration/knowledge/astrological-houses-overview.html
+9:47:30 PM [vite] (client) page reload dist-hydration/knowledge/elements-and-modalities.html
+9:47:30 PM [vite] (client) page reload dist-hydration/knowledge/house-rulers.html
+9:47:30 PM [vite] (client) page reload dist-hydration/knowledge/how-to-read-a-natal-chart.html
+9:47:30 PM [vite] (client) page reload dist-hydration/knowledge/index.html
+9:47:30 PM [vite] (client) page reload dist-hydration/knowledge/major-aspects.html
+9:47:30 PM [vite] (client) page reload dist-hydration/knowledge/orbs-and-applying-separating.html
+9:47:30 PM [vite] (client) page reload dist-hydration/knowledge/personal-planets.html
+9:47:30 PM [vite] (client) page reload dist-hydration/knowledge/planets-signs-houses.html
+9:47:30 PM [vite] (client) page reload dist-hydration/knowledge/sign-rulerships.html
+9:47:30 PM [vite] (client) page reload dist-hydration/knowledge/social-and-outer-planets.html
+9:47:30 PM [vite] (client) page reload dist-hydration/knowledge/sun-moon-rising.html
+9:47:30 PM [vite] (client) page reload dist-hydration/knowledge/what-are-astrological-aspects.html
+9:47:30 PM [vite] (client) page reload dist-hydration/knowledge/what-is-astrology.html
+9:47:30 PM [vite] (client) page reload dist-hydration/knowledge/zodiac-signs-overview.html
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+9:47:30 PM [vite] (client) hmr update /src/app/styles/tokens.css
+m4b_before_viewer_ready_0_light_1440.png 451146 Lá số sinh
+m4b_before_dashboard_stub_0_light_1440.png 33258 Bảng điều khiển
+m4b_before_header_signed_0_light_1440.png 9140 Bảng điều khiển
+m4b_before_profiles_data_0_light_1440.png 42789 Hồ sơ sinh của tôi
+m4b_before_profiles_calculate_0_light_1440.png 25428 Hồ sơ sinh của tôi
+m4b_before_profiles_delete_0_light_1440.png 21242 Hồ sơ sinh của tôi
+m4b_before_new_default_1_light_1440.png 38137 Tạo hồ sơ sinh mới
+m4b_before_new_default_2_light_1440.png 50413 Tạo hồ sơ sinh mới
+m4b_before_edit_default_1_light_1440.png 37736 Sửa hồ sơ sinh
+m4b_before_edit_default_2_light_1440.png 47854 Sửa hồ sơ sinh
+m4b_before_charts_data_0_light_1440.png 39475 Lá số của tôi
+m4b_before_settings_default_0_light_1440.png 40245 Cài đặt
+m4b_before_settings_confirm_0_light_1440.png 46654 Cài đặt
+m4b_before_settings_error_0_light_1440.png 48586 Cài đặt
+m4b_before_kb_default_0_light_1440.png 208064 Kiến thức chiêm tinh
+m4b_before_article_default_0_light_1440.png 359722 Cách đọc một bản đồ sao cá nhân
+m4b_before_privacy_default_0_light_1440.png 99679 Chính sách riêng tư
+m4b_before_terms_default_0_light_1440.png 63896 Điều khoản sử dụng
+m4b_before_notfound_default_0_light_1440.png 8412 404
+m4b_before_landing_default_0_light_1440.png 455326 Khám phá bản đồ sao phương Tây của bạn
+m4b_before_login_default_0_light_1440.png 450131 ĐĂNG NHẬP
+m4b_before_register_default_0_light_1440.png 441231 ĐĂNG KÝ
+m4b_before_article_missing_0_light_1440.png 31683 Không tìm thấy bài viết
+9:48:00 PM [vite] (client) [console.error] Router error: TypeError: Failed to fetch dynamically imported module: http://localhost:5188/src/pages/errors/not-found-page.tsx
+9:48:00 PM [vite] (client) [console.error] Router error: TypeError: Failed to fetch dynamically imported module: http://localhost:5188/src/pages/errors/not-found-page.tsx
+9:48:00 PM [vite] (client) [console.error] Router error: TypeError: Failed to fetch dynamically imported module: http://localhost:5188/src/pages/errors/not-found-page.tsx
+9:48:00 PM [vite] (client) [console.error] Router error: TypeError: Failed to fetch dynamically imported module: http://localhost:5188/src/pages/errors/not-found-page.tsx
+9:48:00 PM [vite] (client) [console.error] TypeError: Failed to fetch dynamically imported module: http://localhost:5188/src/pages/errors/not-found-page.tsx
+
+The above error occurred in one of your React components.
+
+React will try to recreate this component tree from scratch using the error boundary you provided, RenderErrorBoundary.
+
+9:48:00 PM [vite] (client) [console.error] React Router caught the following error during render TypeError: Failed to fetch dynamically imported module: http://localhost:5188/src/pages/errors/not-found-page.tsx
+m4b_before_system_boundary_0_light_1440.png 11687 Đã có lỗi xảy ra
+m4b_before_profiles_empty_0_light_1440.png 41693 Hồ sơ sinh của tôi
+m4b_before_profiles_error_0_light_1440.png 40859 Hồ sơ sinh của tôi
+m4b_before_charts_empty_0_light_1440.png 38809 Lá số của tôi
+m4b_before_charts_pagination_0_light_1440.png 104484 Lá số của tôi
+m4b_before_viewer_missing_0_light_1440.png 39882 Lá số sinh
+9:48:11 PM [vite] (client) [console.error] [reportError] (error-messages) Error: Unmapped errorCode: INTERNAL_SERVER_ERROR
+    at getErrorMessage (http://localhost:5188/src/shared/lib/error-messages.ts:31:15)
+    at http://localhost:5188/src/pages/app/charts/detail/page.tsx:68:10
+    at updateMemo (http://localhost:5188/node_modules/.vite/deps/react-dom_client.js?v=3b3ed1a1:5138:16)
+    at Object.useMemo (http://localhost:5188/node_modules/.vite/deps/react-dom_client.js?v=3b3ed1a1:14539:13)
+    at exports.useMemo (http://localhost:5188/node_modules/.vite/deps/react-CMum_NdB.js?v=1531394d:757:31)
+    at ChartDetailPage (http://localhost:5188/src/pages/app/charts/detail/page.tsx:66:29)
+    at Object.react_stack_bottom_frame (http://localhost:5188/node_modules/.vite/deps/react-dom_client.js?v=3b3ed1a1:14133:12)
+    at renderWithHooks (http://localhost:5188/node_modules/.vite/deps/react-dom_client.js?v=3b3ed1a1:4398:19)
+    at updateFunctionComponent (http://localhost:5188/node_modules/.vite/deps/react-dom_client.js?v=3b3ed1a1:5769:16)
+    at beginWork (http://localhost:5188/node_modules/.vite/deps/react-dom_client.js?v=3b3ed1a1:6385:20)
+9:48:11 PM [vite] (client) [console.error] [reportError] (error-messages) Error: Unmapped errorCode: INTERNAL_SERVER_ERROR
+    at getErrorMessage (http://localhost:5188/src/shared/lib/error-messages.ts:31:15)
+    at http://localhost:5188/src/pages/app/charts/detail/page.tsx:68:10
+    at updateMemo (http://localhost:5188/node_modules/.vite/deps/react-dom_client.js?v=3b3ed1a1:5142:6)
+    at Object.useMemo (http://localhost:5188/node_modules/.vite/deps/react-dom_client.js?v=3b3ed1a1:14539:13)
+    at exports.useMemo (http://localhost:5188/node_modules/.vite/deps/react-CMum_NdB.js?v=1531394d:757:31)
+    at ChartDetailPage (http://localhost:5188/src/pages/app/charts/detail/page.tsx:66:29)
+    at Object.react_stack_bottom_frame (http://localhost:5188/node_modules/.vite/deps/react-dom_client.js?v=3b3ed1a1:14133:12)
+    at renderWithHooks (http://localhost:5188/node_modules/.vite/deps/react-dom_client.js?v=3b3ed1a1:4398:19)
+    at updateFunctionComponent (http://localhost:5188/node_modules/.vite/deps/react-dom_client.js?v=3b3ed1a1:5769:16)
+    at beginWork (http://localhost:5188/node_modules/.vite/deps/react-dom_client.js?v=3b3ed1a1:6385:20)
+m4b_before_viewer_error_0_light_1440.png 37417 Lá số sinh
+m4b_before_viewer_skeleton_0_light_1440.png 46598 Lá số sinh
+m4b_before_viewer_ready_0_light_375.png 431160 Lá số sinh
+m4b_before_dashboard_stub_0_light_375.png 16285 Bảng điều khiển
+m4b_before_header_signed_0_light_375.png 4218 Bảng điều khiển
+m4b_before_shell_drawer_0_light_375.png 14292 Bảng điều khiển
+m4b_before_profiles_data_0_light_375.png 25014 Hồ sơ sinh của tôi
+m4b_before_profiles_calculate_0_light_375.png 17976 Hồ sơ sinh của tôi
+m4b_before_profiles_delete_0_light_375.png 13776 Hồ sơ sinh của tôi
+m4b_before_new_default_1_light_375.png 20625 Tạo hồ sơ sinh mới
+m4b_before_new_default_2_light_375.png 32191 Tạo hồ sơ sinh mới
+m4b_before_edit_default_1_light_375.png 20282 Sửa hồ sơ sinh
+m4b_before_edit_default_2_light_375.png 29786 Sửa hồ sơ sinh
+m4b_before_charts_data_0_light_375.png 21298 Lá số của tôi
+m4b_before_settings_default_0_light_375.png 22742 Cài đặt
+m4b_before_settings_confirm_0_light_375.png 29089 Cài đặt
+m4b_before_settings_error_0_light_375.png 30879 Cài đặt
+m4b_before_kb_default_0_light_375.png 225353 Kiến thức chiêm tinh
+m4b_before_article_default_0_light_375.png 303588 Cách đọc một bản đồ sao cá nhân
+m4b_before_privacy_default_0_light_375.png 87218 Chính sách riêng tư
+m4b_before_terms_default_0_light_375.png 51633 Điều khoản sử dụng
+m4b_before_notfound_default_0_light_375.png 4388 404
+m4b_before_landing_default_0_light_375.png 238013 Khám phá bản đồ sao phương Tây của bạn
+m4b_before_login_default_0_light_375.png 98655 ĐĂNG NHẬP
+m4b_before_register_default_0_light_375.png 81330 ĐĂNG KÝ
+m4b_before_article_missing_0_light_375.png 21083 Không tìm thấy bài viết
+9:48:40 PM [vite] (client) [console.error] Router error: TypeError: Failed to fetch dynamically imported module: http://localhost:5188/src/pages/errors/not-found-page.tsx
+9:48:40 PM [vite] (client) [console.error] Router error: TypeError: Failed to fetch dynamically imported module: http://localhost:5188/src/pages/errors/not-found-page.tsx
+9:48:40 PM [vite] (client) [console.error] Router error: TypeError: Failed to fetch dynamically imported module: http://localhost:5188/src/pages/errors/not-found-page.tsx
+9:48:40 PM [vite] (client) [console.error] Router error: TypeError: Failed to fetch dynamically imported module: http://localhost:5188/src/pages/errors/not-found-page.tsx
+9:48:40 PM [vite] (client) [console.error] TypeError: Failed to fetch dynamically imported module: http://localhost:5188/src/pages/errors/not-found-page.tsx
+
+The above error occurred in one of your React components.
+
+React will try to recreate this component tree from scratch using the error boundary you provided, RenderErrorBoundary.
+
+9:48:40 PM [vite] (client) [console.error] React Router caught the following error during render TypeError: Failed to fetch dynamically imported module: http://localhost:5188/src/pages/errors/not-found-page.tsx
+m4b_before_system_boundary_0_light_375.png 7747 Đã có lỗi xảy ra
+m4b_before_profiles_empty_0_light_375.png 23683 Hồ sơ sinh của tôi
+m4b_before_profiles_error_0_light_375.png 23229 Hồ sơ sinh của tôi
+m4b_before_charts_empty_0_light_375.png 21018 Lá số của tôi
+m4b_before_charts_pagination_0_light_375.png 109253 Lá số của tôi
+m4b_before_viewer_missing_0_light_375.png 21938 Lá số sinh
+9:48:49 PM [vite] (client) [console.error] [reportError] (error-messages) Error: Unmapped errorCode: INTERNAL_SERVER_ERROR
+    at getErrorMessage (http://localhost:5188/src/shared/lib/error-messages.ts:31:15)
+    at http://localhost:5188/src/pages/app/charts/detail/page.tsx:68:10
+    at updateMemo (http://localhost:5188/node_modules/.vite/deps/react-dom_client.js?v=3b3ed1a1:5138:16)
+    at Object.useMemo (http://localhost:5188/node_modules/.vite/deps/react-dom_client.js?v=3b3ed1a1:14539:13)
+    at exports.useMemo (http://localhost:5188/node_modules/.vite/deps/react-CMum_NdB.js?v=1531394d:757:31)
+    at ChartDetailPage (http://localhost:5188/src/pages/app/charts/detail/page.tsx:66:29)
+    at Object.react_stack_bottom_frame (http://localhost:5188/node_modules/.vite/deps/react-dom_client.js?v=3b3ed1a1:14133:12)
+    at renderWithHooks (http://localhost:5188/node_modules/.vite/deps/react-dom_client.js?v=3b3ed1a1:4398:19)
+    at updateFunctionComponent (http://localhost:5188/node_modules/.vite/deps/react-dom_client.js?v=3b3ed1a1:5769:16)
+    at beginWork (http://localhost:5188/node_modules/.vite/deps/react-dom_client.js?v=3b3ed1a1:6385:20)
+9:48:49 PM [vite] (client) [console.error] [reportError] (error-messages) Error: Unmapped errorCode: INTERNAL_SERVER_ERROR
+    at getErrorMessage (http://localhost:5188/src/shared/lib/error-messages.ts:31:15)
+    at http://localhost:5188/src/pages/app/charts/detail/page.tsx:68:10
+    at updateMemo (http://localhost:5188/node_modules/.vite/deps/react-dom_client.js?v=3b3ed1a1:5142:6)
+    at Object.useMemo (http://localhost:5188/node_modules/.vite/deps/react-dom_client.js?v=3b3ed1a1:14539:13)
+    at exports.useMemo (http://localhost:5188/node_modules/.vite/deps/react-CMum_NdB.js?v=1531394d:757:31)
+    at ChartDetailPage (http://localhost:5188/src/pages/app/charts/detail/page.tsx:66:29)
+    at Object.react_stack_bottom_frame (http://localhost:5188/node_modules/.vite/deps/react-dom_client.js?v=3b3ed1a1:14133:12)
+    at renderWithHooks (http://localhost:5188/node_modules/.vite/deps/react-dom_client.js?v=3b3ed1a1:4398:19)
+    at updateFunctionComponent (http://localhost:5188/node_modules/.vite/deps/react-dom_client.js?v=3b3ed1a1:5769:16)
+    at beginWork (http://localhost:5188/node_modules/.vite/deps/react-dom_client.js?v=3b3ed1a1:6385:20)
+m4b_before_viewer_error_0_light_375.png 19463 Lá số sinh
+m4b_before_viewer_skeleton_0_light_375.png 22394 Lá số sinh
+m4b_before_viewer_ready_0_light_320.png 413655 Lá số sinh
+m4b_before_dashboard_stub_0_light_320.png 15935 Bảng điều khiển
+m4b_before_header_signed_0_light_320.png 4160 Bảng điều khiển
+m4b_before_shell_drawer_0_light_320.png 11577 Bảng điều khiển
+m4b_before_profiles_data_0_light_320.png 24326 Hồ sơ sinh của tôi
+m4b_before_new_default_1_light_320.png 20139 Tạo hồ sơ sinh mới
+m4b_before_new_default_2_light_320.png 32308 Tạo hồ sơ sinh mới
+m4b_before_edit_default_1_light_320.png 19811 Sửa hồ sơ sinh
+m4b_before_edit_default_2_light_320.png 29955 Sửa hồ sơ sinh
+m4b_before_charts_data_0_light_320.png 19960 Lá số của tôi
+m4b_before_settings_default_0_light_320.png 22463 Cài đặt
+m4b_before_kb_default_0_light_320.png 226601 Kiến thức chiêm tinh
+m4b_before_article_default_0_light_320.png 308874 Cách đọc một bản đồ sao cá nhân
+m4b_before_privacy_default_0_light_320.png 88154 Chính sách riêng tư
+m4b_before_terms_default_0_light_320.png 52063 Điều khoản sử dụng
+m4b_before_notfound_default_0_light_320.png 3834 404
+m4b_before_landing_default_0_light_320.png 232464 Khám phá bản đồ sao phương Tây của bạn
+m4b_before_login_default_0_light_320.png 64530 ĐĂNG NHẬP
+m4b_before_register_default_0_light_320.png 75605 ĐĂNG KÝ
+m4b_before_viewer_ready_0_light_768.png 456962 Lá số sinh
+m4b_before_viewer_ready_0_light_1024.png 476700 Lá số sinh
+m4b_before_viewer_ready_0_dark_1440.png 454305 Lá số sinh
+m4b_before_dashboard_stub_0_dark_1440.png 33561 Bảng điều khiển
+m4b_before_header_signed_0_dark_1440.png 9284 Bảng điều khiển
+m4b_before_profiles_data_0_dark_1440.png 42837 Hồ sơ sinh của tôi
+m4b_before_profiles_calculate_0_dark_1440.png 25515 Hồ sơ sinh của tôi
+m4b_before_profiles_delete_0_dark_1440.png 20977 Hồ sơ sinh của tôi
+m4b_before_new_default_1_dark_1440.png 38283 Tạo hồ sơ sinh mới
+m4b_before_new_default_2_dark_1440.png 50590 Tạo hồ sơ sinh mới
+m4b_before_edit_default_1_dark_1440.png 37947 Sửa hồ sơ sinh
+m4b_before_edit_default_2_dark_1440.png 48142 Sửa hồ sơ sinh
+m4b_before_charts_data_0_dark_1440.png 39738 Lá số của tôi
+m4b_before_settings_default_0_dark_1440.png 40531 Cài đặt
+m4b_before_settings_confirm_0_dark_1440.png 46796 Cài đặt
+m4b_before_settings_error_0_dark_1440.png 48764 Cài đặt
+m4b_before_kb_default_0_dark_1440.png 208830 Kiến thức chiêm tinh
+m4b_before_article_default_0_dark_1440.png 357607 Cách đọc một bản đồ sao cá nhân
+m4b_before_privacy_default_0_dark_1440.png 98348 Chính sách riêng tư
+m4b_before_terms_default_0_dark_1440.png 63499 Điều khoản sử dụng
+m4b_before_notfound_default_0_dark_1440.png 8412 404
+m4b_before_landing_default_0_dark_1440.png 452677 Khám phá bản đồ sao phương Tây của bạn
+m4b_before_login_default_0_dark_1440.png 453032 ĐĂNG NHẬP
+m4b_before_register_default_0_dark_1440.png 441118 ĐĂNG KÝ
+m4b_before_article_missing_0_dark_1440.png 31791 Không tìm thấy bài viết
+9:49:42 PM [vite] (client) [console.error] Router error: TypeError: Failed to fetch dynamically imported module: http://localhost:5188/src/pages/errors/not-found-page.tsx
+9:49:42 PM [vite] (client) [console.error] Router error: TypeError: Failed to fetch dynamically imported module: http://localhost:5188/src/pages/errors/not-found-page.tsx
+9:49:42 PM [vite] (client) [console.error] Router error: TypeError: Failed to fetch dynamically imported module: http://localhost:5188/src/pages/errors/not-found-page.tsx
+9:49:42 PM [vite] (client) [console.error] Router error: TypeError: Failed to fetch dynamically imported module: http://localhost:5188/src/pages/errors/not-found-page.tsx
+9:49:43 PM [vite] (client) [console.error] TypeError: Failed to fetch dynamically imported module: http://localhost:5188/src/pages/errors/not-found-page.tsx
+
+The above error occurred in one of your React components.
+
+React will try to recreate this component tree from scratch using the error boundary you provided, RenderErrorBoundary.
+
+9:49:43 PM [vite] (client) [console.error] React Router caught the following error during render TypeError: Failed to fetch dynamically imported module: http://localhost:5188/src/pages/errors/not-found-page.tsx
+m4b_before_system_boundary_0_dark_1440.png 11616 Đã có lỗi xảy ra
+m4b_before_profiles_empty_0_dark_1440.png 41823 Hồ sơ sinh của tôi
+m4b_before_profiles_error_0_dark_1440.png 41126 Hồ sơ sinh của tôi
+m4b_before_charts_empty_0_dark_1440.png 39259 Lá số của tôi
+m4b_before_charts_pagination_0_dark_1440.png 104235 Lá số của tôi
+m4b_before_viewer_missing_0_dark_1440.png 40326 Lá số sinh
+9:49:52 PM [vite] (client) [console.error] [reportError] (error-messages) Error: Unmapped errorCode: INTERNAL_SERVER_ERROR
+    at getErrorMessage (http://localhost:5188/src/shared/lib/error-messages.ts:31:15)
+    at http://localhost:5188/src/pages/app/charts/detail/page.tsx:68:10
+    at updateMemo (http://localhost:5188/node_modules/.vite/deps/react-dom_client.js?v=3b3ed1a1:5138:16)
+    at Object.useMemo (http://localhost:5188/node_modules/.vite/deps/react-dom_client.js?v=3b3ed1a1:14539:13)
+    at exports.useMemo (http://localhost:5188/node_modules/.vite/deps/react-CMum_NdB.js?v=1531394d:757:31)
+    at ChartDetailPage (http://localhost:5188/src/pages/app/charts/detail/page.tsx:66:29)
+    at Object.react_stack_bottom_frame (http://localhost:5188/node_modules/.vite/deps/react-dom_client.js?v=3b3ed1a1:14133:12)
+    at renderWithHooks (http://localhost:5188/node_modules/.vite/deps/react-dom_client.js?v=3b3ed1a1:4398:19)
+    at updateFunctionComponent (http://localhost:5188/node_modules/.vite/deps/react-dom_client.js?v=3b3ed1a1:5769:16)
+    at beginWork (http://localhost:5188/node_modules/.vite/deps/react-dom_client.js?v=3b3ed1a1:6385:20)
+9:49:52 PM [vite] (client) [console.error] [reportError] (error-messages) Error: Unmapped errorCode: INTERNAL_SERVER_ERROR
+    at getErrorMessage (http://localhost:5188/src/shared/lib/error-messages.ts:31:15)
+    at http://localhost:5188/src/pages/app/charts/detail/page.tsx:68:10
+    at updateMemo (http://localhost:5188/node_modules/.vite/deps/react-dom_client.js?v=3b3ed1a1:5142:6)
+    at Object.useMemo (http://localhost:5188/node_modules/.vite/deps/react-dom_client.js?v=3b3ed1a1:14539:13)
+    at exports.useMemo (http://localhost:5188/node_modules/.vite/deps/react-CMum_NdB.js?v=1531394d:757:31)
+    at ChartDetailPage (http://localhost:5188/src/pages/app/charts/detail/page.tsx:66:29)
+    at Object.react_stack_bottom_frame (http://localhost:5188/node_modules/.vite/deps/react-dom_client.js?v=3b3ed1a1:14133:12)
+    at renderWithHooks (http://localhost:5188/node_modules/.vite/deps/react-dom_client.js?v=3b3ed1a1:4398:19)
+    at updateFunctionComponent (http://localhost:5188/node_modules/.vite/deps/react-dom_client.js?v=3b3ed1a1:5769:16)
+    at beginWork (http://localhost:5188/node_modules/.vite/deps/react-dom_client.js?v=3b3ed1a1:6385:20)
+m4b_before_viewer_error_0_dark_1440.png 38056 Lá số sinh
+m4b_before_viewer_skeleton_0_dark_1440.png 48419 Lá số sinh
+m4b_before_viewer_ready_0_dark_375.png 436308 Lá số sinh
+m4b_before_dashboard_stub_0_dark_375.png 16362 Bảng điều khiển
+m4b_before_header_signed_0_dark_375.png 4250 Bảng điều khiển
+m4b_before_shell_drawer_0_dark_375.png 14340 Bảng điều khiển
+m4b_before_profiles_data_0_dark_375.png 25193 Hồ sơ sinh của tôi
+m4b_before_profiles_calculate_0_dark_375.png 18811 Hồ sơ sinh của tôi
+m4b_before_profiles_delete_0_dark_375.png 14009 Hồ sơ sinh của tôi
+m4b_before_new_default_1_dark_375.png 20620 Tạo hồ sơ sinh mới
+m4b_before_new_default_2_dark_375.png 32436 Tạo hồ sơ sinh mới
+m4b_before_edit_default_1_dark_375.png 20315 Sửa hồ sơ sinh
+m4b_before_edit_default_2_dark_375.png 30042 Sửa hồ sơ sinh
+m4b_before_charts_data_0_dark_375.png 21475 Lá số của tôi
+m4b_before_settings_default_0_dark_375.png 23046 Cài đặt
+m4b_before_settings_confirm_0_dark_375.png 29389 Cài đặt
+m4b_before_settings_error_0_dark_375.png 31274 Cài đặt
+m4b_before_kb_default_0_dark_375.png 227998 Kiến thức chiêm tinh
+m4b_before_article_default_0_dark_375.png 303126 Cách đọc một bản đồ sao cá nhân
+m4b_before_privacy_default_0_dark_375.png 86345 Chính sách riêng tư
+m4b_before_terms_default_0_dark_375.png 51314 Điều khoản sử dụng
+m4b_before_notfound_default_0_dark_375.png 4388 404
+m4b_before_landing_default_0_dark_375.png 239787 Khám phá bản đồ sao phương Tây của bạn
+m4b_before_login_default_0_dark_375.png 94434 ĐĂNG NHẬP
+m4b_before_register_default_0_dark_375.png 83226 ĐĂNG KÝ
+m4b_before_article_missing_0_dark_375.png 21066 Không tìm thấy bài viết
+9:50:20 PM [vite] (client) [console.error] Router error: TypeError: Failed to fetch dynamically imported module: http://localhost:5188/src/pages/errors/not-found-page.tsx
+9:50:20 PM [vite] (client) [console.error] Router error: TypeError: Failed to fetch dynamically imported module: http://localhost:5188/src/pages/errors/not-found-page.tsx
+9:50:20 PM [vite] (client) [console.error] Router error: TypeError: Failed to fetch dynamically imported module: http://localhost:5188/src/pages/errors/not-found-page.tsx
+9:50:20 PM [vite] (client) [console.error] Router error: TypeError: Failed to fetch dynamically imported module: http://localhost:5188/src/pages/errors/not-found-page.tsx
+9:50:20 PM [vite] (client) [console.error] TypeError: Failed to fetch dynamically imported module: http://localhost:5188/src/pages/errors/not-found-page.tsx
+
+The above error occurred in one of your React components.
+
+React will try to recreate this component tree from scratch using the error boundary you provided, RenderErrorBoundary.
+
+9:50:20 PM [vite] (client) [console.error] React Router caught the following error during render TypeError: Failed to fetch dynamically imported module: http://localhost:5188/src/pages/errors/not-found-page.tsx
+m4b_before_system_boundary_0_dark_375.png 7779 Đã có lỗi xảy ra
+m4b_before_profiles_empty_0_dark_375.png 23678 Hồ sơ sinh của tôi
+m4b_before_profiles_error_0_dark_375.png 23522 Hồ sơ sinh của tôi
+m4b_before_charts_empty_0_dark_375.png 21029 Lá số của tôi
+m4b_before_charts_pagination_0_dark_375.png 110437 Lá số của tôi
+m4b_before_viewer_missing_0_dark_375.png 21939 Lá số sinh
+9:50:30 PM [vite] (client) [console.error] [reportError] (error-messages) Error: Unmapped errorCode: INTERNAL_SERVER_ERROR
+    at getErrorMessage (http://localhost:5188/src/shared/lib/error-messages.ts:31:15)
+    at http://localhost:5188/src/pages/app/charts/detail/page.tsx:68:10
+    at updateMemo (http://localhost:5188/node_modules/.vite/deps/react-dom_client.js?v=3b3ed1a1:5138:16)
+    at Object.useMemo (http://localhost:5188/node_modules/.vite/deps/react-dom_client.js?v=3b3ed1a1:14539:13)
+    at exports.useMemo (http://localhost:5188/node_modules/.vite/deps/react-CMum_NdB.js?v=1531394d:757:31)
+    at ChartDetailPage (http://localhost:5188/src/pages/app/charts/detail/page.tsx:66:29)
+    at Object.react_stack_bottom_frame (http://localhost:5188/node_modules/.vite/deps/react-dom_client.js?v=3b3ed1a1:14133:12)
+    at renderWithHooks (http://localhost:5188/node_modules/.vite/deps/react-dom_client.js?v=3b3ed1a1:4398:19)
+    at updateFunctionComponent (http://localhost:5188/node_modules/.vite/deps/react-dom_client.js?v=3b3ed1a1:5769:16)
+    at beginWork (http://localhost:5188/node_modules/.vite/deps/react-dom_client.js?v=3b3ed1a1:6385:20)
+9:50:30 PM [vite] (client) [console.error] [reportError] (error-messages) Error: Unmapped errorCode: INTERNAL_SERVER_ERROR
+    at getErrorMessage (http://localhost:5188/src/shared/lib/error-messages.ts:31:15)
+    at http://localhost:5188/src/pages/app/charts/detail/page.tsx:68:10
+    at updateMemo (http://localhost:5188/node_modules/.vite/deps/react-dom_client.js?v=3b3ed1a1:5142:6)
+    at Object.useMemo (http://localhost:5188/node_modules/.vite/deps/react-dom_client.js?v=3b3ed1a1:14539:13)
+    at exports.useMemo (http://localhost:5188/node_modules/.vite/deps/react-CMum_NdB.js?v=1531394d:757:31)
+    at ChartDetailPage (http://localhost:5188/src/pages/app/charts/detail/page.tsx:66:29)
+    at Object.react_stack_bottom_frame (http://localhost:5188/node_modules/.vite/deps/react-dom_client.js?v=3b3ed1a1:14133:12)
+    at renderWithHooks (http://localhost:5188/node_modules/.vite/deps/react-dom_client.js?v=3b3ed1a1:4398:19)
+    at updateFunctionComponent (http://localhost:5188/node_modules/.vite/deps/react-dom_client.js?v=3b3ed1a1:5769:16)
+    at beginWork (http://localhost:5188/node_modules/.vite/deps/react-dom_client.js?v=3b3ed1a1:6385:20)
+m4b_before_viewer_error_0_dark_375.png 19692 Lá số sinh
+m4b_before_viewer_skeleton_0_dark_375.png 23374 Lá số sinh
+m4b_before_viewer_ready_0_dark_320.png 419148 Lá số sinh
+m4b_before_dashboard_stub_0_dark_320.png 15895 Bảng điều khiển
+m4b_before_header_signed_0_dark_320.png 4205 Bảng điều khiển
+m4b_before_shell_drawer_0_dark_320.png 11542 Bảng điều khiển
+m4b_before_profiles_data_0_dark_320.png 24378 Hồ sơ sinh của tôi
+m4b_before_new_default_1_dark_320.png 20008 Tạo hồ sơ sinh mới
+m4b_before_new_default_2_dark_320.png 32426 Tạo hồ sơ sinh mới
+m4b_before_edit_default_1_dark_320.png 19725 Sửa hồ sơ sinh
+m4b_before_edit_default_2_dark_320.png 30030 Sửa hồ sơ sinh
+m4b_before_charts_data_0_dark_320.png 19940 Lá số của tôi
+m4b_before_settings_default_0_dark_320.png 22491 Cài đặt
+m4b_before_kb_default_0_dark_320.png 230108 Kiến thức chiêm tinh
+m4b_before_article_default_0_dark_320.png 308458 Cách đọc một bản đồ sao cá nhân
+m4b_before_privacy_default_0_dark_320.png 87115 Chính sách riêng tư
+m4b_before_terms_default_0_dark_320.png 51637 Điều khoản sử dụng
+m4b_before_notfound_default_0_dark_320.png 3834 404
+m4b_before_landing_default_0_dark_320.png 234795 Khám phá bản đồ sao phương Tây của bạn
+m4b_before_login_default_0_dark_320.png 62267 ĐĂNG NHẬP
+m4b_before_register_default_0_dark_320.png 72627 ĐĂNG KÝ
+m4b_before_viewer_ready_0_dark_768.png 461821 Lá số sinh
+m4b_before_viewer_ready_0_dark_1024.png 481486 Lá số sinh
+TOTAL 168
+exit=0 2026-12-27T21:51:03.1725986+07:00

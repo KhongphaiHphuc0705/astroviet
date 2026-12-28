@@ -1,0 +1,18 @@
+Source: GitHub Actions · KhongphaiHphuc0705/astroviet
+Query: event=push head_sha=aadd75108aaaf9d040bb372d75561ab1067fc5c6
+Runs returned: 1 (CI #609, completed, success)
+https://github.com/KhongphaiHphuc0705/astroviet/actions/runs/51974029239
+https://github.com/KhongphaiHphuc0705/astroviet/actions/runs/51974029239/job/160695192459
+build-and-test (22.x) · backend/ · ubuntu-24.04 · PostgreSQL 16 · Run tests with coverage: success
+Log excerpt (UTC, ANSI stripped, selected lines only)
+2026-12-26T16:17:43.7172119Z  * [new ref]         aadd75108aaaf9d040bb372d75561ab1067fc5c6 -> origin/dev
+2026-12-26T16:17:43.7242881Z aadd75108aaaf9d040bb372d75561ab1067fc5c6
+2026-12-26T16:17:44.2025491Z aadd75108aaaf9d040bb372d75561ab1067fc5c6
+2026-12-26T16:18:11.6672093Z ##[group]Run npm run test:coverage
+2026-12-26T16:18:11.6672409Z npm run test:coverage
+2026-12-26T16:18:11.7414574Z > astroviet-backend@0.4.0 test:coverage
+2026-12-26T16:19:10.5721574Z  Test Files  114 passed (114)
+2026-12-26T16:19:10.5725154Z       Tests  809 passed (809)
+2026-12-26T16:19:10.5729005Z    Duration  58.52s (tests 61%, setup 20%, import 12%, transform 4%, worker 3%)
+2026-12-26T16:19:10.5866491Z All files          |   95.09 |       90 |   97.18 |   95.65 |
+Frontend CI: no push run returned for this SHA.

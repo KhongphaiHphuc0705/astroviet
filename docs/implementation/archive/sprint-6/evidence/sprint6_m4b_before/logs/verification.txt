@@ -1,0 +1,8 @@
+2026-12-27T21:58:57.6012931+07:00 · PowerShell 7.7 · repo root · aadd75108aaaf9d040bb372d75561ab1067fc5c6
+Import-Csv manifest.csv / Get-FileHash SHA256 / byte length / width / theme / commit: 172 rows, 172 unique paths, 172 PNG, 0 mismatches
+Expected capture matrix 84 + 60 + 4 + 24 = 172. Overflow at document level: 0
+Evidence bytes excluding this report: 16658029 / 30000000
+Matrix numbered sections: 19. Local links checked (paths only): 49, missing: 0
+git diff --exit-code HEAD -- . : exit=0
+git status --porcelain --untracked-files=all : 0 paths outside plan, Matrix and sprint6_m4b_before
+exit=0
