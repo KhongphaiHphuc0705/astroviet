@@ -68,7 +68,9 @@ export function BirthProfileForm({
       </p>
       {step === 1 && (
         <fieldset className="flex flex-col gap-4">
-          <legend className="text-h3 mb-4 font-bold">Thông tin cơ bản</legend>
+          <legend className="mb-4 text-heading-sm font-bold">
+            Thông tin cơ bản
+          </legend>
 
           <Input
             label="Họ và tên *"
@@ -86,7 +88,7 @@ export function BirthProfileForm({
 
       {step === 2 && (
         <fieldset className="flex flex-col gap-4">
-          <legend className="text-h3 mb-4 font-bold">
+          <legend className="mb-4 text-heading-sm font-bold">
             Ngày sinh và Địa điểm
           </legend>
 

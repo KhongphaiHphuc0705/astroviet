@@ -192,7 +192,7 @@ export default function BirthProfilesPage() {
   return (
     <Container className="py-8">
       <div className="mb-8 flex items-center justify-between">
-        <h1 className="text-display-sm font-semibold">Hồ sơ sinh của tôi</h1>
+        <h1 className="text-heading-lg font-semibold">Hồ sơ sinh của tôi</h1>
         <Button as={Link} to="/app/profiles/new">
           Tạo hồ sơ mới
         </Button>
@@ -205,7 +205,7 @@ export default function BirthProfilesPage() {
         title="Xóa hồ sơ"
       >
         <div className="space-y-4">
-          <p className="text-body-base text-muted">
+          <p className="text-body-md text-muted">
             Bạn có chắc chắn muốn xóa hồ sơ{" "}
             <strong className="text-primary">
               {deletingProfile?.fullName ?? deletingProfile?.label}

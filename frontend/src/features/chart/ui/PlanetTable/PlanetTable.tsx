@@ -73,7 +73,7 @@ export function PlanetTable({
               Vị trí hành tinh — Natal Chart, {planets.length} hàng
             </caption>
             <thead>
-              <tr className="text-body-xs border-b border-subtle font-medium text-subtle uppercase">
+              <tr className="border-b border-subtle text-label font-medium text-subtle uppercase">
                 <th scope="col" className={cn(cellPadding, "text-left")}>
                   Hành tinh
                 </th>
@@ -264,13 +264,13 @@ export function PlanetTable({
 
                 <dl className="grid grid-cols-2 gap-2 text-body-sm sm:grid-cols-4">
                   <div>
-                    <dt className="text-body-xs text-subtle">Cung</dt>
+                    <dt className="text-label text-subtle">Cung</dt>
                     <dd className="mt-0.5 font-medium text-primary">
                       <SignGlyph sign={planet.sign} />
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-body-xs text-subtle">Độ</dt>
+                    <dt className="text-label text-subtle">Độ</dt>
                     <dd
                       className={cn(
                         "mt-0.5 font-medium text-primary",
@@ -287,7 +287,7 @@ export function PlanetTable({
                   </div>
                   {houseDataAvailable && (
                     <div>
-                      <dt className="text-body-xs text-subtle">Nhà</dt>
+                      <dt className="text-label text-subtle">Nhà</dt>
                       <dd className="mt-0.5 font-medium text-primary">
                         {planet.houseNumber !== null ? (
                           <HouseBadge house={planet.houseNumber} />
@@ -303,7 +303,7 @@ export function PlanetTable({
                     </div>
                   )}
                   <div>
-                    <dt className="text-body-xs text-subtle">Nghịch hành</dt>
+                    <dt className="text-label text-subtle">Nghịch hành</dt>
                     <dd className="mt-0.5 font-medium text-primary">
                       {planet.isRetrograde ? (
                         <span className="inline-flex items-center gap-1 text-accent-primary">

@@ -97,7 +97,7 @@ export function SelectionDetail({
         </h2>
         <div className="flex items-center justify-between gap-3">
           <div className="-mt-2 flex items-center gap-2">
-            <div className="text-body-base font-semibold text-primary">
+            <div className="text-body-md font-semibold text-primary">
               <PlanetGlyph
                 planet={planetLabel}
                 retrograde={planet.isRetrograde}
@@ -214,7 +214,7 @@ export function SelectionDetail({
         </h2>
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <div className="text-body-base inline-flex items-center gap-2 font-semibold text-primary">
+            <div className="inline-flex items-center gap-2 text-body-md font-semibold text-primary">
               <AspectBadge type={aspect.type} nature={aspect.nature} />
               <span>
                 {aspect.planetA.labelVi} – {aspect.planetB.labelVi}

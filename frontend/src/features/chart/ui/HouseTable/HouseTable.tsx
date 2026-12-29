@@ -62,7 +62,7 @@ export function HouseTable({
                 hàng
               </caption>
               <thead>
-                <tr className="text-body-xs border-b border-subtle font-medium text-subtle uppercase">
+                <tr className="border-b border-subtle text-label font-medium text-subtle uppercase">
                   <th scope="col" className={cn(cellPadding, "text-left")}>
                     Nhà
                   </th>
@@ -126,7 +126,7 @@ export function HouseTable({
                 </div>
                 <dl className="grid grid-cols-2 gap-2 text-body-sm">
                   <div>
-                    <dt className="text-body-xs text-subtle">Cusp</dt>
+                    <dt className="text-label text-subtle">Cusp</dt>
                     <dd
                       className={cn(
                         "mt-0.5 font-medium text-primary",
@@ -142,7 +142,7 @@ export function HouseTable({
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-body-xs text-subtle">Cung</dt>
+                    <dt className="text-label text-subtle">Cung</dt>
                     <dd className="mt-0.5 font-medium text-primary">
                       <SignGlyph sign={house.sign} />
                     </dd>
@@ -158,7 +158,7 @@ export function HouseTable({
 
       {showAngles && (
         <div className="space-y-3 pt-2">
-          <h3 className="text-body-base font-semibold text-primary">
+          <h3 className="text-body-md font-semibold text-primary">
             Các góc chính
           </h3>
           {layout === "table" ? (
@@ -168,7 +168,7 @@ export function HouseTable({
                   Các góc chính — Natal Chart, {angles.length} hàng
                 </caption>
                 <thead>
-                  <tr className="text-body-xs border-b border-subtle font-medium text-subtle uppercase">
+                  <tr className="border-b border-subtle text-label font-medium text-subtle uppercase">
                     <th scope="col" className={cn(cellPadding, "text-left")}>
                       Góc
                     </th>
@@ -236,13 +236,13 @@ export function HouseTable({
                   </div>
                   <dl className="grid grid-cols-2 gap-2 text-body-sm">
                     <div>
-                      <dt className="text-body-xs text-subtle">Cung</dt>
+                      <dt className="text-label text-subtle">Cung</dt>
                       <dd className="mt-0.5 font-medium text-primary">
                         <SignGlyph sign={angle.sign} />
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-body-xs text-subtle">Độ</dt>
+                      <dt className="text-label text-subtle">Độ</dt>
                       <dd
                         className={cn(
                           "mt-0.5 font-medium text-primary",

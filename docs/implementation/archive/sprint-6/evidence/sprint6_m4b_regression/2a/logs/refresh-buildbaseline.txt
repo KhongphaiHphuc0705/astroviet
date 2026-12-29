@@ -1,0 +1,169 @@
+2026-12-29T20:37:59.6225955+07:00 frontend> npm run build
+
+> frontend@0.5.0 build
+> tsc -p tsconfig.app.json --noEmit && vite build && npm run build:prerender
+
+The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
+vite v8.4.4 building client environment for production...
+transforming...
+✓ 2833 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                            2.86 kB │ gzip:  1.06 kB
+dist/assets/index-CMCQT3Gi.css                            87.76 kB │ gzip: 14.64 kB
+dist/assets/report-error-Cg1XR6hx.js                       0.08 kB │ gzip:  0.09 kB
+dist/assets/query-keys-Btu9HfLV.js                         0.09 kB │ gzip:  0.08 kB
+dist/assets/registrationPolicy-DnWVuxEA.js                 0.12 kB │ gzip:  0.13 kB
+dist/assets/constants-Ciw_9PsC.js                          0.20 kB │ gzip:  0.16 kB
+dist/assets/useBirthProfilesQuery-Byndm4Mi.js              0.28 kB │ gzip:  0.22 kB
+dist/assets/not-found-page-CjPSbheo.js                     0.34 kB │ gzip:  0.26 kB
+dist/assets/env-CXsewkcx.js                                0.38 kB │ gzip:  0.27 kB
+dist/assets/page-D2Iw2x1-.js                               0.39 kB │ gzip:  0.30 kB
+dist/assets/jsx-runtime-gGIMCLGM.js                        0.43 kB │ gzip:  0.30 kB
+dist/assets/usePosition-Dp44M4Nj.js                        0.58 kB │ gzip:  0.34 kB
+dist/assets/Skeleton-DBRjUDSs.js                           0.62 kB │ gzip:  0.41 kB
+dist/assets/rolldown-runtime-BLXQ4ufn.js                   0.77 kB │ gzip:  0.44 kB
+dist/assets/LegalDraft-DRfZXfx3.js                         0.81 kB │ gzip:  0.50 kB
+dist/assets/EmptyState-B5d0kUxa.js                         0.86 kB │ gzip:  0.50 kB
+dist/assets/page-B5HrVv_Y.js                               0.87 kB │ gzip:  0.57 kB
+dist/assets/Card-CL3-c4py.js                               0.89 kB │ gzip:  0.49 kB
+dist/assets/page-Z7Vyaeya.js                               1.17 kB │ gzip:  0.71 kB
+dist/assets/page-vrUlDOWL.js                               1.63 kB │ gzip:  0.85 kB
+dist/assets/Badge-jl2ZcyUY.js                              1.63 kB │ gzip:  0.84 kB
+dist/assets/CapsLockHint-BMkAPLQ6.js                       2.06 kB │ gzip:  1.04 kB
+dist/assets/page-DI_HAcDE.js                               2.10 kB │ gzip:  1.12 kB
+dist/assets/usePageMeta-B6aCA1iO.js                        2.13 kB │ gzip:  0.83 kB
+dist/assets/page-w_q0TPUM.js                               2.17 kB │ gzip:  1.12 kB
+dist/assets/Checkbox-BMRMdCjl.js                           2.47 kB │ gzip:  1.17 kB
+dist/assets/SkipLink-CMx_z1dl.js                           2.96 kB │ gzip:  1.51 kB
+dist/assets/page-Dq8Or_CZ.js                               3.01 kB │ gzip:  1.32 kB
+dist/assets/Label-BRpatgiZ.js                              3.15 kB │ gzip:  1.34 kB
+dist/assets/page-aVBJL-jY.js                               3.17 kB │ gzip:  1.60 kB
+dist/assets/page-Br6Oq902.js                               3.57 kB │ gzip:  1.63 kB
+dist/assets/Input-DglgQdN1.js                              3.60 kB │ gzip:  1.56 kB
+dist/assets/page-r_DZITcF.js                               3.69 kB │ gzip:  1.69 kB
+dist/assets/createLucideIcon-DO7nvOSv.js                   4.01 kB │ gzip:  1.92 kB
+dist/assets/Container-aTtT8rIa.js                          4.28 kB │ gzip:  1.60 kB
+dist/assets/page-B6tP0EwN.js                               5.23 kB │ gzip:  2.24 kB
+dist/assets/what-are-astrological-aspects-BkrFSCA4.js      5.79 kB │ gzip:  2.50 kB
+dist/assets/responsiveMappings-Ci6d7TVA.js                 5.84 kB │ gzip:  1.20 kB
+dist/assets/house-rulers-BtaoIAkU.js                       7.65 kB │ gzip:  2.94 kB
+dist/assets/retryer-kIa6Yh3O.js                            7.65 kB │ gzip:  3.00 kB
+dist/assets/zodiac-signs-overview-BP4BuDGH.js              7.71 kB │ gzip:  3.12 kB
+dist/assets/personal-planets-BA3x9ce2.js                   7.85 kB │ gzip:  3.17 kB
+dist/assets/sign-rulerships-BU78eVxI.js                    7.94 kB │ gzip:  2.82 kB
+dist/assets/useQuery-DLyDrpDZ.js                           8.07 kB │ gzip:  2.99 kB
+dist/assets/how-to-read-a-natal-chart-D3zoDzzn.js          8.18 kB │ gzip:  3.23 kB
+dist/assets/page-CtDC0Vkv.js                               8.27 kB │ gzip:  3.12 kB
+dist/assets/orbs-and-applying-separating-DhMUhCvR.js       8.44 kB │ gzip:  3.12 kB
+dist/assets/Switch-DYpgEbDL.js                             8.52 kB │ gzip:  3.19 kB
+dist/assets/planets-signs-houses-MtXCHjOs.js               8.69 kB │ gzip:  3.48 kB
+dist/assets/sun-moon-rising-yP6pHHCs.js                    8.72 kB │ gzip:  3.36 kB
+dist/assets/what-is-astrology-DiLl62yx.js                  9.02 kB │ gzip:  3.41 kB
+dist/assets/BirthProfileForm-CdtMVywk.js                   9.03 kB │ gzip:  3.52 kB
+dist/assets/elements-and-modalities-CJiBx5P8.js            9.14 kB │ gzip:  3.52 kB
+dist/assets/social-and-outer-planets-DFZAyhNP.js           9.73 kB │ gzip:  3.67 kB
+dist/assets/astrological-houses-overview-DlFtxhvU.js       9.87 kB │ gzip:  3.80 kB
+dist/assets/major-aspects-CgB9f7D2.js                     10.23 kB │ gzip:  3.87 kB
+dist/assets/angular-succedent-cadent-houses-DcbZif1S.js   10.78 kB │ gzip:  3.85 kB
+dist/assets/knowledge-base-ox5wYmq_.js                    19.49 kB │ gzip:  6.86 kB
+dist/assets/page-C0ANxps0.js                              23.53 kB │ gzip:  6.90 kB
+dist/assets/Button-BrTBpR87.js                            34.84 kB │ gzip: 10.96 kB
+dist/assets/page-CeZpynCX.js                              36.12 kB │ gzip:  9.70 kB
+dist/assets/formFields-Hci94ah0.js                        44.09 kB │ gzip: 15.19 kB
+dist/assets/error-messages-CKb8eDy6.js                    68.51 kB │ gzip: 25.10 kB
+dist/assets/chart-Di0xy-1o.js                             97.62 kB │ gzip: 26.33 kB
+dist/assets/page-DA2mpNsM.js                             124.31 kB │ gzip: 37.31 kB
+dist/assets/schemas-DdppeUnA.js                          185.17 kB │ gzip: 56.50 kB
+dist/assets/index-hTO-4k4A.js                            266.28 kB │ gzip: 81.57 kB
+
+[INEFFECTIVE_CHUNK_OPTIMIZATION] `avoidRedundantChunkLoads` cannot fold modules into the chunks that already load them: the chunk graph it plans on has 1 import cycle(s) before any fold. A module loaded as an entry keeps every re-export, used or not, so an unused re-export still counts as an import. Break the cycle there: import the value from the module that declares it, or remove the re-export.
+  Cycle 1:
+    src/features/knowledge-base/index.ts re-exports from src/features/knowledge-base/model/articleViewState.ts
+    src/features/knowledge-base/ui/KnowledgeArticleView.tsx imports src/features/knowledge-base/ui/KnowledgeArticleHeader.tsx
+
+✓ built in 3.46s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 1.9s of the 3.4s build (57%).
+
+  total  %build  calls    avg   max  callback
+   1.4s     40%      2  695ms  1.4s  plugin vite:css · transform
+      -       -   8278      -     -  plugin vite-tsconfig-paths · resolveId
+      -       -     15      -     -  plugin vite:asset · load
+
+A "-" means calls of that hook overlapped, so their times include other work.
+To see how much CPU time that hook uses, run the build with `node --cpu-prof`.
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+
+> frontend@0.5.0 build:prerender
+> vite build --ssr src/prerender/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs
+
+The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
+vite v8.4.4 building ssr environment for production...
+transforming...
+✓ 81 modules transformed.
+rendering chunks...
+computing gzip size...
+dist-ssr/assets/what-are-astrological-aspects-DfTQoU5w.js      6.01 kB │ gzip:  2.59 kB
+dist-ssr/assets/house-rulers-BjA4SKbn.js                       7.83 kB │ gzip:  3.01 kB
+dist-ssr/assets/zodiac-signs-overview-B_TuxE75.js              7.92 kB │ gzip:  3.19 kB
+dist-ssr/assets/personal-planets-BnvNXvIs.js                   8.03 kB │ gzip:  3.23 kB
+dist-ssr/assets/sign-rulerships-B9V4tWoR.js                    8.14 kB │ gzip:  2.88 kB
+dist-ssr/assets/how-to-read-a-natal-chart-C4WyZ90A.js          8.40 kB │ gzip:  3.33 kB
+dist-ssr/assets/orbs-and-applying-separating-DWpST_q4.js       8.67 kB │ gzip:  3.20 kB
+dist-ssr/assets/planets-signs-houses-DGL3F6pa.js               8.91 kB │ gzip:  3.55 kB
+dist-ssr/assets/sun-moon-rising-B2g9YNEn.js                    8.91 kB │ gzip:  3.44 kB
+dist-ssr/assets/what-is-astrology-BJfQ6PiW.js                  9.22 kB │ gzip:  3.48 kB
+dist-ssr/assets/elements-and-modalities-DV4AixFZ.js            9.34 kB │ gzip:  3.59 kB
+dist-ssr/assets/social-and-outer-planets-C4uPuMbj.js           9.95 kB │ gzip:  3.74 kB
+dist-ssr/assets/astrological-houses-overview-Dn7xZgvA.js      10.12 kB │ gzip:  3.88 kB
+dist-ssr/assets/major-aspects-w5Z2n3Gw.js                     10.42 kB │ gzip:  3.94 kB
+dist-ssr/assets/angular-succedent-cadent-houses-CsfcxuYj.js   11.02 kB │ gzip:  3.92 kB
+dist-ssr/entry-server.js                                     173.13 kB │ gzip: 44.03 kB
+
+✓ built in 1.12s
+
+[prerender] mode=production strict=false siteUrl=https://astroviet.vn (source=env)
+[prerender] Generated artifacts:
+  /knowledge                           -> knowledge.html                         35097 B
+  /knowledge                           -> knowledge/index.html                   35097 B
+  /knowledge/what-is-astrology         -> knowledge/what-is-astrology.html       23344 B
+  /knowledge/how-to-read-a-natal-chart -> knowledge/how-to-read-a-natal-chart.html   23058 B
+  /knowledge/planets-signs-houses      -> knowledge/planets-signs-houses.html    23670 B
+  /knowledge/sun-moon-rising           -> knowledge/sun-moon-rising.html         23704 B
+  /knowledge/personal-planets          -> knowledge/personal-planets.html        22223 B
+  /knowledge/social-and-outer-planets  -> knowledge/social-and-outer-planets.html   24442 B
+  /knowledge/zodiac-signs-overview     -> knowledge/zodiac-signs-overview.html   22415 B
+  /knowledge/elements-and-modalities   -> knowledge/elements-and-modalities.html   23677 B
+  /knowledge/sign-rulerships           -> knowledge/sign-rulerships.html         23174 B
+  /knowledge/astrological-houses-overview -> knowledge/astrological-houses-overview.html   25397 B
+  /knowledge/angular-succedent-cadent-houses -> knowledge/angular-succedent-cadent-houses.html   25473 B
+  /knowledge/house-rulers              -> knowledge/house-rulers.html            22420 B
+  /knowledge/what-are-astrological-aspects -> knowledge/what-are-astrological-aspects.html   20158 B
+  /knowledge/major-aspects             -> knowledge/major-aspects.html           25440 B
+  /knowledge/orbs-and-applying-separating -> knowledge/orbs-and-applying-separating.html   23197 B
+  /                                    -> landing.html                           41355 B
+  /sitemap.xml                         -> sitemap.xml                             2048 B
+  /robots.txt                          -> robots.txt                                73 B
+[prerender] Self-validation (KB-P01..KB-P11, LP-P01..LP-P06):
+  [PASS] KB-P09: Layout OK: 17 files (knowledge.html + knowledge/index.html + 15 article flat files, 0 stale)
+  [PASS] KB-P01: Unique <title> verified across 16 routes
+  [PASS] KB-P02: Meta description verified on all HTML files
+  [PASS] KB-P03: Canonical URLs verified (exact host, no trailing slash, no double slash)
+  [PASS] KB-P04: Minimal OG tags verified with 0 duplicates and 0 og:image
+  [PASS] LP-P01: Landing <title>, description, and canonical (https://astroviet.vn/) verified
+  [PASS] LP-P02: Landing Open Graph tags verified (type/title/description/url/image/width/height/alt, 0 duplicates, 0 twitter:*)
+  [PASS] LP-P03: Landing HTML contains single <h1>, <main id="main-content">, real copy, and 0 "Coming soon"
+  [PASS] LP-P04: Landing OG image verified (PNG 1200x630, 279076 B <= 307200 B)
+  [PASS] LP-P05: Landing prerender marker (data-prerendered="1", data-prerender-route="/", data-prerender-version="1") verified
+  [PASS] LP-P06: Neutral index.html shell and 0 og:image across 17 KB files verified
+  [PASS] KB-P05: sitemap.xml verified (17 URLs: / + /knowledge + 15 articles, 0 duplicates)
+  [PASS] KB-P06: robots.txt matches approved directives & Sitemap
+  [PASS] KB-P07: All prerendered files contain single <h1> and real content (>= 200 chars per article)
+  [PASS] KB-P08: Site URL valid (https://astroviet.vn) with 0 placeholders
+  [PASS] KB-P10: Prerender markers (data-prerendered, data-prerender-route, data-prerender-version="1") verified
+  [PASS] KB-P11: PRERENDER_STRICT=false (non-strict local/CI mode)
+
+PRERENDER OK
+exit=0 2026-12-29T20:38:20.9741206+07:00

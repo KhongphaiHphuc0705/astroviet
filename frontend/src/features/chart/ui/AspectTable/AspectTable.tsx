@@ -107,7 +107,7 @@ export function AspectTable({
               {displayedAspects.length} hàng, sắp theo orb tăng dần
             </caption>
             <thead>
-              <tr className="text-body-xs border-b border-subtle font-medium text-subtle uppercase">
+              <tr className="border-b border-subtle text-label font-medium text-subtle uppercase">
                 <th scope="col" className={cn(cellPadding, "text-left")}>
                   Hành tinh A
                 </th>
@@ -272,7 +272,7 @@ export function AspectTable({
 
                 <dl className="grid grid-cols-2 gap-2 text-body-sm">
                   <div>
-                    <dt className="text-body-xs text-subtle">Orb</dt>
+                    <dt className="text-label text-subtle">Orb</dt>
                     <dd
                       className={cn(
                         "mt-0.5 font-medium text-primary",
@@ -288,7 +288,7 @@ export function AspectTable({
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-body-xs text-subtle">Trạng thái</dt>
+                    <dt className="text-label text-subtle">Trạng thái</dt>
                     <dd className="mt-0.5 font-medium text-secondary">
                       {aspect.applyingLabelVi}
                     </dd>

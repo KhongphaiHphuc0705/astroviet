@@ -1,0 +1,9 @@
+2026-12-29T16:21:36.6061451+07:00 frontend> npm run format:check
+
+> frontend@0.5.0 format:check
+> prettier --check .
+
+Checking formatting...
+[warn] src/features/chart/ui/ChartWheel/ChartZoomControls.tsx
+[warn] Code style issues found in the above file. Run Prettier with --write to fix.
+exit=1 2026-12-29T16:21:58.1373765+07:00

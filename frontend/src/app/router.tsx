@@ -54,10 +54,10 @@ const RootErrorBoundary = () => {
   console.error("Router error:", error);
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-surface p-8 text-center">
-      <h1 className="text-display-sm font-semibold text-danger">
+      <h1 className="text-heading-lg font-semibold text-danger">
         Đã có lỗi xảy ra
       </h1>
-      <p className="text-body-base mt-4 text-subtle">
+      <p className="mt-4 text-body-md text-subtle">
         Không thể hiển thị trang này do lỗi nội bộ. Vui lòng thử lại sau.
       </p>
     </div>

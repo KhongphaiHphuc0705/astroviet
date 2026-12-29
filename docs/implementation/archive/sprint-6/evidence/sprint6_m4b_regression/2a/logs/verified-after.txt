@@ -1,0 +1,30 @@
+2026-12-29T20:40:01.5361532+07:00 frontend> node node_modules/capture-final.cjs after
+The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
+m4b_after_dashboard_stub_0_light_320.png Bảng điều khiển 320
+m4b_after_profiles_default_0_light_320.png Hồ sơ sinh của tôi 320
+m4b_after_profiles_dialog_0_light_320.png Hồ sơ sinh của tôi 320
+m4b_after_profiles_empty_0_light_320.png Hồ sơ sinh của tôi 320
+m4b_after_new_default_1_light_320.png Tạo hồ sơ sinh mới 320
+m4b_after_new_default_2_light_320.png Tạo hồ sơ sinh mới 320
+m4b_after_edit_default_1_light_320.png Sửa hồ sơ sinh 320
+m4b_after_edit_default_2_light_320.png Sửa hồ sơ sinh 320
+m4b_after_charts_default_0_light_320.png Lá số của tôi 320
+m4b_after_viewer_ready_0_light_320.png Lá số sinh 320
+m4b_after_viewer_selected_0_light_320.png Lá số sinh 320
+m4b_after_settings_default_0_light_320.png Cài đặt 320
+m4b_after_privacy_default_0_light_320.png Chính sách riêng tư 320
+m4b_after_terms_default_0_light_320.png Điều khoản sử dụng 320
+m4b_after_kb_default_0_light_320.png Kiến thức chiêm tinh 320
+m4b_after_article_default_0_light_320.png Cách đọc một bản đồ sao cá nhân 320
+m4b_after_login_default_0_light_320.png ĐĂNG NHẬP 320
+m4b_after_register_default_0_light_320.png ĐĂNG KÝ 320
+m4b_after_landing_default_0_light_320.png Khám phá bản đồ sao phương Tây của bạn 320
+m4b_after_notfound_default_0_light_320.png 404 320
+m4b_after_error_boundary_0_light_320.png Đã có lỗi xảy ra 320
+OK light 320 21
+OK dark 320 21
+OK light 375 21
+OK dark 375 21
+OK light 1440 21
+OK dark 1440 21
+exit=0 2026-12-29T20:40:41.5419571+07:00

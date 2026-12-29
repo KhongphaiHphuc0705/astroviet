@@ -8,7 +8,7 @@ const customTwMerge = extendTailwindMerge({
       "font-size": [
         {
           text: [
-            "body-xs",
+            "heading-xs",
             "body-sm",
             "body-md",
             "body-lg",
@@ -16,7 +16,6 @@ const customTwMerge = extendTailwindMerge({
             "heading-md",
             "heading-lg",
             "heading-xl",
-            "display-sm",
             "display-md",
             "display-lg",
             "display-xl",

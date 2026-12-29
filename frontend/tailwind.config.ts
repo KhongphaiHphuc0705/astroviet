@@ -1,6 +1,14 @@
 import type { Config } from "tailwindcss";
 import plugin from "tailwindcss/plugin";
 
+const headingSm: [string, string] = [
+  "var(--text-heading-sm)",
+  "var(--line-height-heading-sm)",
+];
+
+// The frozen Wheel uses this plain class. Keep it out of the utility scale.
+export const typographyAliases = { "heading-xs": headingSm };
+
 export default {
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   darkMode: ["class", '[data-theme="dark"]'],
@@ -46,9 +54,9 @@ export default {
       "display-lg": ["var(--text-display-lg)", "var(--line-height-display-lg)"],
       "heading-lg": ["var(--text-heading-lg)", "var(--line-height-heading-lg)"],
       "heading-md": ["var(--text-heading-md)", "var(--line-height-heading-md)"],
-      "heading-sm": ["var(--text-heading-sm)", "var(--line-height-heading-sm)"],
-      "body-lg": ["var(--text-body-lg)", "var(--line-height-body-lg)"],
-      "body-md": ["var(--text-body-md)", "var(--line-height-body-md)"],
+      "heading-sm": headingSm,
+      "body-lg": ["var(--font-size-body-lg)", "var(--line-height-body-lg)"],
+      "body-md": ["var(--font-size-body-md)", "var(--line-height-body-md)"],
       "body-sm": ["var(--font-size-body-sm)", "var(--line-height-body-sm)"],
       label: [
         "var(--text-label)",
@@ -143,7 +151,12 @@ export default {
     },
   },
   plugins: [
-    plugin(({ addVariant }) => {
+    plugin(({ addBase, addVariant }) => {
+      for (const [alias, [fontSize, lineHeight]] of Object.entries(
+        typographyAliases,
+      )) {
+        addBase({ [`.text-${alias}`]: { fontSize, lineHeight } });
+      }
       addVariant("auth", "[data-auth-layout] &");
       addVariant("marketing", "[data-marketing-layout] &");
     }),

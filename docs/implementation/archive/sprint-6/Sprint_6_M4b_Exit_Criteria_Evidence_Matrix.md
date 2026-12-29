@@ -1,5 +1,9 @@
 # Sprint 6 M4b · Exit Criteria Evidence Matrix
 
+**S6.4b.2a · PASS · Owner đã duyệt · 2026-12-29 (UTC+7)**
+
+[Kết quả kiểm tra](evidence/sprint6_m4b_regression/2a/verification.txt) · [Manifest 126 cặp ảnh](evidence/sprint6_m4b_regression/2a/manifest.csv) · [Số đo](evidence/sprint6_m4b_regression/2a/computed.csv) · [Log](evidence/sprint6_m4b_regression/2a/logs/). Đã đủ điều kiện bắt đầu 2b. Các kết quả 2a dưới đây bổ sung cho số liệu lịch sử, không thay bộ before của S6.4b.0.
+
 **S6.4b.1 · PASS · Owner đã duyệt G1 ngày 2026-12-28**
 
 S6.4b.0 · PASS WITH KNOWN GAPS · Owner đã xác nhận ngày 2026-12-28.
@@ -40,6 +44,21 @@ E2E dùng CI=true, một worker, Chromium, backend thật và các fixture sẵn
 - npm ci, npm run format:check, npm run lint và npm run typecheck đều exit 0. npm test lượt đầu exit 1, 187/188 file vì bản sao chỉ có frontend, thiếu fixture interpretation. Bổ sung backend/prisma/content từ cùng SHA, chạy lại toàn bộ npm test exit 0, 188/188 file, 1 626/1 626 test. Cảnh báo engine Node và jsdom canvas/scrollTo vẫn còn. Không chạy lại E2E, build, hydration hoặc CI cho tài liệu.
 - Hai ảnh được render từ bảng Markdown bằng Playwright/Chromium. Đây là sơ đồ để duyệt thiết kế. Chưa có số đo UI sau triển khai.
 
+### S6.4b.2a · Kiểm tra local ngày 2026-12-29
+
+G1 đã duyệt, O-M4B-17 đã chốt. Base `075ab2d7da1cece19e3bdf5bfff6ae2b7365e48a` trên dev. Bản sao từ git archive, thêm fixture `backend/prisma/content` cùng SHA cho test hợp đồng. Bản sau gồm 19 file frontend chưa commit. [Hash và đối chiếu source](evidence/sprint6_m4b_regression/2a/source.txt) bao gồm cả test mới. Node 22.18.0, npm 10.9.3, HUSKY=0, CI=true tại máy, preview consent tắt. API loopback cổng 3036, VITE_SITE_URL=https://astroviet.vn chỉ dùng làm đầu vào build.
+
+| Phạm vi | Lệnh và log | Kết quả |
+|---|---|---|
+| Cài đặt | [npm ci --prefer-offline --no-audit --no-fund](evidence/sprint6_m4b_regression/2a/logs/ci-online.txt) | 667 package. Cảnh báo engine như §1 |
+| Guard | [Ca âm](evidence/sprint6_m4b_regression/2a/logs/verified-negative.txt) · [npm test -- src/app/styles/typography-utilities.test.ts](evidence/sprint6_m4b_regression/2a/logs/verified-guard.txt) | Exit 1 đúng dự kiến khi thêm `md:text-heading-missing text-h3` trong file tạm ở src. Xoá probe, 5/5 đạt, exit 0 |
+| Nhóm FE | [format:check](evidence/sprint6_m4b_regression/2a/logs/verified-format.txt) · [lint](evidence/sprint6_m4b_regression/2a/logs/verified-lint.txt) · [typecheck](evidence/sprint6_m4b_regression/2a/logs/verified-typecheck.txt) | Exit 0 cả ba |
+| FE | [npm test -- --maxWorkers=4](evidence/sprint6_m4b_regression/2a/logs/verified-test.txt) | Exit 0, 189/189 file, 1 631/1 631 test (+5 so với G1). Cảnh báo jsdom canvas và scrollTo |
+| Build | [npm run build trước](evidence/sprint6_m4b_regression/2a/logs/refresh-buildbaseline.txt) · [sau](evidence/sprint6_m4b_regression/2a/logs/verified-build.txt) | Exit 0 cả hai, PRERENDER OK, non-strict |
+| Chromium | [Capture trước](evidence/sprint6_m4b_regression/2a/logs/refresh-before.txt) · [sau](evidence/sprint6_m4b_regression/2a/logs/verified-after.txt) | Exit 0 cả hai. Dữ liệu mô phỏng riêng trong trình duyệt, xem §7 |
+
+Các lần thử trước trong [thư mục log](evidence/sprint6_m4b_regression/2a/logs/) được giữ để truy vết. Hai domain mẫu bị KB-P06/08 từ chối. Typecheck phát hiện kiểu đường dẫn có thể là Buffer, đã chỉ định UTF-8. Prettier đòi sắp xếp lại class trong Wheel nếu thêm heading-xs vào thang utility. Cách xử lý ở §9 giữ nguyên Wheel và cấu hình Prettier. [Lượt test đầu](evidence/sprint6_m4b_regression/2a/logs/after-test.txt) thiếu fixture và không tìm được heading KB-U-route-4 trong hạn chờ. Đã phục hồi fixture trong bản sao, giới hạn bốn worker, giữ nguyên timeout và assertion.
+
 ## 3. AC theo task
 
 | S6.4b.0 | Bằng chứng | Trạng thái |
@@ -68,7 +87,17 @@ E2E dùng CI=true, một worker, Chromium, backend thật và các fixture sẵn
 | 9a · W14/W15 | Ảnh, log chuyển động, đối chiếu nội dung pháp lý và noindex (§7–10) | NOT VERIFIED |
 | 9b · W16/W17 | Hai màn lỗi tĩnh, chữ, tương phản, hành vi router và status của fallback (§7–10) | NOT VERIFIED |
 
-Các task **2a–2d, 3, 4a–4c, 5, 6a–6f, 7, 8a–8b, 9a–9b, 10–12** chưa bắt đầu. Bổ sung từng AC, lệnh, kết quả và liên kết khi triển khai. 8c ngoài B.
+### S6.4b.2a · F-01
+
+| AC | Bằng chứng | Kết quả |
+|---|---|---|
+| Loại bốn tên cũ, xử lý đủ năm utility và hai biến | [Quét source](evidence/sprint6_m4b_regression/2a/source.txt), [CSS build](evidence/sprint6_m4b_regression/2a/css.txt), §9 | PASS · 34 thay thế, 2 chỗ dùng alias, 0 tên cũ ngoài test |
+| Test bảo vệ xanh và bắt lỗi khi có tên lạ | §2, ca âm có file thật trong bản sao | PASS |
+| Ảnh các route, App, Auth, Landing và header | §7–9, hai theme, ba viewport | PASS · Owner duyệt 2a |
+| Copy, API EmptyState, Wheel và selector E2E | 16 TSX chỉ thay class và format, 126/126 cặp khớp chữ hiển thị sau chuẩn hoá khoảng trắng. Diff Wheel và e2e rỗng | PASS |
+| Lệnh nhóm | §2, §13 | PASS local cho 2a. Default E2E đến hạn cuối nhóm 2. CI chưa xác minh |
+
+Các task **2b–2d, 3, 4a–4c, 5, 6a–6f, 7, 8a–8b, 9a–9b, 10–12** chưa bắt đầu. 8c ngoài B.
 
 ## 4. Route và UI coverage
 
@@ -132,9 +161,15 @@ Kiểm tra trực tiếp [Proposed](https://www.figma.com/design/gDBi841J8jy0r2i
 
 Đã đồng bộ **30 footer** theo W03 cho App và Landing cho Marketing, cùng theme và khổ. Giữ bản gốc dưới dạng layer ẩn. Đo lại **39/39** footer hiển thị, so chiều cao, khoảng cách tới đáy frame và vị trí chữ với mẫu, sai số tối đa 1px. 19 frame còn lại là bảng trạng thái, phân trang hoặc màn độc lập không cần footer.
 
+**Cập nhật tiếp theo trên Proposed, riêng 375px.** Theo mẫu W08 [Light](https://www.figma.com/design/gDBi841J8jy0r2icsWCnF6/AstroViet?node-id=135-2) và [Dark](https://www.figma.com/design/gDBi841J8jy0r2icsWCnF6/AstroViet?node-id=133-2), đã thay 12 footer 137px ở W11–W15 và W17 Public Marketing, giữ layer cũ ẩn. [Node tham chiếu và node đã sửa](evidence/sprint6_m4b_regression/2a/figma-375.csv). Plugin Audit 58 kiểm lại 36/36 footer M4b đang hiển thị trên frame rộng 375px, cao 91px, đúng nội dung, cỡ và vị trí chữ theo theme, sai số vị trí và đáy ≤1px. Ba link Chính sách riêng tư, Điều khoản sử dụng và Mã nguồn nằm cùng hàng, attribution GeoNames căn giữa. Mẫu mobile này bỏ link Kiến thức ở footer, giữ nguyên desktop và các màn độc lập. Chưa đổi SiteFooter trong code. Cần đối chiếu lựa chọn link Marketing khi triển khai nhóm public.
+
 Phạm vi chỉ là mẫu thiết kế. Chưa nghiệm thu triển khai, tương tác, chuyển động, 320px, zoom, accessibility hoặc prerender. G-B, G-D và EC-S6-05 vẫn **NOT VERIFIED**.
 
 ## 7. Ảnh before và after
+
+**2a · [Manifest](evidence/sprint6_m4b_regression/2a/manifest.csv) · [Ảnh trong repo](evidence/sprint6_m4b_regression/2a/images/) · [Kiểm tra](evidence/sprint6_m4b_regression/2a/verification.txt).** 21 view/trạng thái × 3 khổ × 2 theme × 2 phase = 252 PNG, 30 083 843 byte. Gồm 14 view mức 1, thêm Landing, Login, Register, Profiles trống và dialog xoá, Viewer chọn Mặt Trời và lỗi router. Xem header đăng nhập trong ảnh Dashboard. Chromium vi-VN, Asia/Ho_Chi_Minh, DPR 1, reduced motion, viewport 1440×1000, 375×812, 320×700. Chụp toàn trang trừ dialog. Chờ font và liên kết đăng nhập trên header public sau khi ba cặp ảnh bài viết ban đầu lệch thời điểm bootstrap. Chụp lại cả hai phase. API giả lập qua Playwright với hồ sơ tổng hợp và chartFull.json, chặn chunk 404 để kích hoạt lỗi router. Đây là kiểm tra trình bày, chưa chạy Default E2E với backend thật cho nhóm 2.
+
+Giữ 37 cặp trong repo (5 479 120 byte). Bản đầy đủ và review.html nằm tại `%USERPROFILE%/.codex/visualizations/2026/10/30/01a18bfe-bec4-7792-95e2-c822dc1ab471/s642a/`, tương ứng tiền tố `local/` của manifest. Xác nhận nơi lưu bền vững trước khi đóng M4b. Bộ before gốc sau đây thuộc task 0.
 
 [Manifest](evidence/sprint6_m4b_before/manifest.csv) · [Thư mục ảnh](evidence/sprint6_m4b_before/images/) · [Dashboard](evidence/sprint6_m4b_before/images/m4b_before_dashboard_stub_0_dark_375.png) · [Form](evidence/sprint6_m4b_before/images/m4b_before_new_default_2_light_1440.png) · [Viewer](evidence/sprint6_m4b_before/images/m4b_before_viewer_ready_0_light_375.png) · [KB rỗng](evidence/sprint6_m4b_before/images/m4b_before_kb_empty_0_dark_375.png).
 
@@ -143,6 +178,8 @@ Phạm vi chỉ là mẫu thiết kế. Chưa nghiệm thu triển khai, tương
 - Fixture gồm danh sách rỗng, lỗi HTTP, delay cho skeleton, phân trang 12/13 mục, lỗi xác nhận xoá 403, từ chối tải lazy module 404 cho error boundary. KB rỗng dùng manifest loại nhóm aspects trong response ở browser theo KB-U14, chọn Góc chiếu. Không sửa file nguồn. Lỗi 500 dùng mã tổng hợp nên không dùng ảnh này xác nhận mapping backend.
 
 ## 8. Responsive
+
+**2a.** Cả 252 ảnh có scrollWidth = innerWidth, SHA-256 và khổ PNG đã kiểm tra. Kiểm trực quan theo mẫu ở 320/375, gồm tiêu đề hồ sơ, nút tạo hồ sơ xuống dòng, form bước hai và dialog. Chưa đổi layout W03. Nút và tiêu đề dài có thể xuống hai dòng, cần xem lại ở 4a. Độ tương phản chữ phụ thuộc các bước sau.
 
 Không thấy overflow ngang cấp document ở 172 phép đo. Ảnh header dùng số đo document Dashboard. Trạng thái có scroll riêng vẫn cần kiểm tại 10.
 
@@ -199,6 +236,19 @@ Form tạo bước 2 rộng 1 072px tại 1440, 311px tại 375 và 256px tại 
 | 9b · W16 | Desktop / mobile, cỡ chữ và chiều cao dòng (px). Newsreader đậm “404” 72/80 và 48/56, bán đậm “Đã có lỗi xảy ra” 48/56 và 36/44. Inter mô tả 20/30 và 18/27, rộng ≤48ch, cách h1 16px. Kiểm tương phản h1 ≥3:1, mô tả ≥4,5:1, không cắt dấu hoặc tràn khi zoom. Kiểm cả URL lạ và lỗi router, cung tĩnh trong cả hai | Chưa đo |
 
 ## 9. Contrast và typography
+
+**2a · [Computed style](evidence/sprint6_m4b_regression/2a/computed.csv) · [CSS trước và sau](evidence/sprint6_m4b_regression/2a/css.txt).** Chỉ số dưới đây là font-size / line-height, đơn vị px. Bảy probe trên 126 ảnh sau khớp cả hai theme. Cột selector trống khi màn hình không có phần tử hiển thị tương ứng.
+
+| Ánh xạ hoặc selector | Trước | Sau |
+|---|---|---|
+| 7 h1 App và lỗi router, display-sm → heading-lg | 16 / 24 | 28 / 35 |
+| Hai legend, h3 → heading-sm | 16 / 24 | 18 / 24,3 |
+| body-base ×10 → body-md, sửa biến md | 16 / 24 ở probe md | 14 / 21, riêng LegalDraft giữ leading-relaxed thành 14 / 22,75 |
+| body-lg | 16 / 24 do fallback | 16 / 24 qua biến khai báo đúng |
+| body-xs → label ×14 và body-sm ×1 cho dấu × | Không có selector cũ | 13 / 18,2 và 13 / 19,5 |
+| Nút zoom mobile, heading-xs ×2 | 13 / 19,5 | 18 / 24,3 |
+
+Tailwind khai báo alias tĩnh bằng addBase dùng chung cặp biến heading-sm. Guard quét các key fontSize và danh sách alias tường minh. Bổ sung heading-xs vào nhóm font-size của cn để thay cỡ sm và giữ text-primary trên Button. Không thay token toàn cục, props, màu, scope App hoặc portal. 404 vẫn là 16 / 24 trong code hiện tại, tăng cỡ riêng ở 9b. Các ghi nhận dưới đây mô tả baseline và G1.
 
 [Audit F-01](evidence/sprint6_m4b_before/logs/typography.txt) trên frontend/src ghi 17 file, text-display-sm ×7, text-body-base ×10, text-h3 ×2, text-body-xs ×15, text-heading-xs ×2. Không có selector tương ứng trong CSS build. Biến --text-body-md/lg được tham chiếu nhưng không khai báo. Token thực là --font-size-body-md/lg. Probe trực tiếp ở body cho md/lg 16px, sm 13px. Giá trị lg trùng 16px chưa chứng minh biến hợp lệ. Dashboard h1 16px ở baseline.
 
@@ -265,6 +315,8 @@ Lưu lệnh và log theo SHA tại §2, cập nhật AC tại §3, ảnh và s�
 
 ## 13. SEO, prerender và hydration
 
+**2a · Kiểm tra bổ sung tại local.** [Build](evidence/sprint6_m4b_regression/2a/logs/verified-build.txt) đạt KB-P01…11, LP-P01…06, sitemap 17 URL, OG Landing 1200×630, index trung tính. [npm run verify:hydration](evidence/sprint6_m4b_regression/2a/logs/verified-hydration.txt) exit 0, KB_H01…05 PASS. [Báo cáo](evidence/sprint6_m4b_regression/2a/logs/hydration-report.json) gồm 34 pre-JS, 38 runtime, 2 control. Trường Git null vì bản sao archive không có HEAD, dùng SHA và hash §2 để đối chiếu. Vẫn cần xác nhận của Owner ở các mốc sau.
+
 [Build](evidence/sprint6_m4b_before/logs/build.txt) đạt KB-P01…11 và LP-P01…06. Sitemap 17 URL, 17 file KB không og:image, neutral index, Landing OG 1200×630, 279 076 B. [Hash 15 Markdown](evidence/sprint6_m4b_before/kb-content.csv) để so 8b. [Báo cáo hydration gốc](evidence/sprint6_m4b_before/logs/hydration-report.json) đạt KB_H01…05, 34 pre-JS, 38 runtime và 2 controls. Bản sao git archive không có metadata Git nên script cảnh báo HEAD và để các trường git null. Đối chiếu SHA bằng PAX và hash báo cáo ở §1. Không tự đóng KG-F6-21.
 
 **W11 sau 8a · NOT VERIFIED.** Lưu log build cùng SHA, `KB-P01..P11`, số file KB dự kiến 17, kiểm không có `og:image` trong KB, giữ sitemap và nội dung. Xác nhận đủ 15 bài và link khi tắt JS, log `verify:hydration` và xác nhận Owner. Kết quả baseline phía trên không thay kết quả 8a.
@@ -291,10 +343,12 @@ Mới là đề xuất. Đã có mốc so trước thay đổi. Các tiêu chí 
 
 ## 18. Owner sign-off
 
+Ngày 2026-12-29 (UTC+7), Owner duyệt S6.4b.2a trong chat, cho phép commit riêng 2a và triển khai 2b–2d. Chưa duyệt G-A.
+
 Ngày 2026-12-28 (UTC+7), Owner xác nhận S6.4b.0 trong chat và yêu cầu commit baseline rồi thực hiện S6.4b.1. Giữ nguyên các khoảng trống tại §1–17. Cùng ngày, Owner đã xác nhận riêng G1 cho S6.4b.1 và duyệt bổ sung thiết kế W09, W03/W08, W11 và W12/W14–16 (§5). G-B, G-C, G-D và G-E vẫn **NOT VERIFIED — HUMAN CONFIRMATION REQUIRED**.
 
 ## 19. Rủi ro và bàn giao
 
 - [Kiểm tra artifact](evidence/sprint6_m4b_before/logs/verification.txt). Giữ archive F5 và M1–M4 nguyên vẹn, chỉ có plan, Matrix và thư mục before mới tại thời điểm đo.
-- Trần chung 30 MB (30 000 000 byte). Bộ before và log đã dùng khoảng 16,7 MB. Trước 10 chọn tập after trong phần còn lại, lưu bản đầy đủ ngoài repo có manifest và xác nhận nơi lưu. Không tự loại ảnh bắt buộc.
-- Đã đủ G1 và O-M4B-17 cho 2a. Chưa sửa source. Dừng sau 2a để Owner duyệt trước 2b. Chưa triển khai M5.
+- Trần chung 30 MB (30 000 000 byte). Đến 2a đã dùng khoảng 23 MB gồm before, design và regression. Trước 10 chọn tập after trong phần còn lại, lưu bản đầy đủ ngoài repo có manifest và xác nhận nơi lưu. Không tự loại ảnh bắt buộc.
+- Owner đã duyệt 2a. Dừng sau 2d để review. CI cho thay đổi này, các gate và EC-S6-05 vẫn **NOT VERIFIED**.

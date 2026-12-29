@@ -42,7 +42,7 @@ export function AspectFilterChip({
       <span>{label}</span>
       <span
         aria-hidden="true"
-        className="ml-0.5 text-body-xs font-bold text-secondary"
+        className="ml-0.5 text-body-sm font-bold text-secondary"
       >
         ✕
       </span>

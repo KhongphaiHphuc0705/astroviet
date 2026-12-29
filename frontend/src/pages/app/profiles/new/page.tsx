@@ -26,7 +26,7 @@ export default function BirthProfileCreatePage() {
 
   return (
     <Container className="py-8">
-      <h1 className="text-display-sm mb-8 font-semibold text-primary">
+      <h1 className="mb-8 text-heading-lg font-semibold text-primary">
         Tạo hồ sơ sinh mới
       </h1>
       <div className="mb-6 space-y-4">

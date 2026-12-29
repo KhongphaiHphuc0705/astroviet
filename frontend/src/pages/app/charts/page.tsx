@@ -209,7 +209,7 @@ export default function ChartListPage() {
 
   return (
     <Container className="py-8">
-      <h1 className="text-display-sm mb-6 font-semibold text-primary">
+      <h1 className="mb-6 text-heading-lg font-semibold text-primary">
         Lá số của tôi
       </h1>
       {renderContent()}

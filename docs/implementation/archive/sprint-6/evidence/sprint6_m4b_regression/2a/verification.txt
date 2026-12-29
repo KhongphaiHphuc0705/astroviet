@@ -1,0 +1,6 @@
+126 matched pairs · 252 PNGs · 30083843 bytes
+In Git workspace subset 74 files · 5479120 bytes
+126/126 normalized body.innerText equal · 10 identical PNG pairs
+252/252 PNG hashes, dimensions, themes and no horizontal overflow verified
+126/126 after: all 7 computed probes match. Checked app and error h1, legends and actual mobile zoom buttons.
+CHANGED SOURCE 7c9d3e3bab406f2efa5ae629325fe4bca9b7071355b9348d8d197d6a8966f526
