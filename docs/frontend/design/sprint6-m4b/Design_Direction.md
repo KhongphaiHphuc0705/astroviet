@@ -24,11 +24,52 @@ Tiếp nối Ephemeris Instrument của M3/M4. Midnight Navy phân cấp bề m�
 - **W09 · Mục mở.** Ghép Theo cung và Theo nhà của cùng một mục thành hai cột đều nhau, cách 24px. Thử từ 984px bên trong mục ở 6e. Khi hẹp thì xếp dọc. Khi chỉ có một phần thì dùng một cột đọc. Giữ tiêu đề, disclaimer và hành động chung, không chia đoạn liên tục hoặc thêm thẻ lồng.
 - Mỗi trang ổn định có một h1, một main có `id=main-content` và `tabIndex=-1`, SkipLink đầu luồng trong các layout. Riêng System độc lập chưa có link, giữ giới hạn O-M4B-14 và ghi nhận chênh lệch SkipLink trước 9b. Kiểm landmark sẵn có trước khi thêm, tránh nhân đôi ở fallback. Header đã đăng nhập M3 giữ nguyên. Tên có dấu, nhãn dài được xuống dòng, chữ không mất khi zoom 200%. Chỉ cho cuộn ngang trong vùng bảng hoặc zoom cần thiết.
 
+<a id="lists-w03-w08"></a>
+
+### Danh sách thẻ ngang · W03 và W08
+
+Dùng một danh sách rộng bằng vùng Data, một bản ghi mỗi hàng. Tính chiều rộng bên trong vùng nội dung sau sidebar và padding. Thử bố cục ngang từ 1024px, hai tầng tại 640–1023px và thẻ dọc dưới 640px. Ở cả ba mức, giữ thứ tự tên → dữ liệu → hành động. Khoảng cách và căn cột giúp dò theo chiều dọc, không cần đường kẻ dọc.
+
+- **Thẻ.** Surface đặc, viền nhẹ, bo 12px, cách nhau 12px. Hàng ngang cao tối thiểu 80px, thường 80–88px, padding ngang 20–24px. Giảm padding khi hẹp. Cho tên, nơi sinh, nhãn dự phòng và nút xuống dòng. Không cắt chữ hoặc đặt chiều cao cố định. Sáu skeleton lúc tải khớp hướng thẻ.
+- **Chữ.** Tên nổi bật bằng Newsreader 18px semibold. Ngày giờ dùng IBM Plex Mono 15px với chữ số thẳng cột. Địa danh dùng Inter 14px. Dùng token sẵn có trong cả hai theme.
+- **Hành động.** Căn phải khi rộng, vùng chạm ≥44×44px, giữ vòng focus. W03 dùng Tính lá số màu Brass, Sửa phụ và Xóa viền danger cách nhóm chính 24px khi đủ chỗ. W08 chỉ có Xem lá số dạng liên kết với kiểu nút phụ. Chỉ nút và liên kết nhận hover. Không nâng thẻ hoặc biến toàn hàng thành link.
+
+<a id="w11-grid"></a>
+
+### W11 · Lưới bài viết
+
+Giữ MarketingLayout và thứ tự manifest. Dùng cùng một lưới sau khi lọc. Thử 3 cột từ 1008px, 2 cột từ 656px đến dưới 1008px, 1 cột dưới 656px theo bề rộng vùng lưới. Mục tiêu khi chia cột là thẻ rộng từ khoảng 316–320px. Đo trước khi thay breakpoint đang dùng.
+
+| Vùng | Thông số W11 |
+|---|---|
+| Đầu trang · P1 | Header → h1 32–40px tính cả padding layout, h1 → giới thiệu 8px, giới thiệu → nhóm lọc 24px |
+| Bộ lọc · P1 | Nhãn → nút 12px, nút → số bài 16px, số bài → lưới 16–20px. Nút ≥44×44px, tự xuống dòng, dấu chọn kèm màu |
+| Khung thẻ · P0 | Gap và padding 20–24px, bo 12px, surface đặc, viền nhẹ. Chiều cao tự nhiên, bằng nhau trong từng hàng |
+| Nội dung · P0 | Badge → tiêu đề 12px, tiêu đề → mô tả 8px, mô tả → đường kẻ ≥16px, đường kẻ → ngày 12px. Chỉ đẩy chân thẻ xuống đáy |
+| Chữ · P0 | Tiêu đề Newsreader 18px semibold. Mô tả Inter 14–15px / 1,6. Ngày 13px. Hiển thị trọn tiêu đề và mô tả |
+
+**Nhãn chủ đề · P1.** Dùng icon nét nhỏ từ Lucide trong badge, cùng màu semantic với nhãn. Khái niệm cơ bản dùng `BookOpen`, Hành tinh dùng `Orbit`, Cung dùng `Sparkles`, Nhà dùng `House`, Góc chiếu dùng `Waypoints`. Giữ chữ, ẩn icon trang trí khỏi cây trợ năng. Badge không phải nút lọc.
+
+**Tương tác · P0.** Chỉ W11 dùng liên kết tiêu đề phủ toàn thẻ trong nhóm ba danh sách W03/W08/W11. Với thiết bị có hover, đổi viền Brass và nâng 2px trong 200ms theo ease-standard. Khi nhấn trở về vị trí gốc, giữ tín hiệu viền. Touch chỉ phản hồi nhấn. Focus bàn phím bao thẻ với ring 2px, offset 2px. Khi giảm chuyển động chỉ đổi màu và viền tức thì, giữ ring, bỏ nâng và reveal. Giữ nền đặc và không thay hành vi Card dùng chung.
+
+<a id="viewport-corners"></a>
+
+### Cung ở hai góc viewport · W12, W14, W15 và W16
+
+Theo [phụ lục G1](G1_Amendment_W12_W14_W15_W16.md), dùng một lớp trang trí cố định sau nội dung ở cả Light và Dark. W12/W14/W15 giữ cột giữa ≤45rem, văn bản căn trái ≤65ch, header và footer Marketing. W16 căn giữa thông báo theo cả hai trục trên nền toàn trang. Giữ các góc trống ở W13 và W17.
+
+| Vùng | Quy tắc |
+|---|---|
+| Trên phải | Hai cung đồng tâm, dưới header nếu có. Nét ngoài dùng `--color-border-subtle`, nét trong dùng `--color-accent-primary` (Brass) với opacity 30–40% |
+| Dưới trái | Một cung lớn màu `--color-border-subtle`, nhìn thấy từ đầu trang kể cả khi bài dài |
+| Hai góc | Nét liền 1px, không tô, cắt ở mép viewport. Ở 1440×1000, phần hiện ra tối đa 160×160px mỗi góc. Cách vùng chữ ≥32px. Khi thiếu lề thì thu nhỏ hoặc ẩn cả hai. Ẩn ở 375/320px |
+| Trợ năng | `aria-hidden`, không nhận focus hay sự kiện con trỏ. Chỉ cắt lớp trang trí. Giữ nguyên vùng cuộn, cột chữ, banner, liên kết và vòng focus, kể cả khi footer vào viewport |
+
 ## 2. Thang chữ và kế hoạch 2a
 
 | Vai trò | Utility đích | Cỡ / line-height |
 |---|---|---|
-| h1 trang | `text-heading-lg` | 1.75rem / 1.25 |
+| h1 trang (W16 có quy tắc riêng ở 9b) | `text-heading-lg` | 1.75rem / 1.25 |
 | h2 khối | `text-heading-md` | 1.375rem / 1.3 |
 | h3, legend | `text-heading-sm` | 1.125rem / 1.35 |
 | Nhãn trường, th, dt | `text-label` | 13px / 1.4 |
@@ -61,6 +102,20 @@ Tiếp nối Ephemeris Instrument của M3/M4. Midnight Navy phân cấp bề m�
 [tailwind.config.ts](../../../../frontend/tailwind.config.ts) có hai tham chiếu cần sửa trong 2a. Dòng 51 `--text-body-md` → `--font-size-body-md` (14px), dòng 50 `--text-body-lg` → `--font-size-body-lg` (16px). Giữ line-height tương ứng. Alias `heading-xs` dùng cùng cặp size/line-height với `heading-sm`, chỉ để tương thích. Diff `ChartWheel/*` phải rỗng.
 
 **Kiểm chứng khi triển khai 2a.** Quét đối chiếu khóa fontSize cho display/heading/body/data và riêng `text-h3`, có ca âm. Bốn tên cũ ngoài Wheel phải về 0. Kiểm CSS build và computed size/line-height cả hai theme, cả khi font-size mặc định tình cờ trùng. So ảnh trước/sau App, Landing, Auth, header, EmptyState, Legal và nút zoom tại 320px. Dừng cho Owner xem 2a trước 2b.
+
+<a id="w16-type"></a>
+
+### W16 · Thang chữ cục bộ ở 9b
+
+Giữ bước thay utility tại `app/router.tsx` ở 2a. Tại 9b, áp dụng cỡ riêng cho hai trạng thái W16, không sửa token toàn cục. Các cặp dưới đây là cỡ chữ/chiều cao dòng tính bằng px ở cỡ gốc 16px. Dùng đơn vị tương đối để hỗ trợ phóng to.
+
+| Vai trò | Phông chữ | Desktop 1440 | Mobile 375/320 |
+|---|---|---:|---:|
+| h1 “404” | Newsreader Bold | 72/80 | 48/56 |
+| h1 “Đã có lỗi xảy ra” | Newsreader Semibold | 48/56 | 36/44 |
+| Mô tả của cả hai | Inter Regular | 20/30 | 18/27 |
+
+404 dùng chữ chính trên nền canvas. Lỗi router dùng màu danger trên nền surface. Mô tả dùng chữ thứ cấp, cách h1 16px, rộng tối đa 48ch. Chừa lề ngang ≥24px trên desktop và ≥16px trên mobile. Cho phép xuống dòng và cuộn dọc ở viewport thấp hoặc khi zoom. Đo tương phản h1 ≥3:1 và mô tả ≥4,5:1 ở cả hai theme.
 
 ## 3. Tương phản và phạm vi 2b
 
@@ -105,15 +160,24 @@ Portal `#modal-root` là sibling của root. Truyền phạm vi bằng context t
 | Card có đích duy nhất | Báo có thể mở | base / standard | hover, focus | bỏ hover | link tĩnh có nhãn |
 | Modal, drawer | Định vị lớp | base cho modal, slow cho drawer / decelerate | mở, đóng | fade, slide | mở đóng tức thì khi có JS, không che tài liệu tĩnh |
 | Tiêu đề, khối đầu Dashboard | Định hướng | slow / decelerate | mount một lần | giữ | hiện ngay |
+| Cung W12/W14/W15 | Hiện dần, scale 96% → 100% từ góc. Nội dung hiện ngay | slow (320ms) / decelerate | Một lần khi vào trang hoặc mở slug mới | Ẩn khi thiếu lề, luôn ẩn ở 375/320 | Cung tĩnh khi có HTML hiển thị |
 | Khối phụ Dashboard, KB dưới nếp gấp | Nhịp đọc | base / decelerate | vào viewport lần đầu | giữ | mặc định hiện đầy đủ kể cả prerender |
 
 Dùng `--duration-fast` 120ms, `--duration-base` 200ms, `--duration-slow` 320ms và `--ease-standard`/`--ease-decelerate` hiện có. Không cần thư viện mới. Khi reduce, tắt animation, transition và cuộn mượt. Không thêm hiệu ứng cho bảng, form, lỗi, Wheel hay Diễn giải. Không chạy lại khi query, filter, selection đổi. Không loop trang trí, parallax, particle. Không ẩn nội dung để đợi JS.
+
+Riêng ba trang đọc W12/W14/W15, chỉ các cung có hiệu ứng xuất hiện. Không chạy ở trạng thái tải hoặc lỗi. Cuộn, đổi theme, resize, render lại và hydration không kích hoạt lại hiệu ứng. W16 giữ tĩnh cả chữ lẫn cung.
 
 ## 5. Điều kiện so với baseline
 
 Đo lại cùng fixture và viewport tại các task FE. Giữ đỉnh vùng cuộn Wheel ở y ≤596px tại 375×812, tới heading Diễn giải trong một thao tác, hoàn thành luồng tạo hồ sơ → tính → mở diễn giải trong ≤12 thao tác. SkipLink đến main bằng một Tab + Enter. Thử 320, 375, 768, 1024, 1440 và zoom 200%, không tràn ngang tài liệu. Đo riêng từng hàng, vùng chạm, focus, bàn phím, axe và reduced motion. NVDA/VoiceOver và nghiệm thu thị giác cần biên bản Owner.
 
 **W09 tại G-C.** Đo đỉnh vùng cuộn Wheel tại 1440×1000, baseline y=587px, mục tiêu y=250–350px khi ready mặc định. Kiểm cột trái lúc vừa và thiếu chỗ qua cả ba bảng, khi mở Diễn giải và khi đổi sidebar. So ảnh 1366×768, 1440×900 và 1440×1000 với số đo thực. Kiểm cặp nội dung ở 983/984px, trường hợp chỉ có Theo cung và zoom 200%. Xem [phụ lục W09](G1_Amendment_W09.md).
+
+**W03 và W08 tại G-B.** Kiểm chiều rộng danh sách 639/640 và 1023/1024px khi mở hoặc thu sidebar. Đo hàng, vùng chạm và thứ tự focus. So tên dài, thiếu giờ, thiếu tên, trạng thái tải và phân trang với [phụ lục W03/W08](G1_Amendment_W03_W08.md).
+
+**W11 tại G-D.** Đo lưới ở 655/656 và 1007/1008px, kiểm 320px và zoom 200%. Đối chiếu chiều rộng thẻ, khoảng cách tiêu đề–mô tả, ngày cập nhật, vị trí hàng đầu, focus và motion cả hai theme. Xem [phụ lục W11](G1_Amendment_W11.md).
+
+**W12/W14/W15 và W16 tại G-D.** So vị trí cung từ đầu tới cuối trang ở hai theme, đo khoảng cách với nội dung và kiểm khi mất lề. Ghi số lần chạy, kiểm giảm chuyển động và bản prerender tắt JS. Đo chữ W16 theo §2, kiểm cả hai thông báo ở 320px và zoom 200%.
 
 ## 6. Biên bản G1 · S6.4b.1c
 
@@ -137,15 +201,15 @@ G1 chốt thêm O-M4B-04/07/08/10/12/13/14/15/16/22/24. Tổng cộng 21 quyết
 | O-M4B-04 | RESOLVED | Giữ cấu trúc sidebar, chỉnh nav, drawer và spacing | G1 |
 | O-M4B-05 | RESOLVED | Dashboard dùng NavLink end tới /app | trước 2c |
 | O-M4B-06 | RESOLVED | Drawer trap, Escape, restore, scroll lock | trước 2d |
-| O-M4B-07 | RESOLVED | Form ≤45rem, date native | G1 |
-| O-M4B-08 | RESOLVED | Giữ thẻ ChartListItem | G1 |
+| O-M4B-07 | RESOLVED | Form ≤45rem, date native, danh sách theo phụ lục W03 | G1 |
+| O-M4B-08 | RESOLVED | Giữ ChartListItem, đổi sang thẻ ngang theo phụ lục W08 | G1 |
 | O-M4B-09 | RESOLVED | Jump + spacing, giữ DOM, không tabs | G1 |
 | O-M4B-10 | RESOLVED | Giữ điều hướng diễn giải và phiên bản engine ở cấp phụ | G1 |
 | O-M4B-11 | RESOLVED về phạm vi | Wrapper only, ngoại lệ contrast chưa duyệt | trước 6c |
-| O-M4B-12 | RESOLVED | Lọc KB cục bộ | G1 |
+| O-M4B-12 | RESOLVED | Giữ lọc và lưới W11. W12 giữ cột đọc và thêm cung ở hai góc | G1 + W11/W12 |
 | O-M4B-13 | RESOLVED | Bỏ mục lục, 8c ngoài B | G1 |
-| O-M4B-14 | RESOLVED | Legal/System chỉ trình bày, giữ console.error, không thêm hành vi | G1 |
-| O-M4B-15 | RESOLVED | Kế thừa motion M4 với giới hạn §4 | G1 |
+| O-M4B-14 | RESOLVED | W14/W15 giữ nguyên bản nháp. W16 tăng cỡ chữ, giữ console.error và hành vi hiện có | G1 + W14–16 |
+| O-M4B-15 | RESOLVED | §4 cho phép cung hiện một lần ở W12/W14/W15. W16 luôn tĩnh | G1 + W12/W14–16 |
 | O-M4B-16 | RESOLVED | Wireframes nội bộ là chuẩn. Stitch/Figma chỉ hỗ trợ tham khảo, không bắt buộc theo B | G1 |
 | O-M4B-17 | RESOLVED | Migration, alias, scope app, bảo vệ mặc định. Cỡ alias 18px đã duyệt | G1 |
 | O-M4B-18 | RESOLVED | Ngưỡng a11y và hiệu quả §5 | G1 |
@@ -159,3 +223,15 @@ G1 chốt thêm O-M4B-04/07/08/10/12/13/14/15/16/22/24. Tổng cộng 21 quyết
 ### G1 Amendment · W09 · 2026-12-28 (UTC+7)
 
 Sau biên bản gốc tại `8db8c78`, Owner duyệt riêng [phụ lục W09](G1_Amendment_W09.md) qua chat. O-M4B-09/10 vẫn RESOLVED. [W09 hiện hành](Wireframes.md#w09-viewer) thay quy tắc ghim theo chiều cao cố định, điều chỉnh vị trí chú giải tĩnh và ghép cặp phần đọc trong từng mục. O-M4B-11 vẫn giới hạn thay đổi ở lớp bao. G1 PASS cho thiết kế, chờ nghiệm thu triển khai tại G-C.
+
+### G1 Amendment · W03 và W08 · 2026-12-28 (UTC+7)
+
+Owner đã duyệt [Horizontal Card List](G1_Amendment_W03_W08.md) qua chat sau mốc `03f7e6c`. O-M4B-07/08 vẫn RESOLVED. Chỉ cập nhật hai danh sách. Giữ form, dialog, W09 và các quyết định khác. G1 PASS cho thiết kế, chờ Owner duyệt triển khai ở G-B.
+
+### G1 Amendment · W11 · 2026-12-28 (UTC+7)
+
+Owner duyệt [lưới bài viết và các tinh chỉnh P0/P1](G1_Amendment_W11.md) qua chat. Giữ O-M4B-12 RESOLVED. Phần duyệt này áp dụng cho W11. Chờ kết quả 8a và nghiệm thu G-D.
+
+### G1 Amendment · W12, W14, W15 và W16 · 2026-12-28 (UTC+7)
+
+Owner duyệt [cung trang trí và thang chữ W16](G1_Amendment_W12_W14_W15_W16.md) qua chat. O-M4B-12/14/15 vẫn RESOLVED. G1 PASS cho thiết kế, chờ đo ở 8b, 9a, 9b và nghiệm thu G-D.

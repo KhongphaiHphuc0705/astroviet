@@ -41,17 +41,22 @@ S6.4b.1b · Owner đã duyệt G1 ngày 2026-12-28 · [Hướng thiết kế và
 
 **Focus.** CTA khi xác định được → liên kết danh sách hồ sơ → từng lá số theo ngày giảm dần. Retry nằm tại khối lỗi. Không tự giành focus khi query trả về. Kiểm cache sau tạo/sửa/xoá, đặc biệt xoá hồ sơ cuối khi còn lá số, 401 và đổi tài khoản.
 
+<a id="w03-profiles"></a>
+
 ## W03 · Hồ sơ sinh của tôi · `/app/profiles`
 
-| 1440px | 375px |
-|---|---|
-| Hồ sơ sinh của tôi ∥ [Tạo hồ sơ mới] | Hồ sơ sinh của tôi → [Tạo hồ sơ mới] |
-| Thẻ 1 ∥ Thẻ 2 ∥ Thẻ 3 | Thẻ 1 · tên hoặc nhãn |
-| Tên · ngày · giờ? · nơi từng thẻ | Ngày · giờ nếu biết → nơi |
-| [Tính lá số] [Sửa] · [Xóa] | [Tính lá số] → [Sửa] · [Xóa] |
-| [Trang trước] Trang n [Trang sau] | Thẻ kế → phân trang xuống dòng |
+**[G1 Amendment W03/W08](G1_Amendment_W03_W08.md)** thay hai lưới trong ảnh W01–08. Mỗi hàng là một hồ sơ, các dấu ∥ dưới đây phân cách dữ liệu trong cùng thẻ. Xem [thông số chung](Design_Direction.md#lists-w03-w08).
 
-**Trình bày.** Lưới 1/2/3 cột theo khoảng trống, tên ưu tiên fullName rồi label, ngày giờ định dạng theo logic hiện tại. Không biến cả thẻ thành link. Focus từ tạo mới → từng thẻ theo hàng, tính W06 → sửa W05 → xoá W07 → phân trang khi có. Skeleton khớp thẻ, rỗng [Tạo hồ sơ mới] tới W04, lỗi [Thử lại]. Giữ PAGE_SIZE và trạng thái nút biên.
+| Vùng | 1440px · thẻ ngang | 375px · thẻ dọc |
+|---|---|---|
+| Đầu trang | Hồ sơ sinh của tôi ∥ [Tạo hồ sơ mới] | Hồ sơ sinh của tôi → [Tạo hồ sơ mới] |
+| Hồ sơ 1 | Nguyễn Thị Ánh Nguyệt ∥ 12/05/1995 lúc 14:30 ∥ Đà Nẵng ∥ [Tính lá số] [Sửa]　[Xóa] | Nguyễn Thị Ánh Nguyệt → 12/05/1995 lúc 14:30 → Đà Nẵng → [Tính lá số] [Sửa]　[Xóa] |
+| Hồ sơ 2 | Trần Minh Hoàng ∥ 08/11/1988 ∥ Hà Nội ∥ [Tính lá số] [Sửa]　[Xóa] | Trần Minh Hoàng → 08/11/1988 → Hà Nội → nhóm nút như trên |
+| Cuối danh sách | [Trang trước] Trang n [Trang sau] nếu tổng >10 | Cùng thứ tự, cho xuống dòng |
+
+**Co giãn.** Thử từ 1024px bề rộng danh sách cho một hàng ngang, 640–1023px đưa cả nhóm nút xuống tầng dưới, dưới 640px xếp dọc. Tên theo `fullName ?? label`. Không cắt tên hay địa danh. Chỉ thêm “lúc HH:mm” khi biết và có giờ. Giữ cột nơi sinh thẳng hàng dù thiếu giờ.
+
+**Thao tác và trạng thái.** Focus từ Tạo hồ sơ mới (W04) → từng hồ sơ theo thứ tự Tính lá số (W06) → Sửa (W05) → Xóa (W07) → phân trang. Tách Xóa về thị giác. Không click cả hàng. Giữ sáu skeleton, rỗng [Tạo hồ sơ mới], lỗi [Thử lại]. Với 6 hồ sơ tổng cộng, ẩn phân trang. Với 11 hồ sơ, trang đầu có 10 và trang cuối có 1. Khóa Trang trước ở đầu, Trang sau ở cuối.
 
 ## W04 · Tạo hồ sơ sinh mới · `/app/profiles/new`
 
@@ -104,17 +109,22 @@ S6.4b.1b · Owner đã duyệt G1 ngày 2026-12-28 · [Hướng thiết kế và
 
 **Trình bày và focus.** Chỉ mở khi có hồ sơ. Ưu tiên Hủy khi mở, thứ tự DOM Đóng → Hủy → Xóa. Trap hai chiều. Khi pending khoá nút và chặn gửi lại. Kiểm riêng Escape/overlay vì onClose xoá hiện chưa có guard pending như W06. Không tự đổi hành vi đóng khi chưa duyệt. Lỗi hiển thị alert trong dialog. Huỷ trả focus về nút gọi. Xoá thành công mất trigger thì về tiêu đề danh sách hoặc nút tạo, giữ lùi trang khi xoá mục cuối ở trang >1. Không đổi copy xác nhận.
 
+<a id="w08-charts"></a>
+
 ## W08 · Lá số của tôi · `/app/charts`
 
-| 1440px | 375px |
-|---|---|
-| Lá số của tôi → cảnh báo cache? | Lá số của tôi → cảnh báo cache? |
-| Thẻ 1 ∥ Thẻ 2 ∥ Thẻ tiếp theo | Tên hoặc nhãn dự phòng |
-| Nhãn hồ sơ ∥ hệ nhà trong mỗi thẻ | Hệ nhà → thời điểm tính |
-| Thời điểm tính → [Xem lá số] | [Xem lá số] → thẻ tiếp theo |
-| [Trước] Trang n / N [Sau] | [Trước] Trang n / N [Sau] |
+**[G1 Amendment W03/W08](G1_Amendment_W03_W08.md)** · Mỗi lá số một hàng, theo [thông số chung](Design_Direction.md#lists-w03-w08). Phân biệt các lần tính của cùng hồ sơ bằng hệ nhà và thời điểm tính.
 
-**Trình bày.** Giữ resolveChartProfileLabel và lookup, skeleton tên khi đang tra, không bịa tên khi hồ sơ bị xoá. Skeleton thẻ khi tải. Rỗng → [Đến hồ sơ sinh]. Lỗi lần đầu → [Thử lại], [Về trang đầu] khi phù hợp. Lỗi đồng bộ giữ dữ liệu đệm + Thử lại. Trang vượt phạm vi → [Về trang cuối]. Focus từ hành động phục hồi nếu có → Xem lá số của từng thẻ → phân trang. Giữ effectivePageSize, vô hiệu khi chờ placeholder hoặc chạm biên, đánh dấu trang hiện tại bằng aria-current.
+| Vùng | 1440px · thẻ ngang | 375px · thẻ dọc |
+|---|---|---|
+| Đầu trang | Lá số của tôi → cảnh báo cache? | Lá số của tôi → cảnh báo cache? |
+| Lá số 1 | Tên hồ sơ ∥ badge hệ nhà ∥ thời điểm tính ∥ [Xem lá số] | Tên hồ sơ → hệ nhà → thời điểm tính → [Xem lá số] |
+| Lá số 2 | Nhãn dự phòng ∥ badge hệ nhà ∥ thời điểm tính ∥ [Xem lá số] | Nhãn dự phòng → hệ nhà → thời điểm tính → [Xem lá số] |
+| Cuối danh sách | [Trước] Trang n / N [Sau] nếu tổng vượt kích thước trang hiệu dụng | Cùng thứ tự, cho xuống dòng |
+
+**Co giãn và focus.** Thử cùng ngưỡng bề rộng danh sách với W03. Tại 640–1023px, đưa Xem lá số xuống tầng dưới. Cho tên dài xuống dòng. Giữ danh sách, tiêu đề và liên kết riêng. Focus từ hành động phục hồi nếu có → Xem lá số của từng hàng (W09) → phân trang. Chỉ liên kết mở chi tiết.
+
+**Trạng thái.** Giữ `resolveChartProfileLabel`, sáu skeleton khi tải đầu và skeleton riêng cho tên khi đang tra. Giữ nhãn tương ứng khi đã xóa, lookup lỗi hoặc chưa xác định. Rỗng → [Đến hồ sơ sinh]. Lỗi lần đầu → [Thử lại], thêm [Về trang đầu] khi trang >1. Lỗi đồng bộ giữ dữ liệu đệm và [Thử lại]. Trang vượt phạm vi → [Về trang cuối]. Yêu cầu 12 lá số, ưu tiên `effectivePageSize` theo server. Vô hiệu cả hai nút khi chờ placeholder, từng nút ở biên, đánh dấu trang hiện tại bằng `aria-current`.
 
 <a id="w09-viewer"></a>
 
@@ -159,23 +169,36 @@ S6.4b.1b · Owner đã duyệt G1 ngày 2026-12-28 · [Hướng thiết kế và
 
 **Focus.** Trigger → mật khẩu → tick → Huỷ → xác nhận. Huỷ xoá dữ liệu form và trả focus trigger. 403 sai mật khẩu đưa focus về mật khẩu, 429/mạng giữ alert và form. Thiếu một điều kiện hoặc pending không được gửi lại. Thành công giữ xoá cache và điều hướng thay thế tới `/login` với accountDeleted.
 
+<a id="w11-library"></a>
+
 ## W11 · Thư viện · `/knowledge`
 
-| 1440px | 375px |
-|---|---|
-| Kiến thức chiêm tinh → giới thiệu | Kiến thức chiêm tinh → giới thiệu |
-| Lọc theo chủ đề · sáu chip cùng nhóm | [Tất cả] [Khái niệm cơ bản] |
-| [Tất cả] [Khái niệm cơ bản] [Hành tinh] | [Hành tinh] [Cung] [Nhà] |
-| [Cung] [Nhà] [Góc chiếu] → số bài | [Góc chiếu] → số bài |
-| Thẻ 1 ∥ Thẻ 2 ∥ Thẻ tiếp theo | Nhóm → [Tiêu đề] |
-| Nhóm → [Tiêu đề] → mô tả → ngày | Mô tả → cập nhật → thẻ kế |
+[Phụ lục G1 W11](G1_Amendment_W11.md) · [Khoảng cách, chữ và icon](Design_Direction.md#w11-grid). Dùng header và footer công khai M4. Giữ cả trạng thái khách và đã đăng nhập.
 
-**Trình bày.** Focus sáu chip theo thứ tự trên → link tiêu đề từng bài. Giữ role=group, aria-pressed, role=status đếm kết quả và state cục bộ, không sửa URL. Khi lọc rỗng có [Xem tất cả bài viết]. Danh sách từ manifest, không thêm request, skeleton hay lỗi mạng giả. Lazy dùng W17, lỗi route W16. Hiển thị đủ bài prerender khi JS tắt. Reveal chỉ dưới nếp gấp lần đầu.
+| Vùng | 1440px | 375px |
+|---|---|---|
+| Đầu trang | Kiến thức chiêm tinh → giới thiệu | Cùng nội dung, tự xuống dòng |
+| Lọc theo chủ đề | [Tất cả] [Khái niệm cơ bản] [Hành tinh] [Cung] [Nhà] [Góc chiếu] | Sáu nút cùng thứ tự, xuống dòng khi thiếu chỗ |
+| Số bài | Hiển thị 15 bài viết | Hiển thị 15 bài viết |
+| Tất cả | Bài 1 ∥ Bài 2 ∥ Bài 3 → hàng kế theo manifest | Bài 1 → Bài 2 → Bài 3 → … |
+| Khi chọn Hành tinh | Hiển thị 3 bài viết → ba thẻ cùng hàng | Hiển thị 3 bài viết → ba thẻ xếp dọc |
+| Trong từng thẻ | Icon và tên nhóm → [Tiêu đề] → mô tả → đường kẻ → ngày cập nhật | Cùng thứ tự, không cắt chữ |
+
+**Lưới.** Thử 3 cột từ 1008px, 2 cột từ 656px đến dưới 1008px và 1 cột dưới 656px theo vùng nội dung. Khi có ba bài trong lưới hai cột, đặt bài thứ ba đầu hàng tiếp theo. Không chèn ô rỗng hay chia hàng theo chủ đề. Chừa 8px giữa tiêu đề và mô tả. Chỉ đẩy ngày kèm đường kẻ về đáy thẻ.
+
+**Điều hướng.** Tab qua sáu nút rồi qua một liên kết tiêu đề trên mỗi thẻ. Click toàn thẻ hoặc Enter mở W12 đúng slug. Icon chỉ trang trí. Hover nâng 2px và đổi viền Brass, nhấn trả vị trí, focus bao thẻ. Touch không hover. Reduced motion giữ viền và focus, không dịch chuyển.
+
+**Trạng thái.** Giữ `role=group`, `aria-pressed`, `role=status` đếm theo kết quả và state cục bộ, không sửa URL. Rỗng mô phỏng → “Chưa có bài viết trong chủ đề này” → [Xem tất cả bài viết] trả focus về Tất cả. Không thêm request, skeleton hay lỗi mạng giả. Lazy dùng W17, lỗi route W16. Hiển thị đủ bài prerender khi JS tắt. Reveal dưới nếp gấp một lần, không chạy lại khi lọc.
+
+<a id="w12-article"></a>
 
 ## W12 · Bài viết · `/knowledge/:slug`
 
+**[Phụ lục G1](G1_Amendment_W12_W14_W15_W16.md) · W12/W14/W15.** Giữ cột giữa ≤720px, chữ căn trái ≤65ch. Đặt hai cung đồng tâm phía trên phải dưới header và một cung dưới trái, cố định theo viewport sau nội dung. Cung hiện dần từ 96% lên 100% trong 320ms một lần khi vào trang hoặc mở bài mới. Hiện chữ ngay, không phát lại khi cuộn, đổi theme, resize, cập nhật dữ liệu hoặc hydration. Giữ cung tĩnh khi giảm chuyển động hoặc đọc bản dựng sẵn không JS. Không chạy hiệu ứng khi tải hay lỗi. Xem [quy tắc khoảng trống và lớp nền](Design_Direction.md#viewport-corners).
+
 | 1440px | 375px |
 |---|---|
+| Nền · Cung trên phải và dưới trái ngoài cột đọc | Ẩn cả hai cung ở 375/320px |
 | Cột đọc giữa · [Tất cả bài viết] | [Tất cả bài viết] |
 | Nhóm → Tiêu đề bài → cập nhật | Nhóm → Tiêu đề xuống dòng |
 | Văn bản khoảng 65ch · h2 → h3 | Ngày cập nhật → thân bài ≥16px |
@@ -194,40 +217,51 @@ S6.4b.1b · Owner đã duyệt G1 ngày 2026-12-28 · [Hướng thiết kế và
 
 **Trình bày.** Trạng thái vắng bài có link thật trở về `/knowledge`, là điểm Tab chính. Giữ cơ chế SEO hiện hành. Lỗi tải của bài tồn tại dùng W12. Không thay bằng 404 toàn trang.
 
+<a id="w14-privacy"></a>
+
 ## W14 · Chính sách riêng tư · `/privacy`
 
 | 1440px | 375px |
 |---|---|
+| Nền · Cung trên phải và dưới trái ngoài cột đọc | Ẩn cả hai cung ở 375/320px |
 | Chính sách riêng tư · cột đọc giữa | Chính sách riêng tư |
 | Banner nháp · phiên bản · hiệu lực | Banner nháp xuống dòng |
 | Đơn vị xử lý và liên hệ → dữ liệu và mục đích | Đơn vị → dữ liệu và mục đích |
 | Cookie → tìm địa danh → lưu trữ | Cookie → tìm địa danh → lưu trữ |
 | Quyền → [Điều khoản sử dụng] | Quyền → [Điều khoản sử dụng] |
 
-**Chỉ trình bày.** Focus qua link sang `/terms` rồi footer. Giữ mọi h2, đoạn, danh sách, placeholder, noindex và LegalDraft. Bản mặc định 2026-12-10, preview dùng registrationDraftVersion theo flag hiện tại. Không đổi hiệu lực hay ghi nhận duyệt pháp lý. Trang tĩnh, không trạng thái rỗng hoặc fetch, dùng W17/W16 khi cần.
+**Chỉ trình bày.** Áp dụng [hiệu ứng góc của W12](#w12-article) khi mở trang. Focus qua link sang `/terms` rồi footer. Giữ mọi h2, đoạn, danh sách, placeholder, noindex và LegalDraft. Bản mặc định 2026-12-10, preview dùng registrationDraftVersion theo flag hiện tại. Không đổi hiệu lực hay ghi nhận duyệt pháp lý. Trang tĩnh, không trạng thái rỗng hoặc fetch, dùng W17/W16 khi cần.
+
+<a id="w15-terms"></a>
 
 ## W15 · Điều khoản sử dụng · `/terms`
 
 | 1440px | 375px |
 |---|---|
+| Nền · Cung trên phải và dưới trái ngoài cột đọc | Ẩn cả hai cung ở 375/320px |
 | Điều khoản sử dụng · cột đọc giữa | Điều khoản sử dụng |
 | Banner nháp · phiên bản · hiệu lực | Banner nháp xuống dòng |
 | Dịch vụ AstroViet → Tài khoản và thông tin | Dịch vụ → Tài khoản và thông tin |
 | Dữ liệu cá nhân → [Chính sách riêng tư] | Dữ liệu → [Chính sách riêng tư] |
 | Liên hệ → footer | Liên hệ → footer |
 
-**Chỉ trình bày.** Focus link tới `/privacy` rồi footer. Cùng ràng buộc banner, phiên bản và trạng thái như W14. Đối chiếu chuỗi hai trang khi làm 9a, diff văn bản bằng 0. Không thêm checkbox hoặc quy trình consent. EC-S6-05 vẫn NOT VERIFIED.
+**Chỉ trình bày.** Áp dụng [hiệu ứng góc của W12](#w12-article) khi mở trang. Focus link tới `/privacy` rồi footer. Cùng ràng buộc banner, phiên bản và trạng thái như W14. Đối chiếu chuỗi hai trang khi làm 9a, diff văn bản bằng 0. Không thêm checkbox hoặc quy trình consent. EC-S6-05 vẫn NOT VERIFIED.
+
+<a id="w16-system"></a>
 
 ## W16 · System · `*` và RootErrorBoundary
 
 | 1440px | 375px |
 |---|---|
-| 404 · khung độc lập giữa trang | 404 · cột hẹp |
-| Không tìm thấy trang bạn yêu cầu. | Không tìm thấy trang bạn yêu cầu. |
-| Lỗi router · khung độc lập thay toàn trang | Lỗi router · không header |
-| Đã có lỗi xảy ra → thông báo an toàn | Đã có lỗi xảy ra → mô tả xuống dòng |
+| Nền · Hai cung trên phải và một cung dưới trái, tĩnh | Ẩn cả hai góc ở 375/320px |
+| A · h1 “404” · 72/80px | A · h1 “404” · 48/56px |
+| Không tìm thấy trang bạn yêu cầu. · 20/30px | Không tìm thấy trang bạn yêu cầu. · 18/27px |
+| B · h1 “Đã có lỗi xảy ra” · 48/56px | B · h1 “Đã có lỗi xảy ra” · 36/44px |
+| Không thể hiển thị trang này do lỗi nội bộ. Vui lòng thử lại sau. · 20/30px | Cùng mô tả đầy đủ, xuống dòng tự nhiên · 18/27px |
 
-**Hai màn loại trừ nhau, chỉ trình bày.** Mỗi trường hợp một h1, một main, không kế thừa nav App. 404 khi URL không khớp, lỗi render đi qua boundary giữ console.error và thông báo hiện có, không lộ stack. Nội dung tĩnh không có điều khiển để Tab tới. Giữ main là đích đọc đầu tiên. Thêm SkipLink khi chưa có, reload hoặc link mới cần Owner duyệt riêng theo O-M4B-14. Trước khi lazy 404 tải xong dùng W17.
+**Hai màn độc lập.** A cho URL không khớp, B cho lỗi router. Mỗi màn có một main và một h1. Căn giữa khối và chữ theo [thang chữ W16](Design_Direction.md#w16-type). Mô tả cách h1 16px, rộng ≤48ch. Cho phép cuộn dọc khi cần. Giữ chữ và [cung](Design_Direction.md#viewport-corners) tĩnh ở cả hai theme, không thêm thẻ bao, header, footer hay sidebar.
+
+**Hành vi.** Giữ `console.error` và thông báo an toàn, không lộ stack. Main là đích đọc đầu tiên. Không thêm điều khiển, SkipLink, reload hoặc liên kết khi chưa có quyết định riêng theo O-M4B-14. Trước khi lazy 404 tải xong dùng W17. Bài viết không tồn tại dùng W13.
 
 ## W17 · System · SuspenseFallback
 

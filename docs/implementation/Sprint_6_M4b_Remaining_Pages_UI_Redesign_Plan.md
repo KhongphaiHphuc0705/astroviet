@@ -5,9 +5,9 @@
 | Trường | Giá trị |
 |---|---|
 | Tiêu đề | Sprint 6 — M4b: Remaining Pages UI Redesign & UX Consistency |
-| Phiên bản | v1.2 · phương án B · [G1 Amendment W09](../frontend/design/sprint6-m4b/G1_Amendment_W09.md) |
-| Ngày | 2026-12-27 · cập nhật W09 ngày 2026-12-28 |
-| Trạng thái | **S6.4b.1 — Owner đã duyệt G1 và phụ lục W09 ngày 2026-12-28**. Đủ điều kiện bắt đầu 2a. Xem [Evidence Matrix](archive/sprint-6/Sprint_6_M4b_Exit_Criteria_Evidence_Matrix.md). |
+| Phiên bản | v1.5 · phương án B · [G1 Amendment W09](../frontend/design/sprint6-m4b/G1_Amendment_W09.md) · [G1 Amendment W03/W08](../frontend/design/sprint6-m4b/G1_Amendment_W03_W08.md) · [G1 Amendment W11](../frontend/design/sprint6-m4b/G1_Amendment_W11.md) · [G1 Amendment W12/W14–16](../frontend/design/sprint6-m4b/G1_Amendment_W12_W14_W15_W16.md) |
+| Ngày | 2026-12-27 · cập nhật W09, W03/W08, W11 và W12/W14–16 ngày 2026-12-28 |
+| Trạng thái | **S6.4b.1 — Owner đã duyệt G1 và các phụ lục W09, W03/W08, W11 và W12/W14–16 ngày 2026-12-28**. Đủ điều kiện bắt đầu 2a. Xem [Evidence Matrix](archive/sprint-6/Sprint_6_M4b_Exit_Criteria_Evidence_Matrix.md). |
 | Đường dẫn đích trong repo | `docs/implementation/Sprint_6_M4b_Remaining_Pages_UI_Redesign_Plan.md` (file bàn giao qua chat cùng tên) |
 | Parent Plan | `docs/implementation/Sprint_6_Pre_Deploy_Hardening_Implementation_Plan.md` v1.5 (M4b **chưa tồn tại**; đề xuất tích hợp ở §3) |
 | Baseline thực tế | nhánh `dev`, HEAD **`aadd751`** (khớp mốc giao việc), trước audit chỉ có plan này untracked, đồng bộ `origin/dev`; `c60b06f` có trong lịch sử; plan tạm M4 đã xoá đúng quy trình; M5 chưa bắt đầu |
@@ -183,36 +183,39 @@ Xem §14: **Recommended (B) = 61,0 giờ cơ sở** (+ contingency 15% ≈ 9,2 g
 ## §5. Design Direction & Page Specifications
 
 ### 5.1 Nguyên tắc (kế thừa M3/M4, không làm lại thương hiệu)
-Ephemeris Instrument, Midnight Navy/Brass, Light+Dark, Newsreader (tiêu đề) / Inter / IBM Plex Mono (số liệu) tự host, token semantic hiện có, motion tokens hiện có. Phân loại: **Marketing** (Landing, đã xong), **Auth** (đã xong), **Data-heavy app** (ưu tiên mật độ thông tin, rõ cấp bậc, ít trang trí), **Reading** (KB, Legal: cột đọc ~65ch, nhịp dòng), **System** (nhất quán, luôn có lối thoát). **Không** sao chép Hero/Landing sang trang nghiệp vụ.
+Ephemeris Instrument, Midnight Navy/Brass, Light+Dark, Newsreader (tiêu đề) / Inter / IBM Plex Mono (số liệu) tự host, token semantic hiện có, motion tokens hiện có. Phân loại: **Marketing** (Landing, đã xong), **Auth** (đã xong), **Data-heavy app** (ưu tiên mật độ thông tin, rõ cấp bậc, ít trang trí), **Reading** (KB, Legal: cột đọc ~65ch, nhịp dòng), **System** (thông báo nhất quán, giữ hành vi hiện có theo O-M4B-14). **Không** sao chép Hero/Landing sang trang nghiệp vụ.
 
 ### 5.2 Token và thang chữ (D-M4B-17)
 1. **Thang chữ (D-M4B-17).** Migrate bốn tên ngoài Wheel sang token hiện có. Riêng `heading-xs` khai báo alias tương thích dùng cỡ đã có được duyệt tại G1 để tránh sửa `ChartWheel/*`. Đồng bộ tham chiếu body-md/lg với `--font-size-body-md/lg`. Bảo vệ bằng quét tên gồm `text-h3`, ca âm, CSS build và computed style. Không đổi giá trị token toàn cục.
 2. **Scope token cho app:** thêm `[data-app-layout]` đặt trên `AppLayout`, **mirror giá trị đã bảo chứng** của `[data-marketing-layout]` (action/hover/pressed đặc, link ≥4,5:1) và biến thể Tailwind `app:` tương tự `marketing:` trong `Button`; API props không đổi. Quyết định "đổi mặc định toàn hệ thống" để Owner (sau khi mọi layout đã scoped, rủi ro còn lại chỉ là 404/error/dev).
 3. **Chart Wheel:** không đổi token màu của bánh xe; `KG-M6-08` (nét "tense" 2,56:1) giữ nguyên, ghi lại phép đo, không sửa nếu không có quyết định riêng (O-M4B-11).
 4. **Vùng chạm:** `h-hit-area`/`w-hit-area` (44px) cho điều khiển chính trong app shell và dialog.
+5. **W16 tại 9b.** Sau migration 2a, áp dụng [thang chữ riêng cho W16](../frontend/design/sprint6-m4b/Design_Direction.md#w16-type). Giữ token toàn cục và cỡ chữ các trang khác.
 
 ### 5.3 Motion specification (kế thừa O-M4-12)
 | Nhóm | Mục đích | Duration / easing | Trigger | Mobile | Fallback reduced-motion / no-JS |
 |---|---|---|---|---|---|
 | Button hover/press | phản hồi | `--duration-fast` / `--ease-standard` | hover, active | không hover (touch) | tắt transition |
 | Focus-visible | rõ vị trí | `--duration-fast` | focus | giữ | giữ viền, bỏ transition |
-| Card clickable (profile, chart, article) | affordance **chỉ khi thật sự click được** | `--duration-base` | hover/focus | không | tắt |
+| Card một đích W11 | Viền Brass, nâng 2px khi hover, trả vị trí khi nhấn, ring bao thẻ khi focus | base / standard | hover trên thiết bị hỗ trợ, press, focus | chỉ press | viền và ring tức thì, không dịch chuyển |
 | Dialog (`Modal`) và drawer | vào/ra | `--duration-base/slow` / `--ease-decelerate` | mở/đóng | slide/fade | không animation, vẫn đóng mở đúng |
-| One-shot entrance (tiêu đề trang, Dashboard khối đầu) | định hướng | `--duration-slow` | mount một lần | giữ | hiển thị ngay |
+| One-shot entrance (tiêu đề trang ngoài W12/W14–16, Dashboard khối đầu) | định hướng | `--duration-slow` | mount một lần | giữ | hiển thị ngay |
+| Cung W12/W14/W15 | Hiện dần và scale 96% → 100% ở hai góc, chữ hiện ngay | `--duration-slow` (320ms) / `--ease-decelerate` | Một lần khi mở trang hoặc bài mới. Không lặp khi cuộn, resize, đổi theme, dữ liệu hoặc hydration | Ẩn ở 375/320 | Hiện tĩnh trên bản dựng sẵn |
 | Subtle reveal (KB list, Dashboard khối phụ) | nhịp đọc | `--duration-base` | vào viewport một lần | giữ | hiện ngay; trạng thái prerender hiển thị đủ khi JS tắt |
-| **Cấm** | bảng dữ liệu, form, lỗi, Chart Wheel, nội dung Interpretation; replay khi dữ liệu đổi; infinite/parallax/particle |
+| **Cấm** | Không áp dụng hiệu ứng cho bảng dữ liệu, form, lỗi (kể cả cung W16), Chart Wheel và nội dung Interpretation | Không loop, parallax hay particle | Không phát lại khi dữ liệu đổi. Không chạy hiệu ứng cung khi tải | Như desktop | Giữ nội dung hiển thị |
 
 ### 5.4 Page specifications (tóm tắt; wireframe low-fi ở S6.4b.1b)
 - **App shell:** sidebar 4 mục (Bảng điều khiển → `/app` kèm active, Hồ sơ sinh, Lá số của tôi, Cài đặt) dùng `NavLink` có `aria-current`; nội dung `Container` với **hai độ rộng chuẩn**: `data` (rộng, cho Charts/Viewer/Profiles list) và `form/reading` (hẹp ≈ 640–720px cho form, Settings, KB đọc). Drawer: focus vào drawer khi mở, trap Tab, Escape đóng, trả focus về nút Menu (tái dùng `useFocusTrap`, `useMountAnimation`), khoá cuộn nền.
 - **Dashboard (khuyến nghị phương án B, §6.1):** tiêu đề + câu chào dùng `displayName` nếu có (không bịa); khối "Bắt đầu" (hành động kế tiếp theo trạng thái: chưa có hồ sơ → "Tạo hồ sơ sinh"; có hồ sơ nhưng chưa có lá số → "Chọn hồ sơ để tính lá số" dẫn `/app/profiles`; có lá số → "Xem lá số gần nhất"); danh sách 3 hồ sơ gần nhất và 3 lá số gần nhất (nhãn, nơi sinh/ngày tính, liên kết) với Skeleton chiều cao cố định, lỗi từng khối kèm Thử lại, trạng thái rỗng lần đầu; **không** thống kê giả, **không** hiển thị dữ liệu sinh đầy đủ.
-- **Profiles list:** thẻ có nhãn, nơi sinh và ngày; hành động chính "Tính lá số", phụ "Sửa", nguy hiểm "Xoá" tách biệt; lưới 1/2/3 cột; trạng thái loading/empty/error/success; hộp xoá dùng `Modal` hiện có (nội dung và logic giữ nguyên).
+- **W03 và W08 · Horizontal Card List.** Mỗi bản ghi một hàng toàn chiều rộng theo [Design Direction](../frontend/design/sprint6-m4b/Design_Direction.md#lists-w03-w08). Thử thẻ ngang từ 1024px bề rộng danh sách, hai tầng ở 640–1023px, dọc dưới 640px. Tên và dữ liệu dài xuống dòng, hành động căn phải khi rộng, chỉ hover trên phần tử tương tác. Không thêm chế độ xem hay thao tác mới.
+- **Profiles list W03.** Tên → ngày và giờ nếu biết → nơi sinh → Tính lá số, Sửa, Xóa tách riêng. Giữ modal, nội dung và số lượng 10 hồ sơ/trang.
 - **Profile form:** cột form tối đa ≈ 40–45rem căn trái trong vùng nội dung; stepper hiển thị "Bước n/2" và tiêu đề `fieldset`; nhãn **đồng nhất** (một kiểu `label`), trợ giúp dưới ô, lỗi liên kết `aria-describedby` (giữ), checkbox "Tôi biết rõ giờ sinh" gần ô giờ; ô nơi sinh giữ hành vi `LocationSearchField` và timezone; không đổi validation/Zod, không đổi payload; `input date` giữ native (không thêm thư viện); nút Quay lại/Hoàn tất vùng chạm 44px.
-- **Charts list:** thẻ/hàng hiển thị tên hồ sơ, hệ nhà, thời điểm tính, hành động "Xem"; phân trang giữ logic (`effectivePageSize`); empty/error giữ nguyên nội dung nghiệp vụ.
+- **Charts list W08.** Tên hồ sơ hoặc nhãn dự phòng → badge hệ nhà → thời điểm tính → Xem lá số. Giữ phân trang theo `effectivePageSize`, hai query và các trạng thái nghiệp vụ.
 - **Chart Viewer W09** dùng hai cột để đối chiếu khi đủ rộng, một cột kèm jump links khi hẹp. Diễn giải toàn chiều rộng sau lưới, thân bài Inter 16px / 1,6 theo §6.2–6.3.
 - **Settings:** tiêu đề trang; nhóm "Tài khoản" (thông tin hiện có, không thêm tính năng) và **"Vùng nguy hiểm"** tách thị giác; xác nhận xoá inline giữ nguyên workflow (mật khẩu, tick "không thể hoàn tác", pending, lỗi 403/429), khôi phục focus khi huỷ/lỗi.
-- **KB:** header thư viện, bộ lọc nhóm kiểu "chip" nhưng giữ `role=group` + `aria-pressed` + thông báo `role=status`; card bài (nhóm, tiêu đề, mô tả, ngày); trang bài: cột đọc 65ch, metadata gọn, điều hướng sẵn có; mục lục là tuỳ chọn (O-M4B-13).
-- **Legal:** cột đọc hẹp, tiêu đề cấp rõ, mục lục ngắn tuỳ chọn không; **không** đổi copy, banner, version, `noindex`, liên kết.
-- **System:** 404 và lỗi router dùng bố cục thống nhất, `h1` đúng cấp. Giữ `console.error`, `Spinner` và `role=status`. Điều hướng mới và reload cần quyết định riêng O-M4B-14.
+- **W11 · Thư viện.** Giữ Grid 3→2→1 theo thứ tự manifest, lọc cục bộ, đếm kết quả và một liên kết phủ thẻ. Áp dụng [thông số P0/P1](../frontend/design/sprint6-m4b/Design_Direction.md#w11-grid) ở 8a. Giữ W13 theo thiết kế cũ. Mục lục ngoài B (O-M4B-13).
+- **W12/W14/W15.** Theo [phụ lục W12/W14–16](../frontend/design/sprint6-m4b/G1_Amendment_W12_W14_W15_W16.md), giữ cột giữa ≤720px, chữ căn trái ≤65ch. Thêm [cung cố định trong lề viewport](../frontend/design/sprint6-m4b/Design_Direction.md#viewport-corners) dưới header ở trên phải và ở dưới trái. Áp dụng §5.3 riêng cho cung. Giữ nội dung, banner, phiên bản, `noindex` và liên kết của hai trang pháp lý.
+- **W16/W17.** Hai màn W16 độc lập, thông báo căn giữa, cung tĩnh khi đủ chỗ, mỗi màn một main và một h1. Giữ `console.error`. W17 giữ `Spinner` với `role=status`. Mọi điều hướng mới hoặc reload cần quyết định riêng theo O-M4B-14.
 
 ---
 
@@ -357,11 +360,12 @@ Ngưỡng hiện có `[Mã]`: 640px (bảng↔thẻ), 1010px (container, hai c�
 
 ### S6.4b.4 — Birth Profiles and dialogs redesign `[FE]`
 
-#### S6.4b.4a — Profiles list
-2. Danh sách/thẻ hồ sơ rõ cấp bậc, hành động an toàn. 3. Dep: 2a, 2b. 5. Current: `pages/app/profiles/page.tsx` (§1.3). 7. Modify: `pages/app/profiles/page.tsx`, test, (có thể) `features/birth-profile/ui/*` hiển thị thẻ. 8. Preserve: query/mutation, logic xoá, `CalculateChartDialog` mở từ thẻ.
-9. Steps: bố cục thẻ (nhãn nổi bật, nơi sinh/ngày phụ), nút "Tính lá số" chính, "Sửa" phụ, "Xoá" nguy hiểm tách vùng; EmptyState có CTA `/app/profiles/new`; Skeleton đúng hình thẻ; vùng chạm 44px; hover chỉ trên phần tử click. 12. Edge: nhãn dài/dấu tiếng Việt, 0/1/nhiều hồ sơ, lỗi mạng. 13. Tests: component (4 trạng thái), E2E `birth-profile.spec.ts` (selector role/name, không đổi nghiệp vụ).
-16. **AC:** [ ] không đổi hành vi list/xoá (test hiện có xanh, không xoá assertion); [ ] 320px không tràn ngang; [ ] contrast đạt; [ ] focus order: nút theo thứ tự thẻ.
-17. Evidence: ảnh + log. 18. `[feat] redesign birth profiles list`. 19. **2,0h**. 20. Stop: trình Owner cùng 4b/4c (G-B).
+#### S6.4b.4a — Profiles list · W03
+2. Dò tên và thao tác đúng hồ sơ trên từng hàng. 3. Dep: 2a, 2b. 4. [W03 đã duyệt](../frontend/design/sprint6-m4b/Wireframes.md#w03-profiles). 5. Current: lưới tại `pages/app/profiles/page.tsx`. 7. Modify: trang này, `page.test.tsx`, `e2e/birth-profile.spec.ts` khi cần. Có thể tách thẻ trình bày trong `features/birth-profile/ui/*`. 8. Giữ query/mutation, thứ tự, `PAGE_SIZE=10`, dialog tính/xóa và đích sửa.
+9. Áp dụng §5.4 cho danh sách và sáu skeleton. Giữ `fullName ?? label`, ngày, giờ chỉ khi biết và có giá trị, nơi sinh. Tách Xóa khỏi Tính lá số và Sửa. Giữ CTA tạo mới tới `/app/profiles/new`. Khi tổng >10 dùng Trang trước · Trang n · Trang sau. Giữ tên truy cập của nút gắn với hồ sơ.
+12–13. Component test loading, empty, error/retry, success. Kiểm 0/1/6/10/11 hồ sơ, tên dài có dấu, địa danh dài, thiếu giờ, trang đầu/cuối và xóa mục cuối. E2E `birth-profile.spec.ts` dùng role/name, kiểm mở đúng hồ sơ ở W05/06/07 và focus sau đóng dialog. Giữ assertion cũ.
+16. **AC** [ ] Một hồ sơ mỗi hàng, đúng ba bố cục §5.4 và §10.1, không cắt chữ hoặc tràn ở 320px. [ ] Thao tác, phân trang và bốn trạng thái đúng baseline. [ ] Focus từ tạo mới qua Tính lá số → Sửa → Xóa theo từng hàng rồi phân trang, không thêm điểm Tab cho thẻ. [ ] Contrast đạt, vùng chạm ≥44×44px, test hồi quy xanh.
+17. Evidence: ảnh + số đo §10.1 và log Matrix §11. 18. `[feat] redesign birth profiles list`. 19. **2,0h**. 20. Stop: trình Owner cùng 4b/4c (G-B).
 
 #### S6.4b.4b — Profile form (create/edit)
 2. Giải quyết UI-04 phần form. 3. Dep: 4a. 5. Current: wizard 2 bước, F-06. 7. Modify: `BirthProfileForm.tsx`, `LocationSearchField.tsx` (chỉ trình bày), `new/page.tsx`, `edit/page.tsx`, test và `e2e/birth-profile.spec.ts` (nếu cần cập nhật có chủ đích). 8. Preserve: Zod schema, `isBirthTimeKnown` logic, hành vi place autocomplete và timezone, payload, thông điệp lỗi.
@@ -375,11 +379,12 @@ Ngưỡng hiện có `[Mã]`: 640px (bảng↔thẻ), 1010px (container, hai c�
 16. **AC:** [ ] focus restore đúng, có đích fallback khi xoá mất nút gọi; [ ] pending chặn gửi trùng; [ ] không đổi hành vi nghiệp vụ; [ ] reduced motion.
 18. `[feat] redesign chart calculation and profile delete dialogs`. 19. **1,5h**. 20. Stop: **G-B**.
 
-### S6.4b.5 — Charts List redesign `[FE]`
-2. Thẻ/danh sách lá số rõ nhận diện. 3. Dep: 2a, 2b. 5. Current: `pages/app/charts/page.tsx`, `ChartList`, `ChartListItem`. 7. Modify: các file trên + test, `e2e/chart-list.spec.ts` khi cần. 8. Preserve: hai query, `effectivePageSize`, phân trang, EmptyState nghiệp vụ, điều hướng `/app/charts/:id`.
-9. Steps: thẻ hiển thị tên hồ sơ (nếu có dữ liệu), hệ nhà, thời điểm tính, hành động "Xem"; sắp xếp theo hierarchy metadata; phân trang 44px và `aria-current`; skeleton khớp thẻ. 12. Edge: hồ sơ đã xoá (hiển thị theo dữ liệu hiện có, không bịa), danh sách dài, trang cuối. 13. Tests: component + E2E.
-16. **AC:** [ ] phân trang giữ hành vi (test hiện có xanh); [ ] 320px; [ ] contrast; [ ] không đổi API.
-18. `[feat] redesign charts list`. 19. **2,5h**. 20. Stop: **G-B**.
+### S6.4b.5 — Charts List redesign · W08 `[FE]`
+2. Nhận diện từng lần tính và mở đúng lá số. 3. Dep: 2a, 2b. 4. [W08 đã duyệt](../frontend/design/sprint6-m4b/Wireframes.md#w08-charts). 5–7. Đổi lưới tại `pages/app/charts/page.tsx`, `features/chart/ui/ChartList/{ChartList,ChartListItem}.tsx`. Cập nhật test trang, `ChartList.test.tsx` và `e2e/chart-list.spec.ts` khi cần. 8. Giữ hai query, giới hạn lookup 100, `resolveChartProfileLabel`, định dạng, cache, phân trang và đích `/app/charts/:chartId`.
+9. Áp dụng §5.4. Một hàng gồm tên hoặc nhãn dự phòng, badge hệ nhà, thời điểm tính và liên kết phụ Xem lá số. Giữ list/listitem, h2, time, tên truy cập và trạng thái busy. Sáu skeleton khi tải đầu, chỉ thay tên bằng skeleton khi chờ lookup. Yêu cầu 12, dùng `effectivePageSize = serverPageSize || PAGE_SIZE`. Chỉ hiện Trước · Trang n / N · Sau khi tổng vượt kích thước hiệu dụng. Giữ khóa biên và khóa cả hai nút lúc chờ placeholder. Đánh dấu trang hiện tại bằng `aria-current`.
+12–13. Component và E2E kiểm 0/1/12/13 lá số, kích thước server khác 12, tên dài, cùng tên khác lần tính, lookup trễ/lỗi/đã xóa/chưa xác định. Kiểm lỗi tải đầu, retry, về trang đầu, lỗi đồng bộ kèm dữ liệu đệm, trang vượt phạm vi và về trang cuối. So URL đúng ID, thứ tự Tab và hồi quy W09.
+16. **AC** [ ] Một lá số mỗi hàng đúng §5.4 và §10.1, không tràn ở 320px. [ ] Tên dự phòng và trạng thái tải/lỗi đúng, không đổi API. [ ] Phân trang đúng server, biên và placeholder. [ ] Chỉ liên kết Xem lá số mở W09, giữ ngữ nghĩa và thứ tự focus. [ ] Vùng chạm ≥44×44px, contrast đạt và test hồi quy xanh.
+17. Evidence: ảnh + số đo §10.1 và log Matrix §11. 18. `[feat] redesign charts list`. 19. **2,5h**. 20. Stop: **G-B**.
 
 ### S6.4b.6 — Chart Viewer and Interpretation redesign `[FE]` (rủi ro cao nhất)
 **Ràng buộc 6a–6f theo [G1 Amendment](../frontend/design/sprint6-m4b/G1_Amendment_W09.md).** Giữ `ChartWheel/*`, props và logic của `onViewOnChart`, `panelRef`, `filterPlanetKey`, `zoom`, `userChoice`. Giữ thứ tự section và Tab. Ngoài chèn jump nav, chỉ di chuyển chú giải tĩnh trong lớp bao theo 6c. Không tạo cảnh báo hoặc suy luận từ `isHouseDataAvailable=false`.
@@ -430,26 +435,41 @@ Kiểm 6b–6e cùng nhau ở hai theme. Đo cả 767/768 viewport, 1280 với s
 
 ### S6.4b.8 — Knowledge Base redesign `[FE]`
 Quy tắc: giữ nội dung Markdown, metadata, canonical, `KB-P01..P11`, `shouldHydrate`, sitemap 17, robots, không `og:image` ở file KB. Mọi thay đổi `src/prerender/*` **không được phép** (nếu cần → Open Question).
-#### S6.4b.8a — Library header, filter, cards (UI-06)
-2. Thư viện dễ quét hơn. 3. Dep: 2a. 5. Current: `CategoryFilter.tsx`, `KnowledgeListView.tsx`, `ArticleCard`. 7. Modify: các file này + test + `e2e/knowledge-base.spec.ts` (chỉ cập nhật có chủ đích). 8. Preserve: `role=group`, `aria-pressed`, `role=status` đếm, reset đưa focus về "Tất cả", markup prerender (HTML sinh bởi SSR phải khớp CSR để hydration không lệch).
-9. Steps: header thư viện, chip lọc (kích thước 44px), card bài với nhóm/tiêu đề/mô tả/ngày, trạng thái rỗng giữ nút reset; motion: reveal nhẹ chỉ với phần dưới màn hình, nội dung prerender hiển thị khi tắt JS. 12. Edge: hydration mismatch, 320px, nhãn nhóm dài. 13. Tests: component, E2E KB, **build + `KB-P*` + `verify:hydration` (Owner)**.
-16. **AC:** [ ] `KB-P01..P11` PASS, 17 file KB; [ ] hydration PASS (Owner); [ ] không `og:image` trong file KB; [ ] filter hành vi như baseline; [ ] tab/phím hoạt động.
+#### S6.4b.8a — W11 · Thư viện, bộ lọc và lưới bài viết (UI-06)
+2. Đưa bài đầu lên sớm và giúp người đọc chọn bài qua tiêu đề, mô tả và chủ đề. 3. Dep: 2a. 4. [G1 Amendment W11](../frontend/design/sprint6-m4b/G1_Amendment_W11.md) đã duyệt. 5. Hiện có lưới responsive, liên kết tiêu đề phủ thẻ và lọc phía client.
+7. Phạm vi trong `frontend/src` gồm `pages/knowledge/page.tsx` (nhịp đầu trang), `features/knowledge-base/ui/{CategoryFilter,KnowledgeListView,ArticleCard}.tsx` và test liên quan. Bổ sung ca tại `frontend/e2e/knowledge-base.spec.ts` khi cần. Giữ nguyên Card/Grid dùng chung, MarketingLayout, manifest, slug, nội dung, metadata và thư viện hiện có.
+8. Giữ nhóm sáu nút `role=group`, `aria-pressed`, `role=status` đếm, state cục bộ và URL. Reset trả focus về Tất cả. Giữ danh sách, tiêu đề h2 có liên kết, thời gian và thứ tự DOM. HTML prerender phải khớp lần render đầu của client.
+9. Thực hiện theo [W11](../frontend/design/sprint6-m4b/Wireframes.md#w11-library) và §5.4.
+   - **P0.** Lưới 3→2→1, gap và padding 20–24px, bo 12px. Đo 655/656 và 1007/1008px bề rộng lưới. Có thể giữ breakpoint cũ nếu đạt mục tiêu bề rộng thẻ và ghi số đo. Chiều cao tự nhiên, đều trong từng hàng. Badge → tiêu đề 12px → mô tả 8px. Giữ đủ chữ. Chỉ đẩy chân thẻ xuống đáy, chừa ≥16px trước đường kẻ và 12px tới ngày.
+   - **P0.** Một link phủ thẻ, một điểm Tab. Hover có con trỏ hỗ trợ đổi viền Brass và nâng 2px, press trả vị trí, focus ring bao thẻ. Touch không hover. Reduced motion chỉ đổi màu và viền tức thì, giữ ring. Reveal chỉ dưới nếp gấp lần đầu, không phát lại khi lọc. Không giấu nội dung chờ JS.
+   - **P1.** Thu gọn đầu trang theo Design Direction, tính cả padding layout. Nút lọc ≥44×44px, wrap và có tín hiệu chọn ngoài màu. Thêm năm icon Lucide trang trí trong badge theo tên chủ đề, giữ nhãn chữ. Không tạo request, thẻ chờ, ảnh bìa hoặc CTA phụ.
+
+12–14. Test component `CategoryFilter`, `KnowledgeListView`, `ArticleCard` và E2E KB. Nếu đổi breakpoint, thay kiểm class cũ ở KB-U13 bằng kiểm tương đương cùng số đo E2E, giữ coverage ngữ nghĩa. Kiểm 15 bài, mỗi nhóm hiện 3, dữ liệu thử rỗng, reset, tên dài, click vùng trống và Enter tới đúng slug, một liên kết mỗi thẻ. Kiểm hai theme, 320px, zoom 200%, touch, reduced motion và trang prerender khi tắt JS. Chạy build, `KB-P01..P11` và `verify:hydration` theo §9.4.
+16. **AC** [ ] Lưới tái bố trí theo chiều rộng, không gắn cứng số hàng hay chủ đề, không cắt chữ hoặc tràn ngang. [ ] Đạt P0/P1, đủ icon và ngày căn đáy từng hàng, contrast và focus đạt §10. [ ] Bộ lọc, đếm và điều hướng giữ hành vi. [ ] Đủ bài khi tắt JS, `KB-P01..P11` PASS, 17 file KB không có `og:image`, hydration PASS do Owner xác nhận.
+17. Ghi log, ảnh, số đo và kết quả vào Matrix §2–3, §7–11 và §13. Trình Owner cùng nhóm G-D.
 18. `[feat] redesign knowledge base library list and filters`. 19. **2,0h**.
 
 #### S6.4b.8b — Article reading page (UI-06)
 2. Trang đọc dễ chịu. 3. Dep: 8a. 5. Current: `KnowledgeArticleView.tsx`, `pages/knowledge/detail/page.tsx` (`max-w-[65ch]`, 16px), `MarkdownRenderer.tsx`, `ArticleNotFound.tsx`. 7. Modify: các file trên + test. 8. Preserve: DOM Markdown render ở HTML prerender; liên kết "quay lại"; slug không tồn tại.
 9. Steps: metadata gọn (nhóm, ngày cập nhật), khoảng cách tiêu đề/đoạn/danh sách/bảng/ảnh (ảnh `h-auto max-w-full`), liên kết bài kế tiếp/trước chỉ nếu **đã có**; mobile 16px+, ngắt từ dài. 12. Edge: bảng dài, từ không ngắt, ảnh lazy. 13. Tests: component, `KB-P*`, hydration.
-16. **AC:** [ ] cột đọc desktop 60–75 ký tự, mobile ≥16px; [ ] nội dung bài không đổi (hash Markdown hoặc text bài chuẩn hoá trước/sau, loại markup bố cục); [ ] `ArticleNotFound` đủ điều hướng; [ ] prerender/hydration như baseline.
+
+**Áp dụng chung ở 8b, 9a và 9b.** Theo [phụ lục W12/W14–16](../frontend/design/sprint6-m4b/G1_Amendment_W12_W14_W15_W16.md), đặt lớp trang trí riêng sau nội dung, không sửa Landing hoặc các layout dùng chung để bật cung trên mọi route. Cắt nét ở mép viewport, bỏ khỏi cây trợ năng và thứ tự Tab, không chặn con trỏ. Kiểm §10.1 và §5.3 trên cả hai theme. Giữ W13, W17 và các route khác ngoài phạm vi họa tiết.
+
+16. **AC 8b.** [ ] Cột đọc theo §5.4, mục tiêu 60–75 ký tự/dòng desktop, mobile ≥16px. [ ] So hash Markdown hoặc văn bản chuẩn hóa, kiểm link, metadata, canonical và điều hướng W13. [ ] Kiểm mở trực tiếp và đổi slug, đếm hiệu ứng theo §5.3, thử cả tải, lỗi, retry và reduced motion. [ ] Kiểm bản không JS, `KB-P01..P11` và hydration, lưu bằng chứng tại Matrix §13.
 18. `[feat] improve knowledge article reading layout`. 19. **2,0h**. *(Tuỳ chọn 8c — mục lục nội trang, +2,5h, chỉ ở phương án C, cần O-M4B-13.)*
 
 ### S6.4b.9 — Legal and system error pages `[FE]`
 #### S6.4b.9a — Legal presentation
-2. Trang pháp lý dễ đọc, **không đổi copy**. 3. Dep: 2a. 7. Modify: `pages/legal/privacy/page.tsx`, `terms/page.tsx`, `LegalDraft.tsx` (chỉ lớp trình bày), test, `e2e/legal.spec.ts`. 8. Preserve: banner nháp, phiên bản nháp, `noindex`, liên kết, placeholder pháp lý. 9. Steps: cột đọc, cấp heading, khoảng cách danh sách, liên kết nội bộ rõ, banner nổi bật nhưng không che nội dung. 16. **AC:** [ ] diff nội dung văn bản = 0 (so sánh chuỗi); [ ] banner/`noindex` giữ (test); [ ] contrast/`h1` duy nhất. 18. `[feat] improve legal pages presentation`. 19. **1,5h**.
+2. Trang pháp lý dễ đọc, **không đổi copy**. 3. Dep: 2a. 7. Modify: `pages/legal/privacy/page.tsx`, `terms/page.tsx`, `LegalDraft.tsx` (chỉ lớp trình bày), test, `e2e/legal.spec.ts`. 8. Preserve: banner nháp, phiên bản nháp, `noindex`, liên kết, placeholder pháp lý. 9. Steps: cột đọc, cấp heading, khoảng cách danh sách, liên kết nội bộ rõ, banner nổi bật nhưng không che nội dung.
+
+Áp dụng quy tắc chung ở 8b cho W14 và W15. Kiểm component và E2E ở cả hai route, bản mặc định và preview riêng theo flag.
+
+16. **AC 9a.** [ ] Diff văn bản bằng 0, giữ banner, phiên bản, placeholder, `noindex`, liên kết qua lại và consent. [ ] Mỗi trang một h1, contrast đạt. [ ] Kiểm cung khi mở trang, cuộn tới footer, đổi theme và giảm chuyển động theo §5.3 và §10.1. 18. `[feat] improve legal pages presentation`. 19. **1,5h**.
 
 #### S6.4b.9b — 404, RootErrorBoundary, SuspenseFallback
-2. Trạng thái hệ thống nhất quán, có lối thoát. 3. Dep: 2a, 2b. 5. Current: F-07. 7. Modify: `pages/errors/not-found-page.tsx`, `router.tsx` (định nghĩa `RootErrorBoundary`, `SuspenseFallback`), `router.test.tsx`/test mới. 8. Preserve: định tuyến, catch-all, hành vi lỗi router.
-9. Steps: mặc định O-M4B-14 chỉ sửa trình bày, giữ `console.error` và hành vi router. Hiển thị heading, mô tả an toàn, trạng thái tải `Spinner` với `role=status` và min-height ổn định. Link về trang chủ, link vào ứng dụng và nút reload là hành vi mới, tách khỏi phạm vi mặc định, chỉ thêm sau quyết định riêng. 12. Edge: lỗi ngoài layout, Dark theme. 13. Component và E2E route lạ.
-16. **AC:** [ ] 404 và router error có heading và thông báo dễ hiểu, không lộ chi tiết kỹ thuật; [ ] fallback có status; [ ] contrast đạt; [ ] không thêm route; [ ] nếu duyệt hành vi phục hồi thì test đích và reload, nếu hoãn ghi disposition ở Matrix.
+2. Trạng thái hệ thống nhất quán, thông báo dễ đọc. 3. Dep: 2a, 2b. 5. Current: F-07. 7. Modify: `pages/errors/not-found-page.tsx`, `router.tsx` (định nghĩa `RootErrorBoundary`, `SuspenseFallback`), `router.test.tsx`/test mới. 8. Preserve: định tuyến, catch-all, hành vi lỗi router.
+9. Theo [W16](../frontend/design/sprint6-m4b/Wireframes.md#w16-system), dùng bố cục độc lập, chỉ sửa trình bày. Giữ hành vi router và `console.error`. Cỡ chữ/chiều cao dòng desktop → mobile (px) cho “404” là 72/80 → 48/56, “Đã có lỗi xảy ra” 48/56 → 36/44 và mô tả 20/30 → 18/27. Giữ toàn màn tĩnh, gồm cả cung. W17 giữ `Spinner`, `role=status` và min-height ổn định. 12. Thử viewport thấp, zoom 200% và Dark theme. 13. Test component cho boundary và fallback, E2E với URL lạ.
+16. **AC 9b.** [ ] Cả hai lỗi đúng văn bản, một main và một h1, không lộ chi tiết kỹ thuật. [ ] Cung theo §10.1, không animation. Chữ theo §5.2, đạt tương phản và không cắt dấu. [ ] W17 giữ status. [ ] Không thêm route, CTA, link hoặc reload. Ghi phạm vi hành vi theo O-M4B-14 ở Matrix.
 18. `[feat] redesign not found, router error and loading states`. 19. **2,0h**. 20. Stop: **G-D**.
 
 ### S6.4b.10 — Accessibility, responsive and visual QA `[FE][DOC]`
@@ -571,6 +591,9 @@ Phân biệt trong Matrix: *targeted* (từng task) · *group-level* · *full re
 
 ### 10.1 Ma trận ảnh (D-M4B-20, cả hai theme)
 - Mức 1. `/app`, `/app/profiles`, `/app/profiles/new` bước 1 và 2, `/app/profiles/:id/edit` bước 1 và 2, `/app/charts`, `/app/charts/:chartId`, `/app/settings`, `/knowledge`, `/knowledge/:slug`, `/privacy`, `/terms`, 404. Tổng 14 view × 3 viewport (1440/375/320) × 2 theme = 84 ảnh mỗi phase.
+- **W11 tại G-D.** Dùng ảnh mức 1, mức 2 và fixture hiện có. So hàng đầu trước/sau, đo kích thước lưới và thẻ, khoảng cách và overflow theo 8a. Ghi thêm trạng thái hai cột, lọc Hành tinh và focus bao thẻ bằng ảnh hoặc log. Ghi hai theme và thiết bị nhập tương ứng, giữ ngân sách chung.
+- **W12/W14/W15 và W16 tại G-D.** Tận dụng ảnh mức 1 và 2. Ở 1440×1000, mỗi góc hiển thị tối đa 160×160px và cách khối chữ ≥32px. Thử 1024/768 và zoom 200%, thu nhỏ hoặc ẩn khi thiếu lề. Ẩn ở 375/320. Ghi log cuộn đầu, giữa, cuối trang đọc, không che banner, footer, link hay focus, không tràn ngang hoặc dịch bố cục. Kiểm riêng cỡ chữ và cung tĩnh trên cả hai màn lỗi. Giữ ngân sách ảnh hiện có.
+- **W03/W08 tại G-B.** Trong ảnh mức 1, kiểm danh sách một cột với dữ liệu dài và trạng thái thao tác. Đo thêm container 639/640 và 1023/1024px, viewport 1280px khi mở/thu sidebar, 320px và zoom 200%. Ghi độ rộng thực, số hàng, hướng thẻ, vùng chạm, overflow và focus ở cả hai theme. Bổ sung ảnh đại diện hai tầng, trang đầy và trang cuối theo ngân sách chung. Không thay ảnh before.
 - Mức 2. After Dashboard đủ 4 trạng thái × 3 viewport × 2 theme = 24 ảnh, trong đó data tính ở mức 1, thêm 18. Before chỉ có stub. Còn lại 15 trạng thái × 1440/375 × 2 theme = 60 ảnh khi tái hiện được. Profiles rỗng/lỗi/dialog xoá/dialog tính, Charts rỗng/phân trang, Viewer 404/lỗi/skeleton, Settings xác nhận/lỗi, KB không kết quả/ArticleNotFound, error boundary và drawer mở. Thay 1440 bằng 320 cho drawer chỉ có ở mobile. Ghi fixture, lý do thiếu và giới hạn, không dựng giả kết quả.
 - **Mức 3 — Viewer đặc thù:** 768 và 1024 (hai theme) trước/sau = 8 ảnh; ngưỡng 640 và 1010px được đo bằng `scrollWidth` và layout, ghi bảng. Bổ sung ảnh viewport W09 khi cuộn qua ba bảng và khi vào Diễn giải theo 6f, tách khỏi số ảnh baseline. Ghi cả trường hợp cột trái không vừa và mục có một phần. Tuân thủ manifest và trần §10.1.
 - Mức 4. Hồi quy Landing, Login, Register và header đã đăng nhập ở 1440/375/320, hai theme (24 ảnh mỗi phase, có thể tham chiếu crop từ ảnh route tương ứng).
@@ -623,11 +646,11 @@ Phân biệt trong Matrix: *targeted* (từng task) · *group-level* · *full re
 | 1 | `Design_Direction.md`, `Wireframes.md`, biên bản G1, bảng contrast token mới |
 | 2 | ảnh trước/sau mọi route bị ảnh hưởng bởi 2a; bảng contrast 2b; log test token; test Escape/trap/restore (2d); xác nhận đích `/app` (2c) |
 | 3 | before stub, after ảnh 4 trạng thái ×2 theme ×3 viewport; log Network (số request); test cache invalidate |
-| 4–5 | ảnh list/form/dialog; test không đổi payload; đo bề rộng form |
+| 4–5 | Ảnh list/form/dialog, số đo W03/W08 §10.1, log test focus, thao tác, lookup và phân trang, test không đổi payload, đo bề rộng form |
 | 6 | số đo khoảng cuộn/thao tác trước–sau; diff không chạm `ChartWheel/*`; log E2E responsive; bảng ngưỡng 640/768/1010, số đo hai cột, ghim và phần đọc, ảnh G-C theo 6f |
 | 7 | log E2E xoá tài khoản không đổi; ảnh danger zone |
-| 8 | log `KB-P01..P11`, hydration (Owner), so sánh nội dung bài không đổi (hash) |
-| 9 | diff văn bản legal = 0; ảnh banner; ảnh 404/lỗi |
+| 8 | Ảnh và số đo W11 §10.1, log lọc, focus, motion và no-JS, `KB-P01..P11`, hydration (Owner), hash nội dung bài, ảnh và log cung W12 theo §5.3 và §10.1 |
+| 9 | Diff văn bản Legal = 0, ảnh banner và log hiệu ứng W14/W15. Ảnh 404/lỗi router, số đo chữ, tương phản, cung tĩnh W16 và test fallback W17 |
 | 10 | toàn bộ mục §10.2; biên bản screen reader (hoặc `NOT VERIFIED`) |
 | 11 | log full suite, build, bảng bundle trước/sau, CI URL+SHA đúng |
 | 12 | diff tài liệu, grep mâu thuẫn, disposition Known Gaps |
@@ -727,11 +750,11 @@ Checkpoints: baseline → G1 → 2a → G-C → G-A → G-B → G-D → 10 → G
 |---|---|---|---|---|---|---|---|
 | A App shell, nav, drawer | `/app/*` | `widgets/app-layout/index.tsx` | 2a–2d | 2c, 2d AC | `AppLayout.test.tsx`, `layout.spec.ts` | 3, 10, 12 | EC-S6-09B |
 | B Dashboard | `/app` | `pages/app/page.tsx`, `features/dashboard/*` (đề xuất) | 3 | 3 AC | `dashboard.spec.ts` (đề xuất), component | 3, 7 | EC-S6-09B |
-| C Birth Profiles + dialogs | `/app/profiles*` | `profiles/page.tsx`, `BirthProfileForm`, `CalculateChartDialog` | 4a–4c | 4 AC | `birth-profile.spec.ts`, component | 3, 7, 11 | EC-S6-09B |
-| D Charts list | `/app/charts` | `charts/page.tsx`, `ChartList(Item)` | 5 | 5 AC | `chart-list.spec` | 3, 7 | EC-S6-09B |
+| C Birth Profiles + dialogs | `/app/profiles*` | `profiles/page.tsx`, `BirthProfileForm`, `CalculateChartDialog` | 4a–4c | 4 AC | `birth-profile.spec.ts`, component | 3, 7, 8, 11 | EC-S6-09B |
+| D Charts list | `/app/charts` | `charts/page.tsx`, `ChartList(Item)` | 5 | 5 AC | `chart-list.spec` | 3, 7, 8, 11 | EC-S6-09B |
 | E Viewer + Interpretation | `/app/charts/:chartId` | `ChartViewerShell`, tables, `InterpretationPanel`, `ChartSectionNav` (đề xuất) | 6a–6f | 6 AC | `chart.spec`, `interpretation*.spec`, component | 3, 8, 12 | EC-S6-09B |
 | F Settings | `/app/settings` | `settings/page.tsx` | 7 | 7 AC | `account-delete.spec.ts` | 3, 11 | EC-S6-09B |
-| G Knowledge Base | `/knowledge*` | `CategoryFilter`, `KnowledgeListView`, `KnowledgeArticleView` | 8a, 8b | 8 AC | `knowledge-base.spec.ts`, `KB-P*`, hydration | 13 | EC-S6-09B |
+| G Knowledge Base | `/knowledge*` | `ArticleCard`, `CategoryFilter`, `KnowledgeListView`, `KnowledgeArticleView` | 8a, 8b | 8 AC | `knowledge-base.spec.ts`, `KB-P*`, hydration | 3, 7–11, 13 | EC-S6-09B |
 | H Legal | `/privacy`, `/terms` | `pages/legal/*` | 9a | 9a AC | `legal.spec.ts` | 3 | EC-S6-09B |
 | I System states | `*`, router error, Suspense | `not-found-page.tsx`, `router.tsx` | 9b | 9b AC | `router.test.tsx`, E2E | 3, 7 | EC-S6-09B |
 | J Regression-only | `/`, `/login`, `/register`, header | Landing, Auth, header | 0, 2, 10–11 | §12.1 | suite hiện có | 7, 11, 13 | EC-S6-09B |
@@ -751,9 +774,13 @@ Theo yêu cầu Owner chốt blocking decisions khả thi theo B. D-M4B-xx kế 
 | D-M4B-01 | RESOLVED | B, 27 đầu việc, 61h cơ sở, khoảng 80h gồm dự phòng và review. Không thêm 8c hay yêu cầu Figma. Theo dõi §14.5. |
 | D-M4B-02/03 | RESOLVED | Dashboard B, hai hook có sẵn, ba mục gần nhất mỗi loại, không đổi global cache. Đo cold/warm, lỗi riêng và hồ sơ bị xoá. |
 | D-M4B-05/06 | RESOLVED | NavLink end tới /app và drawer có trap, Escape, restore, scroll lock. Giữ hai KG tới khi đủ test và Owner duyệt. |
+| D-M4B-07/08 | RESOLVED | [Phụ lục W03/W08](../frontend/design/sprint6-m4b/G1_Amendment_W03_W08.md) ngày 2026-12-28 sau `03f7e6c`. Danh sách thẻ ngang theo §5.4, giữ form, dialog, dữ liệu và phân trang. Kiểm tại G-B. |
 | D-M4B-09 | RESOLVED | Theo §6.2 và phụ lục W09, đối chiếu hai cột, ghim khi vừa, chú giải dưới Wheel, jump khi hẹp, giữ state và thứ tự section. |
 | D-M4B-10 | RESOLVED | Engine cấp phụ, điều hướng cũ, panel toàn chiều rộng và ghép phần đọc theo §6.3. |
 | D-M4B-11 | RESOLVED về phạm vi | Đóng băng Wheel, wrapper only. KG-M6-08 vẫn mở. Ngoại lệ tương phản chờ đo và Owner quyết định. |
+| D-M4B-12 | RESOLVED | [Phụ lục W11](../frontend/design/sprint6-m4b/G1_Amendment_W11.md) ngày 2026-12-28. Giữ lưới 3→2→1 và lọc cục bộ, áp dụng P0/P1 tại 8a, kiểm ở G-D. W12 giữ cột đọc và thêm cung ở 8b theo [phụ lục W12/W14–16](../frontend/design/sprint6-m4b/G1_Amendment_W12_W14_W15_W16.md). |
+| D-M4B-14 | RESOLVED | W14/W15 và W16 chỉ sửa trình bày. Giữ LegalDraft, noindex và hành vi lỗi. Thang chữ W16 riêng ở 9b. |
+| D-M4B-15 | RESOLVED | Bổ sung hiệu ứng một lần cho cung W12/W14/W15 theo §5.3. W16 luôn tĩnh. |
 | D-M4B-17 | RESOLVED | Theo §5 và 2a–2b, gồm alias tương thích Wheel, kiểm CSS variable, scope App và portal. |
 | D-M4B-18 | RESOLVED | Dùng §10.2–10.3, ngoại lệ phải duyệt riêng. |
 | D-M4B-20 | RESOLVED | Manifest §10.1, tập chính trong repo ≤30 MB, chạy cô lập, kiểm diff lịch sử. |
@@ -768,15 +795,15 @@ Theo yêu cầu Owner chốt blocking decisions khả thi theo B. D-M4B-xx kế 
 | O-M4B-04 | Phạm vi redesign `AppLayout` | §6.4 | chỉ nav+active+drawer / thêm đổi visual sidebar | Nav + drawer + spacing, giữ cấu trúc | gọn vs polish | Không | 2c–2d | G1 |
 | O-M4B-05 | **KG-S6-12** sửa link Dashboard (đổi hành vi) | `href="/"` ×2 | duyệt / hoãn | **Duyệt** (`/app`+`NavLink end`) | đổi điều hướng | **Có** | 2c | trước 2c |
 | O-M4B-06 | **KG-S6-13** focus management drawer | `useFocusTrap` có sẵn | duyệt / hoãn | **Duyệt** | đổi hành vi bàn phím, cần test Safari | **Có** | 2d | trước 2d |
-| O-M4B-07 | Bố cục Profiles/form; định dạng date | F-06 | cột ≤45rem / giữ full-width; date native / tuỳ biến | Cột ≤45rem; date native | date native phụ thuộc locale | Không | 4a–4b | G1 |
-| O-M4B-08 | Trình bày Charts list | card vs bảng | thẻ / bảng | Thẻ (đã có `ChartListItem`) | — | Không | 5 | G1 |
+| O-M4B-07 | Bố cục Profiles/form; định dạng date | F-06 | cột ≤45rem / giữ full-width; date native / tuỳ biến | W03 thẻ ngang, form ≤45rem và date native | date native phụ thuộc locale | Không | 4a–4b | G1 + W03 |
+| O-M4B-08 | Trình bày Charts list | §5.4 | thẻ / bảng | W08 thẻ ngang, giữ `ChartListItem` | Đo tên dài và nhãn dự phòng | Không | 5 | G1 + W08 |
 | O-M4B-09 | Kiến trúc Viewer | §6.2 | 1 / **2** / 3 | **2 kết hợp 1**, ghim theo không gian thực khi hai cột | Tránh che chân cột | **Có** | 6b–6d | G1 + phụ lục W09 |
 | O-M4B-10 | Diễn giải và phiên bản engine | F-05, §6.3 | Đoạn kéo dài / hai phần độc lập | Ghép hai phần khi vừa, giữ điều hướng và engine cấp phụ | Đo độ rộng mỗi phần | Không | 6a, 6e | G1 + phụ lục W09 |
 | O-M4B-11 | Màu/contrast Chart Wheel (`KG-M6-08`) | tense 2,56:1 | không đổi / đổi riêng | **Không đổi** | tồn đọng KG | **Có** (nếu muốn đổi) | 6c | trước 6c |
-| O-M4B-12 | Filter và reading KB | F-09 | giữ state cục bộ / URL param | Giữ cục bộ | deep-link không có | Không | 8a | G1 |
+| O-M4B-12 | Filter và reading KB | F-09 | giữ state cục bộ / URL param | Lọc cục bộ và P0/P1 W11, cột đọc và cung W12 | deep-link không có | Không | 8a, 8b | G1 + W11/W12 |
 | O-M4B-13 | Mục lục bài (optional) | — | không / có | **Không** (chỉ phương án C) | +2,5h | Không | 8c | G1 |
-| O-M4B-14 | Phạm vi Legal + System (gồm `console.error` ở `RootErrorBoundary`) | F-07 | chỉ trình bày / thêm hành vi | Chỉ trình bày. Reload và link mới chờ Owner | — | Không | 9a, 9b | G1 |
-| O-M4B-15 | Chính sách motion | §5.3, O-M4-12 | kế thừa / mở rộng | Kế thừa, one-shot + reveal nhẹ | — | Không | 2–9 | G1 |
+| O-M4B-14 | Phạm vi Legal + System (gồm `console.error` ở `RootErrorBoundary`) | F-07 | chỉ trình bày / thêm hành vi | Chỉ trình bày, gồm cung và cỡ chữ W16. Reload và link mới chờ Owner | — | Không | 9a, 9b | G1 + W14–16 |
+| O-M4B-15 | Chính sách motion | §5.3, O-M4-12 | kế thừa / mở rộng | Kế thừa, thêm cung một lần W12/W14/W15, W16 tĩnh | — | Không | 2–9 | G1 + W12/W14–16 |
 | O-M4B-16 | Figma/Stitch | `KG-S6-16..19` | không / 1–2 frame / đầy đủ | **Không** | tiết kiệm | Không | 1b | G1 |
 | O-M4B-17 | Phạm vi token/primitive (utility chết; scope `app`; đổi mặc định Button) | F-01, F-02 | migrate vs thêm token; scope `app` vs đổi global | Migrate sang token có sẵn; scope `[data-app-layout]`; **không** đổi global | cần ảnh trước/sau | **Có** | 2a, 2b | G1 |
 | O-M4B-18 | Tiêu chí a11y/đo hiệu quả | §10 | ngưỡng §10.3 / khác | Ngưỡng đề xuất | đã chốt D-M4B-18 | **Có** | 10 | G1 |

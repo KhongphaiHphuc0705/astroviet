@@ -3,9 +3,9 @@
 **S6.4b.1 · PASS · Owner đã duyệt G1 ngày 2026-12-28**
 
 S6.4b.0 · PASS WITH KNOWN GAPS · Owner đã xác nhận ngày 2026-12-28.
-Ngày 2026-12-27 (UTC+7). [Plan v1.2](../../Sprint_6_M4b_Remaining_Pages_UI_Redesign_Plan.md) · [Manifest 172 ảnh](evidence/sprint6_m4b_before/manifest.csv) · [Logs](evidence/sprint6_m4b_before/logs/) · [Bundle](evidence/sprint6_m4b_before/bundles.csv).
+Ngày 2026-12-27 (UTC+7). [Plan v1.5](../../Sprint_6_M4b_Remaining_Pages_UI_Redesign_Plan.md) · [Manifest 172 ảnh](evidence/sprint6_m4b_before/manifest.csv) · [Logs](evidence/sprint6_m4b_before/logs/) · [Bundle](evidence/sprint6_m4b_before/bundles.csv).
 
-Cập nhật 2026-12-28 (UTC+7) sau khi Owner duyệt thiết kế. Số liệu §1–2 và §7–16 thuộc baseline trừ các đoạn ghi riêng S6.4b.1 và yêu cầu đo của phụ lục W09. Frontend CI chưa có run cho SHA baseline. Backend audit trả exit 1. Đã duyệt G1, chưa nghiệm thu EC-S6-09B. Các mục của task tương lai mặc định **NOT VERIFIED — HUMAN CONFIRMATION REQUIRED**.
+Cập nhật 2026-12-28 (UTC+7) sau khi Owner duyệt thiết kế. Số liệu §1–2 và §7–16 thuộc baseline trừ các đoạn ghi riêng S6.4b.1 và yêu cầu đo của các phụ lục W09, W03/W08, W11 và W12/W14–16. Frontend CI chưa có run cho SHA baseline. Backend audit trả exit 1. Đã duyệt G1, chưa nghiệm thu EC-S6-09B. Các mục của task tương lai mặc định **NOT VERIFIED — HUMAN CONFIRMATION REQUIRED**.
 
 ## 1. Baseline, SHA và môi trường
 
@@ -58,6 +58,15 @@ E2E dùng CI=true, một worker, Chromium, backend thật và các fixture sẵn
 | 1b | [Wireframes](../../../frontend/design/sprint6-m4b/Wireframes.md) W01–17. Đủ route trong phạm vi, hai viewport, focus và trạng thái, tách hành vi mới, giới hạn dữ liệu W02, giữ DOM W09 tại G1 gốc (`8db8c78`). Xem thay đổi §5. | PASS · Owner đã duyệt |
 | 1c | [Biên bản §6](../../../frontend/design/sprint6-m4b/Design_Direction.md#6-biên-bản-g1--s64b1c) gồm 5 khối và trạng thái 24 quyết định. Owner duyệt cả 5 khối ngày 2026-12-28, xem §5. | PASS |
 | 1c · W09 | [G1 Amendment](../../../frontend/design/sprint6-m4b/G1_Amendment_W09.md) và [wireframe hiện hành](../../../frontend/design/sprint6-m4b/Wireframes.md#w09-viewer). Duyệt bổ sung riêng cho thiết kế. | PASS · Owner đã duyệt |
+| 1c · W03/W08 | [G1 Amendment](../../../frontend/design/sprint6-m4b/G1_Amendment_W03_W08.md) · [W03](../../../frontend/design/sprint6-m4b/Wireframes.md#w03-profiles) và [W08](../../../frontend/design/sprint6-m4b/Wireframes.md#w08-charts) thay bố cục lưới cũ. | PASS · Owner duyệt thiết kế |
+| 1c · W11 | [G1 Amendment](../../../frontend/design/sprint6-m4b/G1_Amendment_W11.md) và [wireframe W11](../../../frontend/design/sprint6-m4b/Wireframes.md#w11-library) · Lưới 3→2→1 và P0/P1 | PASS · Owner duyệt thiết kế |
+| 1c · W12/W14–16 | [G1 Amendment](../../../frontend/design/sprint6-m4b/G1_Amendment_W12_W14_W15_W16.md) · Cung ở hai góc, hiệu ứng trang đọc và [thang chữ W16](../../../frontend/design/sprint6-m4b/Design_Direction.md#w16-type) | PASS · Owner duyệt thiết kế |
+| 4a · W03 | Chờ ảnh, số đo §8 và kiểm chức năng §11. | NOT VERIFIED |
+| 5 · W08 | Chờ ảnh, số đo §8 và kiểm chức năng §11. | NOT VERIFIED |
+| 8a · W11 | Chờ ảnh và số đo §7–10, kiểm chức năng §11 và prerender/hydration §13 | NOT VERIFIED |
+| 8b · W12 | Kiểm cung khi vào bài và chuyển slug (§8), hash bài, bản không JS và hydration (§13) | NOT VERIFIED |
+| 9a · W14/W15 | Ảnh, log chuyển động, đối chiếu nội dung pháp lý và noindex (§7–10) | NOT VERIFIED |
+| 9b · W16/W17 | Hai màn lỗi tĩnh, chữ, tương phản, hành vi router và status của fallback (§7–10) | NOT VERIFIED |
 
 Các task **2a–2d, 3, 4a–4c, 5, 6a–6f, 7, 8a–8b, 9a–9b, 10–12** chưa bắt đầu. Bổ sung từng AC, lệnh, kết quả và liên kết khi triển khai. 8c ngoài B.
 
@@ -86,9 +95,44 @@ Owner yêu cầu áp dụng B và giải quyết các blocking decision khả th
 
 **PASS · thiết kế**. Ngày 2026-12-28 (UTC+7), sau G1 tại `8db8c78`, Owner xác nhận qua chat “Tôi duyệt các đề xuất trên cho W09.” [Phụ lục](../../../frontend/design/sprint6-m4b/G1_Amendment_W09.md) cập nhật D-M4B-09/10, giữ giới hạn D-M4B-11. Ghim theo chiều cao thực khi hai cột, chú giải ngay dưới Wheel, Diễn giải toàn vùng với cặp Theo cung và Theo nhà trong từng mục. Giữ nguyên ảnh W09–17 ở §4 làm bằng chứng lịch sử. Ba prompt Stitch A/B/C chỉ hỗ trợ dựng mẫu. Số quyết định và trạng thái các cổng khác giữ nguyên.
 
+### G1 Amendment · W03 và W08
+
+**PASS · thiết kế**. Ngày 2026-12-28 (UTC+7), sau mốc `03f7e6c`, Owner xác nhận qua chat “Đồng ý với đề xuất Horizontal Card List cho cả W03 và W08.” [Phụ lục](../../../frontend/design/sprint6-m4b/G1_Amendment_W03_W08.md) cập nhật D-M4B-07/08 cho riêng hai danh sách. Mỗi bản ghi một thẻ, dữ liệu và thao tác căn ngang khi rộng, tách tầng khi hẹp và xếp dọc trên mobile. Ảnh W01–08 tại §4 là bản G1 gốc. Dùng wireframe hiện hành để triển khai. Hai prompt Stitch tiếng Anh hỗ trợ dựng mẫu. Chưa duyệt giao diện thực tế hoặc thay đổi trạng thái Known Gap.
+
+### G1 Amendment · W11
+
+**PASS · thiết kế**. Ngày 2026-12-28 (UTC+7), Owner xác nhận qua chat “Đồng ý giữ Grid 3→2→1 cho W11 và áp dụng các đề xuất P0, P1.” [Phụ lục W11](../../../frontend/design/sprint6-m4b/G1_Amendment_W11.md) cụ thể hóa D-M4B-12. Giữ lọc cục bộ và toàn thẻ mở bài. Điều chỉnh nhịp đọc, trạng thái tương tác, khoảng cách đầu trang và icon chủ đề. Giữ ảnh sơ đồ W09–17 tại §4 làm mốc G1 gốc. Prompt Stitch hỗ trợ dựng mẫu. G-D và KG-S6-15 chưa được nghiệm thu.
+
+<a id="reading-corners-review"></a>
+
+### G1 Amendment · W12, W14, W15 và W16
+
+**PASS · thiết kế**. Ngày 2026-12-28 (UTC+7), Owner xác nhận qua chat “Tôi duyệt các đề xuất trên cho W12, W14, W15 và W16.” [Phụ lục G1](../../../frontend/design/sprint6-m4b/G1_Amendment_W12_W14_W15_W16.md) cụ thể hóa D-M4B-12/14/15. [Wireframes hiện hành](../../../frontend/design/sprint6-m4b/Wireframes.md#w12-article) áp dụng cho 8b, 9a và 9b. Giữ ảnh W09–17 tại §4 làm mốc G1 gốc. Owner báo Stitch đã dựng đến W15. Chưa nghiệm thu bản triển khai tại G-D.
+
+- **W12, W14, W15.** Giữ cột đọc căn giữa, chữ căn trái. Mượn nét cung của [FinalCta](../../../../frontend/src/features/landing/ui/FinalCta.tsx) cho hai góc viewport. Trên phải dưới header có hai cung đồng tâm, nét ngoài màu viền nhẹ và nét trong Brass ở độ mờ 30–40%. Dưới trái có một cung màu viền nhẹ. Dùng nét liền 1px, không tô nền. Cố định lớp trang trí phía sau nội dung, chỉ cắt phần nét thừa. Đặt `aria-hidden`, bỏ tương tác chuột và focus. Giữ nguyên Landing.
+- **Chuyển động đã duyệt cho ba trang đọc.** Chỉ các cung hiện dần và phóng từ 96% lên 100% một lần khi mở trang hoặc vào bài mới. Dùng [token hiện có](../../../../frontend/src/app/styles/tokens.css) `--duration-slow` (320ms) và `--ease-decelerate`. Hiện chữ ngay. Không phát lại khi cuộn, đổi theme, resize, cập nhật dữ liệu hoặc hydration. Reduced motion và bản không JS hiển thị tĩnh. Không chạy ở trạng thái tải hay lỗi. Phạm vi đã duyệt tại [Plan §5.3](../../Sprint_6_M4b_Remaining_Pages_UI_Redesign_Plan.md) và [Design Direction §4](../../../frontend/design/sprint6-m4b/Design_Direction.md).
+- **W16.** Dùng cùng họa tiết **tĩnh** theo O-M4B-15. Tăng cỡ chữ riêng cho 404 và lỗi router theo §8, giữ token toàn cục. Theo O-M4B-14, giữ nguyên nội dung, hành vi router và `console.error`. Mỗi màn hình độc lập có một main, một h1 và mô tả, không thêm header, footer, CTA hoặc reload. Giữ riêng W13 và W17.
+
 ## 6. Duyệt thị giác
 
 Chờ G-C (Viewer), G-A (shell và Dashboard), G-B (Profiles và Charts list), G-D (Settings, KB, Legal và System). Không dùng ảnh before để nghiệm thu after.
+
+### Đối chiếu Figma sau Organize 58 · 2026-12-29 (UTC+7)
+
+Kiểm tra trực tiếp [Proposed](https://www.figma.com/design/gDBi841J8jy0r2icsWCnF6/AstroViet?node-id=46-61) trên Figma Desktop bằng plugin cục bộ AstroViet · Audit 58 và bản render thu nhỏ. Đối chiếu theo ID đã nhập, tên, thứ tự Layers và vị trí trên canvas. Đủ **58/58** frame có lớp chữ, đúng chiều rộng, không trùng tên hoặc chồng khung. W13 và W16 đúng khổ 1440×1024 hoặc 375×884. W09 nằm ngoài đợt nhập này.
+
+| Nhóm | Số frame | Kết quả kiểm tra thiết kế tĩnh |
+|---|---:|---|
+| [W08](https://www.figma.com/design/gDBi841J8jy0r2icsWCnF6/AstroViet?node-id=132-2) | 7 | Mỗi lá số một hàng, có hệ nhà, thời điểm tính và Xem lá số. Có bảng trạng thái và phân trang. |
+| [W10](https://www.figma.com/design/gDBi841J8jy0r2icsWCnF6/AstroViet?node-id=141-2) | 5 | Tài khoản, vùng nguy hiểm, xác nhận nội tuyến. Đã bỏ khoảng trống 72px dưới footer mobile. |
+| [W11](https://www.figma.com/design/gDBi841J8jy0r2icsWCnF6/AstroViet?node-id=142-2) | 5 | 15 thẻ mỗi bản mặc định, 3 cột ở 1440 và 1 cột ở 375. Khoảng tiêu đề–mô tả 8px. Đã căn ngày thẻ cuối hàng 4 ở cả hai theme. Đo lưới 2 cột tại 8a. |
+| [W12](https://www.figma.com/design/gDBi841J8jy0r2icsWCnF6/AstroViet?node-id=154-2) và W13 | 6 + 5 | Đưa thân bài vào vùng cuộn trong hai bản Scrolled để không tràn qua footer. W13 có liên kết Tất cả bài viết. |
+| [W14](https://www.figma.com/design/gDBi841J8jy0r2icsWCnF6/AstroViet?node-id=158-2) và [W15](https://www.figma.com/design/gDBi841J8jy0r2icsWCnF6/AstroViet?node-id=161-2) | 4 + 4 | Tìm thấy đủ 17 và 8 đoạn, mục hoặc tiêu đề từ mã nguồn sau khi bỏ khoảng trắng ở từng frame. Vẫn cần diff toàn văn tại 9a. |
+| [W16](https://www.figma.com/design/gDBi841J8jy0r2icsWCnF6/AstroViet?node-id=179-2) và [W17](https://www.figma.com/design/gDBi841J8jy0r2icsWCnF6/AstroViet?node-id=182-2) | 8 + 14 | Đúng cỡ chữ 404 và lỗi router theo §8. W17 có nhãn chờ tải trong các biến thể. W12/W14/W15/W16 có ba nét cung trên desktop, ẩn ở 375. |
+
+Đã đồng bộ **30 footer** theo W03 cho App và Landing cho Marketing, cùng theme và khổ. Giữ bản gốc dưới dạng layer ẩn. Đo lại **39/39** footer hiển thị, so chiều cao, khoảng cách tới đáy frame và vị trí chữ với mẫu, sai số tối đa 1px. 19 frame còn lại là bảng trạng thái, phân trang hoặc màn độc lập không cần footer.
+
+Phạm vi chỉ là mẫu thiết kế. Chưa nghiệm thu triển khai, tương tác, chuyển động, 320px, zoom, accessibility hoặc prerender. G-B, G-D và EC-S6-05 vẫn **NOT VERIFIED**.
 
 ## 7. Ảnh before và after
 
@@ -112,6 +156,16 @@ Không thấy overflow ngang cấp document ở 172 phép đo. Ảnh header dùn
 
 Form tạo bước 2 rộng 1 072px tại 1440, 311px tại 375 và 256px tại 320. Bài KB rộng 560,625px tại 1440 (max 65ch). Ô bảng đầu tiên 13px, hàng đầu 48,5px tại 1440. Khi so sau redesign dùng đúng selector và fixture. Cần đo ngưỡng 639/640 viewport, 1009/1010 container và cao 999/1000 ở 6b–6f.
 
+### W03 và W08 · Số đo cần bổ sung tại G-B
+
+**NOT VERIFIED**. Với từng route và cả hai theme, ghi SHA, fixture, kích thước viewport và chiều rộng danh sách sau padding, trạng thái sidebar, kết quả thực tế và ảnh tại §7. Số liệu dưới đây là mục tiêu cần kiểm ở 4a và 5.
+
+| Trường hợp | Kết quả cần kiểm | Thực tế |
+|---|---|---|
+| 1440/375/320 và zoom 200% | Một bản ghi mỗi hàng, không tràn ngang, tên và dữ liệu dài đọc đủ, nút ≥44×44px, focus rõ | Chưa đo |
+| Container 639/640 và 1023/1024px | Thử chuyển từ dọc sang hai tầng rồi sang ngang, kiểm chiều cao tự nhiên, khoảng cách, cột dữ liệu và CTA | Chưa đo |
+| 1280px mở/thu sidebar | Hướng thẻ theo không gian thực, giữ trang hiện tại và thứ tự focus. Đối chiếu trang đầy và cuối | Chưa đo |
+
 ### W09 · Số đo cần bổ sung tại 6a–6f
 
 **NOT VERIFIED**. Dùng fixture và selector §7–8 cho cả Light và Dark. Ghi SHA, viewport, trạng thái sidebar, chiều rộng container, kích thước thực, expected/actual và đường dẫn ảnh hoặc log. Các giá trị dưới đây là mục tiêu.
@@ -122,6 +176,27 @@ Form tạo bước 2 rộng 1 072px tại 1440, 311px tại 375 và 256px tại 
 | Layout | 639/640px bảng, 767/768px zoom, 1009/1010px container. 1280px mở/thu sidebar | Chưa đo |
 | Ghim | 1366×768, 1440×900, 1440×1000, cao 999/1000. Ghi H trái và H viewport. Chỉ ghim khi hai cột và H trái ≤ H viewport − 112px, top 88px, đáy chừa 24px. Thử vừa khít và thiếu 1px | Chưa đo |
 | Diễn giải | Panel toàn vùng. Thử 983/984px bên trong mục, đo chiều rộng từng phần, gap 24px, số ký tự mẫu, Inter 16px/1,6 và ≤65ch mỗi đoạn, kiểm zoom 200% | Chưa đo |
+
+### W11 · Đo tại 8a trước G-D
+
+**NOT VERIFIED**. Lưu SHA, trạng thái lọc, viewport, chiều rộng lưới và ảnh §7 cho cả hai theme. Ghi kết quả thực tế bên cạnh các mục tiêu sau.
+
+| Phép đo | Mục tiêu | Kết quả |
+|---|---|---|
+| Lưới | Thử 655/656 và 1007/1008px vùng lưới, ghi số cột và bề rộng thẻ thực. Kiểm 1440/375/320 và zoom 200%, không tràn ngang | Chưa đo |
+| P0 · Thẻ | Padding và gap 20–24px. Badge → tiêu đề 12px, tiêu đề → mô tả 8px. Đường kẻ cách mô tả ≥16px và ngày 12px. Ngày thẳng hàng, chữ không cắt | Chưa đo |
+| P1 · Đầu trang | So vị trí hàng đầu với baseline. Header → h1 → giới thiệu → nhãn lọc → nút → số bài → lưới theo dãy 32–40 / 8 / 24 / 12 / 16 / 16–20px. Vùng chạm ≥44×44px | Chưa đo |
+
+### W12, W14, W15 và W16 · Kiểm theo phụ lục G1 tại §5 trước G-D
+
+**NOT VERIFIED**. Khi triển khai, lưu SHA, ảnh Light/Dark (§7), log kiểm thử (§2) và kết quả thực đo (§8–10). Các con số dưới đây là thông số thiết kế đã duyệt.
+
+| Task | Cần đối chiếu | Kết quả |
+|---|---|---|
+| 8b, 9a, 9b · Góc viewport | 1440×1000 mỗi góc chiếm tối đa 160×160px, cách cột chữ ≥32px. Thử 1024/768 và zoom 200%, thu nhỏ hoặc ẩn khi thiếu chỗ. Ẩn ở 375/320. So đầu, giữa và cuối trang, không che header, footer, link, focus hoặc gây tràn ngang, dịch bố cục | Chưa đo |
+| 8b · W12 | Cột đọc tối đa 720px, đoạn ≤65ch. Kiểm hiệu ứng một lần theo §5 khi mở trực tiếp và chuyển slug. Giữ nội dung, link, metadata và prerender. Lưu kết quả build KB-P01–11, bản tắt JS và hydration ở §13 | Chưa đo |
+| 9a · W14/W15 | Kiểm hiệu ứng và chế độ tĩnh như §5. Diff văn bản bằng 0, giữ LegalDraft, phiên bản theo flag, placeholder, noindex và link qua lại. Không đổi consent. EC-S6-05 vẫn NOT VERIFIED | Chưa đo |
+| 9b · W16 | Desktop / mobile, cỡ chữ và chiều cao dòng (px). Newsreader đậm “404” 72/80 và 48/56, bán đậm “Đã có lỗi xảy ra” 48/56 và 36/44. Inter mô tả 20/30 và 18/27, rộng ≤48ch, cách h1 16px. Kiểm tương phản h1 ≥3:1, mô tả ≥4,5:1, không cắt dấu hoặc tràn khi zoom. Kiểm cả URL lạ và lỗi router, cung tĩnh trong cả hai | Chưa đo |
 
 ## 9. Contrast và typography
 
@@ -141,6 +216,10 @@ Chưa đo lại contrast toàn bộ. KG-M6-08 Light 2,56:1 là số lịch sử.
 
 Zoom 200%, axe toàn bộ trang, NVDA/VoiceOver và biên bản bàn phím Owner còn chờ task 10. Accessibility tree tự động không thay biên bản screen reader.
 
+**W11 · Chờ kiểm tại 8a.** Ghi số đo contrast và cỡ chữ ở §9. Kiểm sáu nút → một link mỗi thẻ, vòng focus bao thẻ, Enter và click vùng trống mở đúng slug. Kiểm hover viền Brass nâng 2px, nhấn trả vị trí, touch không hover và reduced motion không nâng/reveal. Ghi log và ảnh theo thiết bị. **NOT VERIFIED**.
+
+**W12/W14/W15 và W16 · NOT VERIFIED.** Ghi log số lần chạy và thời lượng khi vào trang, đổi slug, cuộn, đổi theme, resize, render lại và hydration. Kiểm reduced motion, thứ tự Tab, focus và khả năng click xuyên lớp trang trí. Xác nhận W16 luôn tĩnh, một main và một h1, không thêm điểm Tab. Ở §9 ghi cỡ chữ, chiều cao dòng và tương phản trên nền thực tế của từng màn lỗi.
+
 ## 11. Hồi quy chức năng và cache
 
 | Suite | Files / tests đạt | Statements | Branches | Functions | Lines |
@@ -153,6 +232,19 @@ Zoom 200%, axe toàn bộ trang, NVDA/VoiceOver và biên bản bàn phím Owner
 - birth-profile/hooks/query-keys.ts dùng prefix profiles cho danh sách. useCreateBirthProfileMutation và useDeleteBirthProfileMutation invalidate lists. useUpdateBirthProfileMutation invalidate cả lists và detail. Prefix phủ pageSize 3.
 - chart/hooks/query-keys.ts dùng prefix charts/list. useCreateNatalChartMutation kiểm user, seed detail và invalidate lists. useChartsQuery giữ dữ liệu trước. QueryClient tắt retry mặc định.
 - Xoá profile chỉ invalidate danh sách hồ sơ. backend/prisma/schema.prisma dòng 124 dùng SetNull. Task 3 phải kiểm cache lá số cũ và trường hợp 0 hồ sơ còn lá số, lỗi một khối, cache lạnh/ấm, chuyển tài khoản. Auth logout và xoá tài khoản clear cache. Refresh lỗi loại private queries, giữ knowledge.
+
+### W03 và W08 · Hồi quy cần thu cho G-B
+
+Lưu lệnh và log theo SHA tại §2, cập nhật AC tại §3, ảnh và số đo tại §7–8, kiểm focus/contrast tại §9–10. Owner duyệt riêng ở §6.
+
+| Task | Ca kiểm cần có | Kết quả |
+|---|---|---|
+| 4a · W03 | Sáu skeleton, rỗng, lỗi/retry và có dữ liệu. Tên dài, nhãn thay thế, có/thiếu giờ. Tạo mới, Tính lá số, Sửa và Xóa đúng hồ sơ, đóng dialog trả focus, xóa mục cuối | NOT VERIFIED |
+| 4a · Phân trang | Tổng 6 hoặc 10 ẩn phân trang. Tổng 11 chia 10 + 1, Trang trước · Trang n · Trang sau, khóa nút biên | NOT VERIFIED |
+| 5 · W08 | Sáu skeleton tải đầu. Lookup tên chờ/lỗi/đã xóa/chưa xác định. Giữ hệ nhà, thời điểm tính, liên kết đúng ID kể cả trùng tên. Rỗng, retry, lỗi có cache và không cache, trang vượt phạm vi | NOT VERIFIED |
+| 5 · Phân trang | Theo server, mặc định 12. Kiểm tổng 12/13, kích thước server khác 12, Trước · Trang n / N · Sau, biên, aria-current và khóa khi chờ placeholder | NOT VERIFIED |
+
+**W11 · Chờ log 8a.** Đối chiếu manifest, đủ 15 bài theo thứ tự, năm icon trang trí và nhãn đúng nhóm. Lọc từng nhóm còn 3 bài với dữ liệu hiện tại, cập nhật status, giữ URL và không phát lại reveal. Fixture rỗng trả focus về Tất cả sau reset. Ghi test component và E2E tại §2. **NOT VERIFIED**.
 
 ## 12. Hồi quy Chart và App shell
 
@@ -175,6 +267,10 @@ Zoom 200%, axe toàn bộ trang, NVDA/VoiceOver và biên bản bàn phím Owner
 
 [Build](evidence/sprint6_m4b_before/logs/build.txt) đạt KB-P01…11 và LP-P01…06. Sitemap 17 URL, 17 file KB không og:image, neutral index, Landing OG 1200×630, 279 076 B. [Hash 15 Markdown](evidence/sprint6_m4b_before/kb-content.csv) để so 8b. [Báo cáo hydration gốc](evidence/sprint6_m4b_before/logs/hydration-report.json) đạt KB_H01…05, 34 pre-JS, 38 runtime và 2 controls. Bản sao git archive không có metadata Git nên script cảnh báo HEAD và để các trường git null. Đối chiếu SHA bằng PAX và hash báo cáo ở §1. Không tự đóng KG-F6-21.
 
+**W11 sau 8a · NOT VERIFIED.** Lưu log build cùng SHA, `KB-P01..P11`, số file KB dự kiến 17, kiểm không có `og:image` trong KB, giữ sitemap và nội dung. Xác nhận đủ 15 bài và link khi tắt JS, log `verify:hydration` và xác nhận Owner. Kết quả baseline phía trên không thay kết quả 8a.
+
+**W12 sau 8b · NOT VERIFIED.** So hash 15 bài với mốc §13. Đính kèm log build `KB-P01..P11`, kiểm slug hợp lệ và W13, link, canonical, metadata và nội dung khi tắt JS. Lưu log `verify:hydration` cùng SHA và xác nhận Owner. Kiểm không phát lại hiệu ứng trong quá trình hydration.
+
 ## 14. Hiệu năng PRELIMINARY
 
 [bundles.csv](evidence/sprint6_m4b_before/bundles.csv) đo file dist/assets sau npm run build, Node zlib.gzipSync mặc định và level 9. So cùng hệ điều hành, phiên bản Node và cột gzipDefault ở 11. Đơn vị byte. Entry 80 785, schemas 55 983, chart 26 202, KB 6 847, Landing 6 911, CSS 14 552 (raw 87 765). Không trộn số đo v1.0 hoặc số kB làm tròn của Vite. Lighthouse thuộc M7.
@@ -195,7 +291,7 @@ Mới là đề xuất. Đã có mốc so trước thay đổi. Các tiêu chí 
 
 ## 18. Owner sign-off
 
-Ngày 2026-12-28 (UTC+7), Owner xác nhận S6.4b.0 trong chat và yêu cầu commit baseline rồi thực hiện S6.4b.1. Giữ nguyên các khoảng trống tại §1–17. Cùng ngày, Owner đã xác nhận riêng G1 cho S6.4b.1 và duyệt bổ sung thiết kế W09 (§5). G-C và G-E vẫn **NOT VERIFIED — HUMAN CONFIRMATION REQUIRED**.
+Ngày 2026-12-28 (UTC+7), Owner xác nhận S6.4b.0 trong chat và yêu cầu commit baseline rồi thực hiện S6.4b.1. Giữ nguyên các khoảng trống tại §1–17. Cùng ngày, Owner đã xác nhận riêng G1 cho S6.4b.1 và duyệt bổ sung thiết kế W09, W03/W08, W11 và W12/W14–16 (§5). G-B, G-C, G-D và G-E vẫn **NOT VERIFIED — HUMAN CONFIRMATION REQUIRED**.
 
 ## 19. Rủi ro và bàn giao
 
