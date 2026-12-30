@@ -1,0 +1,8 @@
+2026-12-30T09:02:01.2014275+07:00 | S6.4b.3 local verification | base 2db16635c570763667607d81796b2088d360d108
+Source SHA-256: 6 files match the tested task 3 copy.
+PNG SHA-256, bytes, IHDR dimensions: 24 passed.
+Recomputed sRGB ratios and checked thresholds: 82 passed.
+Responsive widths, h1, header height and control dimensions: 60 passed.
+Matrix links in 3: 37 resolved. git diff --check passed, index empty.
+M4b evidence at verification: 24632169 bytes. Budget 30000000 bytes.
+2026-12-30T10:05:01.6030430+07:00 base 2db16635c570763667607d81796b2088d360d108 | source SHA256 matched 7 files. PNG hashes, lengths and IHDR matched 24 images. Matrix links resolved 40.

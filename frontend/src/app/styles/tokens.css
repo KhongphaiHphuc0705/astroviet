@@ -288,6 +288,8 @@
 }
 
 @layer components {
+  /* Redesigned app pages opt in without painting the surrounding shell. */
+  [data-app-layout] main:has(> [data-app-backdrop]),
   .auth-backdrop {
     background-image: var(--auth-backdrop-gradient);
   }

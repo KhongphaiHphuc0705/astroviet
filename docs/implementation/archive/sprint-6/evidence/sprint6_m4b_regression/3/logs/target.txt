@@ -1,0 +1,29 @@
+2026-12-30T08:47:30.0149990+07:00 > npm run test -- src/pages/app/page.test.tsx --reporter=verbose
+
+> frontend@0.5.0 test
+> vitest run --passWithNoTests src/pages/app/page.test.tsx --reporter=verbose
+
+The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
+
+ RUN  v4.1.12 <work>/frontend
+
+ ✓ src/pages/app/page.test.tsx > Dashboard W02 > starts no private query while resolving 59ms
+ ✓ src/pages/app/page.test.tsx > Dashboard W02 > starts no private query while unauthenticated 5ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+ ✓ src/pages/app/page.test.tsx > Dashboard W02 > reserves space without suggesting an empty state before responses 149ms
+ ✓ src/pages/app/page.test.tsx > Dashboard W02 > uses exactly two sorted lists and suggests creating a profile on first use 168ms
+ ✓ src/pages/app/page.test.tsx > Dashboard W02 > offers the existing profile list and hides private fields 60ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+ ✓ src/pages/app/page.test.tsx > Dashboard W02 > limits both lists to three, associates by id only and preserves date order 146ms
+ ✓ src/pages/app/page.test.tsx > Dashboard W02 > keeps a detached chart accessible when no profiles remain 73ms
+ ✓ src/pages/app/page.test.tsx > Dashboard W02 > leaves charts usable while profiles fail 46ms
+ ✓ src/pages/app/page.test.tsx > Dashboard W02 > retries only charts while preserving profile data and avoiding a false CTA 129ms
+ ✓ src/pages/app/page.test.tsx > Dashboard W02 > does not expose server details or assume empty on two failures 33ms
+ ✓ src/pages/app/page.test.tsx > Dashboard W02 > refreshes the real dashboard keys after profile CRUD and chart creation 263ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  08:47:33
+   Duration  11.68s (transform 2.00s, setup 1.39s, import 4.89s, tests 1.14s, environment 3.74s)
+
+exit=0 2026-12-30T08:47:45.2670331+07:00

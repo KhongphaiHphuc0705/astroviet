@@ -1,0 +1,92 @@
+2026-12-30T08:55:06.8500750+07:00 > node node_modules/dash-keys.cjs
+The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
+8:55:09 AM [vite] (client) Re-optimizing dependencies because vite config has changed
+Chromium 161.0.8219.4 Vite test build, synthetic API fixtures
+8:55:10 AM [vite] (client) [optimizer] scanning dependencies...
+8:55:13 AM [vite] (client) [optimizer] bundling dependencies...
+light data {"refresh":1,"birth-profiles":1,"charts":1}
+link ring [
+  true,
+  'rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 76, 140) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px',
+  'underline'
+]
+link ring [
+  true,
+  'rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 76, 140) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px',
+  'underline'
+]
+light 1440 5 links, Tab and Shift+Tab both directions passed
+light error {"refresh":1,"birth-profiles":1,"charts":1}
+light 1440 Enter retry: charts only, recovered
+light data {"refresh":1,"birth-profiles":1,"charts":1}
+link ring [
+  true,
+  'rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 76, 140) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px',
+  'underline'
+]
+link ring [
+  true,
+  'rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 76, 140) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px',
+  'underline'
+]
+light 375 5 links, Tab and Shift+Tab both directions passed
+light error {"refresh":1,"birth-profiles":1,"charts":1}
+light 375 Enter retry: charts only, recovered
+light data {"refresh":1,"birth-profiles":1,"charts":1}
+link ring [
+  true,
+  'rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 76, 140) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px',
+  'underline'
+]
+link ring [
+  true,
+  'rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 76, 140) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px',
+  'underline'
+]
+light 320 5 links, Tab and Shift+Tab both directions passed
+light error {"refresh":1,"birth-profiles":1,"charts":1}
+light 320 Enter retry: charts only, recovered
+dark data {"refresh":1,"birth-profiles":1,"charts":1}
+link ring [
+  true,
+  'rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(22, 27, 46) 0px 0px 0px 2px, rgb(168, 182, 232) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px',
+  'underline'
+]
+link ring [
+  true,
+  'rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(22, 27, 46) 0px 0px 0px 2px, rgb(168, 182, 232) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px',
+  'underline'
+]
+dark 1440 5 links, Tab and Shift+Tab both directions passed
+dark error {"refresh":1,"birth-profiles":1,"charts":1}
+dark 1440 Enter retry: charts only, recovered
+dark data {"refresh":1,"birth-profiles":1,"charts":1}
+link ring [
+  true,
+  'rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(22, 27, 46) 0px 0px 0px 2px, rgb(168, 182, 232) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px',
+  'underline'
+]
+link ring [
+  true,
+  'rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(22, 27, 46) 0px 0px 0px 2px, rgb(168, 182, 232) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px',
+  'underline'
+]
+dark 375 5 links, Tab and Shift+Tab both directions passed
+dark error {"refresh":1,"birth-profiles":1,"charts":1}
+dark 375 Enter retry: charts only, recovered
+dark data {"refresh":1,"birth-profiles":1,"charts":1}
+link ring [
+  true,
+  'rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(22, 27, 46) 0px 0px 0px 2px, rgb(168, 182, 232) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px',
+  'underline'
+]
+link ring [
+  true,
+  'rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(22, 27, 46) 0px 0px 0px 2px, rgb(168, 182, 232) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px',
+  'underline'
+]
+dark 320 5 links, Tab and Shift+Tab both directions passed
+dark error {"refresh":1,"birth-profiles":1,"charts":1}
+dark 320 Enter retry: charts only, recovered
+PASS keyboard 6 cases
+exit=0 2026-12-30T08:55:33.6565835+07:00
