@@ -45,7 +45,10 @@ export function useFocusTrap({
         const focusableElements =
           container.querySelectorAll<HTMLElement>(FOCUSABLE_ELEMENTS);
         if (focusableElements.length > 0) {
-          focusableElements[0]?.focus();
+          const preferred = Array.from(focusableElements).find((el) =>
+            el.hasAttribute("data-initial-focus"),
+          );
+          (preferred ?? focusableElements[0])?.focus();
         } else {
           container.focus(); // container itself needs tabIndex={-1} for this to work
         }

@@ -1,4 +1,4 @@
-import { screen, waitFor } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { HttpResponse } from "msw";
 import { Route, Routes } from "react-router-dom";
@@ -25,11 +25,58 @@ describe("BirthProfilesPage", () => {
 
     renderWithProviders(<BirthProfilesPage />);
 
-    // Since we don't have text on skeletons, we check for aria-busy or custom test ids, or just expect the headings
     expect(screen.getByText("Hồ sơ sinh của tôi")).toBeInTheDocument();
-    // In our component, we render skeletons when isLoading is true. Skeletons have standard tailwind classes like animate-pulse.
-    // Instead of querying exact Skeleton nodes, we can just ensure it doesn't crash.
+    const loading = screen.getByRole("status");
+    expect(loading).toHaveAttribute("aria-busy", "true");
+    expect(
+      loading.querySelectorAll(':scope > [aria-hidden="true"]'),
+    ).toHaveLength(6);
   });
+
+  it.each([1, 6, 10])(
+    "keeps all %i profiles and action targets in order",
+    async (count) => {
+      const items = Array.from({ length: count }, (_, i) =>
+        mockBirthProfile({
+          id: String(i),
+          label: "Hồ sơ " + i,
+          fullName:
+            i === 0 ? null : "Nguyễn Thị Ánh Nguyệt ".repeat(3).trim() + i,
+          placeName: "Thành phố Hồ Chí Minh, Việt Nam".repeat(3),
+          isBirthTimeKnown: i !== 0,
+          birthTime: i === 1 ? null : "14:30:00",
+        }),
+      );
+      server.use(
+        mockListBirthProfiles(() =>
+          HttpResponse.json({ items, total: count, page: 1, pageSize: 10 }),
+        ),
+      );
+      renderWithProviders(<BirthProfilesPage />);
+      const rows = await screen.findAllByRole("listitem");
+      expect(rows).toHaveLength(count);
+      expect(screen.queryByText("Trang sau")).toBeNull();
+      const user = userEvent.setup();
+      screen.getByRole("link", { name: "Tạo hồ sơ mới" }).focus();
+      for (const [i, row] of rows.entries()) {
+        const profile = items[i]!;
+        const name = profile.fullName ?? profile.label;
+        expect(
+          within(row).getByRole("heading", { name, level: 2 }),
+        ).toBeVisible();
+        expect(row).toHaveTextContent(profile.placeName);
+        expect(row.textContent?.includes("14:30")).toBe(i > 1);
+        for (const action of [
+          "Tính lá số cho hồ sơ ",
+          "Sửa hồ sơ ",
+          "Xóa hồ sơ ",
+        ]) {
+          await user.tab();
+          expect(document.activeElement).toHaveAccessibleName(action + name);
+        }
+      }
+    },
+  );
 
   it("renders error state when fetch fails", async () => {
     server.use(
@@ -236,6 +283,50 @@ describe("BirthProfilesPage", () => {
 
     // Profile still there
     expect(screen.getByText("To Keep")).toBeInTheDocument();
+  });
+
+  it("prevents duplicate delete but preserves Escape while pending", async () => {
+    const user = userEvent.setup();
+    const profile = mockBirthProfile({ id: "p1", fullName: "Mẫu" });
+    let calls = 0;
+    let release!: () => void;
+    const pending = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    server.use(
+      mockListBirthProfiles(() =>
+        HttpResponse.json({
+          items: [profile],
+          total: 1,
+          page: 1,
+          pageSize: 10,
+        }),
+      ),
+      mockDeleteBirthProfile(async () => {
+        calls++;
+        await pending;
+        return new HttpResponse(null, { status: 500 });
+      }),
+    );
+    renderWithProviders(<BirthProfilesPage />);
+    const trigger = await screen.findByRole("button", {
+      name: "Xóa hồ sơ Mẫu",
+    });
+    await user.click(trigger);
+    await waitFor(() =>
+      expect(screen.getByRole("button", { name: "Hủy" })).toHaveFocus(),
+    );
+    const confirm = within(screen.getByRole("dialog")).getByRole("button", {
+      name: "Xóa",
+    });
+    await user.dblClick(confirm);
+    expect(confirm).toBeDisabled();
+    await user.keyboard("{Escape}");
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(trigger).toBeDisabled();
+    release();
+    await waitFor(() => expect(trigger).toBeEnabled());
+    expect(calls).toBe(1);
   });
 
   it("handles deletion failure", async () => {

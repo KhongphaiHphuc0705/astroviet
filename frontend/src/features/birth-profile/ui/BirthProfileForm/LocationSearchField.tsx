@@ -81,9 +81,9 @@ export function LocationSearchField({
   if (selectedLocation) {
     return (
       <div className="flex flex-col gap-1.5">
-        <span className="text-body-sm font-medium">Nơi sinh</span>
-        <div className="flex items-center justify-between rounded-md border border-strong bg-surface px-4 py-2">
-          <span className="truncate text-body-md">
+        <span className="text-body-md font-medium">Nơi sinh</span>
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-input-boundary bg-surface px-4 py-2">
+          <span className="min-w-0 flex-1 text-body-md wrap-anywhere">
             {selectedLocation.placeName}
           </span>
           <Button
@@ -118,8 +118,8 @@ export function LocationSearchField({
           htmlFor="birthLocation-input"
           className={
             isBirthDateValid
-              ? "flex items-center gap-1 text-body-sm font-medium text-primary uppercase"
-              : "flex cursor-not-allowed items-center gap-1 text-body-sm font-medium text-primary uppercase opacity-50"
+              ? "flex items-center gap-1 text-body-md font-medium text-primary"
+              : "flex cursor-not-allowed items-center gap-1 text-body-md font-medium text-secondary"
           }
         >
           Nơi sinh
@@ -127,7 +127,10 @@ export function LocationSearchField({
         <div ref={containerRef} className="relative w-full">
           <Input
             id="birthLocation-input"
-            ref={inputRef}
+            ref={(node) => {
+              inputRef.current = node;
+              field.ref(node);
+            }}
             value={query}
             onChange={(e) => {
               setQuery(e.target.value);
@@ -148,7 +151,12 @@ export function LocationSearchField({
             }
             disabled={!isBirthDateValid}
             error={error?.message}
-            helperText="Chỉ nhập tỉnh/thành phố hoặc quận/huyện, không nhập địa chỉ nhà riêng/họ tên."
+            helperText={
+              <span className="text-secondary">
+                Chỉ nhập tỉnh/thành phố hoặc quận/huyện, không nhập địa chỉ nhà
+                riêng/họ tên.
+              </span>
+            }
             autoComplete="off"
             role="combobox"
             aria-expanded={isOpen}
@@ -162,7 +170,8 @@ export function LocationSearchField({
         createPortal(
           <div
             ref={popupRef}
-            className="absolute z-dropdown"
+            className="absolute z-dropdown wrap-anywhere"
+            data-app-layout=""
             style={{
               top: positionStyles.top,
               left: positionStyles.left,
@@ -193,7 +202,7 @@ export function LocationSearchField({
                   <span className="ml-2 text-body-sm">Đang tìm kiếm...</span>
                 </div>
               ) : data && data.length === 0 && query.trim().length >= 2 ? (
-                <div className="py-4 text-center text-body-sm text-muted">
+                <div className="py-4 text-center text-body-sm text-secondary">
                   Không tìm thấy địa điểm phù hợp
                 </div>
               ) : data && data.length > 0 ? (
@@ -211,7 +220,7 @@ export function LocationSearchField({
                         }
                       }}
                       tabIndex={0}
-                      className="cursor-pointer px-4 py-2 text-body-md text-primary transition-colors hover:bg-surface-hover"
+                      className="flex min-h-hit-area cursor-pointer items-center px-4 py-2 text-body-md text-primary transition-colors hover:bg-surface-hover focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-inset"
                     >
                       {suggestion.placeName}
                     </li>

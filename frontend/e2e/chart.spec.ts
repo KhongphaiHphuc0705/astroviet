@@ -505,8 +505,14 @@ test.describe("Primary E2E Scenario 2: Degraded / Unknown Birth Time Journey", (
     await timeCheckbox.uncheck();
 
     // Verify birthTime input is disabled
-    const timeInput = page.getByLabel("Giờ sinh *");
+    const timeInput = page.getByRole("textbox", {
+      name: "Giờ sinh",
+      exact: true,
+    });
     await expect(timeInput).toBeDisabled();
+    await expect(timeInput).toHaveAccessibleDescription(
+      "Chưa biết giờ sinh nên không cần nhập giờ.",
+    );
 
     // Mock location search API
     await page.route("**/api/v1/locations/search**", (route) =>

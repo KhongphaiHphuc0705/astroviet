@@ -85,7 +85,7 @@ export function Modal({
       {/* Overlay Backdrop */}
       <div
         className={cn(
-          "absolute inset-0 bg-overlay backdrop-blur-sm transition-opacity duration-slow",
+          "absolute inset-0 bg-overlay backdrop-blur-sm transition-opacity duration-slow motion-reduce:transition-none",
           isClosing ? "opacity-0" : "opacity-100",
         )}
         onClick={() => {
@@ -104,15 +104,17 @@ export function Modal({
         aria-describedby={description ? descId : undefined}
         tabIndex={-1}
         className={cn(
-          "relative z-modal flex max-h-[100dvh] flex-col overflow-hidden rounded-md border border-subtle bg-surface shadow-level-3 transition-all duration-slow",
+          "relative z-modal flex max-h-[100dvh] flex-col overflow-hidden rounded-md border border-subtle bg-surface wrap-anywhere shadow-level-3 transition-all duration-slow motion-reduce:transition-none motion-reduce:[&_*]:transition-none",
           sizeClasses[size],
-          isClosing ? "scale-95 opacity-0" : "scale-100 opacity-100",
+          isClosing
+            ? "scale-95 opacity-0 motion-reduce:scale-100"
+            : "scale-100 opacity-100",
         )}
         data-testid="modal-container"
       >
         {/* Header */}
         <div className="flex shrink-0 items-start justify-between border-b border-subtle px-6 py-4">
-          <div className="flex flex-col gap-1 pr-6">
+          <div className="flex min-w-0 flex-col gap-1 pr-6">
             <h2
               id={titleId}
               className={cn(

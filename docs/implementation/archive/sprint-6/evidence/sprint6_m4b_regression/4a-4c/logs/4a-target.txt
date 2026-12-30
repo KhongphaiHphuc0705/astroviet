@@ -1,0 +1,50 @@
+2026-12-30T10:07:44.1961234+07:00 > npm run test -- src/pages/app/profiles/page.test.tsx --reporter=verbose
+
+> frontend@0.5.0 test
+> vitest run --passWithNoTests src/pages/app/profiles/page.test.tsx --reporter=verbose
+
+The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
+
+ RUN  v4.1.12 <work>/frontend
+
+ ✓ src/pages/app/profiles/page.test.tsx > BirthProfilesPage > renders loading state initially 173ms
+ ✓ src/pages/app/profiles/page.test.tsx > BirthProfilesPage > keeps all 1 profiles and action targets in order 191ms
+ ✓ src/pages/app/profiles/page.test.tsx > BirthProfilesPage > keeps all 6 profiles and action targets in order 725ms
+ ✓ src/pages/app/profiles/page.test.tsx > BirthProfilesPage > keeps all 10 profiles and action targets in order 1131ms
+ ✓ src/pages/app/profiles/page.test.tsx > BirthProfilesPage > renders error state when fetch fails 36ms
+ ✓ src/pages/app/profiles/page.test.tsx > BirthProfilesPage > renders empty state if no profiles 45ms
+ ✓ src/pages/app/profiles/page.test.tsx > BirthProfilesPage > renders list of profiles and handles pagination 97ms
+ ✓ src/pages/app/profiles/page.test.tsx > BirthProfilesPage > handles deletion flow correctly and shows label in modal 137ms
+ ✓ src/pages/app/profiles/page.test.tsx > BirthProfilesPage > handles deletion cancellation 499ms
+stderr | src/pages/app/profiles/page.test.tsx > BirthProfilesPage > handles deletion failure
+[reportError] (TanStack Query Mutation) ApiError: Request failed with status code 500
+    at <work>/frontend/src/shared/api/client.ts:85:22
+    at async Axios.request (file:///<work>/frontend/node_modules/axios/lib/core/Axios.js:77:14)
+    at async deleteBirthProfile (<work>/frontend/src/features/birth-profile/api/deleteBirthProfile.ts:4:3)
+    at Axios.request (file:///<work>/frontend/node_modules/axios/lib/core/Axios.js:83:43)
+    at async deleteBirthProfile (<work>/frontend/src/features/birth-profile/api/deleteBirthProfile.ts:4:3) {
+  status: 500,
+  errorCode: 'UNKNOWN_ERROR',
+  title: 'Request failed with status code 500',
+  detail: undefined,
+  fieldErrors: undefined,
+  retryAfter: undefined
+}
+
+ ✓ src/pages/app/profiles/page.test.tsx > BirthProfilesPage > handles deletion failure 200ms
+ ✓ src/pages/app/profiles/page.test.tsx > BirthProfilesPage > automatically retreats to previous page if last item on current page is deleted 339ms
+ ✓ src/pages/app/profiles/page.test.tsx > BirthProfilesPage > navigates to previous page when clicking Prev 145ms
+ ✓ src/pages/app/profiles/page.test.tsx > BirthProfilesPage > calls refetch when clicking Retry on list error 94ms
+ ✓ src/pages/app/profiles/page.test.tsx > BirthProfilesPage > navigates to new profile page when clicking Create in empty state 110ms
+ ✓ src/pages/app/profiles/page.test.tsx > BirthProfilesPage > Group P: Calculate Chart Action Integration (F4-M3.2) > P1: renders 'Tính lá số' button on each profile card 44ms
+ ✓ src/pages/app/profiles/page.test.tsx > BirthProfilesPage > Group P: Calculate Chart Action Integration (F4-M3.2) > P2: opens CalculateChartDialog with correct profile name when clicked 114ms
+ ✓ src/pages/app/profiles/page.test.tsx > BirthProfilesPage > Group P: Calculate Chart Action Integration (F4-M3.2) > P3: displays unknown time notice in dialog when profile has isBirthTimeKnown: false 102ms
+ ✓ src/pages/app/profiles/page.test.tsx > BirthProfilesPage > Group P: Calculate Chart Action Integration (F4-M3.2) > P4: preserves existing 'Sửa' and 'Xóa' actions functionality alongside new button 91ms
+ ✓ src/pages/app/profiles/page.test.tsx > BirthProfilesPage > Group P: Calculate Chart Action Integration (F4-M3.2) > P5: closes dialog on Cancel and resets to Placidus upon reopening 298ms
+
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  10:07:47
+   Duration  14.33s (transform 1.84s, setup 1.71s, import 3.77s, tests 4.58s, environment 3.80s)
+
+exit=0 2026-12-30T10:08:01.4987524+07:00

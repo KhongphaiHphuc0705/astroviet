@@ -1,0 +1,1 @@
+2026-12-30T15:31:10.2037144+07:00 base b3c1d5150243d487b9f15e713e5ea1a1d758f9a2 | SHA256 matches tested frontend for 17 files. Verified PNG SHA256, lengths and IHDR for 70 images (22 repo, 48 external). Checked 110 viewport rows and 41 contrast thresholds. Exit 0 in 26 logs, first E2E failure excerpt retained separately. Matrix references resolved: 65.

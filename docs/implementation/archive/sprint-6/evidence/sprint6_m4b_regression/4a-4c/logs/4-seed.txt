@@ -1,0 +1,12 @@
+> astroviet-backend@0.4.0 prisma:seed:content
+> tsx prisma/seed-content.ts
+
+Reading content from: <home>\.codex\visualizations\2026\10\30\01a18bfe-bec4-7792-95e2-c822dc1ab471\s642bcd\clean\backend\prisma\content\interpretations.vi.json
+Validating content...
+Validation passed!
+Coverage: 252/252
+Placeholder count: 0
+Connecting to database...
+Seeding content to database...
+Seed successful! Outcome: inserted, Count: 252
+exit=0

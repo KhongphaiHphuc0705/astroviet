@@ -2,6 +2,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { render, screen, act, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
+import { axe } from "vitest-axe";
 
 import { createQueryClient } from "@shared/api/queryClient";
 import { server } from "@test/msw-server";
@@ -20,7 +21,9 @@ describe("BirthProfileForm Integration", () => {
   });
 
   afterEach(() => {
-    vi.runOnlyPendingTimers();
+    act(() => {
+      vi.runOnlyPendingTimers();
+    });
     vi.useRealTimers();
     queryClient.clear();
   });
@@ -29,13 +32,41 @@ describe("BirthProfileForm Integration", () => {
     props: Partial<React.ComponentProps<typeof BirthProfileForm>> = {},
   ) => {
     const onSubmit = vi.fn();
-    render(
+    const { container } = render(
       <QueryClientProvider client={queryClient}>
         <BirthProfileForm onSubmit={onSubmit} {...props} />
       </QueryClientProvider>,
     );
-    return { onSubmit };
+    return { onSubmit, container };
   };
+
+  it("announces both steps, preserves unknown time on back and focuses errors in field order", async () => {
+    const { container } = renderComponent();
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    expect(screen.getByRole("status")).toHaveTextContent("Bước 1/2");
+    expect(await axe(container)).toHaveNoViolations();
+    await user.click(screen.getByText("Tiếp tục"));
+    const name = screen.getByLabelText(/Họ và tên/);
+    await waitFor(() => expect(name).toHaveFocus());
+    await user.type(name, "Nguyễn Minh{Enter}");
+    expect(await screen.findByText("Bước 2/2")).toBeVisible();
+    await user.click(screen.getByText("Hoàn tất"));
+    const date = screen.getByLabelText(/^Ngày sinh/);
+    expect(date).toHaveFocus();
+    await user.type(date, "1998-08-15");
+    await user.click(screen.getByText("Hoàn tất"));
+    expect(screen.getByLabelText(/^Giờ sinh/)).toHaveFocus();
+    await user.click(screen.getByRole("checkbox"));
+    await user.click(screen.getByText("Hoàn tất"));
+    await waitFor(() => expect(screen.getByRole("combobox")).toHaveFocus());
+    await user.click(screen.getByText("Quay lại"));
+    await user.click(screen.getByText("Tiếp tục"));
+    expect(screen.getByLabelText(/^Ngày sinh/)).toHaveValue("1998-08-15");
+    expect(screen.getByLabelText(/^Giờ sinh/)).toHaveAccessibleDescription(
+      /Chưa biết giờ sinh/,
+    );
+    expect(await axe(container)).toHaveNoViolations();
+  });
 
   it("handles birth time toggle correctly (Case A and B)", async () => {
     const user = userEvent.setup();
