@@ -1,0 +1,11 @@
+2026-12-30T15:47:40.8888463+07:00 > npm run test:e2e -- --reporter=list --retries=0
+[excerpt]
+  x  68 [chromium] › e2e\knowledge-base.spec.ts:604:3 › Knowledge Base Article Detail (/knowledge/:slug) › Scenario D (F6.6.6 T6.2, KB-AC-37): Data-driven detail check across all 15 manifest articles (30.6s)
+    Test timeout of 30000ms exceeded.
+    Error: page.goto: Test timeout of 30000ms exceeded.
+      - navigating to "http://localhost:5173/knowledge/major-aspects", waiting until "load"
+  1 failed
+    [chromium] › e2e\knowledge-base.spec.ts:604:3 › Knowledge Base Article Detail (/knowledge/:slug) › Scenario D (F6.6.6 T6.2, KB-AC-37): Data-driven detail check across all 15 manifest articles
+  1 skipped
+  90 passed (6.4m)
+exit=1 2026-12-30T15:54:10.6896093+07:00

@@ -140,6 +140,8 @@ test.describe("Chart List Two-Account Isolation Flow", () => {
 
     const responseA = await responsePromiseA;
     expect(responseA.status()).toBe(200);
+    const params = new URL(responseA.url()).searchParams;
+    expect(params.get("pageSize")).toBe("12");
     const dataA = (await responseA.json()) as {
       total: number;
       items: Array<{ id: string }>;
@@ -154,6 +156,17 @@ test.describe("Chart List Two-Account Isolation Flow", () => {
     ).toBeVisible();
     await expect(pageA.getByRole("heading", { name: "Hồ sơ A" })).toBeVisible();
     await expect(pageA.getByText("Placidus")).toBeVisible();
+
+    const main = pageA.getByRole("main");
+    const row = main.getByRole("listitem");
+    await expect(row).toHaveCount(1);
+    await expect(
+      row.getByRole("heading", { level: 2, name: "Hồ sơ A" }),
+    ).toBeVisible();
+    await expect(row.locator("time[datetime]")).toBeVisible();
+    await expect(row.getByRole("link")).toHaveCount(1);
+    await row.getByRole("heading").click();
+    await expect(pageA).toHaveURL(/\/app\/charts$/);
 
     const viewLink = pageA.getByRole("link", { name: /xem lá số/i });
     await expect(viewLink).toBeVisible();

@@ -1,4 +1,4 @@
-export { ChartList, type ChartListProps } from "./ChartList";
+export { ChartList, ChartListSkeleton, type ChartListProps } from "./ChartList";
 export { ChartListItem, type ChartListItemProps } from "./ChartListItem";
 export {
   resolveChartProfileLabel,

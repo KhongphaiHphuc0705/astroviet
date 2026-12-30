@@ -1,0 +1,41 @@
+.list {
+  container-type: inline-size;
+  display: grid;
+  gap: 12px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  justify-items: start;
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--radius-lg);
+  overflow-wrap: anywhere;
+}
+
+@container (min-width: 640px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) 128px 224px;
+    gap: 16px;
+    padding: 16px 20px;
+  }
+
+  .row > :last-child {
+    grid-column: 1 / -1;
+    justify-self: end;
+  }
+}
+
+@container (min-width: 1024px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) 160px 240px 128px;
+    min-height: 80px;
+    padding-inline: 24px;
+  }
+
+  .row > :last-child {
+    grid-column: auto;
+  }
+}
