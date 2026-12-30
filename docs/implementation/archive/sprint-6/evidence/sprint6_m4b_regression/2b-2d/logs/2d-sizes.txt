@@ -1,0 +1,27 @@
+2026-12-29T21:17:56.6903890+07:00 frontend> node node_modules/sizes.cjs
+The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
+9:18:03 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+Chromium 161.0.8219.4
+9:18:05 PM [vite] (client) [optimizer] scanning dependencies...
+9:18:13 PM [vite] (client) [optimizer] bundling dependencies...
+light,expanded,1440,1440,64,1,1,8,76,44
+light,collapsed,1440,1440,64,1,1,8,47,44
+light,expanded,1024,1024,64,1,1,8,76,44
+light,collapsed,1024,1024,64,1,1,8,47,44
+light,default,768,768,64,1,0,4,44,44
+light,drawer,768,768,64,1,1,5,44,44
+light,default,375,375,64,1,0,4,44,44
+light,drawer,375,375,64,1,1,5,44,44
+light,default,320,320,64,1,0,4,44,44
+light,drawer,320,320,64,1,1,5,44,44
+dark,expanded,1440,1440,64,1,1,8,76,44
+dark,collapsed,1440,1440,64,1,1,8,47,44
+dark,expanded,1024,1024,64,1,1,8,76,44
+dark,collapsed,1024,1024,64,1,1,8,47,44
+dark,default,768,768,64,1,0,4,44,44
+dark,drawer,768,768,64,1,1,5,44,44
+dark,default,375,375,64,1,0,4,44,44
+dark,drawer,375,375,64,1,1,5,44,44
+dark,default,320,320,64,1,0,4,44,44
+dark,drawer,320,320,64,1,1,5,44,44
+exit=0 2026-12-29T21:18:47.5322534+07:00

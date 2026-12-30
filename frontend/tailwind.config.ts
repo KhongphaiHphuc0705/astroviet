@@ -33,6 +33,8 @@ export default {
       "auth-action-pressed": "var(--color-auth-action-pressed)",
       "marketing-action-hover": "var(--color-marketing-action-hover)",
       "marketing-action-pressed": "var(--color-marketing-action-pressed)",
+      "app-action-hover": "var(--color-app-action-hover)",
+      "app-action-pressed": "var(--color-app-action-pressed)",
       "input-boundary": "var(--color-input-boundary)",
       "input-hint": "var(--color-input-hint)",
       "header-brand": "var(--color-header-brand)",
@@ -159,6 +161,7 @@ export default {
       }
       addVariant("auth", "[data-auth-layout] &");
       addVariant("marketing", "[data-marketing-layout] &");
+      addVariant("app", "[data-app-layout] &");
     }),
   ],
 } satisfies Config;

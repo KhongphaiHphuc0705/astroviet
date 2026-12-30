@@ -1,0 +1,4 @@
+> astroviet-backend@0.4.0 build
+> node ./node_modules/typescript7/bin/tsc -p tsconfig.json
+
+exit=0

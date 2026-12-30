@@ -91,6 +91,25 @@ export const Button = forwardRef<HTMLElement, ButtonProps>(
             "bg-danger text-on-accent hover:opacity-90 active:opacity-80",
           variant === "link" &&
             "bg-transparent text-accent-action underline-offset-4 hover:underline auth:hover:text-auth-action-hover auth:focus-visible:underline auth:active:text-auth-action-pressed marketing:hover:text-marketing-action-hover marketing:focus-visible:underline marketing:active:text-marketing-action-pressed",
+          "app:min-h-hit-area app:min-w-hit-area app:focus-visible:ring-offset-2 app:focus-visible:ring-offset-surface app:disabled:opacity-100",
+          (variant === "primary" || variant === "danger") &&
+            "app:hover:opacity-100 app:active:opacity-100",
+          variant === "primary" &&
+            !disabled &&
+            !isLoading &&
+            "app:hover:bg-app-action-hover app:active:bg-app-action-pressed",
+          variant === "danger" &&
+            !disabled &&
+            !isLoading &&
+            "app:underline-offset-4 app:hover:underline app:active:underline",
+          variant === "secondary" && "app:border-input-boundary",
+          (variant === "secondary" || variant === "ghost") &&
+            "app:hover:bg-surface-hover",
+          variant === "link" &&
+            !disabled &&
+            !isLoading &&
+            "app:hover:text-app-action-hover app:focus-visible:underline app:active:text-app-action-pressed",
+          disabled && !isLoading && "app:bg-surface-hover app:text-secondary",
           className,
         )}
         {...props}

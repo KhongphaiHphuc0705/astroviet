@@ -277,6 +277,14 @@
     --color-input-boundary: var(--color-auth-input-boundary);
     --color-input-hint: var(--color-text-secondary);
   }
+
+  [data-app-layout] {
+    --color-accent-action: var(--color-marketing-action);
+    --color-app-action-hover: var(--color-marketing-action-hover);
+    --color-app-action-pressed: var(--color-marketing-action-pressed);
+    --color-input-boundary: var(--color-auth-input-boundary);
+    --color-input-hint: var(--color-text-secondary);
+  }
 }
 
 @layer components {

@@ -1,9 +1,11 @@
-import { fireEvent, screen, within } from "@testing-library/react";
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { Route, Routes } from "react-router-dom";
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, vi } from "vitest";
 
 import { GEONAMES_URL, SOURCE_REPO_URL } from "@shared/config/constants";
 import { useUiStore } from "@shared/stores/uiStore";
+import { Modal } from "@shared/ui/Modal";
 import { renderWithProviders } from "@test/render";
 
 import { AppLayout } from "./index";
@@ -62,8 +64,62 @@ describe("AppLayout", () => {
     const overlay = screen.getByTestId("drawer-overlay");
     fireEvent.click(overlay);
 
-    // Just testing it can be clicked without errors.
-    // Note: To properly test state changes we'd need to mock/reset zustand store
+    expect(menuBtn).toHaveAttribute("aria-expanded", "false");
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("traps both Tab directions, restores focus and releases the scroll lock", async () => {
+    const user = userEvent.setup();
+    const before = document.body.style.overflow;
+    renderWithProviders(<AppLayout>Content</AppLayout>);
+    const menu = screen.getByRole("button", { name: "Menu" });
+    await user.click(menu);
+    const dialog = screen.getByRole("dialog", { name: "Menu" });
+    expect(dialog).toHaveAttribute("aria-modal", "true");
+    expect(menu).toHaveAttribute("aria-controls", dialog.id);
+    expect(menu.closest("[inert]")).not.toBeNull();
+    expect(document.body.style.overflow).toBe("hidden");
+    const close = within(dialog).getByRole("button", { name: "Đóng menu" });
+    await waitFor(() => expect(close).toHaveFocus());
+    await user.tab({ shift: true });
+    expect(within(dialog).getByRole("link", { name: "Cài đặt" })).toHaveFocus();
+    await user.tab();
+    expect(close).toHaveFocus();
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(menu).toHaveFocus());
+    expect(document.body.style.overflow).toBe(before);
+    expect(menu.closest("[inert]")).toBeNull();
+    expect(useUiStore.getState().mobileDrawerOpen).toBe(false);
+  });
+
+  it("handles Escape only in the top portal, keeping the drawer open", async () => {
+    const onClose = vi.fn();
+    const view = (open: boolean) => (
+      <AppLayout>
+        <Modal title="Confirm" isOpen={open} onClose={onClose} />
+      </AppLayout>
+    );
+    const { rerender, unmount } = renderWithProviders(view(false));
+    fireEvent.click(screen.getByRole("button", { name: "Menu" }));
+    await waitFor(() =>
+      expect(screen.getByLabelText("Đóng menu")).toHaveFocus(),
+    );
+    rerender(view(true));
+    const modal = await screen.findByRole("dialog", { name: "Confirm" });
+    expect(modal.closest("[data-app-layout]")).not.toBeNull();
+    await waitFor(() =>
+      expect(within(modal).getByLabelText("Đóng")).toHaveFocus(),
+    );
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(onClose).toHaveBeenCalledTimes(1);
+    expect(useUiStore.getState().mobileDrawerOpen).toBe(true);
+    rerender(view(false));
+    await waitFor(() =>
+      expect(screen.getByLabelText("Đóng menu")).toHaveFocus(),
+    );
+    unmount();
+    expect(document.body.style.position).toBe("");
+    expect(useUiStore.getState().mobileDrawerOpen).toBe(false);
   });
 
   it("can toggle mobile drawer", () => {
@@ -108,7 +164,7 @@ describe("AppLayout", () => {
   // AC-2: Mobile nav contains "Hồ sơ sinh" link
   it("renders Hồ sơ sinh link in mobile nav landmark", () => {
     renderWithProviders(<AppLayout>Dashboard Content</AppLayout>);
-
+    fireEvent.click(screen.getByRole("button", { name: "Menu" }));
     const mobileNav = screen.getByRole("navigation", {
       name: "Điều hướng chính (Mobile)",
     });
@@ -151,6 +207,54 @@ describe("AppLayout", () => {
     expect(screen.getByTestId("profiles-page")).toBeInTheDocument();
   });
 
+  it.each([
+    ["/app", "Bảng điều khiển"],
+    ["/app/profiles", "Hồ sơ sinh"],
+    ["/app/profiles/new", "Hồ sơ sinh"],
+    ["/app/profiles/123/edit", "Hồ sơ sinh"],
+    ["/app/charts/123", "Lá số của tôi"],
+    ["/app/settings", "Cài đặt"],
+  ])(
+    "marks only the matching branch at %s and names collapsed icons",
+    (path, active) => {
+      renderWithProviders(<AppLayout>Content</AppLayout>, {
+        initialEntries: [path],
+      });
+      fireEvent.click(screen.getByRole("button", { name: "Thu gọn sidebar" }));
+      const nav = within(
+        screen.getByRole("navigation", { name: "Điều hướng chính" }),
+      );
+      for (const label of [
+        "Bảng điều khiển",
+        "Hồ sơ sinh",
+        "Lá số của tôi",
+        "Cài đặt",
+      ]) {
+        expect(nav.getByRole("link", { name: label })).toHaveAttribute(
+          "title",
+          label,
+        );
+      }
+      expect(nav.getByRole("link", { current: "page" })).toHaveAccessibleName(
+        active,
+      );
+      fireEvent.click(screen.getByRole("button", { name: "Menu" }));
+      const mobile = within(
+        screen.getByRole("navigation", { name: "Điều hướng chính (Mobile)" }),
+      );
+      expect(
+        mobile.getByRole("link", { current: "page" }),
+      ).toHaveAccessibleName(active);
+      const dashboard = mobile.getByRole("link", { name: "Bảng điều khiển" });
+      expect(dashboard).toHaveAttribute("href", "/app");
+      fireEvent.click(dashboard);
+      expect(useUiStore.getState().mobileDrawerOpen).toBe(false);
+      expect(nav.getByRole("link", { current: "page" })).toHaveAccessibleName(
+        "Bảng điều khiển",
+      );
+    },
+  );
+
   // L1: Desktop nav contains "Lá số của tôi" link
   it("L1: renders Lá số của tôi link in desktop nav landmark", () => {
     renderWithProviders(<AppLayout>Dashboard Content</AppLayout>);
@@ -166,7 +270,7 @@ describe("AppLayout", () => {
   // L2: Mobile nav contains "Lá số của tôi" link
   it("L2: renders Lá số của tôi link in mobile nav landmark", () => {
     renderWithProviders(<AppLayout>Dashboard Content</AppLayout>);
-
+    fireEvent.click(screen.getByRole("button", { name: "Menu" }));
     const mobileNav = screen.getByRole("navigation", {
       name: "Điều hướng chính (Mobile)",
     });
@@ -259,7 +363,7 @@ describe("AppLayout", () => {
     ).toHaveAttribute("href", GEONAMES_URL);
   });
 
-  it("S6.3.5b: renders sticky 64px solid header with 44px Menu button, full static brand, and preserves KG-S6-12 dashboard link", () => {
+  it("S6.3.5b: renders sticky 64px solid header with 44px Menu button, full static brand, and routes the KG-S6-12 dashboard link to /app", () => {
     renderWithProviders(<AppLayout>Dashboard Content</AppLayout>);
 
     const header = screen.getByRole("banner");
@@ -283,12 +387,11 @@ describe("AppLayout", () => {
       "text-header-brand",
     );
 
-    // KG-S6-12 remains OPEN: dashboard link still points to "/"
     const desktopNav = screen.getByRole("navigation", {
       name: "Điều hướng chính",
     });
     expect(
       within(desktopNav).getByRole("link", { name: "Bảng điều khiển" }),
-    ).toHaveAttribute("href", "/");
+    ).toHaveAttribute("href", "/app");
   });
 });

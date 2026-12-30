@@ -1,5 +1,9 @@
 # Sprint 6 M4b · Exit Criteria Evidence Matrix
 
+**S6.4b.2b–2d · PASS · Owner đã duyệt · 2026-12-30 (UTC+7)**
+
+Base 2a đã duyệt và commit `e1182373bb4ad7832b58427274db2d2ce72d360a`. Owner duyệt nhóm 2b–2d ngày 2026-12-30. [Source theo từng bước](evidence/sprint6_m4b_regression/2b-2d/source.csv) · [Log](evidence/sprint6_m4b_regression/2b-2d/logs/) · [Tương phản](evidence/sprint6_m4b_regression/2b-2d/contrast.csv) · [Responsive](evidence/sprint6_m4b_regression/2b-2d/responsive.csv) · [8 ảnh](evidence/sprint6_m4b_regression/2b-2d/manifest.csv). KG-S6-12 đủ điều kiện đề xuất đóng, KG-S6-13 chờ biên bản thủ công. Chưa nghiệm thu G-A.
+
 **S6.4b.2a · PASS · Owner đã duyệt · 2026-12-29 (UTC+7)**
 
 [Kết quả kiểm tra](evidence/sprint6_m4b_regression/2a/verification.txt) · [Manifest 126 cặp ảnh](evidence/sprint6_m4b_regression/2a/manifest.csv) · [Số đo](evidence/sprint6_m4b_regression/2a/computed.csv) · [Log](evidence/sprint6_m4b_regression/2a/logs/). Đã đủ điều kiện bắt đầu 2b. Các kết quả 2a dưới đây bổ sung cho số liệu lịch sử, không thay bộ before của S6.4b.0.
@@ -20,6 +24,23 @@ Cập nhật 2026-12-28 (UTC+7) sau khi Owner duyệt thiết kế. Số liệu 
 - Các lệnh dưới dùng môi trường và SHA này trừ job BE ở §16. Log có mốc giờ, dòng lệnh, cwd và exit. Chuẩn hoá đường dẫn cá nhân, mã màu terminal và khoảng trắng cuối dòng. Script chụp/đo dùng một lần bên ngoài repo, xem quy trình §7–10.
 
 ## 2. Lệnh và kết quả thực chạy
+
+### S6.4b.2b–2d · Lượt chạy 2026-12-29, đối chiếu lại 2026-12-30 (UTC+7)
+
+G1, D-M4B-05/06/17 và phê duyệt 2a đã có. Từ commit 2a, dùng ba bản sao tích luỹ với fixture content cùng SHA. Trong log, `<work>/clean` chứa FE 2b và BE dùng chung, `<work>/2c` và `<work>/2d` chứa FE tương ứng. [Hash 11 file](evidence/sprint6_m4b_regression/2b-2d/source.csv) khớp từng byte giữa workspace và bản 2d đã test. Node 22.18.0, npm 10.9.3, CI=true cục bộ, HUSKY=0. Cài từ lockfile bằng npm ci, giữ nguyên cảnh báo engine của jsdom và undici.
+
+| Bước | Cài đặt | Kiểm tra tĩnh, cả ba exit 0 | Targeted | npm test, 189 file mỗi lượt |
+|---|---|---|---|---|
+| 2b | [ci](evidence/sprint6_m4b_regression/2b-2d/logs/frontend-ci.txt) | [format:check](evidence/sprint6_m4b_regression/2b-2d/logs/2b-format.txt) · [lint](evidence/sprint6_m4b_regression/2b-2d/logs/2b-lint.txt) · [typecheck](evidence/sprint6_m4b_regression/2b-2d/logs/2b-typecheck.txt) | [57/57](evidence/sprint6_m4b_regression/2b-2d/logs/2b-target.txt) | [1 636/1 636](evidence/sprint6_m4b_regression/2b-2d/logs/2b-test.txt) |
+| 2c | [ci](evidence/sprint6_m4b_regression/2b-2d/logs/2c-ci.txt) | [format:check](evidence/sprint6_m4b_regression/2b-2d/logs/2c-format.txt) · [lint](evidence/sprint6_m4b_regression/2b-2d/logs/2c-lint.txt) · [typecheck](evidence/sprint6_m4b_regression/2b-2d/logs/2c-typecheck.txt) | [24/24](evidence/sprint6_m4b_regression/2b-2d/logs/2c-target.txt) | [1 642/1 642](evidence/sprint6_m4b_regression/2b-2d/logs/2c-test.txt) |
+| 2d | [ci](evidence/sprint6_m4b_regression/2b-2d/logs/2d-ci.txt) | [format:check](evidence/sprint6_m4b_regression/2b-2d/logs/2d-format.txt) · [lint](evidence/sprint6_m4b_regression/2b-2d/logs/2d-lint.txt) · [typecheck](evidence/sprint6_m4b_regression/2b-2d/logs/2d-typecheck.txt) | [65/65](evidence/sprint6_m4b_regression/2b-2d/logs/2d-target.txt) | [1 644/1 644](evidence/sprint6_m4b_regression/2b-2d/logs/2d-test.txt) |
+
+Tất cả lượt cuối exit 0. 2b và 2d giới hạn 4 worker, 2c chạy 3 worker với pool threads. Có cảnh báo jsdom canvas/scrollTo và một cảnh báo khi dừng worker ChartViewerShell ở 2c. Không tăng timeout hay loại test. 2d đã sửa [cảnh báo ESLint về ref](evidence/sprint6_m4b_regression/2b-2d/logs/2d-lint-initial.txt) bằng cách lưu phần tử gọi khi kích hoạt bẫy focus. [File chẩn đoán tạm](evidence/sprint6_m4b_regression/2b-2d/logs/2d-lint-debug.txt) chỉ tồn tại trong bản sao và đã đưa ra ngoài trước lượt cuối.
+
+- Default Contract dùng [backend thật](evidence/sprint6_m4b_regression/2b-2d/logs/backend-ci.txt), [Prisma generate](evidence/sprint6_m4b_regression/2b-2d/logs/be-prisma-generate.txt), [7 migration](evidence/sprint6_m4b_regression/2b-2d/logs/be-prisma-deploy.txt), [seed 252/252](evidence/sprint6_m4b_regression/2b-2d/logs/be-prisma-seed-content.txt) và [BE build](evidence/sprint6_m4b_regression/2b-2d/logs/be-build.txt). PostgreSQL 16 riêng, API localhost:3000, CORS localhost:5173, rate limit và consent preview tắt ở môi trường test. Dữ liệu tài khoản tổng hợp.
+- [FE build](evidence/sprint6_m4b_regression/2b-2d/logs/2d-build.txt) kết thúc 21:18:41, PRERENDER OK, non-strict, sitemap 17 URL. [npm run test:e2e -- --reporter=list](evidence/sprint6_m4b_regression/2b-2d/logs/2d-e2e.txt) sau build, Chromium 161, 1 worker, 90 đạt, 0 lỗi, 1 bỏ qua đúng điều kiện `registration-consent.spec.ts`. Không tính lượt Preview riêng. Các lượt layout trước build chỉ dùng để chẩn đoán.
+
+### S6.4b.0 · Số liệu baseline
 
 | Nhóm | Lệnh và log | Exit | Kết quả |
 |---|---|---:|---|
@@ -97,7 +118,17 @@ Các lần thử trước trong [thư mục log](evidence/sprint6_m4b_regression
 | Copy, API EmptyState, Wheel và selector E2E | 16 TSX chỉ thay class và format, 126/126 cặp khớp chữ hiển thị sau chuẩn hoá khoảng trắng. Diff Wheel và e2e rỗng | PASS |
 | Lệnh nhóm | §2, §13 | PASS local cho 2a. Default E2E đến hạn cuối nhóm 2. CI chưa xác minh |
 
-Các task **2b–2d, 3, 4a–4c, 5, 6a–6f, 7, 8a–8b, 9a–9b, 10–12** chưa bắt đầu. 8c ngoài B.
+### S6.4b.2b–2d · F-02 và F-03
+
+| Task | AC và bằng chứng | Kết quả |
+|---|---|---|
+| 2b | [Button, link, viền Input và vòng focus](evidence/sprint6_m4b_regression/2b-2d/contrast.csv) · cả hai theme, trạng thái đặc, số đo §9 | PASS cho primitive và điều hướng đã đo. Các link riêng của Viewer ở §9 chờ nhóm 6 |
+| 2b | [Test token, Button, portal](evidence/sprint6_m4b_regression/2b-2d/logs/2b-target.txt) và [computed style](evidence/sprint6_m4b_regression/2b-2d/logs/2d-audit2.txt). API Button giữ nguyên. Wrapper Modal nhận scope từ context, không sửa #modal-root. Button sm trong App cao 44px, ngoài ba scope vẫn cao 36px, cả trong portal | PASS |
+| 2c | [Component](evidence/sprint6_m4b_regression/2b-2d/logs/2c-target.txt) kiểm một mục active mỗi nav, cả route con, tên truy cập và title khi thu gọn. [E2E 83](evidence/sprint6_m4b_regression/2b-2d/logs/2d-e2e.txt) đi từ /app/profiles về /app, kiểm cùng đối tượng document, reload vẫn active | PASS · Owner đã duyệt 2c (KG-S6-12) |
+| 2d | [Component](evidence/sprint6_m4b_regression/2b-2d/logs/2d-target.txt), [E2E 84](evidence/sprint6_m4b_regression/2b-2d/logs/2d-e2e.txt) và [đo DOM](evidence/sprint6_m4b_regression/2b-2d/logs/2d-sizes.txt) kiểm focus hai chiều, Escape, khoá cuộn, đổi route, Back, resize và reduced motion. Header M3 giữ 64px, Menu 44×44px | PASS Chromium · chờ biên bản Owner §10 |
+| 2b–2d | Lệnh §2, ảnh §7 và kiểm tra nhóm sau build | PASS local · chưa có CI cho workspace |
+
+Các task **3, 4a–4c, 5, 6a–6f, 7, 8a–8b, 9a–9b, 10–12** chưa bắt đầu. 8c ngoài B.
 
 ## 4. Route và UI coverage
 
@@ -167,6 +198,8 @@ Phạm vi chỉ là mẫu thiết kế. Chưa nghiệm thu triển khai, tương
 
 ## 7. Ảnh before và after
 
+**2b–2d · [Manifest](evidence/sprint6_m4b_regression/2b-2d/manifest.csv) · [Lượt chụp](evidence/sprint6_m4b_regression/2b-2d/logs/2d-audit2.txt).** 8 PNG, 204 133 byte, Chromium, DPR 1, reduced motion, tài khoản “Người dùng mẫu”. Đối chiếu [Profiles ở 2a](evidence/sprint6_m4b_regression/2a/images/m4b_after_profiles_empty_0_light_1440.png) với [sidebar mở Light](evidence/sprint6_m4b_regression/2b-2d/images/m4b_after_profiles_expanded_0_light_1440.png), [Dark](evidence/sprint6_m4b_regression/2b-2d/images/m4b_after_profiles_expanded_0_dark_1440.png), [Dashboard thu gọn](evidence/sprint6_m4b_regression/2b-2d/images/m4b_after_dashboard_collapsed_0_dark_1440.png), [drawer 375](evidence/sprint6_m4b_regression/2b-2d/images/m4b_after_dashboard_drawer_0_light_375.png) và [drawer 320](evidence/sprint6_m4b_regression/2b-2d/images/m4b_after_dashboard_drawer_0_dark_320.png). Ảnh shell giữa kỳ, chưa phải bộ nghiệm thu Dashboard và W03.
+
 **2a · [Manifest](evidence/sprint6_m4b_regression/2a/manifest.csv) · [Ảnh trong repo](evidence/sprint6_m4b_regression/2a/images/) · [Kiểm tra](evidence/sprint6_m4b_regression/2a/verification.txt).** 21 view/trạng thái × 3 khổ × 2 theme × 2 phase = 252 PNG, 30 083 843 byte. Gồm 14 view mức 1, thêm Landing, Login, Register, Profiles trống và dialog xoá, Viewer chọn Mặt Trời và lỗi router. Xem header đăng nhập trong ảnh Dashboard. Chromium vi-VN, Asia/Ho_Chi_Minh, DPR 1, reduced motion, viewport 1440×1000, 375×812, 320×700. Chụp toàn trang trừ dialog. Chờ font và liên kết đăng nhập trên header public sau khi ba cặp ảnh bài viết ban đầu lệch thời điểm bootstrap. Chụp lại cả hai phase. API giả lập qua Playwright với hồ sơ tổng hợp và chartFull.json, chặn chunk 404 để kích hoạt lỗi router. Đây là kiểm tra trình bày, chưa chạy Default E2E với backend thật cho nhóm 2.
 
 Giữ 37 cặp trong repo (5 479 120 byte). Bản đầy đủ và review.html nằm tại `%USERPROFILE%/.codex/visualizations/2026/10/30/01a18bfe-bec4-7792-95e2-c822dc1ab471/s642a/`, tương ứng tiền tố `local/` của manifest. Xác nhận nơi lưu bền vững trước khi đóng M4b. Bộ before gốc sau đây thuộc task 0.
@@ -178,6 +211,8 @@ Giữ 37 cặp trong repo (5 479 120 byte). Bản đầy đủ và review.html n
 - Fixture gồm danh sách rỗng, lỗi HTTP, delay cho skeleton, phân trang 12/13 mục, lỗi xác nhận xoá 403, từ chối tải lazy module 404 cho error boundary. KB rỗng dùng manifest loại nhóm aspects trong response ở browser theo KB-U14, chọn Góc chiếu. Không sửa file nguồn. Lỗi 500 dùng mã tổng hợp nên không dùng ảnh này xác nhận mapping backend.
 
 ## 8. Responsive
+
+**2c–2d · [20 mẫu DOM](evidence/sprint6_m4b_regression/2b-2d/responsive.csv)** trên /app/profiles trống, cao 812px, Light và Dark. 1024/1440 mở và thu gọn sidebar, 320/375/768 đóng và mở drawer. 20/20 có scrollWidth = innerWidth, header 64px và một h1. getBoundingClientRect của các nút header/main, nút và link sidebar hoặc điều khiển bên trong drawer đều ≥44×44px. Khi điều hướng được hiển thị có đúng một aria-current, khi drawer đóng trên mobile là 0 mục nhìn thấy. Kiểm cả Space mở Menu, Tab rồi Enter về /app.
 
 **2a.** Cả 252 ảnh có scrollWidth = innerWidth, SHA-256 và khổ PNG đã kiểm tra. Kiểm trực quan theo mẫu ở 320/375, gồm tiêu đề hồ sơ, nút tạo hồ sơ xuống dòng, form bước hai và dialog. Chưa đổi layout W03. Nút và tiêu đề dài có thể xuống hai dòng, cần xem lại ở 4a. Độ tương phản chữ phụ thuộc các bước sau.
 
@@ -237,6 +272,20 @@ Form tạo bước 2 rộng 1 072px tại 1440, 311px tại 375 và 256px tại 
 
 ## 9. Contrast và typography
 
+**2b · [108/108 phép đo đạt](evidence/sprint6_m4b_regression/2b-2d/contrast.csv) · [Chromium](evidence/sprint6_m4b_regression/2b-2d/logs/2d-audit2.txt).** Fixture tạm trong bản sao Vite render Button, Input và Modal thật trong/ngoài App, so với portal. Đo getComputedStyle, dùng hover, mouse down và Tab. Tính tỷ lệ từ độ chói tương đối sRGB trước khi làm tròn. Bao gồm 4 phép đo nav active trên trang thật. Các cột có ba số theo thứ tự mặc định / hover / nhấn.
+
+| Cặp màu | Light | Dark |
+|---|---|---|
+| Chữ trên primary | 5,072 / 6,012 / 7,571 | 7,847 / 9,117 / 6,469 |
+| Link trên surface | 5,072 / 6,012 / 7,571 | 7,306 / 8,489 / 6,023 |
+| Link trên canvas | 4,773 / 5,658 / 7,125 | 7,920 / 9,202 / 6,529 |
+| Chữ trên danger đặc, cả ba trạng thái | 5,319 | 5,894 |
+| Disabled trên surface-hover | 6,624 | 5,002 |
+| Viền Input thấp nhất giữa canvas và surface | 4,550 | 6,723 |
+| Vòng focus thấp nhất giữa canvas và surface | 7,605 | 8,552 |
+
+Button App và portal có cùng kết quả, opacity 1. Nút primary mặc định ngoài scope giữ #c08a3e / #d4a05e. Giữ ba cặp loại trừ ở 1a. Số liệu áp dụng cho control đã đo. Chữ phụ dùng `text-subtle` của Dashboard stub và EmptyState vẫn mờ, kiểm lại ở 3 và 4a. Link quay về Hồ sơ sinh ở detail và link nhóm Interpretation còn dùng `text-subtle` và `text-accent-primary` trực tiếp, cần kiểm và đổi sang màu đạt ngưỡng ở 6a/6e trước G-C. Chưa xác nhận tương phản toàn trang hay thay token toàn cục.
+
 **2a · [Computed style](evidence/sprint6_m4b_regression/2a/computed.csv) · [CSS trước và sau](evidence/sprint6_m4b_regression/2a/css.txt).** Chỉ số dưới đây là font-size / line-height, đơn vị px. Bảy probe trên 126 ảnh sau khớp cả hai theme. Cột selector trống khi màn hình không có phần tử hiển thị tương ứng.
 
 | Ánh xạ hoặc selector | Trước | Sau |
@@ -252,11 +301,15 @@ Tailwind khai báo alias tĩnh bằng addBase dùng chung cặp biến heading-s
 
 [Audit F-01](evidence/sprint6_m4b_before/logs/typography.txt) trên frontend/src ghi 17 file, text-display-sm ×7, text-body-base ×10, text-h3 ×2, text-body-xs ×15, text-heading-xs ×2. Không có selector tương ứng trong CSS build. Biến --text-body-md/lg được tham chiếu nhưng không khai báo. Token thực là --font-size-body-md/lg. Probe trực tiếp ở body cho md/lg 16px, sm 13px. Giá trị lg trùng 16px chưa chứng minh biến hợp lệ. Dashboard h1 16px ở baseline.
 
-Chưa đo lại contrast toàn bộ. KG-M6-08 Light 2,56:1 là số lịch sử. Giữ OPEN, chờ đo và Owner quyết định nếu cần ngoại lệ. Kiểm thêm portal vì Modal dùng #modal-root bên ngoài AppLayout.
+Chưa đo lại contrast toàn bộ. KG-M6-08 Light 2,56:1 là số lịch sử. Giữ OPEN, chờ đo và Owner quyết định nếu cần ngoại lệ. Đã kiểm portal của Modal trong 2b ở đầu §9.
 
 **S6.4b.1a** · [Đối chiếu màu đặc](evidence/sprint6_m4b_design/contrast.csv) từ tokens.css, chưa thêm màu gốc. Trong 72 tổ hợp có 69 đạt ngưỡng và 3 bị loại khỏi thiết kế. Trên surface-hover, chữ action Light 4,445, pressed Dark 4,481 và danger Dark 4,083 đều dưới 4,5. Giữ nền surface dưới link và lỗi. Đo lại computed styles, portal và focus ở 2b, Wheel ở 6c. Bảng ánh xạ §2 Design Direction chưa áp dụng vào code.
 
 ## 10. Bàn phím và accessibility
+
+**2d · [Lần đầu](evidence/sprint6_m4b_regression/2b-2d/logs/2d-layout.txt) · [Sau sửa](evidence/sprint6_m4b_regression/2b-2d/logs/2d-layout2.txt) · [Suite cuối](evidence/sprint6_m4b_regression/2b-2d/logs/2d-e2e.txt).** Back có thể huỷ chuyển trang trước khi router cập nhật key. Drawer xử lý thêm popstate, E2E chờ active Profiles trước Back. 375px giảm chuyển động, focus vào Đóng menu, Tab và Shift+Tab tuần hoàn, Escape trả về Menu. Khi resize lên 1024px, focus chuyển sang mục desktop hiện tại. 320px chế độ thường có transition 320ms. [Đo khoá cuộn](evidence/sprint6_m4b_regression/2b-2d/logs/2d-audit2.txt) ở 375×260, cuộn tới y=90, mở, cuộn nền rồi Escape, khôi phục y=90 cả hai theme. Hook dùng chung useFocusTrap chỉ chuyển Escape cho lớp trên cùng, [test Modal phía trên drawer](evidence/sprint6_m4b_regression/2b-2d/logs/2d-target.txt) kiểm cả việc trả focus và unmount.
+
+**Owner · NOT VERIFIED — HUMAN CONFIRMATION REQUIRED.** Kiểm bằng bàn phím thật và ghi thiết bị, trình duyệt, ngày và kết quả. Từ Profiles, thu gọn sidebar và mở Dashboard. Ở 375px dùng Space mở Menu, Tab/Shift+Tab, Enter đổi trang, Back, Escape và kiểm focus. Thử vuốt nền và trả vị trí cuộn trên Safari iOS, kiểm lại với giảm chuyển động.
 
 [Probe 375×812 Light](evidence/sprint6_m4b_before/logs/probe.txt). Tại /app, một Tab tới skip link, Enter đưa focus tới main-content. Từ Profiles có dữ liệu, đếm từng click hoặc fill là một thao tác, bỏ qua thời gian đợi và scroll tự động của Playwright.
 
@@ -271,6 +324,8 @@ Zoom 200%, axe toàn bộ trang, NVDA/VoiceOver và biên bản bàn phím Owner
 **W12/W14/W15 và W16 · NOT VERIFIED.** Ghi log số lần chạy và thời lượng khi vào trang, đổi slug, cuộn, đổi theme, resize, render lại và hydration. Kiểm reduced motion, thứ tự Tab, focus và khả năng click xuyên lớp trang trí. Xác nhận W16 luôn tĩnh, một main và một h1, không thêm điểm Tab. Ở §9 ghi cỡ chữ, chiều cao dòng và tương phản trên nền thực tế của từng màn lỗi.
 
 ## 11. Hồi quy chức năng và cache
+
+**2b–2d.** So với 1 631 test sau 2a, tăng lần lượt 5, 6, 2. [Default E2E](evidence/sprint6_m4b_regression/2b-2d/logs/2d-e2e.txt) có 90 ca đạt gồm 2 ca layout mới, 1 skip Preview. Chưa chạy coverage mới. Bảng dưới thuộc baseline.
 
 | Suite | Files / tests đạt | Statements | Branches | Functions | Lines |
 |---|---:|---:|---:|---:|---:|
@@ -299,7 +354,7 @@ Lưu lệnh và log theo SHA tại §2, cập nhật AC tại §3, ảnh và s�
 ## 12. Hồi quy Chart và App shell
 
 - [Shell](../../../../frontend/src/features/chart/ui/ChartViewerShell/ChartViewerShell.tsx) render switch → legend khi có → zoom → wheel. [Legend](../../../../frontend/src/features/chart/ui/ChartWheel/AspectLegend.tsx) và [zoom](../../../../frontend/src/features/chart/ui/ChartWheel/ChartZoomControls.tsx) cùng ở ChartWheel. 6c chỉ wrapper. 6a bảo vệ loading, not-found, forbidden, connection, server, invalid-data, ready.
-- [uiStore](../../../../frontend/src/shared/stores/uiStore.ts) giữ sidebarCollapsed và mobileDrawerOpen. [AppLayout](../../../../frontend/src/widgets/app-layout/index.tsx) dùng toggleSidebar/setMobileDrawerOpen. Cả hai link Dashboard đang trỏ /. Chưa sửa menu, focus trap hoặc scroll lock.
+- [uiStore](../../../../frontend/src/shared/stores/uiStore.ts) giữ sidebarCollapsed và mobileDrawerOpen. Từ 2c, [AppLayout](../../../../frontend/src/widgets/app-layout/index.tsx) dùng chung NavLink tới /app với end cho sidebar và drawer, thay hai href về /. Từ 2d, phần nền inert khi mở, dùng useMountAnimation và useFocusTrap, khôi phục style và vị trí cuộn khi đóng. Không sửa UserMenu, route, Wheel hoặc logic dữ liệu.
 - [Default sau build](evidence/sprint6_m4b_before/logs/e2e-default-built.txt) có cả ca thật và fixture. Spec responsive đo panel tại 375×667 là 6 490px với fixture riêng, không thay số đo heading thật tại §8. Unknown birth time và no-house được kiểm trong suite. Chưa xác nhận riêng fixture vĩ độ cao. Không suy luận từ isHouseDataAvailable.
 
 **W09 · Bằng chứng G-C cần thu, NOT VERIFIED.** Thứ tự switch → legend → zoom → Wheel nêu trên là baseline. Lưu log theo lệnh và SHA tại §2, AC tại §3, ảnh cuộn trong viewport tại §7, số đo tại §8 và xác nhận Owner tại §6.
@@ -329,7 +384,7 @@ Lưu lệnh và log theo SHA tại §2, cập nhật AC tại §3, ảnh và s�
 
 ## 15. Known Gaps
 
-KG-S6-12/13/14/15 chờ implementation, regression và Owner. KG-M6-08 và KG-F6-21 còn mở. Chưa cập nhật registry hay ghi ACCEPTED GAP. npm audit BE được chuyển cho Owner xem xét riêng ngoài phạm vi UI, chưa đánh giá khả năng ảnh hưởng runtime.
+KG-S6-12 đã có kiểm thử và Owner duyệt 2c, đề xuất đóng khi cập nhật Registry. KG-S6-13 đã có regression local và Owner duyệt 2d, vẫn OPEN chờ biên bản thủ công §10. KG-S6-14/15 chờ triển khai. KG-M6-08 và KG-F6-21 còn mở. Chưa cập nhật registry hay ghi ACCEPTED GAP. npm audit BE được chuyển cho Owner xem xét riêng ngoài phạm vi UI, chưa đánh giá khả năng ảnh hưởng runtime.
 
 ## 16. CI URL và SHA
 
@@ -343,6 +398,8 @@ Mới là đề xuất. Đã có mốc so trước thay đổi. Các tiêu chí 
 
 ## 18. Owner sign-off
 
+Ngày 2026-12-30 (UTC+7), Owner duyệt 2b–2d trong chat và yêu cầu commit riêng nhóm này trước khi làm 3. Phê duyệt không kèm biên bản bàn phím hay Safari iOS. G-A còn cần Dashboard task 3 và phê duyệt riêng. EC-S6-05 vẫn **NOT VERIFIED**.
+
 Ngày 2026-12-29 (UTC+7), Owner duyệt S6.4b.2a trong chat, cho phép commit riêng 2a và triển khai 2b–2d. Chưa duyệt G-A.
 
 Ngày 2026-12-28 (UTC+7), Owner xác nhận S6.4b.0 trong chat và yêu cầu commit baseline rồi thực hiện S6.4b.1. Giữ nguyên các khoảng trống tại §1–17. Cùng ngày, Owner đã xác nhận riêng G1 cho S6.4b.1 và duyệt bổ sung thiết kế W09, W03/W08, W11 và W12/W14–16 (§5). G-B, G-C, G-D và G-E vẫn **NOT VERIFIED — HUMAN CONFIRMATION REQUIRED**.
@@ -350,5 +407,5 @@ Ngày 2026-12-28 (UTC+7), Owner xác nhận S6.4b.0 trong chat và yêu cầu co
 ## 19. Rủi ro và bàn giao
 
 - [Kiểm tra artifact](evidence/sprint6_m4b_before/logs/verification.txt). Giữ archive F5 và M1–M4 nguyên vẹn, chỉ có plan, Matrix và thư mục before mới tại thời điểm đo.
-- Trần chung 30 MB (30 000 000 byte). Đến 2a đã dùng khoảng 23 MB gồm before, design và regression. Trước 10 chọn tập after trong phần còn lại, lưu bản đầy đủ ngoài repo có manifest và xác nhận nơi lưu. Không tự loại ảnh bắt buộc.
-- Owner đã duyệt 2a. Dừng sau 2d để review. CI cho thay đổi này, các gate và EC-S6-05 vẫn **NOT VERIFIED**.
+- Trần chung 30 MB (30 000 000 byte). Đến 2d đã dùng khoảng 23,30 MB gồm before, design và regression. [Kiểm tra file, ảnh, tỷ lệ và ngân sách](evidence/sprint6_m4b_regression/2b-2d/verification.txt). Trước 10 chọn tập after trong phần còn lại, lưu bản đầy đủ ngoài repo có manifest và xác nhận nơi lưu. Không tự loại ảnh bắt buộc.
+- Owner đã duyệt 2a và 2b–2d. Dừng sau 3 để review G-A. CI cho thay đổi này, các gate sau G1 và EC-S6-05 vẫn **NOT VERIFIED**.

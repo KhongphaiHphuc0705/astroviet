@@ -1,10 +1,20 @@
 import { X } from "lucide-react";
-import { type ReactNode, useId, useEffect, useState } from "react";
+import {
+  createContext,
+  type ReactNode,
+  useContext,
+  useId,
+  useEffect,
+  useState,
+} from "react";
 import { createPortal } from "react-dom";
 
 import { useFocusTrap } from "@shared/hooks/useFocusTrap";
 import { useMountAnimation } from "@shared/hooks/useMountAnimation";
 import { cn } from "@shared/lib/cn";
+
+// A portal inherits React context, but not its caller's CSS custom properties.
+export const AppLayoutScope = createContext(false);
 
 export interface ModalProps {
   isOpen: boolean;
@@ -36,6 +46,7 @@ export function Modal({
   size = "md",
   closeOnOverlayClick = true,
 }: ModalProps) {
+  const inApp = useContext(AppLayoutScope);
   const [mounted, setMounted] = useState(false);
   const animationState = useMountAnimation(isOpen, 320);
 
@@ -67,7 +78,10 @@ export function Modal({
   const isClosing = animationState === "closing" || !isOpen;
 
   return createPortal(
-    <div className="fixed inset-0 z-modal-overlay flex items-center justify-center p-4 max-sm:p-0">
+    <div
+      data-app-layout={inApp || undefined}
+      className="fixed inset-0 z-modal-overlay flex items-center justify-center p-4 max-sm:p-0"
+    >
       {/* Overlay Backdrop */}
       <div
         className={cn(
@@ -118,7 +132,7 @@ export function Modal({
             type="button"
             onClick={onClose}
             aria-label="Đóng"
-            className="absolute top-4 right-4 rounded-sm p-1 text-secondary opacity-70 ring-offset-surface transition-opacity hover:opacity-100 focus:ring-2 focus:ring-focus focus:ring-offset-2 focus:outline-none"
+            className="absolute top-4 right-4 rounded-sm p-1 text-secondary opacity-70 ring-offset-surface transition-opacity hover:opacity-100 focus:ring-2 focus:ring-focus focus:ring-offset-2 focus:outline-none app:top-2 app:right-2 app:grid app:h-hit-area app:w-hit-area app:place-items-center app:opacity-100 app:hover:bg-surface-hover"
             data-testid="modal-close-btn"
           >
             <X className="h-5 w-5" aria-hidden="true" />
@@ -132,7 +146,7 @@ export function Modal({
 
         {/* Footer */}
         {footer && (
-          <div className="flex shrink-0 items-center justify-end gap-3 border-t border-subtle bg-surface-hover px-6 py-4">
+          <div className="flex shrink-0 items-center justify-end gap-3 border-t border-subtle bg-surface-hover px-6 py-4 app:bg-surface">
             {footer}
           </div>
         )}

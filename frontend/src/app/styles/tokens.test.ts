@@ -6,11 +6,12 @@ import { describe, expect, it } from "vitest";
 
 const css = parse(readFileSync(join(__dirname, "tokens.css"), "utf8"));
 
-function palette(theme: string, scope?: "auth" | "marketing") {
+function palette(theme: string, scope?: "auth" | "marketing" | "app") {
   const values = new Map<string, string>();
   const selectors = [":root", theme];
   if (scope === "auth") selectors.push("[data-auth-layout]");
   if (scope === "marketing") selectors.push("[data-marketing-layout]");
+  if (scope === "app") selectors.push("[data-app-layout]");
   for (const selector of new Set(selectors)) {
     css.walkRules((rule) => {
       if (!rule.selectors.includes(selector)) return;
@@ -65,7 +66,44 @@ describe.each([":root", '[data-theme="light"]', '[data-theme="dark"]'])(
       "marketing-action-pressed",
     ].map(marketing);
 
-    it("keeps the original palette outside AuthLayout and MarketingLayout", () => {
+    it("resolves App and portal colors without changing base tokens", () => {
+      const app = palette(theme, "app");
+      const colors = [
+        "accent-action",
+        "app-action-hover",
+        "app-action-pressed",
+      ].map(app);
+      expect(colors).toEqual(marketingActions);
+      expect(app("input-hint")).toBe(base("text-secondary"));
+      expect(app("input-boundary")).toBe(auth("input-boundary"));
+      for (const name of [
+        "accent-primary",
+        "text-muted",
+        "danger",
+        "focus-ring",
+      ]) {
+        expect(app(name)).toBe(base(name));
+      }
+      for (const color of [...colors, app("danger")]) {
+        expect(contrast(app("text-on-accent"), color)).toBeGreaterThanOrEqual(
+          4.5,
+        );
+        for (const bg of ["bg-canvas", "bg-surface"]) {
+          expect(contrast(color, app(bg))).toBeGreaterThanOrEqual(4.5);
+        }
+      }
+      for (const bg of ["bg-surface", "bg-canvas", "bg-surface-hover"]) {
+        expect(contrast(app("focus-ring"), app(bg))).toBeGreaterThanOrEqual(3);
+        expect(contrast(app("input-boundary"), app(bg))).toBeGreaterThanOrEqual(
+          3,
+        );
+        expect(contrast(app("input-hint"), app(bg))).toBeGreaterThanOrEqual(
+          4.5,
+        );
+      }
+    });
+
+    it("keeps the original palette outside scoped layouts", () => {
       expect(base("accent-primary")).toBe(dark ? "#d4a05e" : "#c08a3e");
       expect(base("text-muted")).toBe(dark ? "#6b7280" : "#9ca3af");
       expect(base("accent-action")).toBe(base("accent-primary"));

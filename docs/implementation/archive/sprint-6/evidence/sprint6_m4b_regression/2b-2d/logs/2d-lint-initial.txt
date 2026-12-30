@@ -1,0 +1,12 @@
+2026-12-29T21:09:29.0694511+07:00 frontend> npm run lint
+
+> frontend@0.5.0 lint
+> eslint .
+
+
+<work>\2d\frontend\src\shared\hooks\useFocusTrap.ts
+  112:58  error  The ref value 'returnFocusRef.current' will likely have changed by the time this effect cleanup function runs. If this ref points to a node rendered by React, copy 'returnFocusRef.current' to a variable inside the effect, and use that variable in the cleanup function  react-hooks/exhaustive-deps
+
+✖ 1 problem (1 error, 0 warnings)
+
+exit=1 2026-12-29T21:10:41.1269517+07:00

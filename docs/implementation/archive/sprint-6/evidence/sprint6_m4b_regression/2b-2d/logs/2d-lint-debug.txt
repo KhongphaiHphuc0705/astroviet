@@ -1,0 +1,14 @@
+2026-12-29T21:12:26.4198646+07:00 frontend> npm run lint
+
+> frontend@0.5.0 lint
+> eslint .
+
+
+<work>\2d\frontend\e2e\debug.spec.ts
+  163:26  error  Unexpected console statement. Only these console methods are allowed: warn, error  no-console
+  164:47  error  Unexpected console statement. Only these console methods are allowed: warn, error  no-console
+  167:5   error  Unexpected console statement. Only these console methods are allowed: warn, error  no-console
+
+✖ 3 problems (3 errors, 0 warnings)
+
+exit=1 2026-12-29T21:13:31.6079653+07:00

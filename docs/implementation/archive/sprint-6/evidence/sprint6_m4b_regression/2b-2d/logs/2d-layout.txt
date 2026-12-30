@@ -1,0 +1,61 @@
+2026-12-29T21:10:15.8130666+07:00 frontend> npm run test:e2e -- e2e/layout.spec.ts --reporter=list --retries=0
+
+> frontend@0.5.0 test:e2e
+> playwright test e2e/layout.spec.ts --reporter=list --retries=0
+
+[WebServer] (node:35832) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:19916) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
+
+Running 5 tests using 1 worker
+
+(node:29524) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [chromium] › e2e\layout.spec.ts:4:3 › Layout Foundations (M4) › AppLayout sidebar collapses on mobile (6.9s)
+  ok 2 [chromium] › e2e\layout.spec.ts:36:3 › Layout Foundations (M4) › SkipLink becomes visible on focus and focuses main content (3.2s)
+  ok 3 [chromium] › e2e\layout.spec.ts:61:3 › Layout Foundations (M4) › S6.1.3: shared footer exposes AGPL source link and GeoNames attribution (2.0s)
+  ok 4 [chromium] › e2e\layout.spec.ts:98:1 › S6.4b.2c dashboard link keeps the SPA document and exactly one active item (10.4s)
+  x  5 [chromium] › e2e\layout.spec.ts:124:1 › S6.4b.2d drawer traps focus and restores Menu, route and desktop focus (12.0s)
+
+
+  1) [chromium] › e2e\layout.spec.ts:124:1 › S6.4b.2d drawer traps focus and restores Menu, route and desktop focus
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  getByRole('button', { name: 'Menu', exact: true })
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" getByRole('button', { name: 'Menu', exact: true }) with timeout 5000ms
+      - waiting for getByRole('button', { name: 'Menu', exact: true })
+        14 × locator resolved to <button type="button" aria-label="Menu" aria-expanded="true" aria-controls="_r_6_" aria-haspopup="dialog" class="inline-flex h-hit-area w-hit-area shrink-0 items-center justify-center rounded-md text-primary transition-colors hover:bg-surface-hover focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none active:bg-surface-hover motion-reduce:transition-none lg:hidden">…</button>
+           - unexpected value "inactive"
+
+
+      163 |   await page.goBack();
+      164 |   await expect(page).toHaveURL(/\/app$/);
+    > 165 |   await expect(menu).toBeFocused();
+          |                      ^
+      166 |   await menu.click();
+      167 |   await expect(close).toBeFocused();
+      168 |   await page.setViewportSize({ width: 1024, height: 768 });
+        at <work>\2d\frontend\e2e\layout.spec.ts:165:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\layout-S6-4b-2d-drawer-tra-dc868-enu-route-and-desktop-focus-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\layout-S6-4b-2d-drawer-tra-dc868-enu-route-and-desktop-focus-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\layout-S6-4b-2d-drawer-tra-dc868-enu-route-and-desktop-focus-chromium\error-context.md
+
+  1 failed
+    [chromium] › e2e\layout.spec.ts:124:1 › S6.4b.2d drawer traps focus and restores Menu, route and desktop focus
+  4 passed (47.0s)
+exit=1 2026-12-29T21:11:09.8378732+07:00

@@ -1,11 +1,15 @@
 import { useEffect, useRef } from "react";
 
+// Only the top overlay owns the keyboard, including portalled dialogs.
+const traps: HTMLElement[] = [];
+
 const FOCUSABLE_ELEMENTS =
   'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 interface UseFocusTrapOptions {
   active: boolean;
   onEscape?: () => void;
+  returnFocusRef?: React.RefObject<HTMLElement | null>;
   initialFocusRef?: React.RefObject<HTMLElement>;
 }
 
@@ -13,9 +17,9 @@ export function useFocusTrap({
   active,
   onEscape,
   initialFocusRef,
+  returnFocusRef,
 }: UseFocusTrapOptions) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const previousFocusRef = useRef<HTMLElement | null>(null);
   const onEscapeRef = useRef(onEscape);
 
   useEffect(() => {
@@ -25,16 +29,16 @@ export function useFocusTrap({
   useEffect(() => {
     if (!active) return;
 
-    // Save previous focus ONLY when first activated
-    if (!previousFocusRef.current) {
-      previousFocusRef.current = document.activeElement as HTMLElement;
-    }
-
     const container = containerRef.current;
     if (!container) return;
+    traps.push(container);
+
+    // Applying inert can blur the trigger before this effect runs.
+    const target = returnFocusRef?.current ?? document.activeElement;
 
     // Small delay to ensure render is complete before focusing
     const focusTimeout = setTimeout(() => {
+      if (traps.at(-1) !== container) return;
       if (initialFocusRef?.current) {
         initialFocusRef.current.focus();
       } else {
@@ -49,6 +53,7 @@ export function useFocusTrap({
     }, 10);
 
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (traps.at(-1) !== container || e.defaultPrevented) return;
       if (e.key === "Escape") {
         onEscapeRef.current?.();
         return;
@@ -67,7 +72,10 @@ export function useFocusTrap({
         const firstElement = focusableElements[0];
         const lastElement = focusableElements[focusableElements.length - 1];
 
-        if (e.shiftKey) {
+        if (!container.contains(document.activeElement)) {
+          e.preventDefault();
+          (e.shiftKey ? lastElement : firstElement)?.focus();
+        } else if (e.shiftKey) {
           if (
             document.activeElement === firstElement ||
             document.activeElement === container
@@ -89,17 +97,18 @@ export function useFocusTrap({
     return () => {
       clearTimeout(focusTimeout);
       document.removeEventListener("keydown", handleKeyDown);
-      // Restore focus
-      const elToFocus = previousFocusRef.current;
-      previousFocusRef.current = null;
-      if (elToFocus) {
+      const wasTop = traps.at(-1) === container;
+      traps.splice(traps.lastIndexOf(container), 1);
+      if (wasTop && target instanceof HTMLElement) {
         // another slight delay so focus isn't lost during react unmount batching
         setTimeout(() => {
-          elToFocus.focus();
+          const top = traps.at(-1);
+          if (target.isConnected && (!top || top.contains(target)))
+            target.focus({ preventScroll: true });
         }, 10);
       }
     };
-  }, [active, initialFocusRef]);
+  }, [active, initialFocusRef, returnFocusRef]);
 
   return containerRef;
 }
