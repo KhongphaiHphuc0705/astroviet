@@ -27,12 +27,12 @@ describe("ChartDetailPage", () => {
     vi.restoreAllMocks();
   });
 
-  const renderPage = (chartId: string) => {
+  const renderPage = (chartId: string, hash = "") => {
     return renderWithProviders(
       <Routes>
         <Route path="/app/charts/:chartId" element={<ChartDetailPage />} />
       </Routes>,
-      { initialEntries: [`/app/charts/${chartId}`] },
+      { initialEntries: [`/app/charts/${chartId}${hash}`] },
     );
   };
 
@@ -67,7 +67,7 @@ describe("ChartDetailPage", () => {
       expect(
         await screen.findByRole("heading", {
           name: "Không tìm thấy lá số",
-          level: 3,
+          level: 2,
         }),
       ).toBeInTheDocument();
       expect(
@@ -92,7 +92,7 @@ describe("ChartDetailPage", () => {
       expect(
         await screen.findByRole("heading", {
           name: "Không tìm thấy lá số",
-          level: 3,
+          level: 2,
         }),
       ).toBeInTheDocument();
       expect(
@@ -116,7 +116,7 @@ describe("ChartDetailPage", () => {
       expect(
         await screen.findByRole("heading", {
           name: "Không tìm thấy lá số",
-          level: 3,
+          level: 2,
         }),
       ).toBeInTheDocument();
       expect(
@@ -149,7 +149,7 @@ describe("ChartDetailPage", () => {
       expect(
         await screen.findByRole("heading", {
           name: "Không thể kết nối",
-          level: 3,
+          level: 2,
         }),
       ).toBeInTheDocument();
       expect(
@@ -187,7 +187,7 @@ describe("ChartDetailPage", () => {
       expect(
         await screen.findByRole("heading", {
           name: "Không thể tải lá số",
-          level: 3,
+          level: 2,
         }),
       ).toBeInTheDocument();
       expect(
@@ -348,7 +348,7 @@ describe("ChartDetailPage", () => {
       expect(
         await screen.findByRole("heading", {
           name: "Dữ liệu lá số không hợp lệ",
-          level: 3,
+          level: 2,
         }),
       ).toBeInTheDocument();
       expect(
@@ -493,6 +493,19 @@ describe("ChartDetailPage", () => {
       expect(heading).toHaveFocus();
     });
 
+    it("focuses the title for a missing hash and preserves the profiles destination", async () => {
+      server.use(getChartSuccess(chartFull));
+      renderPage(chartFull.id, "#missing");
+      await screen.findByTestId("chart-viewer-shell");
+
+      const user = userEvent.setup();
+      expect(screen.getByRole("heading", { level: 1 })).toHaveFocus();
+      const profiles = screen.getByRole("link", { name: "Hồ sơ sinh" });
+      expect(profiles).toHaveAttribute("href", "/app/profiles");
+      await user.tab();
+      expect(profiles).toHaveFocus();
+    });
+
     it("L3: does not steal focus away when background refetch occurs", async () => {
       server.use(getChartSuccess(chartFull));
 
@@ -516,7 +529,7 @@ describe("ChartDetailPage", () => {
         await screen.findByTestId("chart-viewer-shell"),
       ).toBeInTheDocument();
 
-      const backLink = screen.getByRole("link", { name: "← Hồ sơ sinh" });
+      const backLink = screen.getByRole("link", { name: "Hồ sơ sinh" });
       backLink.focus();
       expect(backLink).toHaveFocus();
 
@@ -549,7 +562,7 @@ describe("ChartDetailPage", () => {
       expect(
         await screen.findByRole("heading", {
           name: "Không thể kết nối",
-          level: 3,
+          level: 2,
         }),
       ).toBeInTheDocument();
       expect(heading).toHaveFocus();
@@ -638,7 +651,7 @@ describe("ChartDetailPage", () => {
       await screen.findByRole("heading", { name: "Lá số sinh", level: 1 });
 
       const wideContainer = container.querySelector(".max-w-container-wide");
-      expect(wideContainer).toBeInTheDocument();
+      expect(wideContainer).toHaveAttribute("data-app-backdrop");
       expect(wideContainer?.className).not.toContain("px-4");
       expect(wideContainer?.className).not.toContain("md:px-8");
     });

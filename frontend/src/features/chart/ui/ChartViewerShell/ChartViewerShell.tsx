@@ -257,30 +257,32 @@ export function ChartViewerShell({
         Chuyển tới bảng dữ liệu
       </SkipLink>
 
-      <Card className="p-4 sm:p-6" aria-labelledby={overviewHeadingId}>
+      <Card
+        padding="none"
+        className="[container-type:inline-size] rounded-lg px-4 py-3 sm:px-5"
+        aria-labelledby={overviewHeadingId}
+      >
         <h2 id={overviewHeadingId} className="sr-only">
           Thông tin lá số
         </h2>
-        <dl className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <div>
-            <dt className="text-body-sm text-subtle">Hệ nhà</dt>
-            <dd className="text-body-md font-medium text-primary">
+        <dl className="flex flex-wrap items-baseline gap-x-8 gap-y-3 text-body-sm wrap-anywhere text-secondary">
+          <div className="flex flex-wrap items-baseline gap-x-2">
+            <dt>Hệ nhà</dt>
+            <dd className="text-body-md font-semibold text-primary">
               {vm.meta.houseSystem.labelVi}
             </dd>
           </div>
-          <div>
-            <dt className="text-body-sm text-subtle">Tính lúc</dt>
-            <dd className="text-body-md font-medium text-primary">
+          <div className="flex flex-wrap items-baseline gap-x-2">
+            <dt>Tính lúc</dt>
+            <dd className="font-data text-data-md font-semibold text-primary">
               <time dateTime={vm.meta.calculatedAt}>
                 {formatCalculatedAt(vm.meta.calculatedAt)}
               </time>
             </dd>
           </div>
-          <div>
-            <dt className="text-body-sm text-subtle">Phiên bản engine</dt>
-            <dd className="text-body-sm text-subtle">
-              {vm.meta.engineVersion}
-            </dd>
+          <div className="flex max-w-full min-w-0 flex-wrap items-baseline gap-x-2 [@container(min-width:54rem)]:ml-auto">
+            <dt>Phiên bản engine</dt>
+            <dd className="font-data text-data-sm">{vm.meta.engineVersion}</dd>
           </div>
         </dl>
       </Card>

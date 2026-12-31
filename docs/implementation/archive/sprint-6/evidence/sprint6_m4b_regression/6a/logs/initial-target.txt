@@ -1,0 +1,9 @@
+[Excerpt, initial targeted run before updating the PG-05 heading level]
+2026-12-31T09:03:34.1226236+07:00 > npm exec -- vitest run src/pages/app/charts/detail src/features/chart/ui/ChartViewerShell src/features/chart/ui/ChartViewerSkeleton --reporter=verbose
+ × src/pages/app/charts/detail/page.interpretation.test.tsx > ChartDetailPage interpretation integration > PG-05: does not render interpretation panel when chart API fails 5026ms
+ FAIL  src/pages/app/charts/detail/page.interpretation.test.tsx > ChartDetailPage interpretation integration > PG-05: does not render interpretation panel when chart API fails
+TestingLibraryElementError: Unable to find role="heading" and name "Không thể tải lá số"
+ Test Files  1 failed | 9 passed (10)
+      Tests  1 failed | 136 passed (137)
+   Duration  35.86s (transform 8.65s, setup 39.88s, import 43.95s, tests 48.64s, environment 72.10s)
+exit=1 2026-12-31T09:04:14.9706793+07:00

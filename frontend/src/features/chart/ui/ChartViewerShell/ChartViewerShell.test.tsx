@@ -34,6 +34,21 @@ describe("ChartViewerShell", () => {
     }
   });
 
+  it("keeps the full engine version and the original order of overview fields", () => {
+    const engineVersion = "engine-".repeat(30);
+    const vm = toChartViewModel({ ...chartFull, engineVersion });
+    render(<ChartViewerShell vm={vm} />);
+    const summary = screen.getByText(engineVersion).closest("dl");
+    expect(summary).not.toBeNull();
+    expect(
+      Array.from(summary!.querySelectorAll("dt"), (item) => item.textContent),
+    ).toEqual(["Hệ nhà", "Tính lúc", "Phiên bản engine"]);
+    expect(summary?.querySelector("time")).toHaveAttribute(
+      "datetime",
+      chartFull.calculatedAt,
+    );
+  });
+
   it("renders metadata, engine version, and visualization placeholder cleanly for chartFull", () => {
     const vm = toChartViewModel(chartFull);
     render(<ChartViewerShell vm={vm} />);

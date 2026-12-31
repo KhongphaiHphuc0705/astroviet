@@ -1,0 +1,280 @@
+2026-12-31T09:48:20.5888266+07:00 > npm exec -- vitest run src/pages/app/charts/detail src/features/chart/ui/ChartViewerShell src/features/chart/ui/ChartViewerSkeleton --reporter=verbose
+The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
+
+ RUN  v4.1.12 <work>/frontend
+
+ ✓ src/features/chart/ui/ChartViewerShell/formatCalculatedAt.test.ts > formatCalculatedAt > formats valid ISO timestamp into localized vi-VN string 61ms
+ ✓ src/features/chart/ui/ChartViewerShell/formatCalculatedAt.test.ts > formatCalculatedAt > returns fallback input string when date is invalid 2ms
+ ✓ src/features/chart/ui/ChartViewerShell/focusChartObject.test.ts > focusChartObject > FC-01: focuses the interactive element on the wheel when available 184ms
+ ✓ src/features/chart/ui/ChartViewerShell/focusChartObject.test.ts > focusChartObject > FC-02: matches exactly by planet key identity ignoring duplicates 15ms
+ ✓ src/features/chart/ui/ChartViewerShell/focusChartObject.test.ts > focusChartObject > FC-03: falls back to PlanetTable button when wheel target is absent 28ms
+ ✓ src/features/chart/ui/ChartViewerShell/focusChartObject.test.ts > focusChartObject > FC-04: falls back to card button in mobile view 10ms
+ ✓ src/features/chart/ui/ChartViewerShell/focusChartObject.test.ts > focusChartObject > FC-05: returns false and keeps activeElement unchanged when target is not found 8ms
+ ✓ src/features/chart/ui/ChartViewerShell/focusChartObject.test.ts > focusChartObject > FC-06: safely handles strange keys, empty strings or special characters without selector syntax errors 3ms
+ ✓ src/features/chart/ui/ChartViewerShell/focusChartObject.test.ts > focusChartObject > FC-07: returns false when target element is disconnected from the DOM 6ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+ ✓ src/features/chart/ui/ChartViewerSkeleton/ChartViewerSkeleton.test.tsx > ChartViewerSkeleton > renders with role='status' and aria-busy='true' 236ms
+ ✓ src/features/chart/ui/ChartViewerSkeleton/ChartViewerSkeleton.test.tsx > ChartViewerSkeleton > contains screen-reader announcement text 26ms
+ ✓ src/features/chart/ui/ChartViewerSkeleton/ChartViewerSkeleton.test.tsx > ChartViewerSkeleton > passes accessibility checks 206ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+ ✓ src/features/chart/ui/ChartViewerShell/HouseDataNotice.test.tsx > HouseDataNotice > renders base notice with role status and neutral explanation 196ms
+ ✓ src/features/chart/ui/ChartViewerShell/HouseDataNotice.test.tsx > HouseDataNotice > appends backend explanation when HOUSE_SYSTEM_NOT_CONVERGING warning is present 12ms
+ ✓ src/features/chart/ui/ChartViewerShell/HouseDataNotice.test.tsx > HouseDataNotice > passes axe accessibility check 130ms
+ ✓ src/pages/app/charts/detail/page.unexpected-error.test.tsx > ChartDetailPage - Unexpected Error Bubble-up (F4-M3.4 U1) > U1: unexpected non-ChartViewModelError bubbles up to nearest router errorElement instead of being swallowed 331ms
+stderr | src/features/chart/ui/ChartViewerShell/ChartViewerShell.navigation.test.tsx > ChartViewerShell navigation and synchronization > SH-N1: selecting from wheel updates table aria-pressed and panel badge/expanded without moving focus or scrolling
+An update to ChartViewerShell inside a test was not wrapped in act(...).
+System.Management.Automation.RemoteException
+When testing, code that causes React state updates should be wrapped into act(...):
+System.Management.Automation.RemoteException
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+System.Management.Automation.RemoteException
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+System.Management.Automation.RemoteException
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.interpretation.test.tsx > ChartViewerShell interpretation integration > keeps the panel optional for existing F4 callers 571ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > keeps the full engine version and the original order of overview fields 473ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > renders metadata, engine version, and visualization placeholder cleanly for chartFull 531ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.interpretation.test.tsx > ChartViewerShell interpretation integration > renders interpretation after the existing chart tables 412ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > renders HouseDataNotice when houseDataAvailable is false 187ms
+ ✓ src/pages/app/charts/detail/page.interpretation.test.tsx > ChartDetailPage interpretation integration > passes the built model into the ready viewer 1210ms
+stderr | src/features/chart/ui/ChartViewerShell/ChartViewerShell.navigation.test.tsx > ChartViewerShell navigation and synchronization > SH-N2: selecting from Planet Table updates wheel and panel while keeping focus on table button
+An update to ChartViewerShell inside a test was not wrapped in act(...).
+System.Management.Automation.RemoteException
+When testing, code that causes React state updates should be wrapped into act(...):
+System.Management.Automation.RemoteException
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+System.Management.Automation.RemoteException
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+System.Management.Automation.RemoteException
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.navigation.test.tsx > ChartViewerShell navigation and synchronization > SH-N1: selecting from wheel updates table aria-pressed and panel badge/expanded without moving focus or scrolling 1206ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.interpretation.test.tsx > ChartViewerShell interpretation integration > SH-03: selecting a planet in chart does not change interpretation panel state 723ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > renders partialData warning alert when flags.partialData is true 401ms
+ ✓ src/pages/app/charts/detail/page.interpretation.test.tsx > ChartDetailPage interpretation integration > does not report degraded house-data issues 603ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.interpretation.test.tsx > ChartViewerShell interpretation integration > SH-04: toggling interpretation panel items does not mutate or trigger chart selection 640ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > Integration Tests (nhóm S) > S1: renders 4 tables and no cards when matchMedia >= 640px 477ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.interpretation.test.tsx > ChartViewerShell interpretation integration > D5-H01: F-Full does not render house data notice inside interpretation panel 224ms
+ ✓ src/pages/app/charts/detail/page.interpretation.test.tsx > ChartDetailPage interpretation integration > reports malformed interpretation data once per loaded model 420ms
+ ✓ src/pages/app/charts/detail/page.interpretation.test.tsx > ChartDetailPage interpretation integration > PG-05: does not render interpretation panel when chart API fails 65ms
+ ✓ src/pages/app/charts/detail/page.interpretation.test.tsx > ChartDetailPage interpretation integration > PG-06: does not render interpretation panel while chart is loading 18ms
+ ✓ src/pages/app/charts/detail/page.test.tsx > ChartDetailPage > Group S: States & Routing (F4-M3.3) > S1: displays ChartViewerSkeleton and h1 heading while loading 353ms
+ ✓ src/pages/app/charts/detail/page.test.tsx > ChartDetailPage > Group S: States & Routing (F4-M3.3) > S2: renders not-found state without emitting network request when chartId is not a valid UUID 74ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.navigation.test.tsx > ChartViewerShell navigation and synchronization > SH-N2: selecting from Planet Table updates wheel and panel while keeping focus on table button 1200ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > Integration Tests (nhóm S) > S2: renders cards layout and no tables when matchMedia < 640px 185ms
+ ✓ src/pages/app/charts/detail/page.test.tsx > ChartDetailPage > Group S: States & Routing (F4-M3.3) > S3: renders neutral not-found state without retry button on 404 RESOURCE_NOT_FOUND 177ms
+stderr | src/pages/app/charts/detail/page.test.tsx > ChartDetailPage > Group S: States & Routing (F4-M3.3) > S5: renders connection error state on network error and succeeds upon clicking retry
+[reportError] (error-messages) Error: Unmapped errorCode: UNKNOWN_ERROR
+    at getErrorMessage (<work>/frontend/src/shared/lib/error-messages.ts:50:7)
+    at <work>/frontend/src/pages/app/charts/detail/page.tsx:97:12
+    at updateMemo (<work>\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:9179:19)
+    at Object.useMemo (<work>\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:29154:18)
+    at process.env.NODE_ENV.exports.useMemo (<work>\frontend\node_modules\react\cjs\react.development.js:1297:34)
+    at ChartDetailPage (<work>/frontend/src/pages/app/charts/detail/page.tsx:95:30)
+    at Object.react_stack_bottom_frame (<work>\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:28571:20)
+    at renderWithHooks (<work>\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:8030:22)
+    at updateFunctionComponent (<work>\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:10569:19)
+    at beginWork (<work>\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:12205:18)
+System.Management.Automation.RemoteException
+ ✓ src/pages/app/charts/detail/page.test.tsx > ChartDetailPage > Group S: States & Routing (F4-M3.3) > S4: renders the same neutral not-found state on 403 FORBIDDEN 121ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > Integration Tests (nhóm S) > S3: dynamically switches between cards and tables when viewport changes without losing content 406ms
+ ✓ src/pages/app/charts/detail/page.interpretation.test.tsx > ChartDetailPage interpretation integration > D5-V01: F-NullEmpty with version null and empty interpretations renders S-03 unpublished alert, preserves F4 tables, and does not report errors 421ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > Integration Tests (nhóm S) > S4: renders HouseDataNotice exactly once inside HouseTable when houseDataAvailable is false 285ms
+stderr | src/features/chart/ui/ChartViewerShell/ChartViewerShell.interpretation.test.tsx > ChartViewerShell interpretation integration > D5-A03: F-NoHouse M4 regression - selecting planet marks and expands item, Read Interpretation focuses header, Escape clears selection, Ascendant never selected
+An update to ChartViewerShell inside a test was not wrapped in act(...).
+System.Management.Automation.RemoteException
+When testing, code that causes React state updates should be wrapped into act(...):
+System.Management.Automation.RemoteException
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+System.Management.Automation.RemoteException
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+System.Management.Automation.RemoteException
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.interpretation.test.tsx > ChartViewerShell interpretation integration > D5-H02: F-NoHouse renders exactly one house notice in panel without mentioning birth time or latitude, keeping F4 notice distinct 168ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.navigation.test.tsx > ChartViewerShell navigation and synchronization > SH-N3: selecting a non-MVP body (Chiron) or aspect does not mark or mutate panel items 764ms
+ ✓ src/pages/app/charts/detail/page.interpretation.test.tsx > ChartDetailPage interpretation integration > D5-V02: F-VerEmpty with version 1.0 and empty interpretations reports defect error once and renders S-08 220ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > Integration Tests (nhóm S) > S5: applies compact padding to tables when densityMode is compact 180ms
+stderr | src/pages/app/charts/detail/page.test.tsx > ChartDetailPage > Group S: States & Routing (F4-M3.3) > S6: renders server error state with mapped message and retry button on 500 error
+[reportError] (error-messages) Error: Unmapped errorCode: INTERNAL_SERVER_ERROR
+    at getErrorMessage (<work>/frontend/src/shared/lib/error-messages.ts:50:7)
+    at <work>/frontend/src/pages/app/charts/detail/page.tsx:97:12
+    at updateMemo (<work>\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:9179:19)
+    at Object.useMemo (<work>\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:29154:18)
+    at process.env.NODE_ENV.exports.useMemo (<work>\frontend\node_modules\react\cjs\react.development.js:1297:34)
+    at ChartDetailPage (<work>/frontend/src/pages/app/charts/detail/page.tsx:95:30)
+    at Object.react_stack_bottom_frame (<work>\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:28571:20)
+    at renderWithHooks (<work>\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:8030:22)
+    at updateFunctionComponent (<work>\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:10569:19)
+    at beginWork (<work>\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:12205:18)
+System.Management.Automation.RemoteException
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > Integration Tests (nhóm S) > S6: chart-wheel exists with data-testid and renders foundation layers 151ms
+ ✓ src/pages/app/charts/detail/page.interpretation.test.tsx > ChartDetailPage interpretation integration > D5-P01: F-MissingOne renders missing item copy for missing part, preserves other parts, and reports CONTENT_MISSING once 259ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > Integration Tests (nhóm S) > S-W1: renders chart-wheel in Shell instead of placeholder, and all 4 tables remain visible 162ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.navigation.test.tsx > ChartViewerShell navigation and synchronization > SH-N4: toggling Mars selection on then off removes badge but keeps item open 557ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.interpretation.test.tsx > ChartViewerShell interpretation integration > D5-A03: F-NoHouse M4 regression - selecting planet marks and expands item, Read Interpretation focuses header, Escape clears selection, Ascendant never selected 727ms
+ ✓ src/pages/app/charts/detail/page.test.tsx > ChartDetailPage > Group S: States & Routing (F4-M3.3) > S5: renders connection error state on network error and succeeds upon clicking retry 548ms
+ ✓ src/pages/app/charts/detail/page.test.tsx > ChartDetailPage > Group S: States & Routing (F4-M3.3) > S6: renders server error state with mapped message and retry button on 500 error 60ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > Integration Tests (nhóm S) > S-W2: renders chart-wheel without house-ring and preserves HouseDataNotice when houseDataAvailable is false 123ms
+ ✓ src/pages/app/charts/detail/page.interpretation.test.tsx > ChartDetailPage interpretation integration > D5-E02: rerendering or refetching with identical payload does not duplicate reportError calls 395ms
+ ✓ src/pages/app/charts/detail/page.interpretation.test.tsx > ChartDetailPage interpretation integration > D5-E03: F-ModelThrows (H-1) keeps F4 viewer intact, omits interpretation panel, and reports error with interpretation-model-build context 294ms
+ ✓ src/pages/app/charts/detail/page.test.tsx > ChartDetailPage > Group S: States & Routing (F4-M3.3) > S7: keeps displaying chart data and does not flash error when background refetch fails 411ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.interpretation.test.tsx > ChartViewerShell interpretation integration > D5-M01: F-NoHouse, F-NullEmpty, and F-MoonEdge never render speculative uncertainty or boundary disclaimers around Moon 500ms
+ ✓ src/pages/app/charts/detail/page.test.tsx > ChartDetailPage > Group V: View Model & Shell Integration (F4-M3.4) > V1: renders chartFull with h1, metadata, engineVersion, placeholder and without house notice 421ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.navigation.test.tsx > ChartViewerShell navigation and synchronization > SH-N5: 'Đọc diễn giải' moves focus to panel item header, expands it, and preserves chart selection and live region 458ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+ ✓ src/pages/app/charts/detail/page.test.tsx > ChartDetailPage > Group V: View Model & Shell Integration (F4-M3.4) > V2: renders chartNoHouses with HouseDataNotice, without alert error role and without asserting birth time cause 246ms
+stderr | src/pages/app/charts/detail/page.test.tsx > ChartDetailPage > Group V: View Model & Shell Integration (F4-M3.4) > V4: handles structural ChartViewModelError (e.g. planets: null) with invalid-data state, reports error once, and refetches upon retry
+[reportError] (chart-view-model) ChartViewModelError: planets must be an array
+    at validateStructure (<work>/frontend/src/features/chart/model/chartViewModel.ts:235:11)
+    at toChartViewModel (<work>/frontend/src/features/chart/model/chartViewModel.ts:807:3)
+    at <work>/frontend/src/pages/app/charts/detail/page.tsx:67:12
+    at updateMemo (<work>\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:9179:19)
+    at Object.useMemo (<work>\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:29154:18)
+    at process.env.NODE_ENV.exports.useMemo (<work>\frontend\node_modules\react\cjs\react.development.js:1297:34)
+    at ChartDetailPage (<work>/frontend/src/pages/app/charts/detail/page.tsx:63:19)
+    at Object.react_stack_bottom_frame (<work>\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:28571:20)
+    at renderWithHooks (<work>\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:8030:22)
+    at updateFunctionComponent (<work>\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:10569:19) {
+  code: 'MALFORMED_CHART_RESPONSE',
+  path: 'planets'
+}
+System.Management.Automation.RemoteException
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > Integration Tests (nhóm S) > S7: selection buttons are rendered and accessible in M8 interactive mode 217ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.navigation.test.tsx > ChartViewerShell navigation and synchronization > SH-N6: 'Xem trên biểu đồ' returns focus to wheel element without mutating selection 881ms
+ ✓ src/pages/app/charts/detail/page.test.tsx > ChartDetailPage > Group V: View Model & Shell Integration (F4-M3.4) > V3: appends backend cause message when HOUSE_SYSTEM_NOT_CONVERGING warning exists 273ms
+stderr | src/pages/app/charts/detail/page.test.tsx > ChartDetailPage > Group V: View Model & Shell Integration (F4-M3.4) > V5: renders Shell cleanly when interpretations are null or malformed
+[reportError] (interpretation-model) Error: Interpretation data issues: ENTRY_MALFORMED×1, CONTENT_MISSING×21
+    at <work>/frontend/src/pages/app/charts/detail/page.tsx:139:11
+    at Object.react_stack_bottom_frame (<work>\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:28656:20)
+    at runWithFiberInDEV (<work>\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:1048:13)
+    at commitHookEffectListMount (<work>\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13748:29)
+    at commitHookPassiveMountEffects (<work>\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13835:11)
+    at commitPassiveMountOnFiber (<work>\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:16906:13)
+    at recursivelyTraversePassiveMountEffects (<work>\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:16851:13)
+    at commitPassiveMountOnFiber (<work>\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:17183:11)
+    at recursivelyTraversePassiveMountEffects (<work>\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:16851:13)
+    at commitPassiveMountOnFiber (<work>\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:16898:11)
+System.Management.Automation.RemoteException
+ ✓ src/pages/app/charts/detail/page.test.tsx > ChartDetailPage > Group V: View Model & Shell Integration (F4-M3.4) > V4: handles structural ChartViewModelError (e.g. planets: null) with invalid-data state, reports error once, and refetches upon retry 347ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+ ✓ src/pages/app/charts/detail/page.test.tsx > ChartDetailPage > Group V: View Model & Shell Integration (F4-M3.4) > V5: renders Shell cleanly when interpretations are null or malformed 353ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.navigation.test.tsx > ChartViewerShell navigation and synchronization > SH-N7: falls back to PlanetTable button when wheel target element is not available 542ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.interpretation.test.tsx > ChartViewerShell interpretation integration > A6-H01: heading hierarchy is continuous and has no level skips across S-02, S-05, and S-03 614ms
+stderr | src/pages/app/charts/detail/page.test.tsx > ChartDetailPage > Group V: View Model & Shell Integration (F4-M3.4) > V7: displays warning alert when partialData is true due to missing core body
+[reportError] (interpretation-model) Error: Interpretation data issues: ENTRY_NOT_APPLICABLE×2
+    at <work>/frontend/src/pages/app/charts/detail/page.tsx:139:11
+    at Object.react_stack_bottom_frame (<work>\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:28656:20)
+    at runWithFiberInDEV (<work>\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:1048:13)
+    at commitHookEffectListMount (<work>\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13748:29)
+    at commitHookPassiveMountEffects (<work>\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:13835:11)
+    at commitPassiveMountOnFiber (<work>\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:16906:13)
+    at recursivelyTraversePassiveMountEffects (<work>\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:16851:13)
+    at commitPassiveMountOnFiber (<work>\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:17183:11)
+    at recursivelyTraversePassiveMountEffects (<work>\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:16851:13)
+    at commitPassiveMountOnFiber (<work>\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:16898:11)
+System.Management.Automation.RemoteException
+ ✓ src/pages/app/charts/detail/page.test.tsx > ChartDetailPage > Group V: View Model & Shell Integration (F4-M3.4) > V6: renders Shell cleanly on unknown planet issue and does not report issues to console.error 365ms
+ ✓ src/pages/app/charts/detail/page.test.tsx > ChartDetailPage > Group V: View Model & Shell Integration (F4-M3.4) > V7: displays warning alert when partialData is true due to missing core body 317ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.navigation.test.tsx > ChartViewerShell navigation and synchronization > SH-N8: pressing Escape while focused on panel item header clears selection without moving focus 771ms
+ ✓ src/pages/app/charts/detail/page.test.tsx > ChartDetailPage > Group V: View Model & Shell Integration (F4-M3.4) > V8: does not display birth profile name in viewer (FG-01 compliance) 303ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.interpretation.test.tsx > ChartViewerShell interpretation integration > A6-H02: accessible names and roles conform to semantic specification with 0 axe violations 2870ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.navigation.test.tsx > ChartViewerShell navigation and synchronization > SH-N9: pressing Escape on 'Đọc diễn giải' recovers focus to SelectionDetail section 585ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.navigation.test.tsx > ChartViewerShell navigation and synchronization > SH-N10: fast repeat/multi-target navigation is idempotent and has no asynchronous timers 964ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.navigation.test.tsx > ChartViewerShell navigation and synchronization > SH-N11: stale selection safely resets when selected planet is removed from viewModel 728ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.navigation.test.tsx > ChartViewerShell navigation and synchronization > SH-N12: hides 'Đọc diễn giải' without error or clearing selection when interpretation status becomes unavailable 485ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.navigation.test.tsx > ChartViewerShell navigation and synchronization > SH-N13: maintains exactly one polite live region in shell without exposing interpretation body 614ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.navigation.test.tsx > ChartViewerShell navigation and synchronization > SH-N14: omits 'Đọc diễn giải' when interpretation prop is not provided 189ms
+ ✓ src/pages/app/charts/detail/page.test.tsx > ChartDetailPage > Group V: View Model & Shell Integration (F4-M3.4) > V9: passes axe accessibility check in ready state 2927ms
+ ✓ src/pages/app/charts/detail/page.test.tsx > ChartDetailPage > Group L: Page Lifecycle, Title & Focus (F4-M3.4) > L1: sets document.title and restores previous title on unmount 22ms
+ ✓ src/pages/app/charts/detail/page.test.tsx > ChartDetailPage > Group L: Page Lifecycle, Title & Focus (F4-M3.4) > L2: shifts focus to h1 heading once chart data is ready 229ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+ ✓ src/pages/app/charts/detail/page.test.tsx > ChartDetailPage > Group L: Page Lifecycle, Title & Focus (F4-M3.4) > focuses the title for a missing hash and preserves the profiles destination 235ms
+stderr | src/pages/app/charts/detail/page.test.tsx > ChartDetailPage > Group L: Page Lifecycle, Title & Focus (F4-M3.4) > L4: focuses h1 in error state and refocuses h1 after retry succeeds
+[reportError] (error-messages) Error: Unmapped errorCode: UNKNOWN_ERROR
+    at getErrorMessage (<work>/frontend/src/shared/lib/error-messages.ts:50:7)
+    at <work>/frontend/src/pages/app/charts/detail/page.tsx:97:12
+    at updateMemo (<work>\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:9179:19)
+    at Object.useMemo (<work>\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:29154:18)
+    at process.env.NODE_ENV.exports.useMemo (<work>\frontend\node_modules\react\cjs\react.development.js:1297:34)
+    at ChartDetailPage (<work>/frontend/src/pages/app/charts/detail/page.tsx:95:30)
+    at Object.react_stack_bottom_frame (<work>\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:28571:20)
+    at renderWithHooks (<work>\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:8030:22)
+    at updateFunctionComponent (<work>\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:10569:19)
+    at beginWork (<work>\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:12205:18)
+System.Management.Automation.RemoteException
+ ✓ src/pages/app/charts/detail/page.test.tsx > ChartDetailPage > Group L: Page Lifecycle, Title & Focus (F4-M3.4) > L3: does not steal focus away when background refetch occurs 181ms
+ ✓ src/pages/app/charts/detail/page.test.tsx > ChartDetailPage > Group L: Page Lifecycle, Title & Focus (F4-M3.4) > L4: focuses h1 in error state and refocuses h1 after retry succeeds 199ms
+ ✓ src/pages/app/charts/detail/page.test.tsx > ChartDetailPage > Group L: Page Lifecycle, Title & Focus (F4-M3.4) > SW10: resets userChoice state when navigating between different chart IDs 521ms
+ ✓ src/pages/app/charts/detail/page.test.tsx > ChartDetailPage > Group R: Responsive Layout (F4-M9.1) > R1: renders Container with size='wide' and paddingX={false} 29ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > passes axe accessibility checks across desktop, mobile, and missing-data states 7047ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > Aspect Visibility & Responsive Switching (SW1 - SW9, SW11) > SW1: defaults to enabled on viewport >= 768px (md) 108ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > Aspect Visibility & Responsive Switching (SW1 - SW9, SW11) > SW2: defaults to disabled on viewport < 768px 85ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > Aspect Visibility & Responsive Switching (SW1 - SW9, SW11) > SW3: clicking switch toggles state and mounts/unmounts AspectLayer and Legend 189ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > Aspect Visibility & Responsive Switching (SW1 - SW9, SW11) > SW4: keyboard navigation (Space & Enter) toggles switch state cleanly 175ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > Aspect Visibility & Responsive Switching (SW1 - SW9, SW11) > SW5: switch provides accessible name and aria-describedby pointing to existing hint element 80ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > Aspect Visibility & Responsive Switching (SW1 - SW9, SW11) > SW5b: uses unique useId-generated hint IDs when multiple shells are rendered simultaneously 131ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > Aspect Visibility & Responsive Switching (SW1 - SW9, SW11) > SW6: viewport resize before user interaction dynamically updates aspect lines state 79ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > Aspect Visibility & Responsive Switching (SW1 - SW9, SW11) > SW7: user manual choice persists across viewport resize without being overwritten 102ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > Aspect Visibility & Responsive Switching (SW1 - SW9, SW11) > SW8: does not mutate vm (frozen) and maintains stable wheel layout across toggles 156ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > Aspect Visibility & Responsive Switching (SW1 - SW9, SW11) > SW9: hides switch and legend completely when chart has 0 aspects (chartNoAspects) 73ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > Aspect Visibility & Responsive Switching (SW1 - SW9, SW11) > SW11: passes vitest-axe checks with aspect switch on, off, and on zero-aspect chart 1516ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > Aspect Visibility & Responsive Switching (SW1 - SW9, SW11) > Milestone F4-M8 Synchronization Tests (nhóm S-M8) > S-A1: selecting a planet from ChartWheel syncs to PlanetTable and SelectionDetail 138ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > Aspect Visibility & Responsive Switching (SW1 - SW9, SW11) > Milestone F4-M8 Synchronization Tests (nhóm S-M8) > S-C1: selecting an aspect from ChartWheel syncs to AspectTable and SelectionDetail 128ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > Aspect Visibility & Responsive Switching (SW1 - SW9, SW11) > Milestone F4-M8 Synchronization Tests (nhóm S-M8) > S-B1: selecting a planet from PlanetTable syncs to SelectionDetail and live region 149ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > Aspect Visibility & Responsive Switching (SW1 - SW9, SW11) > Milestone F4-M8 Synchronization Tests (nhóm S-M8) > S-D1: selecting an aspect from AspectTable syncs to SelectionDetail 133ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > Aspect Visibility & Responsive Switching (SW1 - SW9, SW11) > Milestone F4-M8 Synchronization Tests (nhóm S-M8) > S-E1: pressing Escape on Shell clears selection 119ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > Aspect Visibility & Responsive Switching (SW1 - SW9, SW11) > Milestone F4-M8 Synchronization Tests (nhóm S-M8) > S-E2: selecting the same planet toggles selection off 135ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > Aspect Visibility & Responsive Switching (SW1 - SW9, SW11) > Milestone F4-M8 Synchronization Tests (nhóm S-M8) > S-E3: clicking 'Bỏ chọn' in SelectionDetail clears selection 169ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > Aspect Visibility & Responsive Switching (SW1 - SW9, SW11) > Milestone F4-M8 Synchronization Tests (nhóm S-M8) > S-F1: selecting a planet filters AspectTable and shows AspectFilterChip 121ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > Aspect Visibility & Responsive Switching (SW1 - SW9, SW11) > Milestone F4-M8 Synchronization Tests (nhóm S-M8) > S-F2: clicking AspectFilterChip clear button clears filter and selection 172ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > Aspect Visibility & Responsive Switching (SW1 - SW9, SW11) > Milestone F4-M8 Synchronization Tests (nhóm S-M8) > S-F3: selecting an aspect while planet is filtered clears planet filter and selects aspect 100ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > Aspect Visibility & Responsive Switching (SW1 - SW9, SW11) > Milestone F4-M8 Synchronization Tests (nhóm S-M8) > S-G1: click then hover prioritizes hovered target over focused target in preview 74ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > Aspect Visibility & Responsive Switching (SW1 - SW9, SW11) > Milestone F4-M8 Synchronization Tests (nhóm S-M8) > S-G2: interleaved enter and leave protects against race conditions 64ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > Aspect Visibility & Responsive Switching (SW1 - SW9, SW11) > Milestone F4-M8 Synchronization Tests (nhóm S-M8) > S-G3: clicking 'Bỏ chọn' and clearing filter chip return focus to stable semantic elements 110ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > M9.1 & M9.2: Layout Foundation & Zoom Integration > RS-H1: renders sr-only h2 headings for overview and chart wheel cards linked via aria-labelledby 42ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > M9.1 & M9.2: Layout Foundation & Zoom Integration > RS-L1: renders two-column container query grid, sticky left column wrapper, and min-w-0 tables column 37ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > M9.1 & M9.2: Layout Foundation & Zoom Integration > RS-L2: preserves natural DOM order between left wheel card and right tables column with no order-* classes 39ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > M9.1 & M9.2: Layout Foundation & Zoom Integration > Z-S1: renders ChartZoomControls when matchesMd is false (< md) and controls zoom on ChartWheel 218ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > M9.1 & M9.2: Layout Foundation & Zoom Integration > Z-S2: does not render ChartZoomControls when matchesMd is true (>= md) 67ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > M9.1 & M9.2: Layout Foundation & Zoom Integration > Z-S3: preserves selection state when zoom is modified 183ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > M9.3: Skip Link & Reduced Motion > SK4 & SK5: renders internal skip link before wheel targeting #chart-data-tables 70ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > M9.3: Skip Link & Reduced Motion > RM1 & RM2: includes motion-reduce:transition-none classes on interactive layers and table elements 73ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > M9.4: Accessibility Audit & Remediation (AX1 - AX10) > AX1: passes axe accessibility audit on Desktop mode with chartFull and chartNoHouses 1096ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > M9.4: Accessibility Audit & Remediation (AX1 - AX10) > AX3: passes axe accessibility audit on Mobile mode with chartFull and chartNoHouses 1416ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > M9.4: Accessibility Audit & Remediation (AX1 - AX10) > AX9: verifies heading hierarchy and accessible landmarks 81ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > M9.4: Accessibility Audit & Remediation (AX1 - AX10) > AX10: ensures interactive controls have accessible names and labels 88ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > M9.5: Responsive and Accessibility Regression (RS7 - RS12, RG1 - RG10) > RS7 & RS8: layout foundation provides container query grid and sticky left column across breakpoints 63ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > M9.5: Responsive and Accessibility Regression (RS7 - RS12, RG1 - RG10) > RS9 & RS10: aspect switch defaults and interaction across viewports 208ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > M9.5: Responsive and Accessibility Regression (RS7 - RS12, RG1 - RG10) > RS11: mounts mobile cards exclusively at < 640px and tables at >= 640px with no duplicate DOM content 144ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > M9.5: Responsive and Accessibility Regression (RS7 - RS12, RG1 - RG10) > RS12: handles chartNoHouses properly in both mobile card and desktop table viewports 111ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > M9.5: Responsive and Accessibility Regression (RS7 - RS12, RG1 - RG10) > RG1: planet selection from ChartWheel functions identically across 375, 800, and 1500 viewports 299ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > M9.5: Responsive and Accessibility Regression (RS7 - RS12, RG1 - RG10) > RG2: planet selection from table (800/1500) and card (375) syncs to SelectionDetail and live region 107ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > M9.5: Responsive and Accessibility Regression (RS7 - RS12, RG1 - RG10) > RG3: aspect selection from table and card syncs SelectionDetail and filter chip 127ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > M9.5: Responsive and Accessibility Regression (RS7 - RS12, RG1 - RG10) > RG4: aspect selection via wheel aspect lines works when enabled 267ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > M9.5: Responsive and Accessibility Regression (RS7 - RS12, RG1 - RG10) > RG5: highlights aspect endpoint planets and dims non-related planets 120ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > M9.5: Responsive and Accessibility Regression (RS7 - RS12, RG1 - RG10) > RG6: hover and focus preview does not get stuck 182ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > M9.5: Responsive and Accessibility Regression (RS7 - RS12, RG1 - RG10) > RG7: Escape key clears selection and clicking active item toggles selection off 82ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > M9.5: Responsive and Accessibility Regression (RS7 - RS12, RG1 - RG10) > RG8: 'Bỏ chọn' button restores focus to SelectionDetail container instead of body 67ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > M9.5: Responsive and Accessibility Regression (RS7 - RS12, RG1 - RG10) > RG9: live region role='status' is unique and announces selection and clearing 65ms
+ ✓ src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx > ChartViewerShell > M9.5: Responsive and Accessibility Regression (RS7 - RS12, RG1 - RG10) > RG10: user switch choice persists across multiple viewport resizes 90ms
+
+ Test Files  10 passed (10)
+      Tests  137 passed (137)
+   Start at  09:48:24
+   Duration  31.15s (transform 4.58s, setup 19.08s, import 24.07s, tests 52.10s, environment 51.66s)
+
+exit=0 2026-12-31T09:48:55.5220861+07:00

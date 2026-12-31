@@ -1,3 +1,4 @@
+import { ArrowLeft } from "lucide-react";
 import { useEffect, useMemo, useRef } from "react";
 import { Link, useParams } from "react-router-dom";
 
@@ -20,6 +21,12 @@ import { Container } from "@shared/ui/Container";
 import { EmptyState } from "@shared/ui/EmptyState";
 
 type ChartViewErrorKind = "not-found" | "forbidden" | "connection" | "server";
+
+const statePanel = {
+  headingLevel: "h2",
+  className:
+    "wrap-anywhere rounded-lg border border-subtle bg-surface px-4 sm:px-8 [&>p]:text-secondary",
+} as const;
 
 type ChartViewKind =
   | "loading"
@@ -178,11 +185,12 @@ export default function ChartDetailPage() {
   } else if (viewKind === "invalid-data") {
     content = (
       <EmptyState
+        {...statePanel}
         variant="danger"
         title="Dữ liệu lá số không hợp lệ"
         description="Lá số được tải về nhưng không thể hiển thị. Vui lòng thử lại sau."
         action={
-          <div className="flex gap-3">
+          <div className="flex flex-wrap justify-center gap-3">
             <Button
               variant="primary"
               onClick={() => query.refetch()}
@@ -190,7 +198,7 @@ export default function ChartDetailPage() {
             >
               Thử lại
             </Button>
-            <Button as={Link} to="/app/profiles">
+            <Button as={Link} to="/app/profiles" variant="secondary">
               Về danh sách hồ sơ
             </Button>
           </div>
@@ -200,6 +208,7 @@ export default function ChartDetailPage() {
   } else if (viewKind === "not-found" || viewKind === "forbidden") {
     content = (
       <EmptyState
+        {...statePanel}
         title="Không tìm thấy lá số"
         description="Lá số này không tồn tại hoặc bạn không có quyền xem."
         action={
@@ -212,6 +221,7 @@ export default function ChartDetailPage() {
   } else if (viewKind === "connection") {
     content = (
       <EmptyState
+        {...statePanel}
         variant="danger"
         title="Không thể kết nối"
         description="Không thể tải lá số. Vui lòng kiểm tra kết nối mạng và thử lại."
@@ -229,6 +239,7 @@ export default function ChartDetailPage() {
   } else {
     content = (
       <EmptyState
+        {...statePanel}
         variant="danger"
         title="Không thể tải lá số"
         description={serverErrorMessage}
@@ -246,22 +257,23 @@ export default function ChartDetailPage() {
   }
 
   return (
-    <Container size="wide" paddingX={false} className="space-y-6 py-8">
-      <div>
-        <Link
-          to="/app/profiles"
-          className="inline-flex items-center text-body-sm text-subtle hover:text-primary"
+    <Container size="wide" paddingX={false} data-app-backdrop>
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 sm:pt-6">
+        <h1
+          ref={headingRef}
+          tabIndex={-1}
+          className="w-fit max-w-full scroll-mt-[80px] font-display text-heading-lg font-bold text-primary outline-none focus-visible:underline focus-visible:decoration-focus focus-visible:decoration-2 focus-visible:underline-offset-4"
         >
-          ← Hồ sơ sinh
-        </Link>
+          Lá số sinh
+        </h1>
+        <Button
+          as={Link}
+          to="/app/profiles"
+          leftIcon={<ArrowLeft size={16} aria-hidden="true" />}
+        >
+          Hồ sơ sinh
+        </Button>
       </div>
-      <h1
-        ref={headingRef}
-        tabIndex={-1}
-        className="text-heading-lg font-semibold ring-focus outline-none focus-visible:ring-2"
-      >
-        Lá số sinh
-      </h1>
       {content}
     </Container>
   );

@@ -1,3 +1,4 @@
 # Auto detect text files and perform LF normalization
 * text=auto
 /docs/implementation/archive/sprint-6/evidence/sprint6_m4b_regression/G-B/*.csv text eol=lf
+/docs/implementation/archive/sprint-6/evidence/sprint6_m4b_regression/6a/*.csv text eol=lf

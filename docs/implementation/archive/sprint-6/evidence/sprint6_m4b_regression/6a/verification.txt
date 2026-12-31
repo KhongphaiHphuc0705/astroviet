@@ -1,0 +1,9 @@
+S6.4b.6a / 2026-12-31T10:20:05.9390446+07:00 / PowerShell 5.1.26100.10248 / Get-FileHash SHA256
+PASS base 656fa8d44c18280eed8fdc9219954d253f966468. 5/5 frontend files match tested workspace and source.csv. ChartWheel unchanged.
+PASS manifest.csv SHA256 03EFDC5CFC6A06E5E24A14CED2B6D160D9EAED7DBF6D11F907A0BAE4A329C3DC
+PASS 12/12 before, 42/42 after PNG and 3/3 WebP hashes and sizes.
+PASS 3/3 decoded WebP and PNG sizes and RGBA pixels match
+PASS geometry 42/42 after (titleGap>=12, |titleCenterDelta|<1, backHeight>=44, 0 overflow). Contrast 228/228 samples across Light and Dark.
+PASS git diff --check
+PASS 40 unique G-B and 6a relative evidence links
+PASS 18 output logs checked

@@ -1,0 +1,37 @@
+2026-12-31T10:11:52.8482880+07:00 > npm run test:e2e -- e2e/chart.spec.ts --reporter=list --retries=0
+
+> frontend@0.5.0 test:e2e
+> playwright test e2e/chart.spec.ts --reporter=list --retries=0
+
+cmd.exe : [WebServer] The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution
+natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your
+Vite config instead.
+At line:68 char:3
++   cmd.exe /c "npm run test:e2e -- e2e/chart.spec.ts --reporter=list - ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WebServer] The...config instead.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+
+Running 17 tests using 1 worker
+
+  ok  1 [chromium] › e2e\chart.spec.ts:169:3 › Primary E2E Scenario 1: Successful Natal Chart Journey › S1.1: Register and login to reach /app (4.4s)
+  ok  2 [chromium] › e2e\chart.spec.ts:174:3 › Primary E2E Scenario 1: Successful Natal Chart Journey › S1.2: Create birth profile with known birth time (3.9s)
+  ok  3 [chromium] › e2e\chart.spec.ts:184:3 › Primary E2E Scenario 1: Successful Natal Chart Journey › S1.3: Calculate natal chart and intercept contract response (498ms)
+  ok  4 [chromium] › e2e\chart.spec.ts:353:3 › Primary E2E Scenario 1: Successful Natal Chart Journey › S1.4: Inspect viewer contents (wheel and data tables) (36ms)
+  ok  5 [chromium] › e2e\chart.spec.ts:375:3 › Primary E2E Scenario 1: Successful Natal Chart Journey › S1.5: Select planet on wheel and verify cross-surface sync (188ms)
+  ok  6 [chromium] › e2e\chart.spec.ts:395:3 › Primary E2E Scenario 1: Successful Natal Chart Journey › S1.6: Press Escape to clear selection (52ms)
+  ok  7 [chromium] › e2e\chart.spec.ts:408:3 › Primary E2E Scenario 1: Successful Natal Chart Journey › S1.7: Select aspect from AspectTable and verify detail display (238ms)
+  ok  8 [chromium] › e2e\chart.spec.ts:423:3 › Primary E2E Scenario 1: Successful Natal Chart Journey › S1.8: Toggle aspect lines switch on wheel (403ms)
+  ok  9 [chromium] › e2e\chart.spec.ts:437:3 › Primary E2E Scenario 1: Successful Natal Chart Journey › S1.9: Navigate to saved charts, verify listing, and reopen chart (466ms)
+  ok 10 [chromium] › e2e\chart.spec.ts:466:3 › Primary E2E Scenario 1: Successful Natal Chart Journey › S1.10: Verify 0 unhandled errors throughout Scenario 1 (4ms)
+  ok 11 [chromium] › e2e\chart.spec.ts:486:3 › Primary E2E Scenario 2: Degraded / Unknown Birth Time Journey › S2.1: Register and login as new isolated user (4.5s)
+  ok 12 [chromium] › e2e\chart.spec.ts:491:3 › Primary E2E Scenario 2: Degraded / Unknown Birth Time Journey › S2.2: Create birth profile with unknown birth time and probe request (4.6s)
+  ok 13 [chromium] › e2e\chart.spec.ts:560:3 › Primary E2E Scenario 2: Degraded / Unknown Birth Time Journey › S2.3: Calculate chart and verify degraded Backend response (1.2s)
+  ok 14 [chromium] › e2e\chart.spec.ts:670:3 › Primary E2E Scenario 2: Degraded / Unknown Birth Time Journey › S2.4: Verify degraded viewer notice and clean UI state (211ms)
+  ok 15 [chromium] › e2e\chart.spec.ts:685:3 › Primary E2E Scenario 2: Degraded / Unknown Birth Time Journey › S2.5: Verify PlanetTable rendered without houses and HouseTable absent (39ms)
+  ok 16 [chromium] › e2e\chart.spec.ts:697:3 › Primary E2E Scenario 2: Degraded / Unknown Birth Time Journey › S2.6: Verify selection interaction remains functional (528ms)
+  ok 17 [chromium] › e2e\chart.spec.ts:713:3 › Primary E2E Scenario 2: Degraded / Unknown Birth Time Journey › S2.7: Verify 0 unhandled errors throughout Scenario 2 (4ms)
+
+  17 passed (26.0s)
+exit=0 2026-12-31T10:12:20.4315506+07:00

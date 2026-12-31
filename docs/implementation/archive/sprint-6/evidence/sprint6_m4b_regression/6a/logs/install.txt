@@ -1,0 +1,43 @@
+npm ci --prefer-offline --no-audit --no-fund (frontend, clean git archive)
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'jsdom@31.3.0',
+npm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },
+npm warn EBADENGINE   current: { node: 'v22.18.0', npm: '10.9.3' }
+npm warn EBADENGINE }
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'undici@8.14.1',
+npm warn EBADENGINE   required: { node: '>=22.19.0' },
+npm warn EBADENGINE   current: { node: 'v22.18.0', npm: '10.9.3' }
+npm warn EBADENGINE }
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'w3c-xmlserializer@6.0.0',
+npm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },
+npm warn EBADENGINE   current: { node: 'v22.18.0', npm: '10.9.3' }
+npm warn EBADENGINE }
+
+> frontend@0.5.0 prepare
+> husky
+
+.git can't be found
+added 667 packages in 44s
+exit=0
+npm ci --no-audit --no-fund --prefer-offline (backend, HUSKY=0)
+npm warn deprecated @types/yaml@1.9.7: This is a stub types definition. yaml provides its own type definitions, so you do not need this installed.
+npm warn deprecated text-encoding@0.6.4: no longer maintained
+
+> astroviet-backend@0.4.0 prepare
+> husky
+
+HUSKY=0 skip install
+added 603 packages in 24s
+exit=0
+npm run prisma:generate (backend)
+> astroviet-backend@0.4.0 prisma:generate
+> prisma generate
+
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+
+✔ Generated Prisma Client (7.10.1) to .\src\shared\prisma\generated in 176ms
+exit=0

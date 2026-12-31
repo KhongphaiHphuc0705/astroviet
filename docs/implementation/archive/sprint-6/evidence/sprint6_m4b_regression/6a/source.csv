@@ -1,0 +1,6 @@
+"path","sha256","workspace_matches_tested"
+"frontend/src/features/chart/ui/ChartViewerShell/ChartViewerShell.test.tsx","05BE1AE1A2F67D69195B1B9A38063349F34E1D3FBBFBB91F6E7F68F8F47D0EE7","True"
+"frontend/src/features/chart/ui/ChartViewerShell/ChartViewerShell.tsx","4CA3245836AD29880CA59FCCC514FBB88C400092F1673A41688445461B4FACCC","True"
+"frontend/src/pages/app/charts/detail/page.interpretation.test.tsx","19802A0896F856458925E653CBDFE31234139B7D39A1626D7F6C283D2AB75FF0","True"
+"frontend/src/pages/app/charts/detail/page.test.tsx","DEAD1FCF906F383F53A17541092D38D2A0244A51D305589B12D1574FA49AC20F","True"
+"frontend/src/pages/app/charts/detail/page.tsx","FC106DD6BE7EE7AFFB0D19719ED0C7BCA3A964DC4C1403DAC4E1131DED40B6F7","True"

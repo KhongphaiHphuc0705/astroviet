@@ -97,7 +97,7 @@ describe("ChartDetailPage interpretation integration", () => {
     expect(
       await screen.findByRole("heading", {
         name: "Không thể tải lá số",
-        level: 3,
+        level: 2,
       }),
     ).toBeInTheDocument();
     expect(
