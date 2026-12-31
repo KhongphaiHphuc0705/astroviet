@@ -6,6 +6,7 @@ import {
   useReducer,
   useRef,
   useState,
+  type CSSProperties,
 } from "react";
 
 import { useMediaQuery } from "@shared/hooks/useMediaQuery";
@@ -38,6 +39,13 @@ import {
 import { buildWheelGeometry } from "../../model/wheelGeometry";
 import { DEFAULT_ZOOM, zoomIn, zoomOut } from "../../model/zoom";
 import { AspectTable } from "../AspectTable";
+import {
+  CHART_SECTION_IDS,
+  ChartSectionNav,
+  focusChartSection,
+  focusChartSectionByHash,
+  type ChartSectionId,
+} from "../ChartSectionNav";
 import { AspectLegend, ChartWheel, ChartZoomControls } from "../ChartWheel";
 import { HouseTable } from "../HouseTable";
 import {
@@ -50,18 +58,25 @@ import { SelectionDetail } from "../SelectionDetail";
 import { focusChartObject } from "./focusChartObject";
 import { formatCalculatedAt } from "./formatCalculatedAt";
 import { HouseDataNotice } from "./HouseDataNotice";
+import { useViewerSticky } from "./useViewerSticky";
 
 export const ASPECT_LINES_DEFAULT_QUERY = "(min-width: 768px)";
+
+const DEFAULT_SCROLL_OFFSET_PX = 80;
+const APP_HEADER_HEIGHT_PX = 64;
+const JUMP_NAV_CLEARANCE_PX = 12;
 
 export interface ChartViewerShellProps {
   vm: ChartViewModel;
   interpretation?: InterpretationModel;
+  onFallbackFocus?: () => void;
   className?: string;
 }
 
 export function ChartViewerShell({
   vm,
   interpretation,
+  onFallbackFocus,
   className,
 }: ChartViewerShellProps) {
   const hintId = useId();
@@ -199,7 +214,66 @@ export function ChartViewerShell({
   );
 
   const shellRef = useRef<HTMLDivElement>(null);
+  const gridContainerRef = useRef<HTMLDivElement>(null);
+  const leftContentRef = useRef<HTMLDivElement>(null);
+  const jumpNavRef = useRef<HTMLElement>(null);
   const panelRef = useRef<InterpretationPanelHandle>(null);
+
+  const stickyState = useViewerSticky(gridContainerRef, leftContentRef);
+  const [scrollOffsetPx, setScrollOffsetPx] = useState(
+    DEFAULT_SCROLL_OFFSET_PX,
+  );
+
+  useEffect(() => {
+    const navEl = jumpNavRef.current;
+    if (!navEl) return;
+
+    const updateOffset = () => {
+      const navHeight = navEl.getBoundingClientRect().height;
+      const nextOffset =
+        navHeight > 0
+          ? Math.ceil(APP_HEADER_HEIGHT_PX + navHeight + JUMP_NAV_CLEARANCE_PX)
+          : DEFAULT_SCROLL_OFFSET_PX;
+      setScrollOffsetPx((prev) => (prev === nextOffset ? prev : nextOffset));
+    };
+
+    updateOffset();
+
+    let ro: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== "undefined") {
+      ro = new ResizeObserver(updateOffset);
+      ro.observe(navEl);
+    }
+    window.addEventListener("resize", updateOffset);
+
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener("resize", updateOffset);
+    };
+  }, []);
+
+  const handleSectionNavigate = useCallback((sectionId: ChartSectionId) => {
+    focusChartSection(sectionId, { root: shellRef.current ?? document });
+  }, []);
+
+  useEffect(() => {
+    const onHashOrHistory = () => {
+      if (typeof window === "undefined") return;
+      const focused = focusChartSectionByHash(window.location.hash, {
+        root: shellRef.current ?? document,
+      });
+      if (!focused) {
+        onFallbackFocus?.();
+      }
+    };
+
+    window.addEventListener("hashchange", onHashOrHistory);
+    window.addEventListener("popstate", onHashOrHistory);
+    return () => {
+      window.removeEventListener("hashchange", onHashOrHistory);
+      window.removeEventListener("popstate", onHashOrHistory);
+    };
+  }, [onFallbackFocus]);
 
   const canReadInterpretation = useMemo(() => {
     if (!interpretation || interpretation.status === "unavailable") {
@@ -236,10 +310,19 @@ export function ChartViewerShell({
     };
   }, []);
 
+  const shellStyle = useMemo(
+    () =>
+      ({
+        "--chart-scroll-offset": `${scrollOffsetPx}px`,
+      }) as CSSProperties,
+    [scrollOffsetPx],
+  );
+
   return (
     <div
       ref={shellRef}
-      className={cn("space-y-6", className)}
+      style={shellStyle}
+      className={cn("[container-type:inline-size] space-y-5", className)}
       data-testid="chart-viewer-shell"
     >
       {/* Polite centralized screen reader live region (D-M8-09) */}
@@ -257,12 +340,26 @@ export function ChartViewerShell({
         Chuyển tới bảng dữ liệu
       </SkipLink>
 
+      {/* Narrow-container (<1010px) section jump navigation (D-M4B-09) */}
+      <ChartSectionNav
+        navRef={jumpNavRef}
+        hasHousesSection
+        hasInterpretationSection={Boolean(interpretation)}
+        onNavigate={handleSectionNavigate}
+      />
+
       <Card
+        id={CHART_SECTION_IDS.overview}
         padding="none"
-        className="[container-type:inline-size] rounded-lg px-4 py-3 sm:px-5"
+        className="[container-type:inline-size] scroll-mt-[var(--chart-scroll-offset,80px)] rounded-lg px-4 py-3 sm:px-5"
         aria-labelledby={overviewHeadingId}
       >
-        <h2 id={overviewHeadingId} className="sr-only">
+        <h2
+          id={overviewHeadingId}
+          tabIndex={-1}
+          data-chart-section-heading={CHART_SECTION_IDS.overview}
+          className="sr-only scroll-mt-[var(--chart-scroll-offset,80px)] focus:not-sr-only focus:mb-2 focus:inline-block focus:rounded-sm focus:text-heading-sm focus:font-semibold focus:text-primary focus:ring-2 focus:ring-focus focus:outline-none"
+        >
           Thông tin lá số
         </h2>
         <dl className="flex flex-wrap items-baseline gap-x-8 gap-y-3 text-body-sm wrap-anywhere text-secondary">
@@ -295,71 +392,84 @@ export function ChartViewerShell({
         />
       )}
 
-      {/* Responsive layout container (D-M9-04: two-column when container >= 1010px) */}
-      <div className="[container-type:inline-size]">
+      {/* Responsive layout container (D-M9-04 & G1 Amendment W09: two-column when container >= 1010px) */}
+      <div ref={gridContainerRef} className="[container-type:inline-size]">
         <div className="space-y-6 [@container(min-width:1010px)]:grid [@container(min-width:1010px)]:grid-cols-[minmax(448px,5fr)_minmax(0,7fr)] [@container(min-width:1010px)]:items-start [@container(min-width:1010px)]:gap-6 [@container(min-width:1010px)]:space-y-0">
-          {/* Left Column: Card wheel with sticky protection only in two-column mode (D-M9-05) */}
-          <div className="[@container(min-width:1010px)]:[@media(min-height:1000px)]:sticky [@container(min-width:1010px)]:[@media(min-height:1000px)]:top-[88px]">
-            <Card
-              variant="raised"
-              className="space-y-4 p-4 sm:p-6"
-              aria-labelledby={wheelHeadingId}
-            >
-              <h2 id={wheelHeadingId} className="sr-only">
-                Biểu đồ lá số
-              </h2>
-              {aspectGeometry.lines.length > 0 && (
-                <div className="space-y-3">
-                  <Switch
-                    size="md"
-                    label="Hiện đường góc chiếu"
-                    checked={showAspectLines}
-                    onChange={(e) => setUserChoice(e.target.checked)}
-                    aria-describedby={hintId}
-                    description={
-                      <span id={hintId}>
-                        Bật hoặc tắt các đường nối góc chiếu giữa các hành tinh
-                        trên biểu đồ.
-                      </span>
-                    }
+          {/* Left Column: dynamic height-checked sticky only in two-column mode (G1 Amendment W09 §A) */}
+          <div
+            data-testid="chart-viewer-left-column"
+            data-two-column={stickyState.isTwoColumn ? "true" : "false"}
+            data-sticky-active={stickyState.canSticky ? "true" : "false"}
+            className={cn(stickyState.canSticky && "sticky top-[88px]")}
+          >
+            <div ref={leftContentRef}>
+              <Card
+                id={CHART_SECTION_IDS.wheel}
+                variant="raised"
+                className="scroll-mt-[var(--chart-scroll-offset,80px)] space-y-4"
+                aria-labelledby={wheelHeadingId}
+              >
+                <h2
+                  id={wheelHeadingId}
+                  tabIndex={-1}
+                  data-chart-section-heading={CHART_SECTION_IDS.wheel}
+                  className="sr-only scroll-mt-[var(--chart-scroll-offset,80px)] focus:not-sr-only focus:mb-2 focus:inline-block focus:rounded-sm focus:text-heading-sm focus:font-semibold focus:text-primary focus:ring-2 focus:ring-focus focus:outline-none"
+                >
+                  Biểu đồ lá số
+                </h2>
+                {aspectGeometry.lines.length > 0 && (
+                  <div className="space-y-3">
+                    <Switch
+                      size="md"
+                      label="Hiện đường góc chiếu"
+                      checked={showAspectLines}
+                      onChange={(e) => setUserChoice(e.target.checked)}
+                      aria-describedby={hintId}
+                      description={
+                        <span id={hintId}>
+                          Bật hoặc tắt các đường nối góc chiếu giữa các hành
+                          tinh trên biểu đồ.
+                        </span>
+                      }
+                    />
+                    {showAspectLines && (
+                      <AspectLegend legend={aspectGeometry.legend} />
+                    )}
+                  </div>
+                )}
+                {!matchesMd && (
+                  <ChartZoomControls
+                    zoom={zoom}
+                    onZoomIn={handleZoomIn}
+                    onZoomOut={handleZoomOut}
+                    onZoomReset={handleZoomReset}
                   />
-                  {showAspectLines && (
-                    <AspectLegend legend={aspectGeometry.legend} />
-                  )}
-                </div>
-              )}
-              {!matchesMd && (
-                <ChartZoomControls
+                )}
+                <ChartWheel
+                  vm={vm}
+                  geometry={wheelGeometry}
+                  aspectGeometry={aspectGeometry}
+                  showAspectLines={showAspectLines}
+                  interaction={wheelInteraction}
                   zoom={zoom}
-                  onZoomIn={handleZoomIn}
-                  onZoomOut={handleZoomOut}
-                  onZoomReset={handleZoomReset}
                 />
-              )}
-              <ChartWheel
-                vm={vm}
-                geometry={wheelGeometry}
-                aspectGeometry={aspectGeometry}
-                showAspectLines={showAspectLines}
-                interaction={wheelInteraction}
-                zoom={zoom}
-              />
-              <SelectionDetail
-                selection={effectiveSelection}
-                vm={vm}
-                onClear={handleClearSelection}
-                onReadInterpretation={
-                  canReadInterpretation ? handleReadInterpretation : undefined
-                }
-              />
-            </Card>
+                <SelectionDetail
+                  selection={effectiveSelection}
+                  vm={vm}
+                  onClear={handleClearSelection}
+                  onReadInterpretation={
+                    canReadInterpretation ? handleReadInterpretation : undefined
+                  }
+                />
+              </Card>
+            </div>
           </div>
 
           {/* Right Column: Tables (with min-w-0 to prevent flex/grid expansion) */}
           <div
             id="chart-data-tables"
             tabIndex={-1}
-            className="min-w-0 space-y-6 focus:outline-none"
+            className="min-w-0 scroll-mt-[var(--chart-scroll-offset,80px)] space-y-6 focus:outline-none"
           >
             <PlanetTable
               planets={vm.planets}

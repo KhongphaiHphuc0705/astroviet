@@ -7,6 +7,7 @@ import {
   ChartViewerSkeleton,
   ChartViewModelError,
   buildInterpretationModel,
+  focusChartSectionByHash,
   isValidChartId,
   toChartViewModel,
   useChartQuery,
@@ -165,9 +166,15 @@ export default function ChartDetailPage() {
   }
 
   useEffect(() => {
-    if (viewKind !== "loading") {
-      headingRef.current?.focus();
+    if (viewKind === "loading") return;
+    if (
+      viewKind === "ready" &&
+      typeof window !== "undefined" &&
+      focusChartSectionByHash(window.location.hash)
+    ) {
+      return;
     }
+    headingRef.current?.focus();
   }, [viewKind, chartId]);
 
   let content: React.ReactNode;
@@ -180,6 +187,7 @@ export default function ChartDetailPage() {
         key={chartId}
         vm={mapping.vm}
         interpretation={mapping.interpretation}
+        onFallbackFocus={() => headingRef.current?.focus()}
       />
     );
   } else if (viewKind === "invalid-data") {

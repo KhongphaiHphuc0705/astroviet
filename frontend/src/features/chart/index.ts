@@ -6,6 +6,17 @@ export type {
 export { ChartViewerSkeleton } from "./ui/ChartViewerSkeleton";
 export { ChartViewerShell } from "./ui/ChartViewerShell";
 export type { ChartViewerShellProps } from "./ui/ChartViewerShell";
+export {
+  CHART_SECTION_IDS,
+  ChartSectionNav,
+  focusChartSection,
+  focusChartSectionByHash,
+} from "./ui/ChartSectionNav";
+export type {
+  ChartSectionId,
+  ChartSectionKey,
+  ChartSectionNavProps,
+} from "./ui/ChartSectionNav";
 export { ChartList, ChartListSkeleton } from "./ui/ChartList";
 export type { ChartListProps, ChartProfileLookup } from "./ui/ChartList";
 export { useChartQuery } from "./hooks/useChartQuery";
