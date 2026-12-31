@@ -406,7 +406,8 @@ export function ChartViewerShell({
               <Card
                 id={CHART_SECTION_IDS.wheel}
                 variant="raised"
-                className="scroll-mt-[var(--chart-scroll-offset,80px)] space-y-4"
+                padding="none"
+                className="scroll-mt-[var(--chart-scroll-offset,80px)] space-y-3 rounded-lg p-3 sm:p-4"
                 aria-labelledby={wheelHeadingId}
               >
                 <h2
@@ -418,24 +419,19 @@ export function ChartViewerShell({
                   Biểu đồ lá số
                 </h2>
                 {aspectGeometry.lines.length > 0 && (
-                  <div className="space-y-3">
-                    <Switch
-                      size="md"
-                      label="Hiện đường góc chiếu"
-                      checked={showAspectLines}
-                      onChange={(e) => setUserChoice(e.target.checked)}
-                      aria-describedby={hintId}
-                      description={
-                        <span id={hintId}>
-                          Bật hoặc tắt các đường nối góc chiếu giữa các hành
-                          tinh trên biểu đồ.
-                        </span>
-                      }
-                    />
-                    {showAspectLines && (
-                      <AspectLegend legend={aspectGeometry.legend} />
-                    )}
-                  </div>
+                  <Switch
+                    size="md"
+                    label="Hiện đường góc chiếu"
+                    checked={showAspectLines}
+                    onChange={(e) => setUserChoice(e.target.checked)}
+                    aria-describedby={hintId}
+                    description={
+                      <span id={hintId}>
+                        Bật hoặc tắt các đường nối góc chiếu giữa các hành tinh
+                        trên biểu đồ.
+                      </span>
+                    }
+                  />
                 )}
                 {!matchesMd && (
                   <ChartZoomControls
@@ -453,6 +449,11 @@ export function ChartViewerShell({
                   interaction={wheelInteraction}
                   zoom={zoom}
                 />
+                {aspectGeometry.lines.length > 0 && showAspectLines && (
+                  <div className="border-t border-subtle pt-3">
+                    <AspectLegend legend={aspectGeometry.legend} />
+                  </div>
+                )}
                 <SelectionDetail
                   selection={effectiveSelection}
                   vm={vm}
