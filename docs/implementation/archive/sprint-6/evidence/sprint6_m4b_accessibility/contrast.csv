@@ -1,0 +1,37 @@
+route,theme,pair,fg,bg,ratio,threshold,status
+settings,light,h1_on_canvas,"rgb(27, 32, 54)","rgb(247, 248, 250)",15.13,3.0,PASS
+settings,light,danger_zone_label_on_surface,"rgb(177, 74, 74)","rgb(255, 255, 255)",5.32,4.5,PASS
+settings,light,consequences_on_surface,"rgb(75, 85, 99)","rgb(255, 255, 255)",7.56,4.5,PASS
+settings,light,danger_btn_text_on_bg,"rgb(255, 255, 255)","rgb(177, 74, 74)",5.32,4.5,PASS
+kb,light,h1_on_canvas,"rgb(27, 32, 54)","rgb(247, 248, 250)",15.13,3.0,PASS
+kb,light,filter_active_text_on_bg,"rgb(255, 255, 255)","rgb(148, 101, 31)",5.07,4.5,PASS
+kb,light,card_title_on_surface,"rgb(27, 32, 54)","rgb(255, 255, 255)",16.07,4.5,PASS
+kb,light,card_summary_on_surface,"rgb(75, 85, 99)","rgb(255, 255, 255)",7.56,4.5,PASS
+article,light,h1_on_canvas,"rgb(27, 32, 54)","rgb(247, 248, 250)",15.13,3.0,PASS
+article,light,body_p_on_canvas,"rgb(75, 85, 99)","rgb(247, 248, 250)",7.11,4.5,PASS
+article,light,internal_link_on_canvas,"rgb(59, 76, 140)","rgb(247, 248, 250)",7.61,4.5,PASS
+article,light,back_link_on_canvas,"rgb(75, 85, 99)","rgb(247, 248, 250)",7.11,4.5,PASS
+privacy,light,h1_on_canvas,"rgb(27, 32, 54)","rgb(247, 248, 250)",15.13,3.0,PASS
+privacy,light,draft_banner_strong_on_surface,"rgb(27, 32, 54)","rgb(255, 255, 255)",16.07,4.5,PASS
+privacy,light,legal_link_on_canvas,"rgb(59, 76, 140)","rgb(247, 248, 250)",7.61,4.5,PASS
+not_found_404,light,404_h1_on_canvas,"rgb(27, 32, 54)","rgb(247, 248, 250)",15.13,3.0,PASS
+not_found_404,light,404_desc_on_canvas,"rgb(75, 85, 99)","rgb(247, 248, 250)",7.11,4.5,PASS
+settings,dark,h1_on_canvas,"rgb(238, 240, 244)","rgb(16, 19, 31)",16.22,3.0,PASS
+settings,dark,danger_zone_label_on_surface,"rgb(217, 117, 117)","rgb(22, 27, 46)",5.49,4.5,PASS
+settings,dark,consequences_on_surface,"rgb(156, 163, 175)","rgb(22, 27, 46)",6.72,4.5,PASS
+settings,dark,danger_btn_text_on_bg,"rgb(18, 20, 31)","rgb(217, 117, 117)",5.89,4.5,PASS
+kb,dark,h1_on_canvas,"rgb(238, 240, 244)","rgb(16, 19, 31)",16.22,3.0,PASS
+kb,dark,filter_active_text_on_bg,"rgb(18, 20, 31)","rgb(212, 160, 94)",7.85,4.5,PASS
+kb,dark,card_title_on_surface,"rgb(238, 240, 244)","rgb(22, 27, 46)",14.96,4.5,PASS
+kb,dark,card_summary_on_surface,"rgb(156, 163, 175)","rgb(22, 27, 46)",6.72,4.5,PASS
+article,dark,h1_on_canvas,"rgb(238, 240, 244)","rgb(16, 19, 31)",16.22,3.0,PASS
+article,dark,body_p_on_canvas,"rgb(156, 163, 175)","rgb(16, 19, 31)",7.29,4.5,PASS
+article,dark,internal_link_on_canvas,"rgb(124, 144, 212)","rgb(16, 19, 31)",5.99,4.5,PASS
+article,dark,back_link_on_canvas,"rgb(156, 163, 175)","rgb(16, 19, 31)",7.29,4.5,PASS
+privacy,dark,h1_on_canvas,"rgb(238, 240, 244)","rgb(16, 19, 31)",16.22,3.0,PASS
+privacy,dark,draft_banner_strong_on_surface,"rgb(238, 240, 244)","rgb(22, 27, 46)",14.96,4.5,PASS
+privacy,dark,legal_link_on_canvas,"rgb(124, 144, 212)","rgb(16, 19, 31)",5.99,4.5,PASS
+not_found_404,dark,404_h1_on_canvas,"rgb(238, 240, 244)","rgb(16, 19, 31)",16.22,3.0,PASS
+not_found_404,dark,404_desc_on_canvas,"rgb(156, 163, 175)","rgb(16, 19, 31)",7.29,4.5,PASS
+viewer_kg_m6_08,light,KG-M6-08_tense_stroke_on_wheel_card,"rgb(192, 138, 62)","rgb(255, 255, 255)",3.02,3.0 (historical paper-50 2.56),ACCEPTED_GAP
+viewer_kg_m6_08,dark,KG-M6-08_tense_stroke_on_wheel_card,"rgb(212, 160, 94)","rgb(29, 35, 56)",6.66,3.0,ACCEPTED_GAP

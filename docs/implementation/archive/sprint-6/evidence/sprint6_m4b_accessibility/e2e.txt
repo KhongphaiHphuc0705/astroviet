@@ -1,0 +1,29 @@
+2026-12-31T14:48:59.2882304+07:00 > npm run test:e2e -- e2e/knowledge-base.spec.ts --workers=1 --reporter=list --retries=0
+
+> frontend@0.5.0 test:e2e
+> playwright test e2e/knowledge-base.spec.ts --workers=1 --reporter=list --retries=0
+
+
+Running 16 tests using 1 worker
+
+(node:4540) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [chromium] › e2e\knowledge-base.spec.ts:27:3 › Knowledge Base Listing (/knowledge) › KB-E01 & KB-E03: Guest access, public layout, and article cards presence (2.2s)
+  ok  2 [chromium] › e2e\knowledge-base.spec.ts:89:3 › Knowledge Base Listing (/knowledge) › KB-E04 & KB-E05: Category filtering, count invariant (5 categories x 3), and reset to 15 (2.2s)
+  ok  3 [chromium] › e2e\knowledge-base.spec.ts:149:3 › Knowledge Base Listing (/knowledge) › KB-E12: Direct reload preserves listing and resets filter to 'Tất cả' (4.4s)
+  ok  4 [chromium] › e2e\knowledge-base.spec.ts:185:3 › Knowledge Base Listing (/knowledge) › KB-E11: Responsive layout column tracks and zero horizontal overflow (2.2s)
+  ok  5 [chromium] › e2e\knowledge-base.spec.ts:256:3 › Knowledge Base Article Detail (/knowledge/:slug) › Scenario A (KB-E02 & KB-E06): Listing -> Article detail SPA navigation, single h1, metadata, and back-link return (2.2s)
+  ok  6 [chromium] › e2e\knowledge-base.spec.ts:358:3 › Knowledge Base Article Detail (/knowledge/:slug) › Scenario B (KB-E02): Direct URL guest access to article detail page without login redirect (2.4s)
+  ok  7 [chromium] › e2e\knowledge-base.spec.ts:391:3 › Knowledge Base Article Detail (/knowledge/:slug) › Scenario C (KB-E08): Unknown article slug renders ArticleNotFound with noindex and navigates back to /knowledge (1.4s)
+  ok  8 [chromium] › e2e\knowledge-base.spec.ts:440:3 › Knowledge Base Article Detail (/knowledge/:slug) › Scenario F (KB-E13): Reading column 65ch probe verification, line length, and zero horizontal overflow across 5 viewports (2.1s)
+  ok  9 [chromium] › e2e\knowledge-base.spec.ts:560:3 › Knowledge Base Article Detail (/knowledge/:slug) › Scenario G (KB-AC-24): Keyboard focus traversal reaches back-link and Enter returns to /knowledge (2.3s)
+  ok 10 [chromium] › e2e\knowledge-base.spec.ts:607:3 › Knowledge Base Article Detail (/knowledge/:slug) › Scenario D (F6.6.6 T6.2, KB-AC-37): Data-driven detail check across all 15 manifest articles (13.0s)
+  ok 11 [chromium] › e2e\knowledge-base.spec.ts:684:3 › Knowledge Base Article Detail (/knowledge/:slug) › Scenario E (F6.6.6 T6.2/T6.5, KB-E07, KG-F6-16): Deep check on 3 diverse articles and cross-article SPA navigation (6.7s)
+  ok 12 [chromium] › e2e\knowledge-base.spec.ts:747:3 › Knowledge Base Article Detail (/knowledge/:slug) › Scenario H (F6.6.6 Scenario 5): DOM Markdown security scan across all 5 categories (7.1s)
+  ok 13 [chromium] › e2e\knowledge-base.spec.ts:838:3 › Knowledge Base Navigation (KB-E09, KB-AC-06, D-F6-N1) › KB-E09: Navigates to /knowledge from desktop navbar, mobile drawer, and footer (5.5s)
+  ok 14 [chromium] › e2e\knowledge-base.spec.ts:907:3 › M4b S6.4b.8: W11 Grid Breakpoints, Icons & W12 Viewport Corner Arcs › W11 and W12 paint the whole main area while keeping content centered (3.3s)
+  ok 15 [chromium] › e2e\knowledge-base.spec.ts:936:3 › M4b S6.4b.8: W11 Grid Breakpoints, Icons & W12 Viewport Corner Arcs › 8a: verifies W11 655/656 and 1007/1008 grid breakpoints, 5 decorative icons, card empty-area click, and 320px zero overflow (3.0s)
+  ok 16 [chromium] › e2e\knowledge-base.spec.ts:1019:3 › M4b S6.4b.8: W11 Grid Breakpoints, Icons & W12 Viewport Corner Arcs › 8b: verifies W12 corner arcs clearance >=32px at 1440px, hidden at 375/320px, and absent on W13 ArticleNotFound (6.3s)
+
+  16 passed (1.1m)
+exit=0 2026-12-31T14:50:10.6767390+07:00

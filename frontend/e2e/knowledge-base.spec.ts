@@ -904,6 +904,35 @@ test.describe("Knowledge Base Navigation (KB-E09, KB-AC-06, D-F6-N1)", () => {
 });
 
 test.describe("M4b S6.4b.8: W11 Grid Breakpoints, Icons & W12 Viewport Corner Arcs", () => {
+  test("W11 and W12 paint the whole main area while keeping content centered", async ({
+    page,
+  }) => {
+    await page.route("**/api/v1/auth/refresh", (route) =>
+      route.fulfill({ status: 401, json: { message: "Unauthorized" } }),
+    );
+    await page.setViewportSize({ width: 1920, height: 1080 });
+
+    for (const path of ["/knowledge", "/knowledge/what-is-astrology"]) {
+      await page.goto(path);
+      const main = page.getByRole("main");
+      const content = main.locator("[data-reading-backdrop]");
+      await expect(content).toBeVisible();
+      await expect(main).toHaveCSS("background-image", /radial-gradient/);
+      const viewport = await page.evaluate(
+        () => document.documentElement.clientWidth,
+      );
+      await expect(main).toHaveCSS("width", `${viewport}px`);
+      const box = await content.boundingBox();
+      expect(box!.x * 2 + box!.width).toBeCloseTo(viewport, 0);
+      expect(box!.width).toBeLessThanOrEqual(
+        path === "/knowledge" ? 1136 : 720,
+      );
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBe(viewport);
+    }
+  });
+
   test("8a: verifies W11 655/656 and 1007/1008 grid breakpoints, 5 decorative icons, card empty-area click, and 320px zero overflow", async ({
     page,
   }) => {

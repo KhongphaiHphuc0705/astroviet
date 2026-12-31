@@ -426,7 +426,7 @@ export function ChartViewerShell({
                     onChange={(e) => setUserChoice(e.target.checked)}
                     aria-describedby={hintId}
                     description={
-                      <span id={hintId}>
+                      <span id={hintId} className="text-secondary">
                         Bật hoặc tắt các đường nối góc chiếu giữa các hành tinh
                         trên biểu đồ.
                       </span>

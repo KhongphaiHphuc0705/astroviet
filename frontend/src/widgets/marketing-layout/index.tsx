@@ -1,6 +1,6 @@
 import { Menu, X } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Link, NavLink, useLocation } from "react-router-dom";
+import { Link, NavLink, useLocation, useMatch } from "react-router-dom";
 
 import { useAuthStore } from "@shared/stores/authStore";
 import { useUiStore } from "@shared/stores/uiStore";
@@ -17,6 +17,7 @@ const navLinkFocusClass =
 export function MarketingLayout({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
   const isLandingRoute = pathname === "/";
+  const isKnowledgeRoute = useMatch("/knowledge/*") !== null;
   const status = useAuthStore((state) => state.status);
   const mobileDrawerOpen = useUiStore((state) => state.mobileDrawerOpen);
   const setMobileDrawerOpen = useUiStore((state) => state.setMobileDrawerOpen);
@@ -295,14 +296,16 @@ export function MarketingLayout({ children }: { children: ReactNode }) {
         </nav>
       </div>
 
-      {/* Main Content */}
+      {/* Keep the reading gradient on the full-width main, with gutters on the content. */}
       <Container
         as="main"
         id="main-content"
         tabIndex={-1}
+        size={isKnowledgeRoute ? "full" : "default"}
+        paddingX={!isKnowledgeRoute}
         className="flex-1 py-8 focus:outline-none"
       >
-        {children}
+        {isKnowledgeRoute ? <Container>{children}</Container> : children}
       </Container>
 
       {/* Footer */}

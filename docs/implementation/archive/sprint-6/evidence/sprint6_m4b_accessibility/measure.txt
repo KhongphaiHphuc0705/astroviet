@@ -1,0 +1,9 @@
+light index.html 375 {"theme":"light","left":0,"right":375,"content":343,"center":375,"top":0,"bottom":0,"scroll":375,"gradient":true,"shell":true}
+light index.html 1920 {"theme":"light","left":0,"right":1920,"content":1136,"center":1920,"top":0,"bottom":0,"scroll":1920,"gradient":true,"shell":true}
+light what-is-astrology.html 375 {"theme":"light","left":0,"right":375,"content":343,"center":375,"top":0,"bottom":0,"scroll":375,"gradient":true,"shell":true}
+light what-is-astrology.html 1920 {"theme":"light","left":0,"right":1920,"content":560.625,"center":1920,"top":0,"bottom":0,"scroll":1920,"gradient":true,"shell":true}
+dark index.html 375 {"theme":"dark","left":0,"right":375,"content":343,"center":375,"top":0,"bottom":0,"scroll":375,"gradient":true,"shell":true}
+dark index.html 1920 {"theme":"dark","left":0,"right":1920,"content":1136,"center":1920,"top":0,"bottom":0,"scroll":1920,"gradient":true,"shell":true}
+dark what-is-astrology.html 375 {"theme":"dark","left":0,"right":375,"content":343,"center":375,"top":0,"bottom":0,"scroll":375,"gradient":true,"shell":true}
+dark what-is-astrology.html 1920 {"theme":"dark","left":0,"right":1920,"content":560.625,"center":1920,"top":0,"bottom":0,"scroll":1920,"gradient":true,"shell":true}
+PASS static HTML, JS off, explicit data-theme: 56
