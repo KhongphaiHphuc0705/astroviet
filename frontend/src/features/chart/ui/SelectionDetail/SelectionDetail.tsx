@@ -88,15 +88,15 @@ export function SelectionDetail({
         tabIndex={-1}
         aria-labelledby={headingId}
         className={cn(
-          "space-y-2.5 rounded-lg border border-subtle bg-surface-raised/40 px-4 pb-3 outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-focus",
+          "space-y-2.5 rounded-lg border border-subtle bg-surface-raised/40 px-4 py-3 outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-focus",
           className,
         )}
       >
         <h2 id={headingId} className="sr-only">
           Chi tiết đang chọn
         </h2>
-        <div className="flex items-center justify-between gap-3">
-          <div className="-mt-2 flex items-center gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <div className="text-body-md font-semibold text-primary">
               <PlanetGlyph
                 planet={planetLabel}
@@ -104,12 +104,12 @@ export function SelectionDetail({
               />
             </div>
             {planet.isRetrograde && (
-              <Badge variant="warning" size="sm" className="w-28 h-6">
+              <Badge variant="warning" size="sm">
                 {RETROGRADE_LABEL_VI}
               </Badge>
             )}
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             {onReadInterpretation && (
               <Button
                 type="button"
@@ -132,7 +132,7 @@ export function SelectionDetail({
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-body-sm text-secondary">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-body-md text-secondary">
           <div className="inline-flex items-center gap-1.5">
             <span className="font-medium text-secondary">Cung:</span>
             <span className="font-medium text-primary">
@@ -143,7 +143,7 @@ export function SelectionDetail({
           {planet.degreeLabel && (
             <div className="inline-flex items-center gap-1.5">
               <span className="font-medium text-secondary">Độ:</span>
-              <span className="font-data font-medium text-primary">
+              <span className="font-data font-medium text-primary tabular-nums">
                 {planet.degreeLabel}
               </span>
             </div>
@@ -162,7 +162,7 @@ export function SelectionDetail({
             {relatedAspectsCount > 0 ? (
               <span>
                 Có{" "}
-                <span className="font-semibold text-primary">
+                <span className="font-semibold text-primary tabular-nums">
                   {relatedAspectsCount}
                 </span>{" "}
                 góc chiếu liên quan
@@ -205,16 +205,16 @@ export function SelectionDetail({
         tabIndex={-1}
         aria-labelledby={headingId}
         className={cn(
-          "space-y-2.5 rounded-lg border border-subtle bg-surface-raised/40 px-4 pb-3 outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-focus",
+          "space-y-2.5 rounded-lg border border-subtle bg-surface-raised/40 px-4 py-3 outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-focus",
           className,
         )}
       >
         <h2 id={headingId} className="sr-only">
           Chi tiết đang chọn
         </h2>
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
-            <div className="inline-flex items-center gap-2 text-body-md font-semibold text-primary">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="inline-flex flex-wrap items-center gap-2 text-body-md font-semibold text-primary">
               <AspectBadge type={aspect.type} nature={aspect.nature} />
               <span>
                 {aspect.planetA.labelVi} – {aspect.planetB.labelVi}
@@ -232,7 +232,7 @@ export function SelectionDetail({
           </Button>
         </div>
 
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-body-sm text-secondary">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-body-md text-secondary">
           <div className="inline-flex items-center gap-1.5">
             <span className="font-medium text-secondary">Tính chất:</span>
             <span className="font-medium text-primary">
@@ -242,7 +242,7 @@ export function SelectionDetail({
 
           <div className="inline-flex items-center gap-1.5">
             <span className="font-medium text-secondary">Orb:</span>
-            <span className="font-data font-medium text-primary">
+            <span className="font-data font-medium text-primary tabular-nums">
               {aspect.orbLabel ?? `${aspect.orb.toFixed(1)}°`}
             </span>
           </div>

@@ -473,6 +473,7 @@ export function ChartViewerShell({
             className="min-w-0 scroll-mt-[var(--chart-scroll-offset,80px)] space-y-6 focus:outline-none"
           >
             <PlanetTable
+              id={CHART_SECTION_IDS.planets}
               planets={vm.planets}
               houseDataAvailable={vm.flags.houseDataAvailable}
               layout={layout}
@@ -488,6 +489,7 @@ export function ChartViewerShell({
             />
 
             <HouseTable
+              id={CHART_SECTION_IDS.houses}
               houses={vm.houses}
               angles={vm.angles}
               houseDataAvailable={vm.flags.houseDataAvailable}
@@ -499,6 +501,7 @@ export function ChartViewerShell({
             />
 
             <AspectTable
+              id={CHART_SECTION_IDS.aspects}
               aspects={vm.aspects}
               layout={layout}
               density={density}
