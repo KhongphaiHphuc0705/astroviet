@@ -49,6 +49,8 @@ Task 3 dùng [source.csv](evidence/sprint6_m4b_regression/3/source.csv) trên co
 
 ## 2. Lệnh và kết quả thực chạy
 
+**S6.4b.9 · 2026-12-31.** Bản thử cô lập trên 2e896bd cùng phần sửa 9–10. [32/32 test trên 2 file](evidence/sprint6_m4b_accessibility/legal-router.txt) qua, gồm W14–17. Đối chiếu nội dung JSX chuẩn hóa ba file Legal trước và sau, không có chênh lệch. Kiểm tra liên kết, banner, phiên bản và robots riêng bằng test. Các kết quả tổng hợp ở mốc 10–11.
+
 ### S6.4b.6a · W09 · 2026-12-31 (UTC+7)
 
 - [Cài đặt](evidence/sprint6_m4b_regression/6a/logs/install.txt) bằng `npm ci` trong bản sao frontend và backend. Cảnh báo EBADENGINE của jsdom, undici và w3c-xmlserializer trên Node hiện tại. Không sửa lockfile. [Format](evidence/sprint6_m4b_regression/6a/logs/format.txt), [lint](evidence/sprint6_m4b_regression/6a/logs/lint.txt), [typecheck](evidence/sprint6_m4b_regression/6a/logs/typecheck.txt) và [build + prerender](evidence/sprint6_m4b_regression/6a/logs/build.txt) đều exit 0.
@@ -179,8 +181,8 @@ Các lần thử trước trong [thư mục log](evidence/sprint6_m4b_regression
 | 6a · W09 | [Component](evidence/sprint6_m4b_regression/6a/logs/target.txt) · [số đo](evidence/sprint6_m4b_regression/6a/geometry.csv) · §7–10, §12 | PASS local · chờ Owner review |
 | 8a · W11 | Chờ ảnh và số đo §7–10, kiểm chức năng §11 và prerender/hydration §13 | NOT VERIFIED |
 | 8b · W12 | Kiểm cung khi vào bài và chuyển slug (§8), hash bài, bản không JS và hydration (§13) | NOT VERIFIED |
-| 9a · W14/W15 | Ảnh, log chuyển động, đối chiếu nội dung pháp lý và noindex (§7–10) | NOT VERIFIED |
-| 9b · W16/W17 | Hai màn lỗi tĩnh, chữ, tương phản, hành vi router và status của fallback (§7–10) | NOT VERIFIED |
+| 9a · W14/W15 | [Văn bản JSX và Vitest](evidence/sprint6_m4b_accessibility/legal-router.txt). Banner, phiên bản, placeholder, liên kết, noindex và một h1. Đổi trình bày, thêm cung W14/W15. | PASS local, E2E toàn suite tại 11 |
+| 9b · W16/W17 | [Router và axe](evidence/sprint6_m4b_accessibility/legal-router.txt). D-M4B-14 giữ catch-all, console.error, một main/h1, cung tĩnh, không thêm CTA hay reload. W17 giữ Spinner và status. | PASS component, ảnh riêng boundary và W17 NOT VERIFIED |
 
 ### S6.4b.2a · F-01
 

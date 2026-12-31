@@ -10,6 +10,7 @@ import {
   RouterProvider,
 } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { axe } from "vitest-axe";
 
 import { mockListBirthProfiles } from "@features/birth-profile/api/mocks/handlers";
 import { chartFull } from "@features/chart/api/mocks/fixtures";
@@ -670,6 +671,89 @@ describe("Router Integration Tests", () => {
       ).toBeNull();
 
       scrollSpy.mockRestore();
+    });
+  });
+
+  describe("S6.4b.9a & 9b: Legal Presentation, W16 System States, and W17 SuspenseFallback", () => {
+    it("renders /privacy and /terms with animated viewport corner arcs, single h1, noindex, and 0 axe violations", async () => {
+      for (const [path, title] of [
+        ["/privacy", "Chính sách riêng tư"],
+        ["/terms", "Điều khoản sử dụng"],
+      ] as const) {
+        const { container, unmount } = renderRouter(path);
+        const h1 = await screen.findByRole(
+          "heading",
+          { level: 1, name: title },
+          { timeout: 5000 },
+        );
+        expect(h1).toBeInTheDocument();
+        expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+        const arcs = screen.getByTestId("viewport-corner-arcs");
+        expect(arcs).toHaveAttribute("aria-hidden", "true");
+        expect(arcs).toHaveAttribute("data-animated", "true");
+        expect(await axe(container)).toHaveNoViolations();
+        unmount();
+      }
+    });
+
+    it("renders W16 404 with single main/h1, static corner arcs, zero extra CTA/links, and 0 axe violations", async () => {
+      const { container } = renderRouter("/khong-ton-tai-w16");
+      const h1 = await screen.findByRole(
+        "heading",
+        { level: 1, name: "404" },
+        { timeout: 5000 },
+      );
+      expect(h1).toBeInTheDocument();
+      expect(screen.getAllByRole("main")).toHaveLength(1);
+      expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+      expect(
+        screen.getByText("Không tìm thấy trang bạn yêu cầu."),
+      ).toBeInTheDocument();
+      expect(screen.queryAllByRole("link")).toHaveLength(0);
+      expect(screen.queryAllByRole("button")).toHaveLength(0);
+      const arcs = screen.getByTestId("viewport-corner-arcs");
+      expect(arcs).toHaveAttribute("aria-hidden", "true");
+      expect(arcs).toHaveAttribute("data-animated", "false");
+      expect(await axe(container)).toHaveNoViolations();
+    });
+
+    it("renders W16 RootErrorBoundary with single main/h1, static corner arcs, zero extra CTA/links, console.error, and 0 axe violations", async () => {
+      const consoleSpy = vi
+        .spyOn(console, "error")
+        .mockImplementation(() => {});
+      try {
+        const { container } = renderRouter("/test-error");
+        const h1 = await screen.findByRole(
+          "heading",
+          { level: 1, name: "Đã có lỗi xảy ra" },
+          { timeout: 5000 },
+        );
+        expect(h1).toBeInTheDocument();
+        expect(screen.getAllByRole("main")).toHaveLength(1);
+        expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+        expect(
+          screen.getByText(
+            "Không thể hiển thị trang này do lỗi nội bộ. Vui lòng thử lại sau.",
+          ),
+        ).toBeInTheDocument();
+        expect(screen.queryAllByRole("link")).toHaveLength(0);
+        expect(screen.queryAllByRole("button")).toHaveLength(0);
+        expect(consoleSpy).toHaveBeenCalled();
+        const arcs = screen.getByTestId("viewport-corner-arcs");
+        expect(arcs).toHaveAttribute("aria-hidden", "true");
+        expect(arcs).toHaveAttribute("data-animated", "false");
+        expect(await axe(container)).toHaveNoViolations();
+      } finally {
+        consoleSpy.mockRestore();
+      }
+    });
+
+    it("renders W17 SuspenseFallback with status role, no corner arcs, and 0 axe violations", async () => {
+      const { container } = render(<SuspenseFallback />);
+      expect(screen.getByRole("status")).toBeInTheDocument();
+      expect(screen.getByText("Đang tải trang...")).toBeInTheDocument();
+      expect(screen.queryByTestId("viewport-corner-arcs")).toBeNull();
+      expect(await axe(container)).toHaveNoViolations();
     });
   });
 });

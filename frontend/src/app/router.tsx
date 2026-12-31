@@ -10,6 +10,7 @@ import { GuestRoute } from "@app/routing/GuestRoute";
 import { ProtectedRoute } from "@app/routing/ProtectedRoute";
 import { PRIVACY_PATH, TERMS_PATH } from "@shared/config/constants";
 import { Spinner } from "@shared/ui/Spinner";
+import { ViewportCornerArcs } from "@shared/ui/ViewportCornerArcs";
 import { AppLayout } from "@widgets/app-layout";
 import { AuthLayout } from "@widgets/auth-layout";
 import { MarketingLayout } from "@widgets/marketing-layout";
@@ -49,18 +50,21 @@ export const SuspenseFallback = () => (
   </div>
 );
 
-const RootErrorBoundary = () => {
+export const RootErrorBoundary = () => {
   const error = useRouteError();
   console.error("Router error:", error);
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-surface p-8 text-center">
-      <h1 className="text-heading-lg font-semibold text-danger">
-        Đã có lỗi xảy ra
-      </h1>
-      <p className="mt-4 text-body-md text-subtle">
-        Không thể hiển thị trang này do lỗi nội bộ. Vui lòng thử lại sau.
-      </p>
-    </div>
+    <main className="relative flex min-h-screen flex-col items-center justify-center bg-surface px-4 py-12 text-center sm:px-6">
+      <ViewportCornerArcs animated={false} belowHeader={false} />
+      <div className="relative z-[1] flex max-w-[48ch] flex-col items-center">
+        <h1 className="font-display text-[2.25rem] leading-[2.75rem] font-semibold text-danger md:text-[3rem] md:leading-[3.5rem]">
+          Đã có lỗi xảy ra
+        </h1>
+        <p className="mt-4 font-ui text-[1.125rem] leading-[1.6875rem] text-secondary md:text-[1.25rem] md:leading-[1.875rem]">
+          Không thể hiển thị trang này do lỗi nội bộ. Vui lòng thử lại sau.
+        </p>
+      </div>
+    </main>
   );
 };
 

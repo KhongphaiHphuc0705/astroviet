@@ -1,0 +1,44 @@
+2026-12-31 Windows, Node 22.18.0, npm 10.9.3, isolated frontend, 2e896bd + tasks 9-10.
+JSX text comparison vs HEAD (strip markup, normalize spaces).
+PASS frontend/src/pages/legal/LegalDraft.tsx normalized JSX text SHA256 ed9f2434afb2351ddd242927abe8246693425c4e9c1636d3e40fe8b2283a6b8d
+PASS frontend/src/pages/legal/terms/page.tsx normalized JSX text SHA256 b66859e7fb82f6ca6d1b067e0252e7f8f1e2f0746f3d7c887582a325272e03d9
+PASS frontend/src/pages/legal/privacy/page.tsx normalized JSX text SHA256 7718a44426efacba18d53286d40bfe7bd96da4f5e01b864c89b48b099ac43549
+Vitest excerpt (test names, counts, exit).
+2026-12-31T14:59:27.6872792+07:00 > npm run test -- src/pages/legal src/app/router.test.tsx --maxWorkers=2 --reporter=verbose
+ ✓ src/pages/legal/LegalDraft.test.tsx > Legal drafts > renders an accessible draft for function PrivacyPage() {
+ ✓ src/pages/legal/LegalDraft.test.tsx > Legal drafts > renders an accessible draft for function TermsPage() {
+ ✓ src/app/router.test.tsx > Router Integration Tests > Public route (/) render đúng MarketingLayout + HomePage và test Lazy Loading / Suspense 447ms
+ ✓ src/app/router.test.tsx > Router Integration Tests > Guest route (/login) render đúng AuthLayout khi authStore = unauthenticated 393ms
+ ✓ src/app/router.test.tsx > Router Integration Tests > renders /privacy as a public draft for Chính sách riêng tư (unauthenticated) 356ms
+ ✓ src/app/router.test.tsx > Router Integration Tests > renders /terms as a public draft for Điều khoản sử dụng (unauthenticated) 339ms
+ ✓ src/app/router.test.tsx > Router Integration Tests > renders /privacy as a public draft for Chính sách riêng tư (authenticated) 44ms
+ ✓ src/app/router.test.tsx > Router Integration Tests > renders /terms as a public draft for Điều khoản sử dụng (authenticated) 40ms
+ ✓ src/app/router.test.tsx > Router Integration Tests > Protected route (/app) redirect /login khi unauthenticated 55ms
+ ✓ src/app/router.test.tsx > Router Integration Tests > Nested route (/app) render đúng bên trong <Outlet/> của AppLayout khi authenticated 1304ms
+ ✓ src/app/router.test.tsx > Router Integration Tests > Unknown route (/khong-ton-tai) render NotFoundPage 349ms
+ ✓ src/app/router.test.tsx > Router Integration Tests > Error route catches exceptions using RootErrorBoundary 91ms
+ ✓ src/app/router.test.tsx > Router Integration Tests > R1: Protected chart detail route (/app/charts/:chartId) renders in AppLayout when authenticated 441ms
+ ✓ src/app/router.test.tsx > Router Integration Tests > R2: Protected chart route redirects to /login when unauthenticated 63ms
+ ✓ src/app/router.test.tsx > Router Integration Tests > R3: Invalid chartId format (/app/charts/not-a-uuid) renders not-found state without GET request, does not match chart list 56ms
+ ✓ src/app/router.test.tsx > Router Integration Tests > R4: Unknown deep route under charts (/app/charts/:chartId/extra) falls back to NotFoundPage 16ms
+ ✓ src/app/router.test.tsx > Router Integration Tests > R5: Suspense fallback xuất hiện trước khi trang lazy tải 356ms
+ ✓ src/app/router.test.tsx > Router Integration Tests > R-L1: Authenticated /app/charts renders ChartListPage in AppLayout with h1 'Lá số của tôi' 343ms
+ ✓ src/app/router.test.tsx > Router Integration Tests > R-L4: Unauthenticated /app/charts redirects to /login 31ms
+ ✓ src/app/router.test.tsx > Router Integration Tests > Knowledge Base Route (/knowledge) (KB-U-route, KB-AC-01, KB-AC-03) > KB-U-route-1: unauthenticated guest renders MarketingLayout with nav, main#main-content, and h1 'Kiến thức chiêm tinh' without redirect to /login 381ms
+ ✓ src/app/router.test.tsx > Router Integration Tests > Knowledge Base Route (/knowledge) (KB-U-route, KB-AC-01, KB-AC-03) > KB-U-route-2: authenticated user stays on /knowledge and is not redirected to /app 126ms
+ ✓ src/app/router.test.tsx > Router Integration Tests > Knowledge Base Route (/knowledge) (KB-U-route, KB-AC-01, KB-AC-03) > KB-U-route-3: resolves lazy KnowledgeListPage within Suspense and renders article listing 107ms
+ ✓ src/app/router.test.tsx > Router Integration Tests > Knowledge Base Route (/knowledge) (KB-U-route, KB-AC-01, KB-AC-03) > KB-U-route-4: unknown article slug /knowledge/abc renders ArticleNotFound inside MarketingLayout (KB-AC-05) 442ms
+ ✓ src/app/router.test.tsx > Router Integration Tests > Knowledge Base Route (/knowledge) (KB-U-route, KB-AC-01, KB-AC-03) > KB-U-route-5a: unauthenticated guest accesses /knowledge/what-is-astrology in MarketingLayout without redirect to /login (KB-AC-02, KB-AC-04) 27ms
+ ✓ src/app/router.test.tsx > Router Integration Tests > Knowledge Base Route (/knowledge) (KB-U-route, KB-AC-01, KB-AC-03) > KB-U-route-5b: authenticated user stays on /knowledge/what-is-astrology and is not redirected to /app (KB-AC-02) 16ms
+ ✓ src/app/router.test.tsx > Router Integration Tests > Knowledge Base Route (/knowledge) (KB-U-route, KB-AC-01, KB-AC-03) > KB-U-route-5c: deep two-segment unknown path /knowledge/a/b falls back to global NotFoundPage 6ms
+ ✓ src/app/router.test.tsx > Router Integration Tests > Knowledge Base Route (/knowledge) (KB-U-route, KB-AC-01, KB-AC-03) > KB-U-route-6: full real-router flow Listing -> Detail -> Listing -> Home updates and cleans up page metadata cleanly (AC-F6.4-A02, AC-F6.4-A03) 457ms
+ ✓ src/app/router.test.tsx > Router Integration Tests > Knowledge Base Route (/knowledge) (KB-U-route, KB-AC-01, KB-AC-03) > LP-U-route-1: navigating Home (/) -> Knowledge (/knowledge) removes Landing og:image* tags so KB keeps zero og:image (S6.4.3a, D-F6-D1) 117ms
+ ✓ src/app/router.test.tsx > Router Integration Tests > S6.4b.9a & 9b: Legal Presentation, W16 System States, and W17 SuspenseFallback > renders /privacy and /terms with animated viewport corner arcs, single h1, noindex, and 0 axe violations 356ms
+ ✓ src/app/router.test.tsx > Router Integration Tests > S6.4b.9a & 9b: Legal Presentation, W16 System States, and W17 SuspenseFallback > renders W16 404 with single main/h1, static corner arcs, zero extra CTA/links, and 0 axe violations 69ms
+ ✓ src/app/router.test.tsx > Router Integration Tests > S6.4b.9a & 9b: Legal Presentation, W16 System States, and W17 SuspenseFallback > renders W16 RootErrorBoundary with single main/h1, static corner arcs, zero extra CTA/links, console.error, and 0 axe violations 51ms
+ ✓ src/app/router.test.tsx > Router Integration Tests > S6.4b.9a & 9b: Legal Presentation, W16 System States, and W17 SuspenseFallback > renders W17 SuspenseFallback with status role, no corner arcs, and 0 axe violations 39ms
+ Test Files  2 passed (2)
+      Tests  32 passed (32)
+   Start at  14:59:30
+   Duration  13.85s (transform 2.33s, setup 1.70s, import 4.33s, tests 7.32s, environment 5.53s)
+exit=0 2026-12-31T14:59:44.0342726+07:00

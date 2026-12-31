@@ -82,7 +82,10 @@ export default function PrivacyPage() {
           </p>
         </div>
       </section>
-      <Link to={TERMS_PATH} className="text-accent-primary underline">
+      <Link
+        to={TERMS_PATH}
+        className="inline-flex min-h-[44px] items-center rounded-sm font-medium text-accent-secondary underline underline-offset-4 transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-canvas focus-visible:outline-none motion-reduce:transition-none"
+      >
         Điều khoản sử dụng
       </Link>
     </LegalDraft>
