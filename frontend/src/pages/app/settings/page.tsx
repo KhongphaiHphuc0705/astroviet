@@ -1,3 +1,4 @@
+import { AlertTriangle } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -65,100 +66,132 @@ export default function SettingsPage() {
   }
 
   return (
-    <div className="mx-auto max-w-container-narrow space-y-6">
-      <h1 className="text-heading-lg font-semibold">Cài đặt</h1>
-      <Card
-        as="section"
-        aria-labelledby="delete-account-title"
-        className="space-y-4"
-      >
-        <h2 id="delete-account-title" className="text-heading-sm font-semibold">
-          Xoá tài khoản
-        </h2>
-        <p
-          id="delete-account-consequences"
-          className="text-body-sm text-secondary"
+    <div data-app-backdrop="" className="max-w-[45rem] space-y-6">
+      <header className="space-y-1">
+        <h1 className="font-display text-heading-lg font-semibold text-primary">
+          Cài đặt
+        </h1>
+      </header>
+
+      <section aria-labelledby="settings-account-heading" className="space-y-4">
+        <h2
+          id="settings-account-heading"
+          className="font-display text-heading-md font-semibold text-primary"
         >
-          Tài khoản, hồ sơ sinh và lá số đã lưu sẽ bị xoá vĩnh viễn. Tất cả
-          phiên đăng nhập sẽ hết hiệu lực.
-        </p>
-        {isConfirming ? (
-          <form
-            id="delete-account-form"
-            aria-labelledby="delete-account-title"
-            aria-describedby="delete-account-consequences"
-            aria-busy={pending}
-            className="space-y-4"
-            onSubmit={(event) => {
-              void submit(event);
-            }}
-          >
-            {mutation.error && !passwordError && (
-              <Alert
-                variant="danger"
-                title={
-                  errorCode === "RATE_LIMIT_EXCEEDED"
-                    ? getErrorMessage(errorCode)
-                    : "Không thể xác nhận kết quả xoá tài khoản. Vui lòng thử lại sau."
-                }
+          Tài khoản
+        </h2>
+
+        <Card
+          as="section"
+          padding="none"
+          aria-labelledby="delete-account-title"
+          className="rounded-xl space-y-4 border border-danger/45 bg-surface p-5 sm:p-6"
+        >
+          <div className="space-y-2 border-b border-subtle pb-4">
+            <p className="inline-flex items-center gap-2 text-label font-semibold tracking-wide text-danger uppercase">
+              <AlertTriangle
+                aria-hidden="true"
+                className="h-4 w-4 shrink-0"
+                strokeWidth={2}
               />
-            )}
-            <Input
-              ref={passwordInput}
-              label="Mật khẩu hiện tại"
-              labelClassName="normal-case"
-              type="password"
-              autoComplete="current-password"
-              required
-              value={password}
-              disabled={pending}
-              error={
-                passwordError
-                  ? getErrorMessage("PASSWORD_CONFIRMATION_FAILED")
-                  : undefined
-              }
-              onChange={(event) => {
-                setPassword(event.target.value);
-                mutation.reset();
+              <span>Vùng nguy hiểm</span>
+            </p>
+            <h3
+              id="delete-account-title"
+              className="font-display text-heading-sm font-semibold text-primary"
+            >
+              Xoá tài khoản
+            </h3>
+            <p
+              id="delete-account-consequences"
+              className="max-w-[65ch] text-body-md leading-relaxed text-secondary"
+            >
+              Tài khoản, hồ sơ sinh và lá số đã lưu sẽ bị xoá vĩnh viễn. Tất cả
+              phiên đăng nhập sẽ hết hiệu lực.
+            </p>
+          </div>
+
+          {isConfirming ? (
+            <form
+              id="delete-account-form"
+              aria-labelledby="delete-account-title"
+              aria-describedby="delete-account-consequences"
+              aria-busy={pending}
+              className="space-y-4"
+              onSubmit={(event) => {
+                void submit(event);
               }}
-            />
-            <Checkbox
-              label="Tôi hiểu việc này không thể hoàn tác"
-              checked={confirmed}
-              disabled={pending}
-              onChange={(event) => setConfirmed(event.target.checked)}
-            />
-            <div className="flex flex-wrap gap-3">
-              <Button
-                type="button"
-                variant="secondary"
+            >
+              {mutation.error && !passwordError && (
+                <Alert
+                  variant="danger"
+                  title={
+                    errorCode === "RATE_LIMIT_EXCEEDED"
+                      ? getErrorMessage(errorCode)
+                      : "Không thể xác nhận kết quả xoá tài khoản. Vui lòng thử lại sau."
+                  }
+                />
+              )}
+              <Input
+                ref={passwordInput}
+                label="Mật khẩu hiện tại"
+                labelClassName="normal-case"
+                type="password"
+                autoComplete="current-password"
+                required
+                value={password}
                 disabled={pending}
-                onClick={cancel}
-              >
-                Huỷ
-              </Button>
-              <Button
-                type="submit"
-                variant="danger"
-                disabled={pending || !confirmed || !password}
-                isLoading={pending}
-              >
-                Xoá tài khoản vĩnh viễn
-              </Button>
-            </div>
-          </form>
-        ) : (
-          <Button
-            ref={trigger}
-            type="button"
-            variant="danger"
-            aria-expanded={false}
-            onClick={() => setIsConfirming(true)}
-          >
-            Xoá tài khoản
-          </Button>
-        )}
-      </Card>
+                error={
+                  passwordError
+                    ? getErrorMessage("PASSWORD_CONFIRMATION_FAILED")
+                    : undefined
+                }
+                onChange={(event) => {
+                  setPassword(event.target.value);
+                  mutation.reset();
+                }}
+              />
+              <Checkbox
+                label="Tôi hiểu việc này không thể hoàn tác"
+                checked={confirmed}
+                disabled={pending}
+                onChange={(event) => setConfirmed(event.target.checked)}
+              />
+              <div className="flex flex-wrap gap-3 pt-1">
+                <Button
+                  type="button"
+                  variant="secondary"
+                  disabled={pending}
+                  className="min-h-[44px]"
+                  onClick={cancel}
+                >
+                  Huỷ
+                </Button>
+                <Button
+                  type="submit"
+                  variant="danger"
+                  disabled={pending || !confirmed || !password}
+                  isLoading={pending}
+                  className="min-h-[44px]"
+                >
+                  Xoá tài khoản vĩnh viễn
+                </Button>
+              </div>
+            </form>
+          ) : (
+            <Button
+              ref={trigger}
+              type="button"
+              variant="danger"
+              aria-expanded={false}
+              className="min-h-[44px]"
+              onClick={() => setIsConfirming(true)}
+            >
+              Xoá tài khoản
+            </Button>
+          )}
+        </Card>
+      </section>
     </div>
   );
 }

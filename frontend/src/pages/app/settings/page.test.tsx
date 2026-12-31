@@ -159,3 +159,23 @@ it("blocks duplicate submissions, clears caches and session, and renders the log
   await waitFor(() => expect(router.state.location.pathname).toBe("/login"));
   expect(screen.queryByRole("heading", { name: "Cài đặt" })).toBeNull();
 });
+
+it("renders the Tài khoản and Vùng nguy hiểm hierarchy in a left-aligned 45rem column with 44px touch targets (S6.4b.7)", async () => {
+  const { container } = renderSettings();
+  const h1 = await screen.findByRole("heading", { level: 1, name: "Cài đặt" });
+  expect(h1).toBeVisible();
+  expect(
+    screen.getByRole("heading", { level: 2, name: "Tài khoản" }),
+  ).toBeVisible();
+  expect(screen.getByText("Vùng nguy hiểm")).toBeVisible();
+  expect(
+    screen.getByRole("heading", { level: 3, name: "Xoá tài khoản" }),
+  ).toBeVisible();
+
+  const wrapper = h1.closest("div.max-w-\\[45rem\\]");
+  expect(wrapper).not.toBeNull();
+  expect(wrapper?.className).not.toContain("mx-auto");
+
+  expect(trigger().className).toContain("min-h-[44px]");
+  expect(await axe(container)).toHaveNoViolations();
+});
