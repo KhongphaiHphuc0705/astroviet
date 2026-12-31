@@ -521,6 +521,7 @@ export function ChartViewerShell({
       </div>
       {interpretation && (
         <InterpretationPanel
+          id={CHART_SECTION_IDS.interpretation}
           ref={panelRef}
           vm={vm}
           model={interpretation}
