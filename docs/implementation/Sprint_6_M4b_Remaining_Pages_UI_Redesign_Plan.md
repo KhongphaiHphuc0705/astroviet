@@ -598,7 +598,13 @@ Phân biệt trong Matrix: *targeted* (từng task) · *group-level* · *full re
 - **Mức 3 — Viewer đặc thù:** 768 và 1024 (hai theme) trước/sau = 8 ảnh; ngưỡng 640 và 1010px được đo bằng `scrollWidth` và layout, ghi bảng. Bổ sung ảnh viewport W09 khi cuộn qua ba bảng và khi vào Diễn giải theo 6f, tách khỏi số ảnh baseline. Ghi cả trường hợp cột trái không vừa và mục có một phần. Tuân thủ manifest và trần §10.1.
 - Mức 4. Hồi quy Landing, Login, Register và header đã đăng nhập ở 1440/375/320, hai theme (24 ảnh mỗi phase, có thể tham chiếu crop từ ảnh route tương ứng).
 - Kế hoạch trước loại trùng: 112 ảnh nền mỗi phase gồm 84 + 4 + 24. Cộng trạng thái khả dụng, tối đa 172 before và 190 after. Manifest theo từng ảnh là nguồn kiểm đếm. Ghi phase/route/state/step/theme/width/height, fixture, SHA, path, bytes, SHA-256, scrollWidth và innerWidth. Tên `m4b_<phase>_<route>_<state>_<step>_<theme>_<width>.png`. Không thay ảnh thiếu bằng ảnh khác. Chỉ dùng dữ liệu giả, không lưu token, credential, hồ sơ thật.
-- Tổng dung lượng evidence M4b trong Git ≤30 MB. Đo mẫu trước, giữ tập chính tại repo. Nếu vượt ngân sách, ghi đường dẫn và hash phần lưu ngoài, xác nhận nơi lưu bền vững trước đóng. Không lưu zip trùng bộ ảnh.
+
+**D-M4B-20 sửa đổi ngày 2026-12-31 · Owner duyệt Git + Google Drive.** Thay mặc định giữ tập chính trong Git dưới trần 30 MB. Mốc 30 MB dùng để so với baseline cũ. Không cấp thêm ngân sách cho bộ PNG đầy đủ trong Git. Giữ nguyên file, đường dẫn tương đối và lịch sử M3, M4, M4b đã commit. Không áp dụng cho M5–M7.
+
+1. Git giữ Matrix, log, manifest, script tái tạo và một số ảnh đại diện trong `samples/`. Chỉ ignore `originals/` bên dưới `docs/implementation/archive/sprint-6/evidence/sprint6_m4b_*/`. Các thư mục `images/` vẫn được Git nhận diện. Không thêm ZIP vào Git, không dọn bản local.
+2. Theo từng gate, đóng gói đủ PNG gốc và manifest theo task, kèm `manifest.csv` tổng hợp ở gốc ZIP. Đối chiếu số ảnh, tên duy nhất, byte và SHA-256 với manifest gốc. Định danh bản chụp bằng gate, SHA nguồn và hash manifest. Ghi rõ cách chuẩn hóa xuống dòng CSV để hash ổn định. Không ghi đè gói đã duyệt.
+3. Tính SHA-256 ZIP trước khi upload vào thư mục Drive riêng tư của gate. Xác nhận ID và quyền. Tải lại vào thư mục sạch, đối chiếu SHA-256, giải nén mới và kiểm lại từng ảnh. Chép bản đã kiểm sang nơi sao lưu độc lập với Drive, xác minh lại và ghi ngày, vị trí. Hai phân vùng cùng đĩa không bảo vệ được khi hỏng đĩa. Khi chưa kiểm chứng, ghi `NOT VERIFIED` và giữ bản gốc.
+4. Mẫu mới dùng WebP lossless. Lưu SHA-256 và số byte của PNG lẫn WebP, so kích thước và toàn bộ pixel RGBA sau giải mã. Chỉ nhận khi trùng tuyệt đối. Không suy rộng tỷ lệ nén từ phép đo PRELIMINARY. Mọi thay đổi nội dung phải có manifest mới và duyệt lại theo hash. Không giảm ma trận chụp §10.1.
 
 ### 10.2 Tiêu chí chấp nhận (đo được)
 | Hạng mục | Ngưỡng | Cách đo |
@@ -636,6 +642,8 @@ Phân biệt trong Matrix: *targeted* (từng task) · *group-level* · *full re
 
 **File:** `docs/implementation/archive/sprint-6/Sprint_6_M4b_Exit_Criteria_Evidence_Matrix.md` (tạo khi bắt đầu S6.4b.0).
 **Thư mục:** `docs/implementation/archive/sprint-6/evidence/` với `sprint6_m4b_before/`, `sprint6_m4b_design/`, `sprint6_m4b_after/`, `sprint6_m4b_accessibility/`, `sprint6_m4b_regression/`, `sprint6_m4b_performance/`.
+
+**Biên bản gate theo D-M4B-20.** Tại Matrix §7 ghi folder ID cố định, quyền thực tế, file ID, tên và SHA-256 ZIP, SHA-256 manifest tổng hợp và từng task, số ảnh kỳ vọng/thực tế, đường dẫn và ngày sao lưu, kết quả tải lại và kiểm bản sao. Đính kèm `verification.txt` sinh từ lệnh, script kiểm và script chụp khi có. Ghi giới hạn khi môi trường hoặc pixel khác nhau. §18 ghi rõ phạm vi, ngày và SHA-256 manifest được Owner duyệt. Không suy diễn việc duyệt task thành phê duyệt hash mới. §19 liệt kê phần chưa xác minh. Không lưu URL có token hoặc credential.
 
 **Cấu trúc 19 mục:** (1) Baseline, SHA, môi trường · (2) Lệnh và log thực chạy · (3) AC theo từng task · (4) Route/UI coverage · (5) Phê duyệt design direction (G1) · (6) Phê duyệt thị giác của Owner (G-A…G-D) · (7) Ảnh before/after · (8) Đo responsive · (9) Đo contrast · (10) Bàn phím và accessibility · (11) Hồi quy chức năng · (12) Hồi quy riêng Chart · (13) SEO, prerender, hydration · (14) So sánh hiệu năng · (15) Known Gaps disposition · (16) CI URL ↔ SHA · (17) Checklist EC-S6-09B · (18) Owner sign-off · (19) Rủi ro còn lại và bàn giao.
 
@@ -696,7 +704,7 @@ Commit nhỏ; group commands xanh; test liên quan cập nhật/giữ; ảnh/bi�
 | R-06 | Hồi quy KB prerender/hydration | Thấp–TB | Cao | `KB-P*`, hydration | Không chạm `src/prerender/*`; Owner chạy hydration | Revert 8a/8b |
 | R-07 | Scope creep sang feature mới | Trung bình | Cao | Review commit | Bảng "hành vi mới vs trình bày" ở wireframe; Open Question | Tách ra M4c/KG |
 | R-08 | Token scope `app` làm đổi màu Button bất ngờ | Thấp | Trung bình | `tokens.test.ts`, ảnh | Scoped + test "ngoài scope không đổi" | Bỏ scope |
-| R-09 | Dung lượng evidence tối đa 362 ảnh phình repo | Trung bình | Thấp | du/size | O-M4B-20 trần ≤30 MB; nén; chỉ commit tập chính | Lưu ngoài repo, ghi đường dẫn |
+| R-09 | Ảnh làm tăng dung lượng Git hoặc mất bản gốc | Trung bình | Cao | Đo byte và kiểm manifest | D-M4B-20 · Git giữ mẫu WebP, Drive giữ gói gốc | Tải lại, kiểm hash và sao lưu độc lập |
 | R-10 | `verify:hydration` không chạy được (Chromium lệch) | Cao | Trung bình | M3 `NOT VERIFIED` | Owner đồng bộ browsers; test unit hydrate | Ghi `NOT VERIFIED` |
 | R-11 | Tailwind 4 và migrate class gây khác biệt nhỏ | Trung bình | Thấp | ảnh | Re-baseline S6.4b.0 | — |
 | R-12 | Vượt ngân sách | Trung bình | Trung bình | theo dõi giờ | §14.5 time-box | Phương án A |
@@ -783,7 +791,7 @@ Theo yêu cầu Owner chốt blocking decisions khả thi theo B. D-M4B-xx kế 
 | D-M4B-15 | RESOLVED | Bổ sung hiệu ứng một lần cho cung W12/W14/W15 theo §5.3. W16 luôn tĩnh. |
 | D-M4B-17 | RESOLVED | Theo §5 và 2a–2b, gồm alias tương thích Wheel, kiểm CSS variable, scope App và portal. |
 | D-M4B-18 | RESOLVED | Dùng §10.2–10.3, ngoại lệ phải duyệt riêng. |
-| D-M4B-20 | RESOLVED | Manifest §10.1, tập chính trong repo ≤30 MB, chạy cô lập, kiểm diff lịch sử. |
+| D-M4B-20 | RESOLVED | Owner sửa đổi 2026-12-31 theo §10.1 và §11. Git + Drive theo gate, bản sao độc lập, mẫu WebP lossless, giữ lịch sử, chạy cô lập. |
 
 **Bổ sung G1 ngày 2026-12-28.** Owner đã duyệt toàn bộ [Design Direction và biên bản §6](../frontend/design/sprint6-m4b/Design_Direction.md#6-biên-bản-g1--s64b1c) cùng [Wireframes W01–17](../frontend/design/sprint6-m4b/Wireframes.md). D-M4B-04/07/08/10/12/13/14/15/16/22/24 chuyển sang RESOLVED theo B. D-M4B-14 chỉ cho phép thay đổi trình bày. D-M4B-16 không bắt buộc Stitch/Figma. D-M4B-17 dùng alias 18px. D-M4B-24 áp dụng §14.5, không tự cắt scope. Còn PROPOSED là O-M4B-19 trước 11 và O-M4B-21/23 trước 12. Dừng cho Owner duyệt sau 2a.
 
@@ -808,7 +816,7 @@ Theo yêu cầu Owner chốt blocking decisions khả thi theo B. D-M4B-xx kế 
 | O-M4B-17 | Phạm vi token/primitive (utility chết; scope `app`; đổi mặc định Button) | F-01, F-02 | migrate vs thêm token; scope `app` vs đổi global | Migrate sang token có sẵn; scope `[data-app-layout]`; **không** đổi global | cần ảnh trước/sau | **Có** | 2a, 2b | G1 |
 | O-M4B-18 | Tiêu chí a11y/đo hiệu quả | §10 | ngưỡng §10.3 / khác | Ngưỡng đề xuất | đã chốt D-M4B-18 | **Có** | 10 | G1 |
 | O-M4B-19 | Ngân sách hiệu năng | §12.2 | ngưỡng đề xuất / khác | Ngưỡng đề xuất | PRELIMINARY | Không | 11 | trước 11 |
-| O-M4B-20 | Chiến lược ảnh và evidence | §10.1 | toàn bộ ảnh trong repo / tập chính trong repo + phần còn lại ngoài / ít hơn | Tập chính trong repo, trần ≤30 MB | repo phình | **Có** | 0, 10 | trước 0 |
+| O-M4B-20 | Chiến lược ảnh và evidence | §10.1, §11 | Git + Drive thay mặc định ≤30 MB | D-M4B-20 sửa đổi, chỉ Git lưu mẫu mới và hồ sơ kiểm chứng, Drive lưu đủ PNG | Mất bản sao hoặc sai hash | **Đã chốt** | mọi gate M4b | 2026-12-31 |
 | O-M4B-21 | Chính sách đóng Known Gap (gồm `KG-F6-21` hydration ngoài CI) | §6.5 | Owner đóng tay / đề xuất đóng khi đủ bằng chứng | Chỉ Owner đóng; M4b chỉ đề xuất | — | Không | 12 | trước 12 |
 | O-M4B-22 | Cổng Owner approval | §14.5 | G1, G-C, G-A, G-B, G-D, G-E | Như đề xuất | nhiều điểm dừng | Không | tất cả | G1 |
 | O-M4B-23 | Tích hợp Parent Plan và EC ID | §3 | `EC-S6-09B` / đánh lại số | `EC-S6-09B` | — | Không | 12 | trước 12 |

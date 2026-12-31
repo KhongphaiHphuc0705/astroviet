@@ -1,6 +1,8 @@
 # Sprint 6 M4b · Exit Criteria Evidence Matrix
 
-**S6.4b.5 · W08 · PASS local · Owner đã duyệt · G-B còn mở · 2026-12-30 (UTC+7)**
+**2026-12-31 (UTC+7) · G-B hoàn tất theo yêu cầu Owner · D-M4B-20 đã sửa đổi.** Owner chọn Git + Google Drive cho M4b. Giữ lịch sử và mọi liên kết đã commit. Xem [hồ sơ lưu trữ](#gb-archive) và [kết quả kiểm tra](evidence/sprint6_m4b_regression/G-B/verification.txt). Đã push `dev` tới `656fa8d` và đối chiếu SHA từ xa. Chưa có PR. Đã kiểm xong G-B trước khi bắt đầu 6a.
+
+**S6.4b.5 · W08 · PASS local · Owner đã duyệt · G-B còn mở tại thời điểm đó · 2026-12-30 (UTC+7)**
 
 [Source](evidence/sprint6_m4b_regression/5/source.csv) · [Logs](evidence/sprint6_m4b_regression/5/logs/) · [48 ảnh](evidence/sprint6_m4b_regression/5/manifest.csv) · [Responsive](evidence/sprint6_m4b_regression/5/responsive.csv) · [Tương phản](evidence/sprint6_m4b_regression/5/contrast.csv). Nhóm 4a–4c đã commit riêng tại `71dddef5eb3f8c08ce3d8e0c276e84227e3a89c2`. Owner yêu cầu commit riêng W08 và tạm dừng trước S6.4b.6a. [Kiểm tra artifact](evidence/sprint6_m4b_regression/5/verification.txt).
 
@@ -290,6 +292,27 @@ Phạm vi chỉ là mẫu thiết kế. Chưa nghiệm thu triển khai, tương
 
 ## 7. Ảnh before và after
 
+<a id="gb-archive"></a>
+
+### G-B · Bảo toàn ảnh gốc · 2026-12-31
+
+Theo [plan §10.1 và §11](../../Sprint_6_M4b_Remaining_Pages_UI_Redesign_Plan.md), D-M4B-20 thay mặc định lưu tập chính trong Git với trần 30 MB. Git giữ hồ sơ kiểm chứng và mẫu WebP lossless. Chỉ bỏ qua thư mục `originals/` dưới `sprint6_m4b_*/`. Không gỡ ảnh đã tracked, không sửa M3, M4, M5–M7 hay lịch sử. Bộ gốc tiếp tục lưu tại máy chụp.
+
+| Hạng mục | Giá trị kiểm tra |
+|---|---|
+| Phạm vi | 4a–4c tại `71dddef` 70/70, task 5 tại `656fa8d` 48/48. Tổng 118/118 PNG, 19 731 290 byte gồm 23 ảnh trong Git và 95 ảnh ngoài Git. Không tính ảnh before hoặc WebP. |
+| Gói | `AstroViet-S6-M4b-G-B-656fa8d.zip` · 19 300 665 byte · SHA-256 `46B777AB6DC9FDA455884E9DCB82195AFD1F7ECEE4D6A8EFCB5A120D06EF7912` |
+| [manifest.csv](evidence/sprint6_m4b_regression/G-B/manifest.csv) | SHA-256 `A9BF25FFB316AF32AEF3F552B54540942EBED8021B7F23372B5EA56DD08E4917` · UTF-8 LF, trùng bản trong ZIP. Hai manifest task lấy từ blob Git LF, xem §18. |
+| Drive | [AstroViet/Evidence/Sprint-6/M4b/G-B](https://drive.google.com/drive/folders/156tHPrUMDY3kQj81oCJbzsg0NOpLykHE) · ID `156tHPrUMDY3kQj81oCJbzsg0NOpLykHE` thuộc M4b `1KYqHfIqstD2H6QDrpzm2Zw4rPVgm4ZR8`. Metadata xác nhận shared=false, chỉ có một quyền user/owner. |
+| Upload và tải lại | **PASS**. Owner xác nhận đúng ID thư mục trên. [ZIP trên Drive](https://drive.google.com/file/d/1AYNVkPvOffVmh0cHNtLbyjyC5moQdqwt/view?usp=drivesdk) ID `1AYNVkPvOffVmh0cHNtLbyjyC5moQdqwt`, shared=false, duy nhất owner. SHA-256 và byte metadata trùng gói. Đã tải lại vào thư mục sạch, kiểm gói, manifest, 118/118 PNG lúc 08:58:48 UTC+7. |
+| Bản dự phòng | `D:/AstroViet-Backups/Sprint-6/M4b/G-B/` ngày 2026-12-31. Giữ bản trước upload. Lúc 08:59 UTC+7 chép bản tải lại vào thư mục con `drive-20261231/` độc lập với Drive, kèm manifest, script và log. Kiểm lại gói, giải nén mới và xác minh 118/118. C và D cùng Disk 0 nên hai bản local không dự phòng lỗi phần cứng cho nhau. |
+
+**Kiểm toàn vẹn.** Tại thư mục G-B dùng PowerShell 7, chạy `./verify.ps1 -Archive $zip -Source local` và lặp lại với đường dẫn bản sao và `-Source backup`. [Script](evidence/sprint6_m4b_regression/G-B/verify.ps1) dùng Get-FileHash SHA256, buộc khớp gói và manifest rồi giải nén vào thư mục mới, kiểm số lượng, byte và hash từng ảnh. [verification.txt](evidence/sprint6_m4b_regression/G-B/verification.txt) ghi đủ 4 lượt local, backup, drive, backup sau tải lại. Mỗi lượt exit 0, dùng thư mục giải nén mới.
+
+**WebP PRELIMINARY.** [samples.py](evidence/sprint6_m4b_regression/G-B/samples.py) chạy với thư mục đã giải nén, Python/Pillow 13.0.0, libwebp 1.6.0, method 6, exit 0. [24 cặp và hash](evidence/sprint6_m4b_regression/G-B/samples.csv) gồm W03, W04 bước 1, W05 bước 2, W08 × 1440/375/320 × hai theme. PNG 4 126 060 byte, lossless 2 899 806 byte (70,28%), q80 718 896 byte (17,42%). Lossless khớp kích thước và pixel RGBA 24/24. Mẫu sơ bộ của Owner là 37% và 55%, chưa biết có cùng đầu vào và bộ mã hóa. Chỉ giữ hai mẫu mới [1440 Light](evidence/sprint6_m4b_regression/G-B/samples/m4b_after_charts_data_0_light_1440.webp) và [320 Dark](evidence/sprint6_m4b_regression/G-B/samples/m4b_after_charts_data_0_dark_320.webp). Không dùng q80 thay bản gốc.
+
+**Tái tạo độc lập với kiểm ZIP.** Từ `frontend/` trong bản sao cô lập có source khớp 17+9 hash task, chạy `node <G-B>/capture-4.cjs` và `node <G-B>/capture-5.cjs` tuần tự. Windows, Node 22.18.0, npm 10.9.3, Chromium 161.0.8219.4, API giả localhost:3000, Vite localhost:5182. Script dùng thư mục tạm mới. [Capture 4](evidence/sprint6_m4b_regression/G-B/capture-4.cjs) [110 phép đo](evidence/sprint6_m4b_regression/G-B/replay-4.txt) và [Capture 5](evidence/sprint6_m4b_regression/G-B/capture-5.cjs) [96 phép đo](evidence/sprint6_m4b_regression/G-B/replay-5.txt) đều exit 0. [Đối chiếu lần chụp lại](evidence/sprint6_m4b_regression/G-B/replay.csv) đủ 118 ảnh cùng kích thước, 111 trùng SHA-256, 7 khác từ 5 đến 108 pixel mỗi ảnh. Chưa xác định nguyên nhân. Không thay ảnh đã duyệt.
+
 **5 · [48 ảnh W08](evidence/sprint6_m4b_regression/5/manifest.csv), 8 868 081 byte.** Dữ liệu giả, Chromium 161, DPR 1, vi-VN, Asia/Ho_Chi_Minh, reduced motion. Đợi font trước khi chụp toàn trang. 6 ảnh mức 1 (data, 1440/375/320, hai theme), 8 ảnh mức 2 (empty và full có phân trang, 1440/375, hai theme), 34 ảnh khác gồm trang cuối, lỗi, cache, chờ tải, chờ tên, lỗi lookup, placeholder và mở/thu sidebar. Cột height là viewport, pngHeight là chiều cao thật. Giữ nguyên ảnh before.
 
 Trong manifest, `images/` thuộc thư mục 5 (một ảnh 131 578 byte), `external/` là `%USERPROFILE%/.codex/visualizations/2026/10/30/01a18bfe-bec4-7792-95e2-c822dc1ab471/s643/5shots/` (47 ảnh 8 736 503 byte). Thư mục ngoài chứa bản đầy đủ 48 ảnh. Cần xác nhận lưu trữ bền vững trước đóng M4b.
@@ -528,7 +551,7 @@ KG-S6-12 đã có kiểm thử và Owner duyệt 2c, đề xuất đóng khi c�
 
 ## 16. CI URL và SHA
 
-**3 và 4a–4c.** Dashboard đã commit `b3c1d51`. Nhóm 4 đã duyệt, kết quả §2 là local. GitHub Actions cho hai nhóm **NOT VERIFIED**. Task 5 chỉ có kết quả local trên base 71dddef, GitHub Actions **NOT VERIFIED**.
+**Push 2026-12-31.** Đã kiểm tra `git ls-remote origin refs/heads/dev` và truy vấn GitHub Actions theo event push, SHA `656fa8d44c18280eed8fdc9219954d253f966468`. [Frontend CI #588](https://github.com/KhongphaiHphuc0705/astroviet/actions/runs/52878980335) và [CI #615](https://github.com/KhongphaiHphuc0705/astroviet/actions/runs/52878980344) đều success. Kết quả áp dụng cho HEAD đã push gồm 3, 4a–4c và 5. Chưa xác minh CI riêng từng SHA trung gian hay các thay đổi sau đó.
 
 GitHub Actions, truy vấn push với SHA đầy đủ ở §1. Một kết quả, [CI #609](https://github.com/KhongphaiHphuc0705/astroviet/actions/runs/51974029239), [job Backend](https://github.com/KhongphaiHphuc0705/astroviet/actions/runs/51974029239/job/160695192459) success. [Trích log có SHA](evidence/sprint6_m4b_before/logs/backend-ci-609.txt). Frontend CI **NOT VERIFIED**. Commit chỉ xoá tài liệu, ngoài paths của frontend-ci.yml. Không lấy run M4 làm run của M4b. SHA mã cuối, CI cuối và SHA evidence chưa có.
 
@@ -540,7 +563,9 @@ Mới là đề xuất. Đã có mốc so trước thay đổi. Các tiêu chí 
 
 ## 18. Owner sign-off
 
-Ngày 2026-12-30 (UTC+7), Owner xác nhận qua chat “Tôi duyệt S6.4b.5.” và yêu cầu cập nhật Matrix, commit riêng task 5, tạm dừng trước S6.4b.6a. Cả 4a–4c và 5 đã được duyệt. G-B còn mở, chưa có xác nhận đóng gate hay quyết định thay đổi chính sách lưu ảnh. Các kiểm tra thủ công tại §10 vẫn chờ xác nhận.
+2026-12-31 · Owner duyệt chính sách D-M4B-20. Hai quyết định duyệt task ngày 2026-12-30 được đối chiếu lại với [manifest 4a–4c](evidence/sprint6_m4b_regression/4a-4c/manifest.csv) SHA-256 `9525684BDF7ED2FBA8ED93CFA9F84C6682C980535EA765AE411546A1055200BC` và [manifest 5](evidence/sprint6_m4b_regression/5/manifest.csv) SHA-256 `3D5711E630186B633C67157E02033383484D7FAAC535C638E7511266DD3943FE` theo byte Git LF. Theo yêu cầu hoàn tất G-B và chuyển 6a sau khi xác minh, đóng G-B với [manifest tổng hợp](#gb-archive) SHA-256 `A9BF25FFB316AF32AEF3F552B54540942EBED8021B7F23372B5EA56DD08E4917`. Đây là hash đối chiếu khi đóng gate, không ghi nhận chữ ký số hay việc Owner đã tự kiểm hash. Các giới hạn kiểm thủ công §10 vẫn được bảo lưu.
+
+Ngày 2026-12-30 (UTC+7), Owner xác nhận qua chat “Tôi duyệt S6.4b.5.” và yêu cầu cập nhật Matrix, commit riêng task 5, tạm dừng trước S6.4b.6a. Cả 4a–4c và 5 đã được duyệt. Tại thời điểm đó G-B còn mở, chưa có xác nhận đóng gate hay quyết định thay đổi chính sách lưu ảnh. Các kiểm tra thủ công tại §10 vẫn chờ xác nhận.
 
 Chưa có biên bản thủ công G-A. Owner cho phép tiếp tục 4a–4c ngày 2026-12-30. Đã commit riêng Dashboard theo yêu cầu. Owner xác nhận qua chat “Tôi duyệt S6.4b.4a–4c.” Cùng ngày Owner yêu cầu commit nhóm 4 và triển khai S6.4b.5. Tại thời điểm đó, W08 chưa được duyệt.
 
@@ -552,7 +577,9 @@ Ngày 2026-12-28 (UTC+7), Owner xác nhận S6.4b.0 trong chat và yêu cầu co
 
 ## 19. Rủi ro và bàn giao
 
-**Task 5 · PASS local, Owner đã duyệt.** Dừng tại G-B. Chưa tạo PR, chưa làm 6a. [Xác minh](evidence/sprint6_m4b_regression/5/verification.txt) đối chiếu file đã chạy, manifest, ảnh, log và liên kết. Evidence M4b dùng khoảng 29,99 MB trong ngân sách 30 MB. Đã đối chiếu SHA-256 và dung lượng 118 ảnh after G-B theo hai manifest ở §7. Trong đó 23 ảnh ở Git, 95 ảnh (17 080 968 byte) chỉ có ở thư mục ngoài trên máy chạy. Trước khi thêm bộ ảnh tiếp theo cần chốt nơi lưu ngoài lâu dài theo §10.1 và kiểm lại dung lượng. Giữ KG-S6-13 mở, EC-S6-05 và CI task 5 **NOT VERIFIED**.
+**2026-12-31.** Trạng thái hiện tại theo [§7](#gb-archive), §16 và §18. G-B đã hoàn tất kiểm Drive và bản sao ngày 2026-12-31. Giữ nguyên giới hạn kiểm thủ công §10 và EC-S6-05 **NOT VERIFIED**. Các số liệu ngân sách và trạng thái CI bên dưới là lịch sử tại từng task.
+
+**Lịch sử ngày 2026-12-30 · Task 5 · PASS local, Owner đã duyệt.** Dừng tại G-B. Chưa tạo PR, chưa làm 6a. [Xác minh](evidence/sprint6_m4b_regression/5/verification.txt) đối chiếu file đã chạy, manifest, ảnh, log và liên kết. Evidence M4b dùng khoảng 29,99 MB trong ngân sách 30 MB. Đã đối chiếu SHA-256 và dung lượng 118 ảnh after G-B theo hai manifest ở §7. Trong đó 23 ảnh ở Git, 95 ảnh (17 080 968 byte) chỉ có ở thư mục ngoài trên máy chạy. Trước khi thêm bộ ảnh tiếp theo cần chốt nơi lưu ngoài lâu dài theo §10.1 và kiểm lại dung lượng. Giữ KG-S6-13 mở, EC-S6-05 và CI task 5 **NOT VERIFIED**.
 
 **4a–4c · Owner đã duyệt.** Xem [kiểm tra SHA và ảnh](evidence/sprint6_m4b_regression/4a-4c/verification.txt), §6 và §7. Đã dùng khoảng 29,78 MB trong 30 MB. Chưa có nơi lưu ngoài được xác nhận lâu dài. Chưa tạo PR.
 
