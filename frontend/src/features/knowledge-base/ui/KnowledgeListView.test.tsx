@@ -25,12 +25,9 @@ describe("KnowledgeListView (KB-U13, KB-U14, KB-U35, KB-AC-13, 15, 16, 17)", () 
 
     const listElement = container.querySelector('ul[role="list"]');
     expect(listElement).toBeInTheDocument();
-    expect(listElement).toHaveClass(
-      "grid",
-      "grid-cols-1",
-      "md:grid-cols-2",
-      "lg:grid-cols-3",
-      "gap-6",
+    expect(listElement).toHaveClass("grid", "kb-article-grid", "gap-6");
+    expect(listElement?.parentElement?.className).toContain(
+      "[container-type:inline-size]",
     );
 
     const listItems = container.querySelectorAll('ul[role="list"] > li');

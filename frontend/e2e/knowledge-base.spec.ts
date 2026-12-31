@@ -189,8 +189,11 @@ test.describe("Knowledge Base Listing (/knowledge)", () => {
       { width: 320, height: 600, expectedCols: 1 },
       { width: 375, height: 667, expectedCols: 1 },
       { width: 768, height: 1024, expectedCols: 2 },
-      { width: 1024, height: 768, expectedCols: 3 },
+      // G1 Amendment W11 (S6.4b.8a): container query 656px -> 2 cols, 1008px -> 3 cols.
+      // At 1024px viewport (960px inner container), 2 cols keeps cards >= 316-320px; 1280px+ -> 3 cols.
+      { width: 1024, height: 768, expectedCols: 2 },
       { width: 1280, height: 800, expectedCols: 3 },
+      { width: 1440, height: 1000, expectedCols: 3 },
     ];
 
     await page.goto("/knowledge");
@@ -897,5 +900,152 @@ test.describe("Knowledge Base Navigation (KB-E09, KB-AC-06, D-F6-N1)", () => {
     ).toBeVisible();
 
     expect(pageErrors).toHaveLength(0);
+  });
+});
+
+test.describe("M4b S6.4b.8: W11 Grid Breakpoints, Icons & W12 Viewport Corner Arcs", () => {
+  test("8a: verifies W11 655/656 and 1007/1008 grid breakpoints, 5 decorative icons, card empty-area click, and 320px zero overflow", async ({
+    page,
+  }) => {
+    await page.route("**/api/v1/auth/refresh", async (route) => {
+      await route.fulfill({
+        status: 401,
+        contentType: "application/json",
+        body: JSON.stringify({ message: "Unauthorized" }),
+      });
+    });
+
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await page.goto("/knowledge");
+
+    const grid = page.getByTestId("knowledge-article-grid");
+    await expect(grid).toBeVisible();
+
+    const gridBoundaryCheck = await page.evaluate(() => {
+      const container = document.querySelector(
+        '[data-testid="knowledge-article-grid"]',
+      )?.parentElement as HTMLElement | null;
+      const ul = document.querySelector(
+        '[data-testid="knowledge-article-grid"]',
+      );
+      if (!container || !ul) return null;
+      const orig = container.style.width;
+      const measure = (w: number) => {
+        container.style.width = `${w}px`;
+        return window
+          .getComputedStyle(ul)
+          .gridTemplateColumns.trim()
+          .split(/\s+/).length;
+      };
+      const cols = {
+        w655: measure(655),
+        w656: measure(656),
+        w1007: measure(1007),
+        w1008: measure(1008),
+      };
+      container.style.width = orig;
+      const icons = Array.from(ul.querySelectorAll("article svg"));
+      return {
+        cols,
+        iconCount: icons.length,
+        allIconsHidden: icons.every(
+          (svg) => svg.getAttribute("aria-hidden") === "true",
+        ),
+        overflowX: document.documentElement.scrollWidth > window.innerWidth,
+      };
+    });
+
+    expect(gridBoundaryCheck).not.toBeNull();
+    expect(gridBoundaryCheck!.cols).toEqual({
+      w655: 1,
+      w656: 2,
+      w1007: 2,
+      w1008: 3,
+    });
+    expect(gridBoundaryCheck!.iconCount).toBe(15);
+    expect(gridBoundaryCheck!.allIconsHidden).toBe(true);
+    expect(gridBoundaryCheck!.overflowX).toBe(false);
+
+    // 320px zero horizontal overflow
+    await page.setViewportSize({ width: 320, height: 700 });
+    const overflow320 = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth,
+    );
+    expect(overflow320).toBe(false);
+
+    // Clicking card empty footer area opens the target article
+    const firstCard = page.locator("article").first();
+    await firstCard.scrollIntoViewIfNeeded();
+    const box = await firstCard.boundingBox();
+    expect(box).not.toBeNull();
+    await firstCard.click({
+      position: {
+        x: Math.max(10, box!.width - 20),
+        y: Math.max(10, box!.height - 16),
+      },
+    });
+    await expect(page).toHaveURL(/\/knowledge\/what-is-astrology$/);
+  });
+
+  test("8b: verifies W12 corner arcs clearance >=32px at 1440px, hidden at 375/320px, and absent on W13 ArticleNotFound", async ({
+    page,
+  }) => {
+    await page.route("**/api/v1/auth/refresh", async (route) => {
+      await route.fulfill({
+        status: 401,
+        contentType: "application/json",
+        body: JSON.stringify({ message: "Unauthorized" }),
+      });
+    });
+
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await page.goto("/knowledge/what-is-astrology");
+
+    const arcs = page.getByTestId("viewport-corner-arcs");
+    await expect(arcs).toBeVisible();
+    await expect(arcs).toHaveAttribute("aria-hidden", "true");
+
+    const desktopClearance = await page.evaluate(() => {
+      const article = document.querySelector("article");
+      const arcSvgs = Array.from(
+        document.querySelectorAll('[data-testid="viewport-corner-arcs"] svg'),
+      );
+      if (!article || arcSvgs.length !== 2) return null;
+      const artRect = article.getBoundingClientRect();
+      const trRect = arcSvgs[0]!.getBoundingClientRect();
+      const blRect = arcSvgs[1]!.getBoundingClientRect();
+      return {
+        rightClearance: Math.round(trRect.left - artRect.right),
+        leftClearance: Math.round(artRect.left - blRect.right),
+        trWidth: Math.round(trRect.width),
+        blWidth: Math.round(blRect.width),
+        overflowX: document.documentElement.scrollWidth > window.innerWidth,
+      };
+    });
+
+    expect(desktopClearance).not.toBeNull();
+    expect(desktopClearance!.trWidth).toBeLessThanOrEqual(160);
+    expect(desktopClearance!.blWidth).toBeLessThanOrEqual(160);
+    expect(desktopClearance!.rightClearance).toBeGreaterThanOrEqual(32);
+    expect(desktopClearance!.leftClearance).toBeGreaterThanOrEqual(32);
+    expect(desktopClearance!.overflowX).toBe(false);
+
+    // Hidden on mobile 375px and 320px
+    for (const width of [375, 320]) {
+      await page.setViewportSize({ width, height: 812 });
+      await expect(arcs).toBeHidden();
+      const overflowX = await page.evaluate(
+        () => document.documentElement.scrollWidth > window.innerWidth,
+      );
+      expect(overflowX).toBe(false);
+    }
+
+    // W13 ArticleNotFound has zero viewport corner arcs
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await page.goto("/knowledge/non-existent-slug-check");
+    await expect(
+      page.getByRole("heading", { name: "Không tìm thấy bài viết" }),
+    ).toBeVisible();
+    await expect(page.getByTestId("viewport-corner-arcs")).toHaveCount(0);
   });
 });

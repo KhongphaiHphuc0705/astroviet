@@ -414,4 +414,59 @@ describe("Production 15-article data-driven a11y (vitest-axe), heading, and real
     expect(blockquoteArticles).toBeGreaterThanOrEqual(10);
     expect(totalInternalLinks).toBeGreaterThanOrEqual(30);
   });
+
+  it("renders decorative viewport corner arcs behind content and replays entrance only on slug change (S6.4b.8b)", () => {
+    const animateMock = vi.fn(() => ({ cancel: vi.fn() }));
+    const origAnimate = SVGElement.prototype.animate;
+    Object.defineProperty(SVGElement.prototype, "animate", {
+      configurable: true,
+      writable: true,
+      value: animateMock,
+    });
+
+    try {
+      const { rerender } = render(
+        <MemoryRouter initialEntries={["/knowledge/what-is-astrology"]}>
+          <KnowledgeArticleView
+            article={RICH_FIXTURE_ARTICLE}
+            isKnownSlug={isProductionSlug}
+          />
+        </MemoryRouter>,
+      );
+
+      const arcs = screen.getByTestId("viewport-corner-arcs");
+      expect(arcs).toHaveAttribute("aria-hidden", "true");
+      expect(arcs).toHaveAttribute("data-animated", "true");
+      expect(arcs).toHaveAttribute("data-animation-key", "what-is-astrology");
+      expect(animateMock).toHaveBeenCalledTimes(2); // top-right + bottom-left once on mount
+
+      // Re-rendering with same slug must NOT replay animation
+      rerender(
+        <MemoryRouter initialEntries={["/knowledge/what-is-astrology"]}>
+          <KnowledgeArticleView
+            article={{ ...RICH_FIXTURE_ARTICLE }}
+            isKnownSlug={isProductionSlug}
+          />
+        </MemoryRouter>,
+      );
+      expect(animateMock).toHaveBeenCalledTimes(2);
+
+      // Navigating to a different slug replays once
+      rerender(
+        <MemoryRouter initialEntries={["/knowledge/sun-planet"]}>
+          <KnowledgeArticleView
+            article={{ ...RICH_FIXTURE_ARTICLE, slug: "sun-planet" }}
+            isKnownSlug={isProductionSlug}
+          />
+        </MemoryRouter>,
+      );
+      expect(animateMock).toHaveBeenCalledTimes(4);
+    } finally {
+      Object.defineProperty(SVGElement.prototype, "animate", {
+        configurable: true,
+        writable: true,
+        value: origAnimate,
+      });
+    }
+  });
 });
