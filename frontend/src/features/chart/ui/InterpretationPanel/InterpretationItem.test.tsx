@@ -167,19 +167,21 @@ it("A6-RM01: enforces motion-reduce utility classes on article, chevron, and vie
   expect(viewBtn.className).toContain("motion-reduce:active:scale-100");
 });
 
-it("A6-T01: enforces mobile touch target and readability max-width constraints", () => {
+it("A6-T01: enforces mobile touch target and 16px/1.6 readability max-width constraints", () => {
   const { container } = render(
     <InterpretationItem {...defaults} expanded onViewOnChart={vi.fn()} />,
   );
 
-  // Disclosure button meets min 44px touch target on mobile and scroll margin
+  // Disclosure button meets min 44px touch target on mobile and dynamic scroll margin
   const disclosureBtn = screen.getByRole("button", {
     name: "Mặt Trời · Ma Kết",
   });
   expect(disclosureBtn.className).toContain("min-h-[44px]");
-  expect(disclosureBtn.className).toContain("scroll-mt-20");
+  expect(disclosureBtn.className).toContain(
+    "scroll-mt-[var(--chart-scroll-offset,80px)]",
+  );
 
-  // View on chart button meets min 44px on mobile (min-h-[44px] sm:min-h-8)
+  // View on chart button meets min 44px touch target
   const viewBtn = screen.getByRole("button", {
     name: "Xem trên biểu đồ: Mặt Trời",
   });
@@ -189,9 +191,37 @@ it("A6-T01: enforces mobile touch target and readability max-width constraints",
   const dt = container.querySelector("dt");
   expect(dt?.className).toContain("text-secondary");
 
-  // Body text dd is constrained by max-w-[65ch] and text-[14px] for 70-75 cpl desktop readability
+  // Body text dd uses Inter 16px (text-body-lg), line-height 1.6, and max-w-[65ch] (D-M4B-10 / 6e)
   const dd = container.querySelector("dd");
   expect(dd?.className).toContain("max-w-[65ch]");
-  expect(dd?.className).toContain("text-[14px]");
-  expect(dd?.className).toContain("leading-relaxed");
+  expect(dd?.className).toContain("text-body-lg");
+  expect(dd?.className).toContain("leading-[1.6]");
+});
+
+it("M4b-6e: pairs bySign and byHouse in two equal columns at >=984px inside item and uses single column for one part", () => {
+  const { container, rerender } = render(
+    <InterpretationItem {...defaults} expanded />,
+  );
+
+  const twoPartDl = container.querySelector("dl");
+  expect(twoPartDl).toHaveAttribute(
+    "data-interpretation-columns",
+    "two-when-wide",
+  );
+  expect(twoPartDl?.className).toContain(
+    "[@container(min-width:984px)]:grid-cols-2",
+  );
+  expect(twoPartDl?.className).toContain("gap-6");
+
+  // Single part when house data is unavailable: single reading column with no empty column
+  rerender(
+    <InterpretationItem
+      {...defaults}
+      byHouse={{ state: "unavailable", reason: "HOUSE_DATA_UNAVAILABLE" }}
+      expanded
+    />,
+  );
+  const singlePartDl = container.querySelector("dl");
+  expect(singlePartDl).toHaveAttribute("data-interpretation-columns", "single");
+  expect(singlePartDl?.className).not.toContain("grid-cols-2");
 });

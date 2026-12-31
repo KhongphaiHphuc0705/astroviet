@@ -715,9 +715,10 @@ test.describe("M6.3 & M6.4: Reduced Motion, Readability, Touch Targets & Header 
       const dtStyle = window.getComputedStyle(dt);
       const text = dd.textContent || "";
 
-      // Estimate characters per line by dividing line width by average char width (~8px)
+      // Estimate characters per line proportional to computed font-size (~0.54em avg char width)
       const ddWidth = dd.getBoundingClientRect().width;
-      const estimatedCpl = Math.round(ddWidth / 7.5);
+      const fontSizePx = parseFloat(style.fontSize) || 16;
+      const estimatedCpl = Math.round(ddWidth / (fontSizePx * 0.54));
 
       return {
         fontSize: style.fontSize,
@@ -730,11 +731,11 @@ test.describe("M6.3 & M6.4: Reduced Motion, Readability, Touch Targets & Header 
     });
 
     expect(typographyMetrics).not.toBeNull();
-    // 14px font size (text-body-md, D-M6-04 local paragraph enhancement)
-    expect(typographyMetrics!.fontSize).toBe("14px");
-    // Line height >= 1.5 * 14px = 21px
+    // 16px font size (text-body-lg, D-M4B-10 / S6.4b.6e reading enhancement)
+    expect(typographyMetrics!.fontSize).toBe("16px");
+    // Line height 1.6 * 16px = 25.6px
     const numLineHeight = parseFloat(typographyMetrics!.lineHeight);
-    expect(numLineHeight).toBeGreaterThanOrEqual(21);
+    expect(numLineHeight).toBeGreaterThanOrEqual(25);
 
     // M6-T06: Term dt color is text-secondary (slate-600 / rgb(75, 85, 99)), achieving >= 4.5:1 (7.48:1) contrast on white (H6-07 resolved)
     expect(typographyMetrics!.dtColor).not.toBe("rgb(229, 231, 235)");
@@ -925,12 +926,18 @@ test.describe("M6.6: Comprehensive Keyboard Navigation (M6-K01..K13)", () => {
     // Focus the body to start keyboard tabbing from top
     await page.locator("body").focus();
 
-    // 1. M6-K13: First Tab stop is the SkipLink
+    // 1. M6-K13: Tab from h1 visits header action ("Hồ sơ sinh", S6.4b.6a layout) then reaches SkipLink before Wheel
     await page.keyboard.press("Tab");
     const firstActiveText = await page.evaluate(() =>
       document.activeElement?.textContent?.trim(),
     );
-    expect(firstActiveText).toContain("Chuyển tới bảng dữ liệu");
+    expect(firstActiveText).toContain("Hồ sơ sinh");
+
+    await page.keyboard.press("Tab");
+    const skipLinkActiveText = await page.evaluate(() =>
+      document.activeElement?.textContent?.trim(),
+    );
+    expect(skipLinkActiveText).toContain("Chuyển tới bảng dữ liệu");
 
     // 2. M6-K04: Navigate to a collapsed item (Sao Thủy) and toggle via Enter/Space
     const mercuryBtn = page
@@ -1217,5 +1224,184 @@ test.describe("S6.3.5b: Signed-in Header Narrow Viewport & Touch Targets", () =>
         }
       }
     }
+  });
+});
+
+test.describe("M4b S6.4b.6f: W09 Jump Navigation, Dynamic Sticky, and Reading Breakpoints", () => {
+  test("6b/6e/6f: mobile 375px 1-tap jump to Diễn giải preserves zoom, selection, and expanded state, plus hash refresh & Back/Forward", async ({
+    page,
+  }) => {
+    await setupChartMocks(page, { chart: chartFull });
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto(`/app/charts/${chartFull.id}`);
+
+    const jumpNav = page.getByTestId("chart-section-nav");
+    await expect(jumpNav).toBeVisible({ timeout: 15000 });
+
+    // 1. Modify zoom to 150%, select Sun, and expand Mars in Interpretation
+    await page.getByRole("button", { name: "Phóng to biểu đồ" }).click();
+    await expect(page.getByLabel("Mức thu phóng")).toHaveText("150%");
+
+    const sunSelectBtn = page.getByRole("button", {
+      name: "Chọn Mặt Trời",
+      exact: true,
+    });
+    await sunSelectBtn.click();
+    await expect(sunSelectBtn).toHaveAttribute("aria-pressed", "true");
+
+    const marsDisclosure = page
+      .getByRole("region", { name: "Diễn giải" })
+      .getByRole("button", { name: /^Sao Hỏa/ });
+    await marsDisclosure.click();
+    await expect(marsDisclosure).toHaveAttribute("aria-expanded", "true");
+
+    // 2. Scroll back to top and reach Diễn giải in 1 click from row 1 of jump nav
+    await page.evaluate(() => window.scrollTo(0, 0));
+    const interpretationJumpLink = jumpNav.getByRole("link", {
+      name: "Diễn giải",
+    });
+    await interpretationJumpLink.click();
+
+    await expect(page).toHaveURL(
+      new RegExp(`/app/charts/${chartFull.id}#chart-section-interpretation$`),
+    );
+
+    const focusedAndCleared = await page.evaluate(() => {
+      const heading = document.getElementById("interpretation-panel-title");
+      const nav = document.querySelector('[data-testid="chart-section-nav"]');
+      const navRect = nav?.getBoundingClientRect();
+      const headingRect = heading?.getBoundingClientRect();
+      return {
+        isFocused: document.activeElement === heading,
+        headingTop: headingRect?.top ?? -1,
+        navBottom: navRect?.bottom ?? 64,
+        overflowX: document.documentElement.scrollWidth > window.innerWidth,
+      };
+    });
+    expect(focusedAndCleared.isFocused).toBe(true);
+    expect(focusedAndCleared.headingTop).toBeGreaterThanOrEqual(64);
+    expect(focusedAndCleared.overflowX).toBe(false);
+
+    // State preserved across jump: zoom 150%, Sun selected, Mars expanded
+    await expect(page.getByLabel("Mức thu phóng")).toHaveText("150%");
+    await expect(sunSelectBtn).toHaveAttribute("aria-pressed", "true");
+    await expect(marsDisclosure).toHaveAttribute("aria-expanded", "true");
+
+    // 3. Jump to Hành tinh then Back -> focus returns to Diễn giải heading
+    await jumpNav.getByRole("link", { name: "Hành tinh" }).click();
+    await expect(page).toHaveURL(/#chart-section-planets$/);
+    await page.goBack();
+    await expect(page).toHaveURL(/#chart-section-interpretation$/);
+    const backFocused = await page.evaluate(
+      () =>
+        document.activeElement ===
+        document.getElementById("interpretation-panel-title"),
+    );
+    expect(backFocused).toBe(true);
+
+    // 4. Reload with valid hash focuses Diễn giải heading (not h1)
+    await page.reload();
+    await expect(page.getByRole("region", { name: "Diễn giải" })).toBeVisible({
+      timeout: 15000,
+    });
+    await expect
+      .poll(async () =>
+        page.evaluate(
+          () =>
+            document.activeElement ===
+            document.getElementById("interpretation-panel-title"),
+        ),
+      )
+      .toBe(true);
+
+    // 5. Reload with invalid hash falls back to h1
+    await page.goto(`/app/charts/${chartFull.id}#chart-section-missing`);
+    await expect(
+      page.getByRole("heading", { name: "Lá số sinh", level: 1 }),
+    ).toBeFocused({ timeout: 15000 });
+  });
+
+  test("6b/6c/6e/6f: verifies breakpoints 639/640, 767/768, 1280 sidebar, 1440x1000 sticky, 983/984 two-column item, and 320px zero overflow", async ({
+    page,
+  }) => {
+    await setupChartMocks(page, { chart: chartFull });
+
+    // 1. 320px zero overflow + jump nav visible + cards layout
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.goto(`/app/charts/${chartFull.id}`);
+    await expect(page.getByTestId("chart-wheel")).toBeVisible({
+      timeout: 15000,
+    });
+    const m320 = await page.evaluate(() => ({
+      overflowX: document.documentElement.scrollWidth > window.innerWidth,
+      tablesCount: document.querySelectorAll("table").length,
+    }));
+    expect(m320.overflowX).toBe(false);
+    expect(m320.tablesCount).toBe(0);
+
+    // 2. 639 vs 640 table/cards breakpoint
+    await page.setViewportSize({ width: 639, height: 800 });
+    await expect
+      .poll(() =>
+        page.evaluate(() => document.querySelectorAll("table").length),
+      )
+      .toBe(0);
+    await page.setViewportSize({ width: 640, height: 800 });
+    await expect
+      .poll(() =>
+        page.evaluate(() => document.querySelectorAll("table").length),
+      )
+      .toBeGreaterThanOrEqual(3);
+
+    // 3. 767 vs 768 zoom controls visibility
+    await page.setViewportSize({ width: 767, height: 900 });
+    await expect(
+      page.getByRole("group", { name: "Thu phóng biểu đồ" }),
+    ).toBeVisible();
+    await page.setViewportSize({ width: 768, height: 900 });
+    await expect(
+      page.getByRole("group", { name: "Thu phóng biểu đồ" }),
+    ).toBeHidden();
+
+    // 4. 1280px with sidebar expanded (viewer < 1010 -> 1 col + jump nav visible) vs collapsed (viewer >= 1010 -> 2 col + jump nav hidden)
+    await page.setViewportSize({ width: 1280, height: 1000 });
+    await expect(page.getByTestId("chart-section-nav")).toBeVisible();
+    await expect(page.getByTestId("chart-viewer-left-column")).toHaveAttribute(
+      "data-two-column",
+      "false",
+    );
+    await page.getByRole("button", { name: /Thu gọn/ }).click();
+    await expect(page.getByTestId("chart-section-nav")).toBeHidden();
+    await expect(page.getByTestId("chart-viewer-left-column")).toHaveAttribute(
+      "data-two-column",
+      "true",
+    );
+
+    // 5. 1440x1000 two-column + open item two-column at >= 984px inside item + legend below wheel
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    const desktopMetrics = await page.evaluate(() => {
+      const wheel = document.querySelector('[data-testid="chart-wheel"]');
+      const legend = document.querySelector(
+        'ul[aria-label="Chú giải kiểu đường góc chiếu"]',
+      );
+      const sunDl = document.querySelector('[id="planet:Sun"] dl');
+      const dds = Array.from(sunDl?.querySelectorAll("dd") ?? []);
+      const rects = dds.map((el) => el.getBoundingClientRect());
+      return {
+        legendBelowWheel:
+          wheel && legend
+            ? legend.getBoundingClientRect().top >=
+              wheel.getBoundingClientRect().bottom - 2
+            : false,
+        twoPartSideBySide:
+          rects.length === 2 &&
+          Math.abs(rects[0]!.top - rects[1]!.top) < 4 &&
+          rects[1]!.left > rects[0]!.right,
+        overflowX: document.documentElement.scrollWidth > window.innerWidth,
+      };
+    });
+    expect(desktopMetrics.legendBelowWheel).toBe(true);
+    expect(desktopMetrics.twoPartSideBySide).toBe(true);
+    expect(desktopMetrics.overflowX).toBe(false);
   });
 });

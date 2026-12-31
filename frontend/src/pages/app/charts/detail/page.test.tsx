@@ -1,5 +1,5 @@
 import { QueryClientProvider } from "@tanstack/react-query";
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { HttpResponse } from "msw";
 import { MemoryRouter, Route, Routes, useNavigate } from "react-router-dom";
@@ -654,6 +654,32 @@ describe("ChartDetailPage", () => {
       expect(wideContainer).toHaveAttribute("data-app-backdrop");
       expect(wideContainer?.className).not.toContain("px-4");
       expect(wideContainer?.className).not.toContain("md:px-8");
+    });
+
+    it("R2 (M4b-6b): prioritizes valid chart section hash focus on ready load and falls back to h1 on invalid hash", async () => {
+      server.use(getChartSuccess(chartFull));
+      window.history.replaceState(null, "", "#chart-section-aspects");
+
+      const { unmount } = renderPage(chartFull.id);
+      const aspectsHeading = await screen.findByRole("heading", {
+        name: "Góc chiếu",
+        level: 2,
+      });
+      expect(aspectsHeading).toHaveFocus();
+      unmount();
+
+      // Negative test: non-existent hash falls back to h1
+      window.history.replaceState(null, "", "#chart-section-nonexistent");
+      renderPage(chartFull.id);
+      const pageHeading = await screen.findByRole("heading", {
+        name: "Lá số sinh",
+        level: 1,
+      });
+      await waitFor(() => {
+        expect(pageHeading).toHaveFocus();
+      });
+
+      window.history.replaceState(null, "", window.location.pathname);
     });
   });
 });
