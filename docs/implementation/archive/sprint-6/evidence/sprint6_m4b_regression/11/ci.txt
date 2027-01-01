@@ -1,0 +1,79 @@
+CI #618 success · push dev b80f7f1586754ed4c8a5750f5353fd5a2d7d333f
+https://github.com/KhongphaiHphuc0705/astroviet/actions/runs/52928501892/job/163865300085
+Ubuntu 24.04, Node 22.x, PostgreSQL 16 (workflow). Job steps and selected log lines UTC.
+1 Set up job: success
+2 Initialize containers: success
+3 Checkout repository: success
+4 Set up Node.js 22.x: success
+5 Install dependencies: success
+6 Security Audit (Production Dependencies — Warning Only): success
+7 Setup Database: success
+8 Lint and Format Check: success
+9 Generate OpenAPI: success
+10 Typecheck: success
+11 Run tests with coverage: success
+12 Build: success
+22 Post Set up Node.js 22.x: success
+23 Post Checkout repository: success
+24 Stop containers: success
+25 Complete job: success
+2026-12-31T08:06:57.2660080Z b80f7f1586754ed4c8a5750f5353fd5a2d7d333f
+2026-12-31T08:06:58.0762749Z b80f7f1586754ed4c8a5750f5353fd5a2d7d333f
+2026-12-31T08:07:00.5536940Z node: v22.23.5
+2026-12-31T08:07:36.3225299Z ##[group]Run npm run test:coverage
+2026-12-31T08:07:36.3225760Z npm run test:coverage
+2026-12-31T08:09:06.9977350Z  Test Files  114 passed (114)
+2026-12-31T08:09:06.9981447Z       Tests  809 passed (809)
+2026-12-31T08:09:07.0125200Z All files          |   95.09 |       90 |   97.18 |   95.65 |
+
+Frontend CI #591 success · push dev b80f7f1586754ed4c8a5750f5353fd5a2d7d333f
+https://github.com/KhongphaiHphuc0705/astroviet/actions/runs/52928501853/job/163865299919
+Ubuntu 24.04, Node 22.x, PostgreSQL 16 (workflow). Job steps and selected log lines UTC.
+1 Set up job: success
+2 Initialize containers: success
+3 Run actions/checkout@v7: success
+4 Use Node.js 22.x: success
+5 Install frontend dependencies: success
+6 Security Audit (Production Dependencies — Warning Only): success
+7 Setup frontend environment: success
+8 Check Formatting: success
+9 Lint: success
+10 Typecheck: success
+11 Test: success
+12 Build: success
+13 Install backend dependencies: success
+14 Setup backend environment: success
+15 Migrate database: success
+16 Seed interpretation content: success
+17 Build backend: success
+18 Start backend server: success
+19 Install Playwright Browsers: success
+20 Run E2E Tests (Default Contract): success
+21 Restart backend with registration consent preview enabled: success
+22 Run E2E Tests (Registration Consent Preview): success
+23 Upload backend log on failure: skipped
+24 Upload Playwright report on failure: skipped
+46 Post Use Node.js 22.x: success
+47 Post Run actions/checkout@v7: success
+48 Stop containers: success
+49 Complete job: success
+2026-12-31T08:06:50.9537118Z b80f7f1586754ed4c8a5750f5353fd5a2d7d333f
+2026-12-31T08:06:51.4789973Z b80f7f1586754ed4c8a5750f5353fd5a2d7d333f
+2026-12-31T08:06:51.9484694Z node: v22.23.5
+2026-12-31T08:07:32.6788190Z ##[group]Run npm run test:coverage
+2026-12-31T08:07:32.6788489Z npm run test:coverage
+2026-12-31T08:09:46.4592026Z  Test Files  191 passed (191)
+2026-12-31T08:09:46.4599469Z       Tests  1683 passed (1683)
+2026-12-31T08:09:46.4774642Z All files          |   93.55 |    88.43 |   93.73 |   94.35 |
+2026-12-31T08:09:56.9851626Z PRERENDER OK
+2026-12-31T08:10:30.0207336Z Downloading Chrome for Testing 161.0.8219.4 (playwright chromium v1260) from https://cdn.playwright.dev/builds/cft/161.0.8219.4/linux64/chrome-linux64.zip
+2026-12-31T08:10:33.1533181Z Chrome for Testing 161.0.8219.4 (playwright chromium v1260) downloaded to /home/runner/.cache/ms-playwright/chromium-1260
+2026-12-31T08:10:35.9799194Z ##[group]Run npm run test:e2e
+2026-12-31T08:10:35.9799452Z npm run test:e2e
+2026-12-31T08:10:38.1732164Z Running 98 tests using 1 worker
+2026-12-31T08:13:49.7131112Z   1 skipped
+2026-12-31T08:13:49.7131626Z   97 passed (3.2m)
+2026-12-31T08:13:53.8444543Z ##[group]Run npx playwright test e2e/registration-consent.spec.ts
+2026-12-31T08:13:53.8444978Z npx playwright test e2e/registration-consent.spec.ts
+2026-12-31T08:13:55.4127772Z Running 1 test using 1 worker
+2026-12-31T08:14:00.6344135Z   1 passed (6.2s)

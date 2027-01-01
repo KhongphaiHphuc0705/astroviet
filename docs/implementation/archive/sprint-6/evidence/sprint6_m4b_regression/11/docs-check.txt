@@ -1,0 +1,90 @@
+2026-12-31T21:10:38.177917+07:00 Windows, repository root, KG-S6-23 and docs, uncommitted. dev = origin/dev b80f7f1586754ed4c8a5750f5353fd5a2d7d333f
+git diff --stat HEAD
+ docs/frontend/Design_System_Specification.md       |   7 +
+ .../Frontend_Architecture_Specification.md         |  58 +++-----
+ docs/frontend/Frontend_UI_Specification.md         |  38 ++---
+ ...t_6_Pre_Deploy_Hardening_Implementation_Plan.md |  20 ++-
+ .../sprint-6/Sprint_6_Known_Gaps_Registry.md       |  24 +++-
+ .../Sprint_6_M4b_Exit_Criteria_Evidence_Matrix.md  | 159 +++++++++++++++++++--
+ frontend/e2e/landing-build-output.spec.ts          |  16 +++
+ frontend/src/app/router.tsx                        |  40 +++---
+ 8 files changed, 263 insertions(+), 99 deletions(-)
+New handoff docs\frontend\design\sprint6-m4b\M4b_Handoff.md bytes 4772
+git diff --check HEAD  exit 0
+git diff --exit-code aadd75108aaaf9d040bb372d75561ab1067fc5c6 -- backend .github frontend/package.json frontend/package-lock.json frontend/src/features/chart/ui/ChartWheel frontend/src/features/landing frontend/src/widgets/auth-layout frontend/src/features/auth frontend/src/pages/auth frontend/src/pages/home frontend/src/app/hydrate.ts frontend/src/prerender frontend/.env.example frontend/src/shared/config frontend/src/**/api/** frontend/src/shared/api docs/implementation/archive/sprint-f5 frontend/e2e/account-delete.spec.ts
+exit 0 (empty)
+git diff -U0 aadd75108aaaf9d040bb372d75561ab1067fc5c6 -- frontend/src/app/router.tsx => 0 changed path/index declarations
+rg -n còn thiếu quản lý focus|Bảng điều khiển hiện về|Layout theo ngữ cảnh|UI-0[456] hoãn|Dashboard tổng quan người dùng|14px.*leading-relaxed|chỉ hồi quy M3|Sidebar.*href|Navigate to="charts"|charts-dashboard-page|ErrorBoundaryProvider docs\frontend\Frontend_UI_Specification.md docs\frontend\Frontend_Architecture_Specification.md docs\frontend\Design_System_Specification.md
+exit 1 (0 matches, expected)
+rg -n M4b · W01|Dashboard \||NotFoundPage toàn màn|RootErrorBoundary docs\frontend\Frontend_UI_Specification.md exit 0, excerpts
+829:**M4b · W01.** Sidebar và drawer dùng chung `NavLink`. “Bảng điều khiển” dẫn tới `/app` với `end`, chỉ có `aria-current="page"` tại đúng đích. Khi mở dr
+1028:| 6 | `/app` | Dashboard | `AppLayout` (Navbar + Sidebar) | ❌ redirect `/login` | ✅ | Tối đa 3 hồ sơ và 3 lá số mới nhất, trạng thái tải, lỗi và trống
+1038:| 16 | `*` (404) | Không tìm thấy | Độc lập | ✅ | ✅ | NotFoundPage toàn màn, một main và một h1, cung tĩnh, không có CTA. | Đã triển khai · M4b |
+1040:**Trạng thái toàn trang.** RootErrorBoundary hiển thị lỗi chung độc lập, giữ console.error và không lộ chi tiết trên UI. Cả hai trạng thái W16 đứng riê
+rg -n heading-xs|data-app-layout docs\frontend\Design_System_Specification.md exit 0, excerpts
+556:- `[data-app-layout]` ánh xạ `--color-accent-action` sang `--color-marketing-action`. Hai biến `--color-app-action-hover` và `--color-app-action-pressed
+557:- Thang tiêu đề trong tokens.css dùng `--text-display-xl/lg` 48/36px và `--text-heading-lg/md/sm` 28/22/18px ở gốc 16px. Theo D-M4B-17, `frontend/tailwi
+rg -n features/dashboard|ChartSectionNav|AppPage|RootErrorBoundary docs\frontend\Frontend_Architecture_Specification.md exit 0, excerpts
+252:**M4b · Dashboard và Chart Viewer.** `pages/app/page.tsx` lấy displayName từ authStore sau ProtectedRoute. Page gọi hai hook danh sách hiện có với page
+254:`features/chart/ui/ChartSectionNav` thuộc Chart Viewer. Dưới 1010px bề rộng vùng chứa, liên kết nhảy chuyển focus tới tiêu đề đích trong cùng trang và g
+274:Ở M4b, `App` gọi `useSessionBootstrap` và lồng `ThemeProvider` → `QueryClientProvider` → `RouterProvider` trong `StrictMode`. Router dùng `RootErrorBoun
+357:Trong `app/router.tsx`, route chỉ mục của `/app` hiển thị `AppPage` (Dashboard). Các route con gồm `profiles`, `profiles/new`, `profiles/:id/edit`, `cha
+381:Route `*` hiển thị `NotFoundPage` độc lập. Slug KB không tồn tại giữ `MarketingLayout` với `ArticleNotFound`. Lỗi render ở gốc dùng `RootErrorBoundary`
+554:Lỗi render hoặc lỗi tải module qua `React.lazy` chuyển đến `RootErrorBoundary` (§6.6). W16 chỉ hiển thị thông báo chung, không có nút tải lại. Lỗi API t
+rg -n D-S6-21|EC-S6-09B docs\implementation\Sprint_6_Pre_Deploy_Hardening_Implementation_Plan.md exit 0, excerpts
+106:| D-S6-21 | Sau M4, mở lại UI-04/05/06 trong M4b theo phương án B. Chủ dự án ưu tiên hoàn tất trước triển khai M5. Nghiên cứu hosting vẫn độc lập. Giữ s
+291:| EC-S6-09B | Các trang còn lại theo G1 và phụ lục, giữ chức năng, a11y và SEO. Không thêm API, route hay dependency. Cần CI đúng SHA, duyệt thị giác và
+361:| v1.6 | 2026-12-31 | D-S6-21 thêm M4b và EC-S6-09B, cập nhật bàn giao, các rủi ro và Registry trước G-E. |
+rg -n KG-S6-23|KG-M6-08|KG-F6-14 docs\implementation\archive\sprint-6\Sprint_6_Known_Gaps_Registry.md exit 0, excerpts
+32:| **KG-S6-06** | M3 đã xử lý tương phản Auth và Header. M4b đo lại màu, xử lý chú thích W09 và ghi quyết định riêng cho KG-M6-08. NVDA/VoiceOver vẫn NOT
+89:| KG-M6-08 | Nét góc chiếu căng thẳng Light #C08A3E trên Card #FFFFFF đạt 3,02:1. Mốc 2,56:1 trên paper-50 là số lịch sử theo biên bản. Không đổi ChartWh
+90:| KG-F6-14 | Biên bản §4 chưa có kết quả trình đọc màn hình. | **OPEN · NOT VERIFIED** | Theo KG-S6-06, chưa sửa hồ sơ F6. |
+91:| KG-S6-23 | [B-05 → b80f7f1](evidence/sprint6_m4b_performance/bundles.csv) 80 785 → 83 402 byte gzip. [Bản sửa local](evidence/sprint6_m4b_performance/k
+rg -n G-E|M5 ·|M6 ·|M7 · docs\frontend\design\sprint6-m4b\M4b_Handoff.md exit 0, excerpts
+3:Ngày 2026-12-31 · dev `b80f7f1586754ed4c8a5750f5353fd5a2d7d333f` · **EC-S6-09B NOT VERIFIED**. Chờ Owner tại G-E. S6.4b.11–12 và bản sửa KG-S6-23 chưa có
+14:## Trước khi ký G-E
+21:## M5 · Hosting và domain
+25:## M6 · Hạ tầng và staging
+31:## M7 · Hiệu năng và Go/No-Go
+33:Dùng UI sau G-E cho EC-S6-15/16. Tại S6.7.2 chạy Lighthouse trên domain thật, đo tải 4G, thời gian tính lá số, kiểm Network Firefox/Safari, GPU và pin mo
+rg -n AppPage|RootErrorBoundary|NotFoundPage|SuspenseFallback frontend/src/app/router.tsx exit 0, excerpts
+17:const NotFoundPage = lazy(() => import("@pages/errors/not-found-page"));
+38:const AppPage = lazy(() => import("@pages/app/page"));
+50:export const SuspenseFallback = () => (
+58:  <Suspense fallback={<SuspenseFallback />}>
+63:export const RootErrorBoundary = () => {
+84:    errorElement: <RootErrorBoundary />,
+114:              <Suspense fallback={<SuspenseFallback />}>
+139:              <Suspense fallback={<SuspenseFallback />}>
+146:                element: <AppPage />,
+179:                <Suspense fallback={<SuspenseFallback />}>
+190:          <Suspense fallback={<SuspenseFallback />}>
+191:            <NotFoundPage />
+rg -n pageSize|sortBy|Dashboard frontend/src/pages/app/page.tsx exit 0, excerpts
+3:import { Dashboard } from "@features/dashboard";
+11:    pageSize: 3,
+12:    sortBy: "createdAt",
+17:    pageSize: 3,
+18:    sortBy: "calculatedAt",
+23:    <Dashboard displayName={displayName} profiles={profiles} charts={charts} />
+rg -n heading-xs frontend/tailwind.config.ts exit 0, excerpts
+10:export const typographyAliases = { "heading-xs": headingSm };
+rg -n data-app-layout|--text-heading-sm frontend/src/app/styles/tokens.css exit 0, excerpts
+70:    --text-heading-sm: 1.125rem;
+281:  [data-app-layout] {
+292:  [data-app-layout] main:has(> [data-app-backdrop]),
+rg -n /app"|Escape|NavLink frontend/src/widgets/app-layout/index.tsx exit 0, excerpts
+10:import { NavLink, useLocation } from "react-router-dom";
+25:  { to: "/app", label: "Bảng điều khiển", icon: LayoutDashboard },
+39:    <NavLink
+42:      end={to === "/app"}
+57:    </NavLink>
+110:    onEscape: close,
+PASS Matrix sections 1..19
+PASS new relative links (file target only) 165
+PASS whitespace and local path/credential pattern scan on added text files
+PASS 6 router samples SHA256 & RGBA, router.csv SHA256 da9739f4c2953c5d17d05e8a9f2b8831b159d09c03460c8c35d35f788d2b371e
+PASS hydration preJS/runtime/control 34 38 2 max CLS 0.0244
+PASS current frontend delta and SHA256 match source.csv frontend/e2e/landing-build-output.spec.ts frontend/src/app/router.tsx frontend/src/app/routing/ProtectedLayout.tsx
+PASS G-D v2 manifest, SHA256 f4b31b3b9467708f7ac782525dcb6622b4c631e189eabf8bc21d2e5a728b1752
+PASS script exit 0

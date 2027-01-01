@@ -1,0 +1,20 @@
+2027-01-01T16:56:55.248786+07:00 · Windows · repository root · S6.4b.11–12
+Source dev 7fa0962da9f7afb872199ae6521192a456b95598 · baseline aadd75108aaaf9d040bb372d75561ab1067fc5c6
+Review of local evidence and downloaded archives. No new test run.
+PASS git diff --name-only baseline source -- backend .github :(glob)**/package*.json :(glob)**/ChartWheel/** frontend/src/features/landing frontend/src/widgets/auth-layout frontend/src/features/auth frontend/src/pages/auth frontend/src/pages/home frontend/src/app/hydrate.ts frontend/src/prerender frontend/.env.example frontend/src/shared/config frontend/src/**/api/** frontend/src/shared/api docs/implementation/archive/sprint-f5 frontend/e2e/account-delete.spec.ts (empty)
+PASS router path/index declarations unchanged: 15
+PASS git show source blobs match source.csv (LF)
+PASS G-B/drive-20261231/AstroViet-S6-M4b-G-B-656fa8d.zip 118 PNG hashes, sizes and unique paths; ZIP and manifest SHA256 match Matrix
+PASS G-C/drive-20261231/AstroViet-S6-M4b-G-C-fcc7fc3.zip 42 PNG hashes, sizes and unique paths; ZIP and manifest SHA256 match Matrix
+PASS G-D/drive-20261231/AstroViet-S6-M4b-G-D-after.zip 70 PNG hashes, sizes and unique paths; ZIP and manifest SHA256 match Matrix
+PASS G-D/drive-v2-20261231/AstroViet-S6-M4b-G-D-after-v2.zip 70 PNG hashes, sizes and unique paths; ZIP and manifest SHA256 match Matrix
+PASS G-E/drive-20270101/AstroViet-S6-M4b-G-E-p01-w03-w08.zip 32 PNG hashes, sizes and unique paths; ZIP and manifest SHA256 match Matrix
+PASS G-E local ZIP equals downloaded copy. SHA256 4d88a6bf1cc9f2f904a452c72c015aa7dd6506748ae0953861bf2f5ec116a493
+PASS 6 W16 router sample and original hashes, dimensions, decoded RGBA
+PASS Owner-confirmed KB_H01–05, 15 articles and Landing. hydration-report.json SHA256 001a239b2214c8b160c1f2752975286e80885c87d8eb37fbc80b27481745e7d4
+PASS tests.txt build KB-P01..11, LP-P01..06
+PASS CI checkout SHA and URLs. FE 1684 BE 809 Default 98 pass / 1 skip Preview 1 pass
+PASS Local frontend/dist · Node v22.18.0 zlib.gzipSync · entry index-CmR8K6VY.js 77635 <= 82785 bytes. CSS sum 17868 vs B-05 14552 (+3316 <= 4000)
+PASS 19 Matrix sections, 5 closed gaps and Owner confirmation for 04B Light/Dark
+PASS UI, Architecture, Design System: previous docs-check patterns + route fallback checked, 0 obsolete matches
+Exit 0. Owner sign-off pending. Screen reader and Safari iOS remain NOT VERIFIED.

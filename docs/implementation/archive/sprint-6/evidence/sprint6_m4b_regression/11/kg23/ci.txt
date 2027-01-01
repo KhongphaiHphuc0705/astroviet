@@ -1,0 +1,86 @@
+CI #619 success · push dev 6e2b915e843658e82dce98da3cc20b859a85dee3
+https://github.com/KhongphaiHphuc0705/astroviet/actions/runs/53081891505/job/164373346135
+Ubuntu 24.04 / Node 22.x / PostgreSQL 16 · job steps and selected log lines UTC (ANSI removed).
+1 Set up job: success
+2 Initialize containers: success
+3 Checkout repository: success
+4 Set up Node.js 22.x: success
+5 Install dependencies: success
+6 Security Audit (Production Dependencies — Warning Only): success
+7 Setup Database: success
+8 Lint and Format Check: success
+9 Generate OpenAPI: success
+10 Typecheck: success
+11 Run tests with coverage: success
+12 Build: success
+22 Post Set up Node.js 22.x: success
+23 Post Checkout repository: success
+24 Stop containers: success
+25 Complete job: success
+2027-01-01T03:25:15.4401239Z  * [new ref]         6e2b915e843658e82dce98da3cc20b859a85dee3 -> origin/dev
+2027-01-01T03:25:15.4474635Z 6e2b915e843658e82dce98da3cc20b859a85dee3
+2027-01-01T03:25:16.0641772Z 6e2b915e843658e82dce98da3cc20b859a85dee3
+2027-01-01T03:25:20.6493435Z node: v22.23.5
+2027-01-01T03:25:34.2437342Z 7 vulnerabilities (3 moderate, 4 high)
+2027-01-01T03:25:34.2963105Z ##[group]Run if ! npm audit --omit=dev --audit-level=high; then
+2027-01-01T03:25:35.6350459Z 5 vulnerabilities (1 moderate, 4 high)
+2027-01-01T03:25:47.7231615Z ##[group]Run npm run test:coverage
+2027-01-01T03:26:45.2980737Z  Test Files  114 passed (114)
+2027-01-01T03:26:45.2983424Z       Tests  809 passed (809)
+2027-01-01T03:26:45.3089104Z All files          |   95.09 |       90 |   97.18 |   95.65 |
+2027-01-01T03:26:45.4234342Z ##[group]Run npm run build
+
+Frontend CI #592 success · push dev 6e2b915e843658e82dce98da3cc20b859a85dee3
+https://github.com/KhongphaiHphuc0705/astroviet/actions/runs/53081891513/job/164373345982
+Ubuntu 24.04 / Node 22.x / PostgreSQL 16 · job steps and selected log lines UTC (ANSI removed).
+1 Set up job: success
+2 Initialize containers: success
+3 Run actions/checkout@v7: success
+4 Use Node.js 22.x: success
+5 Install frontend dependencies: success
+6 Security Audit (Production Dependencies — Warning Only): success
+7 Setup frontend environment: success
+8 Check Formatting: success
+9 Lint: success
+10 Typecheck: success
+11 Test: success
+12 Build: success
+13 Install backend dependencies: success
+14 Setup backend environment: success
+15 Migrate database: success
+16 Seed interpretation content: success
+17 Build backend: success
+18 Start backend server: success
+19 Install Playwright Browsers: success
+20 Run E2E Tests (Default Contract): success
+21 Restart backend with registration consent preview enabled: success
+22 Run E2E Tests (Registration Consent Preview): success
+23 Upload backend log on failure: skipped
+24 Upload Playwright report on failure: skipped
+46 Post Use Node.js 22.x: success
+47 Post Run actions/checkout@v7: success
+48 Stop containers: success
+49 Complete job: success
+2027-01-01T03:25:08.2715688Z  * [new ref]         6e2b915e843658e82dce98da3cc20b859a85dee3 -> origin/dev
+2027-01-01T03:25:08.2817304Z 6e2b915e843658e82dce98da3cc20b859a85dee3
+2027-01-01T03:25:08.8622026Z 6e2b915e843658e82dce98da3cc20b859a85dee3
+2027-01-01T03:25:09.4743915Z node: v22.23.5
+2027-01-01T03:25:23.2665454Z 4 vulnerabilities (3 moderate, 1 high)
+2027-01-01T03:25:23.3511087Z ##[group]Run if ! npm audit --omit=dev --audit-level=high; then
+2027-01-01T03:25:23.8895246Z found 0 vulnerabilities
+2027-01-01T03:25:57.1832809Z ##[group]Run npm run test:coverage
+2027-01-01T03:28:38.9746134Z  Test Files  191 passed (191)
+2027-01-01T03:28:38.9755661Z       Tests  1683 passed (1683)
+2027-01-01T03:28:38.9935377Z All files          |   93.56 |    88.43 |   93.76 |   94.36 |
+2027-01-01T03:28:39.1935222Z ##[group]Run npm run build
+2027-01-01T03:28:50.0618364Z dist/assets/index-BKzMeH54.js                            249.44 kB │ gzip: 78.41 kB
+2027-01-01T03:28:51.3971447Z PRERENDER OK
+2027-01-01T03:29:02.4126814Z 7 vulnerabilities (3 moderate, 4 high)
+2027-01-01T03:29:05.9218485Z ##[group]Run npm run build
+2027-01-01T03:29:30.8386821Z ##[group]Run npm run test:e2e
+2027-01-01T03:29:33.4346769Z Running 99 tests using 1 worker
+2027-01-01T03:32:59.8094671Z   1 skipped
+2027-01-01T03:32:59.8095069Z   98 passed (3.5m)
+2027-01-01T03:33:03.9806421Z ##[group]Run npx playwright test e2e/registration-consent.spec.ts
+2027-01-01T03:33:05.6390596Z Running 1 test using 1 worker
+2027-01-01T03:33:11.0512743Z   1 passed (6.4s)

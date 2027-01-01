@@ -1,0 +1,33 @@
+2027-01-01T09:12:00.325Z
+Chromium 161.0.8219.4 vi-VN DPR 1 reduced motion
+Setup excluded: UI register, login, create QA Seed. 1995-10-25 08:30 Asia/Ho_Chi_Minh, synthetic names. Only location autocomplete uses fixture. One click or field fill per step. No force.
+light 375x812 /app/profiles populated=1
+1 click Tạo hồ sơ mới
+2 fill Họ và tên
+3 click Tiếp tục
+4 fill Ngày sinh
+5 fill Giờ sinh
+6 fill Nơi sinh
+7 click Da Nang, Vietnam
+8 click Hoàn tất
+9 click Tính lá số cho hồ sơ QA Mars
+10 click Tính lá số (Placidus)
+11 click Mars
+12 click Đọc diễn giải
+POST birth-profiles 201 | POST charts/natal 201 Placidus | wheel document top=580.1875px
+Mars pressed=true | Sao Hỏa expanded=true focused=true viewport y=477.515625 height=44 | pageerrors=0 | 12/12 PASS
+dark 375x812 /app/profiles populated=1
+1 click Tạo hồ sơ mới
+2 fill Họ và tên
+3 click Tiếp tục
+4 fill Ngày sinh
+5 fill Giờ sinh
+6 fill Nơi sinh
+7 click Da Nang, Vietnam
+8 click Hoàn tất
+9 click Tính lá số cho hồ sơ QA Mars
+10 click Tính lá số (Placidus)
+11 click Mars
+12 click Đọc diễn giải
+POST birth-profiles 201 | POST charts/natal 201 Placidus | wheel document top=580.1875px
+Mars pressed=true | Sao Hỏa expanded=true focused=true viewport y=477.515625 height=44 | pageerrors=0 | 12/12 PASS

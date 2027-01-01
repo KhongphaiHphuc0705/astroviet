@@ -1,0 +1,40 @@
+b80f7f1586754ed4c8a5750f5353fd5a2d7d333f backend 2026-12-31T20:13:48.5720135+07:00 npm audit --omit=dev --audit-level=high (record only)
+# npm audit report
+
+effect  <=3.22.0
+Severity: high
+Effect: ReDoS in Schema.TemplateLiteral compiled regex - https://github.com/advisories/GHSA-7589-6fvf-x4pw
+fix available via `npm audit fix --force`
+Will install prisma@8.0.2, which is a breaking change
+node_modules/effect
+  @prisma/config  >=6.13.0-dev.1
+  Depends on vulnerable versions of effect
+  node_modules/@prisma/config
+    prisma  6.13.0-dev.1 - 7.11.0-dev.18 || >=8.1.0-dev.1
+    Depends on vulnerable versions of @prisma/config
+    Depends on vulnerable versions of mysql2
+    node_modules/prisma
+
+mysql2  <=3.24.6
+Severity: high
+mysql2: SQL injection under the server's NO_BACKSLASH_ESCAPES SQL mode - https://github.com/advisories/GHSA-f763-mv98-7rv9
+fix available via `npm audit fix --force`
+Will install prisma@8.0.2, which is a breaking change
+node_modules/mysql2
+
+semver  6.0.0 - 6.3.1 || 7.0.0 - 7.8.5
+Severity: moderate
+node-semver has Regular Expression Denial of Service (ReDoS) in range parsing - https://github.com/advisories/GHSA-rfgr-cjwv-66j6
+node-semver has Regular Expression Denial of Service (ReDoS) in range parsing - https://github.com/advisories/GHSA-rfgr-cjwv-66j6
+fix available via `npm audit fix`
+node_modules/eslint-plugin-import/node_modules/semver
+node_modules/semver
+
+5 vulnerabilities (1 moderate, 4 high)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+exit=1

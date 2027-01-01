@@ -1,0 +1,11 @@
+theme,width,reduce,main,status,live,label,tookFocus,animation,duration,iterations,running,changed250ms
+"light",375,"true",1,1,"polite","Đang tải trang...","false","spin","3s","infinite",1,"true"
+"light",320,"true",1,1,"polite","Đang tải trang...","false","spin","3s","infinite",1,"true"
+"light",768,"true",1,1,"polite","Đang tải trang...","false","spin","3s","infinite",1,"true"
+"light",1024,"true",1,1,"polite","Đang tải trang...","false","spin","3s","infinite",1,"true"
+"light",1440,"true",1,1,"polite","Đang tải trang...","false","spin","3s","infinite",1,"true"
+"dark",375,"true",1,1,"polite","Đang tải trang...","false","spin","3s","infinite",1,"true"
+"dark",320,"true",1,1,"polite","Đang tải trang...","false","spin","3s","infinite",1,"true"
+"dark",768,"true",1,1,"polite","Đang tải trang...","false","spin","3s","infinite",1,"true"
+"dark",1024,"true",1,1,"polite","Đang tải trang...","false","spin","3s","infinite",1,"true"
+"dark",1440,"true",1,1,"polite","Đang tải trang...","false","spin","3s","infinite",1,"true"

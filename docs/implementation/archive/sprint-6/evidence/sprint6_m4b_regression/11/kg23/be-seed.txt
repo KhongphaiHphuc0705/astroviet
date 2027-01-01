@@ -1,0 +1,15 @@
+base=b80f7f1586754ed4c8a5750f5353fd5a2d7d333f + KG-S6-23 source.csv cwd=backend Windows Node v22.18.0 npm 10.9.3 CI=true (local)
+2026-12-31T20:57:44.4348883+07:00 > npm run prisma:seed:content
+
+> astroviet-backend@0.4.0 prisma:seed:content
+> tsx prisma/seed-content.ts
+
+Reading content from: <archive>\kg23\backend\prisma\content\interpretations.vi.json
+Validating content...
+Validation passed!
+Coverage: 252/252
+Placeholder count: 0
+Connecting to database...
+Seeding content to database...
+Seed successful! Outcome: inserted, Count: 252
+exit=0 2026-12-31T20:57:46.6570990+07:00

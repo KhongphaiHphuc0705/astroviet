@@ -1,0 +1,184 @@
+SHA=b80f7f1586754ed4c8a5750f5353fd5a2d7d333f cwd=frontend Windows Node v22.18.0 npm 10.9.3 CI=true (local)
+2026-12-31T15:08:28.2238398+07:00 > npm run verify:hydration
+
+> frontend@0.5.0 verify:hydration
+> node scripts/verify-hydration.mjs
+
+
+[verify:hydration] mode=HYDRATE outDir=dist-hydration
+[verify:hydration] Building client bundle with VITE_ENABLE_HYDRATION=true...
+The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
+vite v8.4.4 building client environment for production...
+transforming...
+✓ 2846 modules transformed.
+rendering chunks...
+computing gzip size...
+dist-hydration/index.html                                            2.74 kB │ gzip:  1.03 kB
+dist-hydration/assets/page-nxi3xkyH.css                              0.37 kB │ gzip:  0.22 kB
+dist-hydration/assets/chart-Cc81DOlB.css                             0.58 kB │ gzip:  0.30 kB
+dist-hydration/assets/page-BRXtcshy.css                              0.67 kB │ gzip:  0.31 kB
+dist-hydration/assets/BirthProfileForm-BM1ftsL-.css                  1.05 kB │ gzip:  0.48 kB
+dist-hydration/assets/index-DLV0tb8L.css                           108.11 kB │ gzip: 17.53 kB
+dist-hydration/assets/report-error-Cg1XR6hx.js                       0.08 kB │ gzip:  0.09 kB
+dist-hydration/assets/query-keys-Btu9HfLV.js                         0.09 kB │ gzip:  0.08 kB
+dist-hydration/assets/registrationPolicy-CSKrjhB7.js                 0.12 kB │ gzip:  0.13 kB
+dist-hydration/assets/x-C2nrLyZ9.js                                  0.18 kB │ gzip:  0.16 kB
+dist-hydration/assets/constants-Ciw_9PsC.js                          0.20 kB │ gzip:  0.16 kB
+dist-hydration/assets/compass-B9BqAb6A.js                            0.28 kB │ gzip:  0.22 kB
+dist-hydration/assets/useBirthProfilesQuery--xvii11j.js              0.28 kB │ gzip:  0.22 kB
+dist-hydration/assets/map-pin-Co0xNmlW.js                            0.28 kB │ gzip:  0.24 kB
+dist-hydration/assets/book-open-DumOT8J9.js                          0.33 kB │ gzip:  0.24 kB
+dist-hydration/assets/env-BXcmtdy6.js                                0.37 kB │ gzip:  0.27 kB
+dist-hydration/assets/Skeleton-DlbZQBaJ.js                           0.50 kB │ gzip:  0.34 kB
+dist-hydration/assets/usePosition-eenBtM0X.js                        0.53 kB │ gzip:  0.31 kB
+dist-hydration/assets/not-found-page-C7NUqQdS.js                     0.72 kB │ gzip:  0.44 kB
+dist-hydration/assets/EmptyState-CmfdeXKE.js                         0.74 kB │ gzip:  0.43 kB
+dist-hydration/assets/Card-BM26xFLe.js                               0.77 kB │ gzip:  0.42 kB
+dist-hydration/assets/page-DU_T7K-l.js                               0.81 kB │ gzip:  0.54 kB
+dist-hydration/assets/authStore-DE8FuCRz.js                          0.82 kB │ gzip:  0.47 kB
+dist-hydration/assets/Badge-CbDT4NtG.js                              1.10 kB │ gzip:  0.54 kB
+dist-hydration/assets/LegalDraft-B9-3x9px.js                         1.18 kB │ gzip:  0.67 kB
+dist-hydration/assets/page-i07MRs0R.js                               1.31 kB │ gzip:  0.76 kB
+dist-hydration/assets/page-CGnz7AH0.js                               1.87 kB │ gzip:  0.95 kB
+dist-hydration/assets/CapsLockHint-CiyiCvp_.js                       2.04 kB │ gzip:  1.03 kB
+dist-hydration/assets/page-CyWJ5gPL.js                               2.04 kB │ gzip:  1.09 kB
+dist-hydration/assets/usePageMeta-DN6rkgsd.js                        2.08 kB │ gzip:  0.80 kB
+dist-hydration/assets/Checkbox-BeUYX2fw.js                           2.35 kB │ gzip:  1.10 kB
+dist-hydration/assets/page-Crvh4m05.js                               2.63 kB │ gzip:  1.22 kB
+dist-hydration/assets/Label-Bsn3pO4F.js                              3.02 kB │ gzip:  1.28 kB
+dist-hydration/assets/page-B6pEuJdn.js                               3.29 kB │ gzip:  1.44 kB
+dist-hydration/assets/Input-DpRRBjco.js                              3.46 kB │ gzip:  1.50 kB
+dist-hydration/assets/page-B0226RQx.js                               3.47 kB │ gzip:  1.59 kB
+dist-hydration/assets/react-dom-D7N4kTUa.js                          3.84 kB │ gzip:  1.38 kB
+dist-hydration/assets/page-Bxatyxah.js                               3.96 kB │ gzip:  1.86 kB
+dist-hydration/assets/page-D_Bq7o9Q.js                               4.25 kB │ gzip:  1.99 kB
+dist-hydration/assets/Switch-DWtVYlOx.js                             4.59 kB │ gzip:  1.85 kB
+dist-hydration/assets/what-are-astrological-aspects-BkrFSCA4.js      5.79 kB │ gzip:  2.50 kB
+dist-hydration/assets/page-DACjRxmh.js                               6.22 kB │ gzip:  2.60 kB
+dist-hydration/assets/page-BkPSkY5w.js                               6.49 kB │ gzip:  2.63 kB
+dist-hydration/assets/retryer-GQ9eKq6V.js                            7.56 kB │ gzip:  2.95 kB
+dist-hydration/assets/house-rulers-BtaoIAkU.js                       7.65 kB │ gzip:  2.94 kB
+dist-hydration/assets/zodiac-signs-overview-BP4BuDGH.js              7.71 kB │ gzip:  3.12 kB
+dist-hydration/assets/Button-Cy-N71ih.js                             7.75 kB │ gzip:  2.90 kB
+dist-hydration/assets/personal-planets-BA3x9ce2.js                   7.85 kB │ gzip:  3.17 kB
+dist-hydration/assets/sign-rulerships-BU78eVxI.js                    7.94 kB │ gzip:  2.82 kB
+dist-hydration/assets/useQuery-BZcT16Hb.js                           7.98 kB │ gzip:  2.95 kB
+dist-hydration/assets/SkipLink-C34fZ-8X.js                           8.18 kB │ gzip:  3.49 kB
+dist-hydration/assets/how-to-read-a-natal-chart-D3zoDzzn.js          8.18 kB │ gzip:  3.23 kB
+dist-hydration/assets/page-BiaxOCb_.js                               8.23 kB │ gzip:  3.10 kB
+dist-hydration/assets/orbs-and-applying-separating-DhMUhCvR.js       8.44 kB │ gzip:  3.12 kB
+dist-hydration/assets/planets-signs-houses-MtXCHjOs.js               8.69 kB │ gzip:  3.48 kB
+dist-hydration/assets/sun-moon-rising-yP6pHHCs.js                    8.72 kB │ gzip:  3.36 kB
+dist-hydration/assets/what-is-astrology-DiLl62yx.js                  9.02 kB │ gzip:  3.41 kB
+dist-hydration/assets/elements-and-modalities-CJiBx5P8.js            9.14 kB │ gzip:  3.52 kB
+dist-hydration/assets/BirthProfileForm-C6eg0ng9.js                   9.45 kB │ gzip:  3.76 kB
+dist-hydration/assets/social-and-outer-planets-DFZAyhNP.js           9.73 kB │ gzip:  3.67 kB
+dist-hydration/assets/astrological-houses-overview-DlFtxhvU.js       9.87 kB │ gzip:  3.80 kB
+dist-hydration/assets/major-aspects-CgB9f7D2.js                     10.23 kB │ gzip:  3.87 kB
+dist-hydration/assets/angular-succedent-cadent-houses-DcbZif1S.js   10.78 kB │ gzip:  3.85 kB
+dist-hydration/assets/knowledge-base-DQcsl80r.js                    22.80 kB │ gzip:  8.00 kB
+dist-hydration/assets/page-BXjvv90F.js                              23.05 kB │ gzip:  6.64 kB
+dist-hydration/assets/page-C4BTOexN.js                              36.40 kB │ gzip:  9.84 kB
+dist-hydration/assets/cn-BPSamDoE.js                                39.77 kB │ gzip: 12.95 kB
+dist-hydration/assets/formFields-BT6SlTqJ.js                        44.04 kB │ gzip: 15.16 kB
+dist-hydration/assets/error-messages-C0ham5YM.js                    68.45 kB │ gzip: 25.07 kB
+dist-hydration/assets/chart-B9hLHPhp.js                            105.40 kB │ gzip: 28.56 kB
+dist-hydration/assets/page-BZnkU59s.js                             125.01 kB │ gzip: 37.51 kB
+dist-hydration/assets/schemas-p8Wys3mY.js                          177.53 kB │ gzip: 53.84 kB
+dist-hydration/assets/index-BVFtMChi.js                            275.46 kB │ gzip: 84.22 kB
+
+[INEFFECTIVE_CHUNK_OPTIMIZATION] `avoidRedundantChunkLoads` cannot fold modules into the chunks that already load them: the chunk graph it plans on has 1 import cycle(s) before any fold. A module loaded as an entry keeps every re-export, used or not, so an unused re-export still counts as an import. Break the cycle there: import the value from the module that declares it, or remove the re-export.
+  Cycle 1:
+    src/features/knowledge-base/index.ts re-exports from src/features/knowledge-base/model/articleViewState.ts
+    src/features/knowledge-base/ui/KnowledgeArticleView.tsx imports src/features/knowledge-base/ui/KnowledgeArticleHeader.tsx
+
+✓ built in 2.94s
+[verify:hydration] Building SSR bundle...
+The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
+vite v8.4.4 building ssr environment for production...
+transforming...
+✓ 83 modules transformed.
+rendering chunks...
+computing gzip size...
+dist-ssr-hydration/assets/what-are-astrological-aspects-DfTQoU5w.js      6.01 kB │ gzip:  2.59 kB
+dist-ssr-hydration/assets/house-rulers-BjA4SKbn.js                       7.83 kB │ gzip:  3.01 kB
+dist-ssr-hydration/assets/zodiac-signs-overview-B_TuxE75.js              7.92 kB │ gzip:  3.19 kB
+dist-ssr-hydration/assets/personal-planets-BnvNXvIs.js                   8.03 kB │ gzip:  3.23 kB
+dist-ssr-hydration/assets/sign-rulerships-B9V4tWoR.js                    8.14 kB │ gzip:  2.88 kB
+dist-ssr-hydration/assets/how-to-read-a-natal-chart-C4WyZ90A.js          8.40 kB │ gzip:  3.33 kB
+dist-ssr-hydration/assets/orbs-and-applying-separating-DWpST_q4.js       8.67 kB │ gzip:  3.20 kB
+dist-ssr-hydration/assets/planets-signs-houses-DGL3F6pa.js               8.91 kB │ gzip:  3.55 kB
+dist-ssr-hydration/assets/sun-moon-rising-B2g9YNEn.js                    8.91 kB │ gzip:  3.44 kB
+dist-ssr-hydration/assets/what-is-astrology-BJfQ6PiW.js                  9.22 kB │ gzip:  3.48 kB
+dist-ssr-hydration/assets/elements-and-modalities-DV4AixFZ.js            9.34 kB │ gzip:  3.59 kB
+dist-ssr-hydration/assets/social-and-outer-planets-C4uPuMbj.js           9.95 kB │ gzip:  3.74 kB
+dist-ssr-hydration/assets/astrological-houses-overview-Dn7xZgvA.js      10.12 kB │ gzip:  3.88 kB
+dist-ssr-hydration/assets/major-aspects-w5Z2n3Gw.js                     10.42 kB │ gzip:  3.94 kB
+dist-ssr-hydration/assets/angular-succedent-cadent-houses-CsfcxuYj.js   11.02 kB │ gzip:  3.92 kB
+dist-ssr-hydration/entry-server.js                                     175.65 kB │ gzip: 44.84 kB
+
+✓ built in 919ms
+[verify:hydration] Running prerender script...
+
+[prerender] mode=production strict=false siteUrl=http://localhost:5173 (source=env)
+[prerender] Generated artifacts:
+  /knowledge                           -> knowledge.html                         45328 B
+  /knowledge                           -> knowledge/index.html                   45328 B
+  /knowledge/what-is-astrology         -> knowledge/what-is-astrology.html       24922 B
+  /knowledge/how-to-read-a-natal-chart -> knowledge/how-to-read-a-natal-chart.html   24636 B
+  /knowledge/planets-signs-houses      -> knowledge/planets-signs-houses.html    25233 B
+  /knowledge/sun-moon-rising           -> knowledge/sun-moon-rising.html         25295 B
+  /knowledge/personal-planets          -> knowledge/personal-planets.html        23798 B
+  /knowledge/social-and-outer-planets  -> knowledge/social-and-outer-planets.html   26086 B
+  /knowledge/zodiac-signs-overview     -> knowledge/zodiac-signs-overview.html   24191 B
+  /knowledge/elements-and-modalities   -> knowledge/elements-and-modalities.html   25416 B
+  /knowledge/sign-rulerships           -> knowledge/sign-rulerships.html         24895 B
+  /knowledge/astrological-houses-overview -> knowledge/astrological-houses-overview.html   26999 B
+  /knowledge/angular-succedent-cadent-houses -> knowledge/angular-succedent-cadent-houses.html   27063 B
+  /knowledge/house-rulers              -> knowledge/house-rulers.html            23998 B
+  /knowledge/what-are-astrological-aspects -> knowledge/what-are-astrological-aspects.html   21801 B
+  /knowledge/major-aspects             -> knowledge/major-aspects.html           27112 B
+  /knowledge/orbs-and-applying-separating -> knowledge/orbs-and-applying-separating.html   24868 B
+  /                                    -> landing.html                           42092 B
+  /sitemap.xml                         -> sitemap.xml                             2065 B
+  /robots.txt                          -> robots.txt                                74 B
+[prerender] Self-validation (KB-P01..KB-P11, LP-P01..LP-P06):
+  [PASS] KB-P09: Layout OK: 17 files (knowledge.html + knowledge/index.html + 15 article flat files, 0 stale)
+  [PASS] KB-P01: Unique <title> verified across 16 routes
+  [PASS] KB-P02: Meta description verified on all HTML files
+  [PASS] KB-P03: Canonical URLs verified (exact host, no trailing slash, no double slash)
+  [PASS] KB-P04: Minimal OG tags verified with 0 duplicates and 0 og:image
+  [PASS] LP-P01: Landing <title>, description, and canonical (http://localhost:5173/) verified
+  [PASS] LP-P02: Landing Open Graph tags verified (type/title/description/url/image/width/height/alt, 0 duplicates, 0 twitter:*)
+  [PASS] LP-P03: Landing HTML contains single <h1>, <main id="main-content">, real copy, and 0 "Coming soon"
+  [PASS] LP-P04: Landing OG image verified (PNG 1200x630, 279076 B <= 307200 B)
+  [PASS] LP-P05: Landing prerender marker (data-prerendered="1", data-prerender-route="/", data-prerender-version="1") verified
+  [PASS] LP-P06: Neutral index.html shell and 0 og:image across 17 KB files verified
+  [PASS] KB-P05: sitemap.xml verified (17 URLs: / + /knowledge + 15 articles, 0 duplicates)
+  [PASS] KB-P06: robots.txt matches approved directives & Sitemap
+  [PASS] KB-P07: All prerendered files contain single <h1> and real content (>= 200 chars per article)
+  [PASS] KB-P08: Site URL valid (http://localhost:5173) with 0 placeholders
+  [PASS] KB-P10: Prerender markers (data-prerendered, data-prerender-route, data-prerender-version="1") verified
+  [PASS] KB-P11: PRERENDER_STRICT=false (non-strict local/CI mode)
+
+PRERENDER OK
+node:fs:561
+  return binding.open(
+                 ^
+
+Error: ENOENT: no such file or directory, open '<archive>\frontend\dist-hydration\index.html'
+    at Object.openSync (node:fs:561:18)
+    at Object.readFileSync (node:fs:445:35)
+    at sendFile (file:///<archive>/frontend/scripts/verify-hydration.mjs:122:21)
+    at Server.<anonymous> (file:///<archive>/frontend/scripts/verify-hydration.mjs:161:7)
+    at Server.emit (node:events:518:28)
+    at parserOnIncoming (node:_http_server:1153:12)
+    at HTTPParser.parserOnHeadersComplete (node:_http_common:117:17) {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '<archive>\\frontend\\dist-hydration\\index.html'
+}
+
+Node.js v22.18.0
+exit=1 2026-12-31T15:09:35.0485500+07:00

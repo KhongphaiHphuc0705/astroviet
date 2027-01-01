@@ -1,0 +1,13 @@
+base=b80f7f1586754ed4c8a5750f5353fd5a2d7d333f + KG-S6-23 source.csv cwd=backend Windows Node v22.18.0 npm 10.9.3 CI=true (local)
+2026-12-31T20:38:01.2828647+07:00 > npm run prisma:generate
+
+> astroviet-backend@0.4.0 prisma:generate
+> prisma generate
+
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+
+✔ Generated Prisma Client (7.10.1) to .\src\shared\prisma\generated in 785ms
+
+exit=0 2026-12-31T20:38:14.8237751+07:00

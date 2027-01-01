@@ -1,0 +1,28 @@
+b80f7f1586754ed4c8a5750f5353fd5a2d7d333f + KG-S6-23 local production builds 2026-12-31T20:41:48.6349236+07:00 > node verify-layouts.mjs <b80f7f1> <candidate>
+/ guest => / 1440 light {"before":{"files":18,"bytes":194597,"pixels":"6c1f0a73e927a8a76e7789ebb883570023f0e8f5a67c747159d547a9ef6999b8"},"after":{"files":25,"bytes":188342,"pixels":"6c1f0a73e927a8a76e7789ebb883570023f0e8f5a67c747159d547a9ef6999b8"},"equal":true}
+/knowledge guest => /knowledge 1440 light {"before":{"files":21,"bytes":200165,"pixels":"5f81e90ab7036784bbc66b8d372d44a9293683995f8b0f7b84d6e499acfacd96"},"after":{"files":28,"bytes":193938,"pixels":"5f81e90ab7036784bbc66b8d372d44a9293683995f8b0f7b84d6e499acfacd96"},"equal":true}
+/login guest => /login 1440 light {"before":{"files":19,"bytes":206319,"pixels":"78e04b09db207fb4e88092eeaccb148ad3d832061313866db95f8faab6316e4a"},"after":{"files":26,"bytes":203390,"pixels":"4db0f4744d82b2d350d4e89808793ac9500ef17e6ec1d32d1794bef968052fdb"},"equal":false}
+/register guest => /register 1440 light {"before":{"files":20,"bytes":209421,"pixels":"0e2d5279db8d629ef26d49337e78cc5ff2ae6e90086bc02f8cf6247870e2dda2"},"after":{"files":27,"bytes":206506,"pixels":"2d407eaaca01ddd4b586189ee8e5dc74596b240f6d87d7a3c7d961ca9f2c34b0"},"equal":false}
+/app signed-in => /app 1440 light {"before":{"files":26,"bytes":225868,"pixels":"0f3899f4522d7722414286f320d9f86d727d214fdede9c66700a21e5c61cf44f"},"after":{"files":37,"bytes":226549,"pixels":"0f3899f4522d7722414286f320d9f86d727d214fdede9c66700a21e5c61cf44f"},"equal":true}
+/app/settings signed-in => /app/settings 1440 light {"before":{"files":19,"bytes":193222,"pixels":"d1baa771eebb9d9fc2333935ed1ba83c25df308e42b2fbc471a2d8e11c744dd1"},"after":{"files":30,"bytes":193811,"pixels":"d1baa771eebb9d9fc2333935ed1ba83c25df308e42b2fbc471a2d8e11c744dd1"},"equal":true}
+/app/settings guest => /login 1440 light {"before":{"files":19,"bytes":206319,"pixels":"78e04b09db207fb4e88092eeaccb148ad3d832061313866db95f8faab6316e4a"},"after":{"files":26,"bytes":203390,"pixels":"4db0f4744d82b2d350d4e89808793ac9500ef17e6ec1d32d1794bef968052fdb"},"equal":false}
+/login signed-in => /app 1440 light {"before":{"files":26,"bytes":225868,"pixels":"0f3899f4522d7722414286f320d9f86d727d214fdede9c66700a21e5c61cf44f"},"after":{"files":37,"bytes":226549,"pixels":"0f3899f4522d7722414286f320d9f86d727d214fdede9c66700a21e5c61cf44f"},"equal":true}
+/ guest => / 375 dark {"before":{"files":18,"bytes":194597,"pixels":"a76f1e01fa7195645348d33f772c1547fbf6b30b2cb19f6fff769f714eaa65d0"},"after":{"files":25,"bytes":188342,"pixels":"a76f1e01fa7195645348d33f772c1547fbf6b30b2cb19f6fff769f714eaa65d0"},"equal":true}
+/knowledge guest => /knowledge 375 dark {"before":{"files":21,"bytes":200165,"pixels":"2e2ef1d41e4c683f2d2f3fa20ef7e72e905620d726d4115e18f1dffeef8029f1"},"after":{"files":28,"bytes":193938,"pixels":"2e2ef1d41e4c683f2d2f3fa20ef7e72e905620d726d4115e18f1dffeef8029f1"},"equal":true}
+/login guest => /login 375 dark {"before":{"files":19,"bytes":206319,"pixels":"2af0fbe0b2de4c43b1a2d129c3d0b9dc914d2ef6060882d5bdc6a89c80d2c7c9"},"after":{"files":26,"bytes":203390,"pixels":"2ce575fbf0a10d6191eace1f97c8bd3ced819fa6ad7fd7706f9de701af44e583"},"equal":false}
+/register guest => /register 375 dark {"before":{"files":20,"bytes":209421,"pixels":"22d091e62953495d7ca3e2a6f2319468274658a4fdf77b4623ef9b69f27a8ddc"},"after":{"files":27,"bytes":206506,"pixels":"22d091e62953495d7ca3e2a6f2319468274658a4fdf77b4623ef9b69f27a8ddc"},"equal":true}
+/app signed-in => /app 375 dark {"before":{"files":26,"bytes":225868,"pixels":"bc6f0016eb872349412ab6acad445ea68de9974f196943ed9598a28b2c35b438"},"after":{"files":37,"bytes":226549,"pixels":"bc6f0016eb872349412ab6acad445ea68de9974f196943ed9598a28b2c35b438"},"equal":true}
+/app/settings signed-in => /app/settings 375 dark {"before":{"files":19,"bytes":193222,"pixels":"a3ed14769f321d323860b1f230f68dc03a8d969b68e4447c87e853dc2a7fefe5"},"after":{"files":30,"bytes":193811,"pixels":"a3ed14769f321d323860b1f230f68dc03a8d969b68e4447c87e853dc2a7fefe5"},"equal":true}
+/app/settings guest => /login 375 dark {"before":{"files":19,"bytes":206319,"pixels":"2af0fbe0b2de4c43b1a2d129c3d0b9dc914d2ef6060882d5bdc6a89c80d2c7c9"},"after":{"files":26,"bytes":203390,"pixels":"2ce575fbf0a10d6191eace1f97c8bd3ced819fa6ad7fd7706f9de701af44e583"},"equal":false}
+/login signed-in => /app 375 dark {"before":{"files":26,"bytes":225868,"pixels":"bc6f0016eb872349412ab6acad445ea68de9974f196943ed9598a28b2c35b438"},"after":{"files":37,"bytes":226549,"pixels":"bc6f0016eb872349412ab6acad445ea68de9974f196943ed9598a28b2c35b438"},"equal":true}
+PASS guards, chunk isolation, DOM, overflow, theme, boot mode and page errors 16 identical PNG hashes 11
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+11 !== 16
+
+
+exit=1 2026-12-31T20:43:30.3834557+07:00

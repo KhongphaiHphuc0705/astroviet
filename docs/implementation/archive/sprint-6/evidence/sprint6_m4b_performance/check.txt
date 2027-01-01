@@ -1,0 +1,23 @@
+Before Landing static JS sum gzip bytes 191271
+Landing static JS incl. entry (router lazy targets excluded) assets/Button-BrTBpR87.js assets/Card-CL3-c4py.js assets/Container-aTtT8rIa.js assets/SkipLink-CMx_z1dl.js assets/constants-Ciw_9PsC.js assets/createLucideIcon-DO7nvOSv.js assets/env-NKGiyR-V.js assets/error-messages-Bpo7ptTq.js assets/index-mhttNpV_.js assets/jsx-runtime-gGIMCLGM.js assets/page-CYU_cXgt.js assets/report-error-Cg1XR6hx.js assets/responsiveMappings-Ci6d7TVA.js assets/retryer-kIa6Yh3O.js assets/rolldown-runtime-BLXQ4ufn.js assets/schemas-DdppeUnA.js assets/usePageMeta-B6aCA1iO.js
+Landing direct dynamic imports 0, chart and Interpretation absent from static closure
+Baseline files matching raw/gzip/hash 66
+After Landing static JS sum gzip bytes 194597
+Landing static JS incl. entry (router lazy targets excluded) assets/Button-Cy-N71ih.js assets/Card-BM26xFLe.js assets/SkipLink-C34fZ-8X.js assets/authStore-DE8FuCRz.js assets/book-open-DumOT8J9.js assets/cn-BPSamDoE.js assets/compass-B9BqAb6A.js assets/constants-Ciw_9PsC.js assets/env-DaHYjHLp.js assets/error-messages-CVQZyEc3.js assets/index-D3I-oS7p.js assets/page-CdlMdlPG.js assets/react-dom-D7N4kTUa.js assets/report-error-Cg1XR6hx.js assets/retryer-GQ9eKq6V.js assets/schemas-p8Wys3mY.js assets/usePageMeta-DN6rkgsd.js assets/x-C2nrLyZ9.js
+Landing direct dynamic imports 0, chart and Interpretation absent from static closure
+Current files matching normal build 72
+LegalDraft.js 504 676 172 34.13
+SkipLink.js 1513 3474 1961 129.61
+cn.js - 12789 12789 new
+index.css 14552 16311 1759 12.09
+index.html 80785 83402 2617 3.24
+knowledge-base.js 6847 7985 1138 16.62
+src/pages/app/charts/detail/page.tsx 1692 1990 298 17.61
+src/pages/app/page.tsx 301 2640 2339 777.08
+src/pages/app/profiles/page.tsx 2251 2606 355 15.77
+src/pages/app/settings/page.tsx 1600 1861 261 16.31
+src/pages/errors/not-found-page.tsx 269 439 170 63.20
+src/pages/home/page.tsx 6911 6650 -261 -3.78
+src/pages/legal/terms/page.tsx 858 951 93 10.84
+CSS sum per file 14552 17633 3081
+PASS Markdown SHA-256 15/15, 17 KB HTML canonical, single h1 and no og:image, sitemap 17 unique paths, Landing OG and neutral index

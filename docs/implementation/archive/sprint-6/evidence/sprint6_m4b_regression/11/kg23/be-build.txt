@@ -1,0 +1,7 @@
+base=b80f7f1586754ed4c8a5750f5353fd5a2d7d333f + KG-S6-23 source.csv cwd=backend Windows Node v22.18.0 npm 10.9.3 CI=true (local)
+2026-12-31T20:38:16.1992734+07:00 > npm run build
+
+> astroviet-backend@0.4.0 build
+> node ./node_modules/typescript7/bin/tsc -p tsconfig.json
+
+exit=0 2026-12-31T20:38:28.7275380+07:00
