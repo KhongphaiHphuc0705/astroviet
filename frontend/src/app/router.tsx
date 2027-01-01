@@ -49,7 +49,11 @@ const ChartDetailPage = lazy(() => import("@pages/app/charts/detail/page"));
 
 export const SuspenseFallback = () => (
   <div className="flex min-h-[50vh] items-center justify-center">
-    <Spinner size="lg" label="Đang tải trang..." />
+    <Spinner
+      size="lg"
+      label="Đang tải trang..."
+      className="motion-reduce:[&>svg]:animate-none"
+    />
   </div>
 );
 

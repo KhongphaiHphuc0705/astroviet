@@ -750,7 +750,10 @@ describe("Router Integration Tests", () => {
 
     it("renders W17 SuspenseFallback with status role, no corner arcs, and 0 axe violations", async () => {
       const { container } = render(<SuspenseFallback />);
-      expect(screen.getByRole("status")).toBeInTheDocument();
+      const status = screen.getByRole("status");
+      expect(status).toHaveAttribute("aria-live", "polite");
+      expect(status).toHaveClass("motion-reduce:[&>svg]:animate-none");
+      expect(status.querySelector("svg")).toHaveClass("animate-spin");
       expect(screen.getByText("Đang tải trang...")).toBeInTheDocument();
       expect(screen.queryByTestId("viewport-corner-arcs")).toBeNull();
       expect(await axe(container)).toHaveNoViolations();

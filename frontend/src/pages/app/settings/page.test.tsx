@@ -81,6 +81,26 @@ it("opens inline, focuses the password, requires both inputs, and restores focus
   expect(await axe(form())).toHaveNoViolations();
 });
 
+it("keeps password and visibility controls reachable without submitting the deletion form", async () => {
+  const user = userEvent.setup();
+  renderSettings();
+  await user.click(
+    await screen.findByRole("button", { name: "Xoá tài khoản" }),
+  );
+  const password = passwordField();
+  const toggle = within(form()).getByRole("button", { name: "Show password" });
+  await user.type(password, "test");
+  await user.tab();
+  expect(toggle).toHaveFocus();
+  await user.keyboard(" ");
+  expect(password).toHaveAttribute("type", "text");
+  expect(toggle).toHaveAccessibleName("Hide password");
+  await user.keyboard("{Enter}");
+  expect(password).toHaveAttribute("type", "password");
+  expect(password).toHaveValue("test");
+  expect(confirmButton()).toBeDisabled();
+});
+
 it.each([
   [403, "PASSWORD_CONFIRMATION_FAILED", "Mật khẩu hiện tại không đúng."],
   [

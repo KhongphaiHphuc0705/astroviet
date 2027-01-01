@@ -1,0 +1,23 @@
+/* Keep both targets inside the border, even at 320px. */
+.passwordControl {
+  height: auto;
+}
+
+.passwordControl > input {
+  min-width: 0;
+  min-height: var(--hit-area-min);
+}
+
+.passwordControl > button {
+  flex: none;
+  justify-content: center;
+  width: var(--hit-area-min);
+  height: var(--hit-area-min);
+  padding: 0;
+  border-radius: var(--radius-md);
+}
+
+.passwordControl > button:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: -2px;
+}

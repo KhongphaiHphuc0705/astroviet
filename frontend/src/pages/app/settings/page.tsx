@@ -11,6 +11,8 @@ import { Card } from "@shared/ui/Card";
 import { Checkbox } from "@shared/ui/Checkbox";
 import { Input } from "@shared/ui/Input";
 
+import styles from "./Settings.module.css";
+
 export default function SettingsPage() {
   usePageMeta({ title: "Cài đặt — AstroViet", robots: "noindex" });
   const navigate = useNavigate();
@@ -136,6 +138,7 @@ export default function SettingsPage() {
                 ref={passwordInput}
                 label="Mật khẩu hiện tại"
                 labelClassName="normal-case"
+                className={styles.passwordControl}
                 type="password"
                 autoComplete="current-password"
                 required
