@@ -9,6 +9,7 @@
 | G-E và EC-S6-09B | **PASS WITH KNOWN GAPS** · Owner xác nhận G-E và đóng M4b ngày 2027-01-02. [Ngoại lệ §17](#17-ec-s6-09b) · [Biên bản §18](#18-owner-sign-off). |
 | Mã nguồn cuối | [`7fa0962`](https://github.com/KhongphaiHphuc0705/astroviet/commit/7fa0962da9f7afb872199ae6521192a456b95598) · [Frontend #593](https://github.com/KhongphaiHphuc0705/astroviet/actions/runs/53120333382) và [Backend #620](https://github.com/KhongphaiHphuc0705/astroviet/actions/runs/53120333389) đạt. FE 1 684, BE 809, Default 98 đạt và 1 skip, Preview 1 đạt. [Trích log](evidence/sprint6_m4b_accessibility/pre-ge/follow-up/ci.txt). |
 | Bằng chứng S6.4b.11–12 | `87cb9a4` · 107 tệp tài liệu và bằng chứng (docs-only), [Backend #621](https://github.com/KhongphaiHphuc0705/astroviet/actions/runs/53122736379) đạt. SHA đầy đủ tại [§16](#16-ci-url-và-sha). |
+| Commit đóng M4b | [`a8c5d8d`](https://github.com/KhongphaiHphuc0705/astroviet/commit/a8c5d8d5b75219f07768e3e5283cc977d5daed9b) trên `dev` · [Backend CI #622](https://github.com/KhongphaiHphuc0705/astroviet/actions/runs/53271848682) **PASS**, 809/809 test. Frontend CI không được kích hoạt do bộ lọc đường dẫn. Cảnh báo KG-S6-20 còn mở. [Chi tiết §16](#16-ci-url-và-sha). |
 | Thiết kế và kiểm thủ công | G1 và các phụ lục, G-A, G-B, G-C, G-D v2 đã duyệt. [P0.1–5](#19-rủi-ro-và-bàn-giao) đạt trong phạm vi ghi nhận, gồm 04B Light/Dark ở 200%. |
 | Ngân sách | Entry 77 635 / 82 785 byte gzip, CSS tăng 3 316 / 4 000 byte. KB tăng 17,19%, Owner duyệt riêng cho M4b. [§14](#14-hiệu-năng-preliminary) · [lưu trữ §7](#storage-m4b). |
 | Known Gaps | **Đã đóng** KG-S6-12–15 và KG-S6-23. **Đã chấp nhận** KG-M6-08, KG-S6-24 và KG-S6-25. **Chưa xác minh** trình đọc màn hình và Safari iOS. Xem [Registry](Sprint_6_Known_Gaps_Registry.md) và [§15](#15-known-gaps). |
@@ -707,6 +708,11 @@ Các giải thích dựa trên diff và nội dung chunk, không gán chính xá
 KG-M6-08 và KG-S6-24 giữ phạm vi đã chấp nhận. KG-S6-06, KG-F6-14, KG-F6-21 còn mở. KG-F6-07 PARTIALLY RESOLVED. KG-S6-20 vẫn có 5 phát hiện. KG-S6-11 tiếp tục chặn go-live.
 
 ## 16. CI URL và SHA
+
+**2027-01-02 · Push đóng G-E trên `dev` · `a8c5d8d5b75219f07768e3e5283cc977d5daed9b`.** SHA trên `origin/dev` khớp checkout trong [job build-and-test (Node 22.x)](https://github.com/KhongphaiHphuc0705/astroviet/actions/runs/53271848682/job/164974079296). [CI #622](https://github.com/KhongphaiHphuc0705/astroviet/actions/runs/53271848682) **PASS** · 08:24:04–08:26:06 UTC theo log. Đây là workflow duy nhất được kích hoạt cho 9 tệp tài liệu và `.gitattributes`. Frontend CI lọc đường dẫn, kết quả frontend áp dụng cho mã nguồn `7fa0962` bên dưới.
+
+- Lint, format, OpenAPI, typecheck và build đạt. 114/114 tệp, 809/809 test đạt. Coverage statements 95,09%, branches 90%, functions 97,18%, lines 95,65%.
+- `npm audit --omit=dev` báo 4 high và 1 moderate, khớp KG-S6-20. Bước này chỉ cảnh báo theo D-S6-M1-05. Giữ nguyên trạng thái của gap.
 
 **S6.4b.11–12 · SHA evidence `87cb9a40d44874d4fda9147f8a5d25fe77858402`**. Commit chỉ có 107 tệp trong `docs/`. GitHub Actions ghi nhận [Backend CI #621](https://github.com/KhongphaiHphuc0705/astroviet/actions/runs/53122736379) **PASS**. [Frontend CI](../../../../.github/workflows/frontend-ci.yml) lọc theo đường dẫn nên không chạy trên commit này. SHA cha `7fa0962da9f7afb872199ae6521192a456b95598` là mã nguồn cuối. Đối chiếu `git diff --name-only 7fa0962 87cb9a4` và [log trước G-E](evidence/sprint6_m4b_regression/11/pre-ge-check.txt). Các kết quả CI sau áp dụng cho mã nguồn.
 
