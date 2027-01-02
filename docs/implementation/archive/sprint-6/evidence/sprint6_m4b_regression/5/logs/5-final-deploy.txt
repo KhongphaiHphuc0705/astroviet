@@ -1,0 +1,40 @@
+2026-12-30T15:47:17.9539063+07:00 > npm run prisma:deploy
+
+> astroviet-backend@0.4.0 prisma:deploy
+> prisma migrate deploy
+
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "astroviet_e2e", schemas "astrology, content, identity" at "127.0.0.1:55976"
+
+7 migrations found in prisma/migrations
+
+Applying migration `20260715000000_init_identity_module`
+Applying migration `20260724000000_init_birth_profile_module`
+Applying migration `20260830120000_init_house_system`
+Applying migration `20260831120000_init_chart_module`
+Applying migration `20261004120000_init_interpretation_content_bank`
+Applying migration `20261214000000_add_user_consents`
+Applying migration `20261215000000_add_user_consents_check_constraints`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20260715000000_init_identity_module/
+    └─ migration.sql
+  └─ 20260724000000_init_birth_profile_module/
+    └─ migration.sql
+  └─ 20260830120000_init_house_system/
+    └─ migration.sql
+  └─ 20260831120000_init_chart_module/
+    └─ migration.sql
+  └─ 20261004120000_init_interpretation_content_bank/
+    └─ migration.sql
+  └─ 20261214000000_add_user_consents/
+    └─ migration.sql
+  └─ 20261215000000_add_user_consents_check_constraints/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+exit=0

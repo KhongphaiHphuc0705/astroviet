@@ -12,6 +12,8 @@ import {
   type KnowledgeArticleMetadata,
 } from "../model/types";
 
+import { KNOWLEDGE_CATEGORY_ICONS } from "./categoryIcons";
+
 export interface ArticleCardProps {
   readonly article: KnowledgeArticleMetadata;
   readonly className?: string;
@@ -31,35 +33,47 @@ export function ArticleCard({
   className,
 }: ArticleCardProps): JSX.Element {
   const categoryLabel = KNOWLEDGE_CATEGORY_LABELS[article.category];
+  const CategoryIcon = KNOWLEDGE_CATEGORY_ICONS[article.category];
   const formattedDate = formatKnowledgeDate(article.updatedAt);
 
   return (
     <Card
       as="article"
-      interactive
-      padding="md"
-      className={cn("relative flex h-full flex-col", className)}
+      padding="none"
+      className={cn(
+        "kb-article-card rounded-xl relative flex h-full w-full flex-col p-5 focus-within:border-accent-primary focus-within:ring-2 focus-within:ring-focus focus-within:ring-offset-2 focus-within:ring-offset-canvas sm:p-6",
+        className,
+      )}
     >
       <div className="mb-3 flex items-center justify-between">
-        <Badge variant="outline" size="sm">
-          {categoryLabel}
+        <Badge
+          variant="outline"
+          size="sm"
+          className="min-h-7 inline-flex h-auto items-center gap-1.5 px-3 py-1"
+        >
+          <CategoryIcon
+            aria-hidden="true"
+            className="h-3.5 w-3.5 shrink-0"
+            strokeWidth={1.75}
+          />
+          <span>{categoryLabel}</span>
         </Badge>
       </div>
 
-      <h2 className="mb-2 text-heading-sm font-semibold break-words text-primary">
+      <h2 className="mb-2 font-display text-[18px] leading-[1.35] font-semibold break-words text-primary">
         <Link
           to={knowledgeArticlePath(article.slug)}
-          className="after:absolute after:inset-0 focus:outline-none"
+          className="after:rounded-xl after:absolute after:inset-0 focus:outline-none"
         >
           {article.title}
         </Link>
       </h2>
 
-      <p className="mb-4 text-[14px] leading-relaxed break-words text-secondary">
+      <p className="mb-4 text-[14px] leading-[1.6] break-words text-secondary">
         {article.summary}
       </p>
 
-      <p className="mt-auto pt-2 text-body-sm text-secondary">
+      <p className="mt-auto border-t border-subtle pt-3 text-body-sm text-secondary">
         Cập nhật <time dateTime={article.updatedAt}>{formattedDate}</time>
       </p>
     </Card>

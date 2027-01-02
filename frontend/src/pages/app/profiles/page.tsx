@@ -1,5 +1,5 @@
-import { Calendar, MapPin } from "lucide-react";
-import { useState } from "react";
+import { Calendar, MapPin, Plus } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
 import { type BirthProfile } from "@features/birth-profile/api/types";
@@ -14,10 +14,11 @@ import { Button } from "@shared/ui/Button";
 import { Card } from "@shared/ui/Card";
 import { Container } from "@shared/ui/Container";
 import { EmptyState } from "@shared/ui/EmptyState";
-import { Grid } from "@shared/ui/Grid";
 import { Modal } from "@shared/ui/Modal";
 import { Skeleton } from "@shared/ui/Skeleton";
 import { Stack } from "@shared/ui/Stack";
+
+import styles from "./Profiles.module.css";
 
 const PAGE_SIZE = 10;
 
@@ -47,12 +48,38 @@ export default function BirthProfilesPage() {
     pageSize: PAGE_SIZE,
   });
 
+  const heading = useRef<HTMLHeadingElement>(null);
+  const deletedId = useRef<string | null>(null);
+  // Wait for the list to refresh so the focus trap cannot restore a removed trigger.
+  useEffect(() => {
+    if (
+      deletedId.current &&
+      !deletingProfile &&
+      !data?.items.some((item) => item.id === deletedId.current)
+    ) {
+      deletedId.current = null;
+      if (!calculateTarget && document.activeElement === document.body)
+        heading.current?.focus();
+    }
+  }, [data, deletingProfile, calculateTarget]);
+
   const renderContent = () => {
     if (isLoading) {
       return (
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {Array.from({ length: 6 }).map((_, i) => (
-            <Skeleton key={i} className="h-40 w-full rounded-lg" />
+        <div role="status" aria-busy="true" className={styles.list}>
+          <span className="sr-only">Đang tải hồ sơ sinh…</span>
+          {Array.from({ length: 6 }, (_, i) => (
+            <Card
+              key={i}
+              padding="none"
+              className={styles.row}
+              aria-hidden="true"
+            >
+              <Skeleton className="h-6 w-2/3" />
+              <Skeleton className="h-6 w-3/4" />
+              <Skeleton className="h-6 w-2/3" />
+              <Skeleton className="h-[44px] w-full" />
+            </Card>
           ))}
         </div>
       );
@@ -61,6 +88,8 @@ export default function BirthProfilesPage() {
     if (isError) {
       return (
         <EmptyState
+          headingLevel="h2"
+          className="rounded-lg border border-subtle bg-surface [&>p]:text-secondary"
           variant="danger"
           title="Không thể tải danh sách hồ sơ"
           description="Đã có lỗi xảy ra khi kết nối tới máy chủ. Vui lòng thử lại sau."
@@ -72,6 +101,8 @@ export default function BirthProfilesPage() {
     if (!data || data.items.length === 0) {
       return (
         <EmptyState
+          headingLevel="h2"
+          className="rounded-lg border border-subtle bg-surface [&>p]:text-secondary"
           title="Bạn chưa có hồ sơ sinh nào"
           description="Tạo hồ sơ sinh đầu tiên để bắt đầu trải nghiệm các tính năng giải mã lá số."
           action={
@@ -85,47 +116,41 @@ export default function BirthProfilesPage() {
 
     return (
       <div>
-        <Grid columns={{ xs: "1", md: "2", lg: "3" }} className="gap-6">
+        <ul className={styles.list} aria-label="Hồ sơ sinh">
           {data.items.map((profile) => (
-            <Card key={profile.id} className="flex flex-col">
-              <div className="mb-4 flex-1">
-                <h3
-                  className="truncate text-heading-sm font-semibold text-primary"
-                  title={profile.fullName ?? profile.label}
-                >
-                  {profile.fullName ?? profile.label}
-                </h3>
-                <div className="mt-4 space-y-2 text-body-sm text-muted">
-                  <p className="flex items-center gap-2">
-                    <Calendar
-                      size={14}
-                      className="shrink-0 text-accent-primary"
-                    />
-                    {formatDate(profile.birthDate)}
-                    {profile.isBirthTimeKnown &&
-                      profile.birthTime &&
-                      ` lúc ${formatTime(profile.birthTime)}`}
-                  </p>
-                  <p
-                    className="flex items-center gap-2 truncate"
-                    title={profile.placeName}
-                  >
-                    <MapPin
-                      size={14}
-                      className="shrink-0 text-accent-primary"
-                    />
-                    <span className="truncate">{profile.placeName}</span>
-                  </p>
-                </div>
-              </div>
-              <Stack
-                direction="horizontal"
-                className="mt-auto flex-wrap justify-end border-t border-subtle pt-4"
-                gap="2"
-              >
+            <Card
+              as="li"
+              padding="none"
+              key={profile.id}
+              className={styles.row}
+            >
+              <h2 className="font-display text-heading-sm font-semibold">
+                {profile.fullName ?? profile.label}
+              </h2>
+              <p className="flex items-start gap-2 font-data text-data-md text-secondary">
+                <Calendar
+                  size={16}
+                  aria-hidden="true"
+                  className="mt-1 shrink-0"
+                />
+                <span>
+                  {formatDate(profile.birthDate)}
+                  {profile.isBirthTimeKnown &&
+                    profile.birthTime &&
+                    ` lúc ${formatTime(profile.birthTime)}`}
+                </span>
+              </p>
+              <p className="flex items-start gap-2 text-body-md text-secondary">
+                <MapPin
+                  size={16}
+                  aria-hidden="true"
+                  className="mt-0.5 shrink-0"
+                />
+                <span>{profile.placeName}</span>
+              </p>
+              <div className={styles.actions}>
                 <Button
                   variant="primary"
-                  size="sm"
                   onClick={() =>
                     setCalculateTarget({
                       id: profile.id,
@@ -141,30 +166,33 @@ export default function BirthProfilesPage() {
                   as={Link}
                   to={`/app/profiles/${profile.id}/edit`}
                   variant="secondary"
-                  size="sm"
                   aria-label={`Sửa hồ sơ ${profile.fullName ?? profile.label}`}
                 >
                   Sửa
                 </Button>
                 <Button
-                  variant="danger"
-                  size="sm"
-                  onClick={() => setDeletingProfile(profile)}
+                  variant="secondary"
+                  className="ml-auto text-danger hover:underline app:border-danger app:hover:bg-surface"
+                  disabled={deleteMutation.isPending}
+                  onClick={() => {
+                    deleteMutation.reset();
+                    setDeletingProfile(profile);
+                  }}
                   aria-label={`Xóa hồ sơ ${profile.fullName ?? profile.label}`}
                 >
                   Xóa
                 </Button>
-              </Stack>
+              </div>
             </Card>
           ))}
-        </Grid>
+        </ul>
 
         {data.total > PAGE_SIZE && (
           <Stack
             direction="horizontal"
             justify="center"
-            className="mt-8"
-            gap="4"
+            className="mt-6 flex-wrap items-center"
+            gap="2"
           >
             <Button
               variant="secondary"
@@ -173,7 +201,10 @@ export default function BirthProfilesPage() {
             >
               Trang trước
             </Button>
-            <span className="flex items-center text-body-sm font-medium">
+            <span
+              aria-current="page"
+              className="flex items-center text-body-sm font-medium"
+            >
               Trang {page}
             </span>
             <Button
@@ -190,65 +221,87 @@ export default function BirthProfilesPage() {
   };
 
   return (
-    <Container className="py-8">
-      <div className="mb-8 flex items-center justify-between">
-        <h1 className="text-display-sm font-semibold">Hồ sơ sinh của tôi</h1>
-        <Button as={Link} to="/app/profiles/new">
+    <Container
+      data-app-backdrop
+      size="wide"
+      paddingX={false}
+      className="wrap-anywhere"
+    >
+      <div className="mb-6 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <h1
+          ref={heading}
+          tabIndex={-1}
+          className="scroll-mt-[80px] font-display text-heading-lg font-bold"
+        >
+          Hồ sơ sinh của tôi
+        </h1>
+        <Button
+          as={Link}
+          to="/app/profiles/new"
+          leftIcon={<Plus size={18} aria-hidden="true" />}
+        >
           Tạo hồ sơ mới
         </Button>
       </div>
       {renderContent()}
 
-      <Modal
-        isOpen={!!deletingProfile}
-        onClose={() => setDeletingProfile(null)}
-        title="Xóa hồ sơ"
-      >
-        <div className="space-y-4">
-          <p className="text-body-base text-muted">
-            Bạn có chắc chắn muốn xóa hồ sơ{" "}
-            <strong className="text-primary">
-              {deletingProfile?.fullName ?? deletingProfile?.label}
-            </strong>{" "}
-            vĩnh viễn không? Hành động này không thể hoàn tác.
-          </p>
+      {deletingProfile && (
+        <Modal
+          isOpen
+          variant="danger"
+          onClose={() => setDeletingProfile(null)}
+          title="Xóa hồ sơ"
+        >
+          <div className="space-y-4">
+            <p className="text-body-lg text-secondary">
+              Bạn có chắc chắn muốn xóa hồ sơ{" "}
+              <strong className="text-primary">
+                {deletingProfile.fullName ?? deletingProfile.label}
+              </strong>{" "}
+              vĩnh viễn không? Hành động này không thể hoàn tác.
+            </p>
 
-          {deleteMutation.isError && (
-            <Alert
-              variant="danger"
-              title="Lỗi xóa hồ sơ"
-              description="Không thể xóa hồ sơ lúc này. Vui lòng thử lại."
-            />
-          )}
+            {deleteMutation.isError && (
+              <Alert
+                variant="danger"
+                className="bg-surface [&>div:last-child]:text-primary"
+                title="Lỗi xóa hồ sơ"
+                description="Không thể xóa hồ sơ lúc này. Vui lòng thử lại."
+              />
+            )}
 
-          <Stack direction="horizontal" justify="end" gap="2" className="mt-6">
-            <Button
-              variant="ghost"
-              onClick={() => setDeletingProfile(null)}
-              disabled={deleteMutation.isPending}
-            >
-              Hủy
-            </Button>
-            <Button
-              variant="danger"
-              isLoading={deleteMutation.isPending}
-              onClick={() => {
-                if (!deletingProfile) return;
-                deleteMutation.mutate(deletingProfile.id, {
-                  onSuccess: () => {
-                    setDeletingProfile(null);
-                    if (data && data.items.length === 1 && page > 1) {
-                      setPage((p) => p - 1);
-                    }
-                  },
-                });
-              }}
-            >
-              Xóa
-            </Button>
-          </Stack>
-        </div>
-      </Modal>
+            <div className="mt-6 flex flex-col gap-3 border-t border-subtle pt-4 sm:flex-row sm:justify-end">
+              <Button
+                variant="secondary"
+                data-initial-focus
+                onClick={() => setDeletingProfile(null)}
+                disabled={deleteMutation.isPending}
+              >
+                Hủy
+              </Button>
+              <Button
+                variant="danger"
+                disabled={deleteMutation.isPending}
+                isLoading={deleteMutation.isPending}
+                onClick={() => {
+                  if (deleteMutation.isPending) return;
+                  deleteMutation.mutate(deletingProfile.id, {
+                    onSuccess: () => {
+                      deletedId.current = deletingProfile.id;
+                      setDeletingProfile(null);
+                      if (data && data.items.length === 1 && page > 1) {
+                        setPage((p) => p - 1);
+                      }
+                    },
+                  });
+                }}
+              >
+                Xóa
+              </Button>
+            </div>
+          </div>
+        </Modal>
+      )}
 
       {calculateTarget && (
         <CalculateChartDialog

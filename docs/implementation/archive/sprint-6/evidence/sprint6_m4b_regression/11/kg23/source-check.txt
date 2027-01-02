@@ -1,0 +1,11 @@
+2027-01-01T10:35:22.982856+07:00 Windows
+git rev-parse HEAD = origin/dev = 6e2b915e843658e82dce98da3cc20b859a85dee3
+git diff --name-only b80f7f1586754ed4c8a5750f5353fd5a2d7d333f 6e2b915e843658e82dce98da3cc20b859a85dee3 matches exactly source.csv
+SHA256 of source.csv a26b1ac9d8138c2287d11118e71fc55b946b0f25033fda3ced1fad6a8a8a1b15
+PASS frontend/src/app/router.tsx workspace SHA256 matches source.csv, Git LF SHA256 eff0de003810cbcb505b815dc57de8cee9a423609cc9b657378ebc43940938f4
+PASS frontend/src/app/routing/ProtectedLayout.tsx workspace SHA256 matches source.csv, Git LF SHA256 40afa8ee4556dcb12417698cbe923f01f1ccb20fb92a45e325dfe5fe0275c379
+PASS frontend/e2e/landing-build-output.spec.ts workspace SHA256 matches source.csv, Git LF SHA256 7f9aec33582d91b59f9743428f730e18fd252b77fc25e43947b349a33e4c01d7
+PASS git diff --exit-code aadd75108aaaf9d040bb372d75561ab1067fc5c6 6e2b915e843658e82dce98da3cc20b859a85dee3 -- backend .github frontend/package.json frontend/package-lock.json frontend/src/features/chart/ui/ChartWheel frontend/src/features/landing frontend/src/widgets/auth-layout frontend/src/features/auth frontend/src/pages/auth frontend/src/pages/home frontend/src/app/hydrate.ts frontend/src/prerender frontend/.env.example frontend/src/shared/config frontend/src/**/api/** frontend/src/shared/api docs/implementation/archive/sprint-f5 frontend/e2e/account-delete.spec.ts frontend/src/app/routing/GuestRoute.tsx frontend/src/app/routing/ProtectedRoute.tsx
+PASS router path/index unchanged against M4b baseline
+PASS G-D v2 manifest, hydration JSON and bundle CSV SHA256 unchanged
+PASS both workflow checkout SHAs, evidence ci.txt SHA256 0675575bcf265a10e5bbe006ef58b2d34cafa1df52607db71fac62f81c9eb724

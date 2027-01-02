@@ -1,0 +1,17 @@
+node --experimental-strip-types <6a>/measure.cjs before <work>/before
+[Excerpt: Chromium, theme, width, state, frameY, wheelY, rows, scrollWidth, optional gradient, back height and metadata overflow]
+161.0.8219.4 before
+light 1440 ready 349.5 564.5 1 1440
+light 1280 ready 349.5 490 1 1280
+light 1024 ready 367.5 508 1 1024
+light 768 ready 367.5 508 1 768
+light 375 ready 445 598 3 375
+light 320 ready 445 617.5 3 320
+dark 1440 ready 349.5 564.5 1 1440
+dark 1280 ready 349.5 490 1 1280
+dark 1024 ready 367.5 508 1 1024
+dark 768 ready 367.5 508 1 768
+dark 375 ready 445 598 3 375
+dark 320 ready 445 617.5 3 320
+PASS 12
+exit=0

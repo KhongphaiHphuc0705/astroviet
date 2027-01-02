@@ -1,0 +1,21 @@
+2026-12-28T08:53:20.4427533+07:00 · S6.4b.1 · dc6577c · repo root · PowerShell static checks
+F-01: 36/36 references from typography.txt matched by file, source line and utility. 17 TSX rows, 2 CSS variable migrations.
+G1: 24/24 decision rows, 10 resolved for scope, 14 proposed. Owner approval NOT VERIFIED.
+W01-W17 desktop/mobile pairs: 17/17. W16 includes both 404 and RootErrorBoundary.
+w01-08.png · bytes=290393 · SHA256=42DDCAE5ABED28184407695EF512F80342B2EC9ED92796C0C9A26328FE73B452
+w09-17.png · bytes=259244 · SHA256=C8AFA43DFEA497B8D05E237502C82E5D13D62C873FE2EAAE97FC33EED4BB6D39
+contrast.csv: all 72 ratios and classifications recomputed from sRGB hex values, 69 PASS, 3 EXCLUDE. Not DOM or Wheel measurements.
+Local Markdown targets (path only) across 3 files: 72, missing 0.
+git diff --exit-code dc6577c -- frontend backend .github sprint6_m4b_before · git diff --cached --exit-code · git diff --check: all exit=0
+exit=0
+
+2026-12-28T09:33:11.9384373+07:00 · S6.4b.1 · dc6577c · repo root · PowerShell static checks
+F-01: 36/36 references from typography.txt matched by file, source line and utility. 17 TSX rows, 2 CSS variable migrations.
+G1: 24/24 decision rows, 21 resolved for scope, 3 proposed (19/21/23). Sign-off recorded for all 5 blocks in G1 on 2026-12-28.
+W01-W17 desktop/mobile pairs: 17/17. W16 includes both 404 and RootErrorBoundary.
+w01-08.png · bytes=290393 · SHA256=42DDCAE5ABED28184407695EF512F80342B2EC9ED92796C0C9A26328FE73B452
+w09-17.png · bytes=259244 · SHA256=C8AFA43DFEA497B8D05E237502C82E5D13D62C873FE2EAAE97FC33EED4BB6D39
+contrast.csv: all 72 ratios and classifications recomputed from sRGB hex values, 69 PASS, 3 EXCLUDE. Not DOM or Wheel measurements.
+Local Markdown targets (path only) across 3 files: 72, missing 0.
+git diff --exit-code dc6577c -- frontend backend .github sprint6_m4b_before · git diff --cached --exit-code · git diff --check: all exit=0
+exit=0

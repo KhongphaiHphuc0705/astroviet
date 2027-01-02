@@ -1,0 +1,205 @@
+state,theme,width,area,kind,sample,fg,bg,minRatio,limit,x,y,result
+W10,light,375,shell,div,AstroViet,#94651f,#ffffff,5.072,4.5,78,31,PASS
+W10,light,375,main,h1,Cài đặt,#1b2036,#eff1f6,14.224,3,91,113,PASS
+W10,light,375,main,h2,Tài khoản,#1b2036,#f1f3f7,14.469,4.5,99,169,PASS
+W10,light,375,main,span,Vùng nguy hiểm,#b14a4a,#ffffff,5.319,4.5,78,230,PASS
+W10,light,375,main,h3,Xoá tài khoản,#1b2036,#ffffff,16.074,4.5,53,259,PASS
+W10,light,375,main,p,"Tài khoản, hồ sơ sinh và lá số đã",#4b5563,#ffffff,7.557,4.5,78,290,PASS
+W10,light,375,main,span,Xoá tài khoản,#ffffff,#b14a4a,5.319,4.5,66,403,PASS
+W10,light,375,footer,a,Chính sách riêng tư,#4b5563,#f7f8fa,7.112,4.5,41,731,PASS
+W10,light,375,footer,p,Dữ liệu địa danh từ,#4b5563,#f7f8fa,7.112,4.5,55,758,PASS
+W10,light,375,shell,icon,Menu,#1b2036,#ffffff,16.074,3,30,31,PASS
+W10,light,375,shell,icon,Giao diện tối,#4b5563,#ffffff,7.557,3,234,31,PASS
+W10,light,375,main,icon,lucide lucide-triangle-exclamatio,#b14a4a,#ffffff,5.319,3,39,230,PASS
+W10,light,1440,shell,div,AstroViet,#94651f,#ffffff,5.072,4.5,46,31,PASS
+W10,light,1440,shell,span,[test],#4b5563,#ffffff,7.557,4.5,1031,31,PASS
+W10,light,1440,shell,span,Bảng điều khiển,#1b2036,#ffffff,16.074,4.5,69,101,PASS
+W10,light,1440,shell,button,« Thu gọn,#4b5563,#ffffff,7.557,4.5,99,969,PASS
+W10,light,1440,main,h1,Cài đặt,#1b2036,#f4f6f9,14.847,3,347,113,PASS
+W10,light,1440,main,h2,Tài khoản,#1b2036,#f5f7f9,14.968,4.5,355,169,PASS
+W10,light,1440,main,span,Vùng nguy hiểm,#b14a4a,#ffffff,5.319,4.5,338,234,PASS
+W10,light,1440,main,h3,Xoá tài khoản,#1b2036,#ffffff,16.074,4.5,313,263,PASS
+W10,light,1440,main,p,"Tài khoản, hồ sơ sinh và lá số đã",#4b5563,#ffffff,7.557,4.5,365,294,PASS
+W10,light,1440,main,span,Xoá tài khoản,#ffffff,#b14a4a,5.319,4.5,326,384,PASS
+W10,light,1440,footer,a,Chính sách riêng tư,#4b5563,#f7f8fa,7.112,4.5,693,938,PASS
+W10,light,1440,footer,p,Dữ liệu địa danh từ,#4b5563,#f7f8fa,7.112,4.5,647,966,PASS
+W10,light,1440,shell,icon,Giao diện tối,#94651f,#ffffff,5.072,3,912,31,PASS
+W10,light,1440,shell,icon,Giao diện tối,#4b5563,#f7f8fa,7.112,3,941,31,PASS
+W10,light,1440,shell,icon,lucide lucide-settings shrink-0 s,#1b2036,#ffffff,16.074,3,1228,31,PASS
+W10,light,1440,main,icon,lucide lucide-triangle-exclamatio,#b14a4a,#ffffff,5.319,3,299,234,PASS
+W10-confirm,light,375,shell,div,AstroViet,#94651f,#ffffff,5.072,4.5,78,31,PASS
+W10-confirm,light,375,main,h1,Cài đặt,#1b2036,#eff1f6,14.224,3,91,113,PASS
+W10-confirm,light,375,main,h2,Tài khoản,#1b2036,#f1f3f7,14.469,4.5,99,169,PASS
+W10-confirm,light,375,main,span,Vùng nguy hiểm,#b14a4a,#ffffff,5.319,4.5,78,230,PASS
+W10-confirm,light,375,main,h3,Xoá tài khoản,#1b2036,#ffffff,16.074,4.5,53,259,PASS
+W10-confirm,light,375,main,p,"Tài khoản, hồ sơ sinh và lá số đã",#4b5563,#ffffff,7.557,4.5,78,290,PASS
+W10-confirm,light,375,main,label,Mật khẩu hiện tại,#1b2036,#ffffff,16.074,4.5,55,392,PASS
+W10-confirm,light,375,main,span,Huỷ,#1b2036,#ffffff,16.074,4.5,57,536,PASS
+W10-confirm,light,375,footer,a,Chính sách riêng tư,#4b5563,#f7f8fa,7.112,4.5,41,731,PASS
+W10-confirm,light,375,footer,p,Dữ liệu địa danh từ,#4b5563,#f7f8fa,7.112,4.5,55,758,PASS
+W10-confirm,light,375,shell,icon,Menu,#1b2036,#ffffff,16.074,3,30,31,PASS
+W10-confirm,light,375,shell,icon,Giao diện tối,#4b5563,#ffffff,7.557,3,234,31,PASS
+W10-confirm,light,375,main,icon,lucide lucide-triangle-exclamatio,#b14a4a,#ffffff,5.319,3,39,230,PASS
+W10-confirm,light,375,main,icon,Show password,#4b5563,#ffffff,7.557,3,308,434,PASS
+W10-confirm,light,1440,shell,div,AstroViet,#94651f,#ffffff,5.072,4.5,46,31,PASS
+W10-confirm,light,1440,shell,span,[test],#4b5563,#ffffff,7.557,4.5,1031,31,PASS
+W10-confirm,light,1440,shell,span,Bảng điều khiển,#1b2036,#ffffff,16.074,4.5,69,101,PASS
+W10-confirm,light,1440,shell,button,« Thu gọn,#4b5563,#ffffff,7.557,4.5,99,969,PASS
+W10-confirm,light,1440,main,h1,Cài đặt,#1b2036,#f4f6f9,14.847,3,347,113,PASS
+W10-confirm,light,1440,main,h2,Tài khoản,#1b2036,#f5f7f9,14.968,4.5,355,169,PASS
+W10-confirm,light,1440,main,span,Vùng nguy hiểm,#b14a4a,#ffffff,5.319,4.5,338,234,PASS
+W10-confirm,light,1440,main,h3,Xoá tài khoản,#1b2036,#ffffff,16.074,4.5,313,263,PASS
+W10-confirm,light,1440,main,p,"Tài khoản, hồ sơ sinh và lá số đã",#4b5563,#ffffff,7.557,4.5,365,294,PASS
+W10-confirm,light,1440,main,label,Mật khẩu hiện tại,#1b2036,#ffffff,16.074,4.5,315,373,PASS
+W10-confirm,light,1440,main,span,Huỷ,#1b2036,#ffffff,16.074,4.5,317,517,PASS
+W10-confirm,light,1440,footer,a,Chính sách riêng tư,#4b5563,#f7f8fa,7.112,4.5,693,938,PASS
+W10-confirm,light,1440,footer,p,Dữ liệu địa danh từ,#4b5563,#f7f8fa,7.112,4.5,647,966,PASS
+W10-confirm,light,1440,shell,icon,Giao diện tối,#94651f,#ffffff,5.072,3,912,31,PASS
+W10-confirm,light,1440,shell,icon,Giao diện tối,#4b5563,#f7f8fa,7.112,3,941,31,PASS
+W10-confirm,light,1440,shell,icon,lucide lucide-settings shrink-0 s,#1b2036,#ffffff,16.074,3,1228,31,PASS
+W10-confirm,light,1440,main,icon,lucide lucide-triangle-exclamatio,#b14a4a,#ffffff,5.319,3,299,234,PASS
+W10-confirm,light,1440,main,icon,Show password,#4b5563,#ffffff,7.557,3,937,415,PASS
+W10,dark,375,shell,div,AstroViet,#d4a05e,#161b2e,7.306,4.5,78,31,PASS
+W10,dark,375,main,h1,Cài đặt,#eef0f4,#161a32,14.989,3,91,113,PASS
+W10,dark,375,main,h2,Tài khoản,#eef0f4,#15182e,15.313,4.5,99,169,PASS
+W10,dark,375,main,span,Vùng nguy hiểm,#d97575,#161b2e,5.488,4.5,78,230,PASS
+W10,dark,375,main,h3,Xoá tài khoản,#eef0f4,#161b2e,14.96,4.5,53,259,PASS
+W10,dark,375,main,p,"Tài khoản, hồ sơ sinh và lá số đã",#9ca3af,#161b2e,6.723,4.5,78,290,PASS
+W10,dark,375,main,span,Xoá tài khoản,#12141f,#d97575,5.894,4.5,66,403,PASS
+W10,dark,375,footer,a,Chính sách riêng tư,#9ca3af,#10131f,7.288,4.5,41,731,PASS
+W10,dark,375,footer,p,Dữ liệu địa danh từ,#9ca3af,#10131f,7.288,4.5,55,758,PASS
+W10,dark,375,shell,icon,Menu,#eef0f4,#161b2e,14.96,3,30,31,PASS
+W10,dark,375,shell,icon,Giao diện tối,#9ca3af,#161b2e,6.723,3,234,31,PASS
+W10,dark,375,main,icon,lucide lucide-triangle-exclamatio,#d97575,#161b2e,5.488,3,39,230,PASS
+W10,dark,1440,shell,div,AstroViet,#d4a05e,#161b2e,7.306,4.5,46,31,PASS
+W10,dark,1440,shell,span,[test],#9ca3af,#161b2e,6.723,4.5,1031,31,PASS
+W10,dark,1440,shell,span,Cài đặt,#eef0f4,#1d2338,13.636,4.5,59,257,PASS
+W10,dark,1440,shell,button,« Thu gọn,#9ca3af,#161b2e,6.723,4.5,99,969,PASS
+W10,dark,1440,main,h1,Cài đặt,#eef0f4,#121526,15.854,3,347,113,PASS
+W10,dark,1440,main,h2,Tài khoản,#eef0f4,#111625,15.795,4.5,355,169,PASS
+W10,dark,1440,main,span,Vùng nguy hiểm,#d97575,#161b2e,5.488,4.5,338,234,PASS
+W10,dark,1440,main,h3,Xoá tài khoản,#eef0f4,#161b2e,14.96,4.5,313,263,PASS
+W10,dark,1440,main,p,"Tài khoản, hồ sơ sinh và lá số đã",#9ca3af,#161b2e,6.723,4.5,365,294,PASS
+W10,dark,1440,main,span,Xoá tài khoản,#12141f,#d97575,5.894,4.5,326,384,PASS
+W10,dark,1440,footer,a,Chính sách riêng tư,#9ca3af,#10131f,7.288,4.5,693,938,PASS
+W10,dark,1440,footer,p,Dữ liệu địa danh từ,#9ca3af,#10131f,7.288,4.5,647,966,PASS
+W10,dark,1440,shell,icon,Giao diện tối,#9ca3af,#10131f,7.288,3,912,31,PASS
+W10,dark,1440,shell,icon,Giao diện tối,#d4a05e,#1d2338,6.66,3,941,31,PASS
+W10,dark,1440,shell,icon,Cài đặt,#eef0f4,#1d2338,13.636,3,23,258,PASS
+W10,dark,1440,main,icon,lucide lucide-triangle-exclamatio,#d97575,#161b2e,5.488,3,299,234,PASS
+W10-confirm,dark,375,shell,div,AstroViet,#d4a05e,#161b2e,7.306,4.5,78,31,PASS
+W10-confirm,dark,375,main,h1,Cài đặt,#eef0f4,#161a32,14.989,3,91,113,PASS
+W10-confirm,dark,375,main,h2,Tài khoản,#eef0f4,#15182e,15.313,4.5,99,169,PASS
+W10-confirm,dark,375,main,span,Vùng nguy hiểm,#d97575,#161b2e,5.488,4.5,78,230,PASS
+W10-confirm,dark,375,main,h3,Xoá tài khoản,#eef0f4,#161b2e,14.96,4.5,53,259,PASS
+W10-confirm,dark,375,main,p,"Tài khoản, hồ sơ sinh và lá số đã",#9ca3af,#161b2e,6.723,4.5,78,290,PASS
+W10-confirm,dark,375,main,label,Mật khẩu hiện tại,#eef0f4,#161b2e,14.96,4.5,55,392,PASS
+W10-confirm,dark,375,main,span,Huỷ,#eef0f4,#161b2e,14.96,4.5,57,536,PASS
+W10-confirm,dark,375,footer,a,Chính sách riêng tư,#9ca3af,#10131f,7.288,4.5,41,731,PASS
+W10-confirm,dark,375,footer,p,Dữ liệu địa danh từ,#9ca3af,#10131f,7.288,4.5,55,758,PASS
+W10-confirm,dark,375,shell,icon,Menu,#eef0f4,#161b2e,14.96,3,30,31,PASS
+W10-confirm,dark,375,shell,icon,Giao diện tối,#9ca3af,#161b2e,6.723,3,234,31,PASS
+W10-confirm,dark,375,main,icon,lucide lucide-triangle-exclamatio,#d97575,#161b2e,5.488,3,39,230,PASS
+W10-confirm,dark,375,main,icon,Show password,#9ca3af,#161b2e,6.723,3,308,434,PASS
+W10-confirm,dark,1440,shell,div,AstroViet,#d4a05e,#161b2e,7.306,4.5,46,31,PASS
+W10-confirm,dark,1440,shell,span,[test],#9ca3af,#161b2e,6.723,4.5,1031,31,PASS
+W10-confirm,dark,1440,shell,span,Cài đặt,#eef0f4,#1d2338,13.636,4.5,59,257,PASS
+W10-confirm,dark,1440,shell,button,« Thu gọn,#9ca3af,#161b2e,6.723,4.5,99,969,PASS
+W10-confirm,dark,1440,main,h1,Cài đặt,#eef0f4,#121526,15.854,3,347,113,PASS
+W10-confirm,dark,1440,main,h2,Tài khoản,#eef0f4,#111625,15.795,4.5,355,169,PASS
+W10-confirm,dark,1440,main,span,Vùng nguy hiểm,#d97575,#161b2e,5.488,4.5,338,234,PASS
+W10-confirm,dark,1440,main,h3,Xoá tài khoản,#eef0f4,#161b2e,14.96,4.5,313,263,PASS
+W10-confirm,dark,1440,main,p,"Tài khoản, hồ sơ sinh và lá số đã",#9ca3af,#161b2e,6.723,4.5,365,294,PASS
+W10-confirm,dark,1440,main,label,Mật khẩu hiện tại,#eef0f4,#161b2e,14.96,4.5,315,373,PASS
+W10-confirm,dark,1440,main,span,Huỷ,#eef0f4,#161b2e,14.96,4.5,317,517,PASS
+W10-confirm,dark,1440,footer,a,Chính sách riêng tư,#9ca3af,#10131f,7.288,4.5,693,938,PASS
+W10-confirm,dark,1440,footer,p,Dữ liệu địa danh từ,#9ca3af,#10131f,7.288,4.5,647,966,PASS
+W10-confirm,dark,1440,shell,icon,Giao diện tối,#9ca3af,#10131f,7.288,3,912,31,PASS
+W10-confirm,dark,1440,shell,icon,Giao diện tối,#d4a05e,#1d2338,6.66,3,941,31,PASS
+W10-confirm,dark,1440,shell,icon,Cài đặt,#eef0f4,#1d2338,13.636,3,23,258,PASS
+W10-confirm,dark,1440,main,icon,lucide lucide-triangle-exclamatio,#d97575,#161b2e,5.488,3,299,234,PASS
+W10-confirm,dark,1440,main,icon,Show password,#9ca3af,#161b2e,6.723,3,937,415,PASS
+W17,light,375,shell,a,AstroViet,#94651f,#ffffff,5.072,4.5,30,31,PASS
+W17,light,375,shell,span,Đăng nhập,#1b2036,#ffffff,16.074,4.5,239,31,PASS
+W17,light,375,footer,a,Kiến thức,#4b5563,#f7f8fa,7.112,4.5,35,703,PASS
+W17,light,375,footer,p,Dữ liệu địa danh từ,#4b5563,#f7f8fa,7.112,4.5,55,758,PASS
+W17,light,375,shell,icon,Menu,#1b2036,#ffffff,16.074,3,328,31,PASS
+W17,light,375,main,icon,h-full w-full animate-spin motion,#1b2036,#f7f8fa,15.126,3,176,299,PASS
+W17,light,320,shell,a,AstroViet,#94651f,#ffffff,5.072,4.5,30,31,PASS
+W17,light,320,shell,span,Đăng nhập,#1b2036,#ffffff,16.074,4.5,184,31,PASS
+W17,light,320,footer,a,Kiến thức,#4b5563,#f7f8fa,7.112,4.5,75,703,PASS
+W17,light,320,footer,p,Dữ liệu địa danh từ,#4b5563,#f7f8fa,7.112,4.5,43,758,PASS
+W17,light,320,shell,icon,Menu,#1b2036,#ffffff,16.074,3,273,31,PASS
+W17,light,320,main,icon,h-full w-full animate-spin motion,#1b2036,#f7f8fa,15.126,3,148,299,PASS
+W17,light,768,shell,a,AstroViet,#94651f,#ffffff,5.072,4.5,46,31,PASS
+W17,light,768,shell,span,Đăng nhập,#1b2036,#ffffff,16.074,4.5,616,31,PASS
+W17,light,768,footer,a,Kiến thức,#4b5563,#f7f8fa,7.112,4.5,192,750,PASS
+W17,light,768,footer,p,Dữ liệu địa danh từ,#4b5563,#f7f8fa,7.112,4.5,191,778,PASS
+W17,light,768,shell,icon,Menu,#1b2036,#ffffff,16.074,3,705,31,PASS
+W17,light,768,main,icon,h-full w-full animate-spin motion,#1b2036,#f7f8fa,15.126,3,372,299,PASS
+W17,light,1024,shell,a,AstroViet,#94651f,#ffffff,5.072,4.5,46,31,PASS
+W17,light,1024,shell,a,Trang chủ,#1b2036,#ffffff,16.074,4.5,587,30,PASS
+W17,light,1024,shell,span,Đăng nhập,#1b2036,#ffffff,16.074,4.5,820,31,PASS
+W17,light,1024,shell,span,Đăng ký,#ffffff,#94651f,5.072,4.5,931,31,PASS
+W17,light,1024,footer,a,Kiến thức,#4b5563,#f7f8fa,7.112,4.5,320,938,PASS
+W17,light,1024,footer,p,Dữ liệu địa danh từ,#4b5563,#f7f8fa,7.112,4.5,319,966,PASS
+W17,light,1024,main,icon,h-full w-full animate-spin motion,#1b2036,#f7f8fa,15.126,3,500,346,PASS
+W17,light,1440,shell,a,AstroViet,#94651f,#ffffff,5.072,4.5,46,31,PASS
+W17,light,1440,shell,a,Trang chủ,#1b2036,#ffffff,16.074,4.5,1003,30,PASS
+W17,light,1440,shell,span,Đăng nhập,#1b2036,#ffffff,16.074,4.5,1236,31,PASS
+W17,light,1440,shell,span,Đăng ký,#ffffff,#94651f,5.072,4.5,1347,31,PASS
+W17,light,1440,footer,a,Kiến thức,#4b5563,#f7f8fa,7.112,4.5,528,938,PASS
+W17,light,1440,footer,p,Dữ liệu địa danh từ,#4b5563,#f7f8fa,7.112,4.5,527,966,PASS
+W17,light,1440,main,icon,h-full w-full animate-spin motion,#1b2036,#f7f8fa,15.126,3,708,346,PASS
+W16-router,light,375,main,h1,Đã có lỗi xảy ra,#b14a4a,#ffffff,5.319,3,103,371,PASS
+W16-router,light,375,main,p,Không thể hiển thị trang này do l,#4b5563,#ffffff,7.557,4.5,74,422,PASS
+W16-router,light,320,main,h1,Đã có lỗi xảy ra,#b14a4a,#ffffff,5.319,3,75,371,PASS
+W16-router,light,320,main,p,Không thể hiển thị trang này do l,#4b5563,#ffffff,7.557,4.5,66,422,PASS
+W16-router,light,768,main,h1,Đã có lỗi xảy ra,#b14a4a,#ffffff,5.319,3,271,368,PASS
+W16-router,light,768,main,p,Không thể hiển thị trang này do l,#4b5563,#ffffff,7.557,4.5,246,427,PASS
+W16-router,light,1024,main,h1,Đã có lỗi xảy ra,#b14a4a,#ffffff,5.319,3,399,462,PASS
+W16-router,light,1024,main,p,Không thể hiển thị trang này do l,#4b5563,#ffffff,7.557,4.5,374,521,PASS
+W16-router,light,1440,main,h1,Đã có lỗi xảy ra,#b14a4a,#ffffff,5.319,3,607,462,PASS
+W16-router,light,1440,main,p,Không thể hiển thị trang này do l,#4b5563,#ffffff,7.557,4.5,582,521,PASS
+W17,dark,375,shell,a,AstroViet,#d4a05e,#161b2e,7.306,4.5,30,31,PASS
+W17,dark,375,shell,span,Đăng nhập,#eef0f4,#161b2e,14.96,4.5,239,31,PASS
+W17,dark,375,footer,a,Kiến thức,#9ca3af,#10131f,7.288,4.5,35,703,PASS
+W17,dark,375,footer,p,Dữ liệu địa danh từ,#9ca3af,#10131f,7.288,4.5,55,758,PASS
+W17,dark,375,shell,icon,Menu,#eef0f4,#161b2e,14.96,3,328,31,PASS
+W17,dark,375,main,icon,h-full w-full animate-spin motion,#eef0f4,#10131f,16.217,3,176,299,PASS
+W17,dark,320,shell,a,AstroViet,#d4a05e,#161b2e,7.306,4.5,30,31,PASS
+W17,dark,320,shell,span,Đăng nhập,#eef0f4,#161b2e,14.96,4.5,184,31,PASS
+W17,dark,320,footer,a,Kiến thức,#9ca3af,#10131f,7.288,4.5,75,703,PASS
+W17,dark,320,footer,p,Dữ liệu địa danh từ,#9ca3af,#10131f,7.288,4.5,43,758,PASS
+W17,dark,320,shell,icon,Menu,#eef0f4,#161b2e,14.96,3,273,31,PASS
+W17,dark,320,main,icon,h-full w-full animate-spin motion,#eef0f4,#10131f,16.217,3,148,299,PASS
+W17,dark,768,shell,a,AstroViet,#d4a05e,#161b2e,7.306,4.5,46,31,PASS
+W17,dark,768,shell,span,Đăng nhập,#eef0f4,#161b2e,14.96,4.5,616,31,PASS
+W17,dark,768,footer,a,Kiến thức,#9ca3af,#10131f,7.288,4.5,192,750,PASS
+W17,dark,768,footer,p,Dữ liệu địa danh từ,#9ca3af,#10131f,7.288,4.5,191,778,PASS
+W17,dark,768,shell,icon,Menu,#eef0f4,#161b2e,14.96,3,705,31,PASS
+W17,dark,768,main,icon,h-full w-full animate-spin motion,#eef0f4,#10131f,16.217,3,372,299,PASS
+W17,dark,1024,shell,a,AstroViet,#d4a05e,#161b2e,7.306,4.5,46,31,PASS
+W17,dark,1024,shell,a,Trang chủ,#eef0f4,#161b2e,14.96,4.5,587,30,PASS
+W17,dark,1024,shell,span,Đăng nhập,#eef0f4,#161b2e,14.96,4.5,820,31,PASS
+W17,dark,1024,shell,span,Đăng ký,#12141f,#d4a05e,7.847,4.5,931,31,PASS
+W17,dark,1024,footer,a,Kiến thức,#9ca3af,#10131f,7.288,4.5,320,938,PASS
+W17,dark,1024,footer,p,Dữ liệu địa danh từ,#9ca3af,#10131f,7.288,4.5,319,966,PASS
+W17,dark,1024,main,icon,h-full w-full animate-spin motion,#eef0f4,#10131f,16.217,3,500,346,PASS
+W17,dark,1440,shell,a,AstroViet,#d4a05e,#161b2e,7.306,4.5,46,31,PASS
+W17,dark,1440,shell,a,Trang chủ,#eef0f4,#161b2e,14.96,4.5,1003,30,PASS
+W17,dark,1440,shell,span,Đăng nhập,#eef0f4,#161b2e,14.96,4.5,1236,31,PASS
+W17,dark,1440,shell,span,Đăng ký,#12141f,#d4a05e,7.847,4.5,1347,31,PASS
+W17,dark,1440,footer,a,Kiến thức,#9ca3af,#10131f,7.288,4.5,528,938,PASS
+W17,dark,1440,footer,p,Dữ liệu địa danh từ,#9ca3af,#10131f,7.288,4.5,527,966,PASS
+W17,dark,1440,main,icon,h-full w-full animate-spin motion,#eef0f4,#10131f,16.217,3,708,346,PASS
+W16-router,dark,375,main,h1,Đã có lỗi xảy ra,#d97575,#161b2e,5.488,3,103,371,PASS
+W16-router,dark,375,main,p,Không thể hiển thị trang này do l,#9ca3af,#161b2e,6.723,4.5,74,422,PASS
+W16-router,dark,320,main,h1,Đã có lỗi xảy ra,#d97575,#161b2e,5.488,3,75,371,PASS
+W16-router,dark,320,main,p,Không thể hiển thị trang này do l,#9ca3af,#161b2e,6.723,4.5,66,422,PASS
+W16-router,dark,768,main,h1,Đã có lỗi xảy ra,#d97575,#161b2e,5.488,3,271,368,PASS
+W16-router,dark,768,main,p,Không thể hiển thị trang này do l,#9ca3af,#161b2e,6.723,4.5,246,427,PASS
+W16-router,dark,1024,main,h1,Đã có lỗi xảy ra,#d97575,#161b2e,5.488,3,399,462,PASS
+W16-router,dark,1024,main,p,Không thể hiển thị trang này do l,#9ca3af,#161b2e,6.723,4.5,374,521,PASS
+W16-router,dark,1440,main,h1,Đã có lỗi xảy ra,#d97575,#161b2e,5.488,3,607,462,PASS
+W16-router,dark,1440,main,p,Không thể hiển thị trang này do l,#9ca3af,#161b2e,6.723,4.5,582,521,PASS

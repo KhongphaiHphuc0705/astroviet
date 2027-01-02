@@ -1,0 +1,8 @@
+2026-12-29T21:02:53.1796706+07:00 frontend> npm run format:check
+
+> frontend@0.5.0 format:check
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+exit=0 2026-12-29T21:03:27.5164288+07:00

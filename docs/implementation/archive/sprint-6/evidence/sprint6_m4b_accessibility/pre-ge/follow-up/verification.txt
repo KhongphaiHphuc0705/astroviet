@@ -1,0 +1,32 @@
+2027-01-01T16:21:24.008331+07:00 dev 6e2b915e843658e82dce98da3cc20b859a85dee3 + uncommitted source.csv
+PASS 5 frontend files including tests, no backend or ChartWheel diff
+PASS W10 10/10: >=44 input and both toggle states, 0 overflow, 2px focus outline. Cancel restores focus.
+PASS W17 reduce=true 10/10 active animations=0, status=1 polite, focus outside, disappears on resolve
+PASS W17 reduce=false 10/10 active animations=1, status=1 polite, focus outside, disappears on resolve
+PASS 226/226 document overflow 0. 375 x 812 journey 12/12 twice.
+PASS 3032 DOM measurements. All rows outside W10-confirm identical to pre-ge/targets.csv after normalizing only W08 clock HH:MM. Below 44: 1076 raw incl. stretched links, inline links and SVG.
+KG-S6-24: 100 SVG targets below 44, 100 matching HTML controls >=44 x 44.
+PASS 1158/1158 sampled contrast. Minimum ratios by theme and threshold:
+light 4.5 -> 5.072
+light 3 -> 4.773
+dark 4.5 -> 5.161
+dark 3 -> 5.488
+PASS W16 samples/W16-router-dark-1440.webp PNG identical to router.csv
+PASS W16 samples/W16-router-dark-320.webp PNG identical to router.csv
+PASS W16 samples/W16-router-dark-375.webp PNG identical to router.csv
+PASS W16 samples/W16-router-light-1440.webp PNG identical to router.csv
+PASS W16 samples/W16-router-light-320.webp PNG identical to router.csv
+PASS W16 samples/W16-router-light-375.webp PNG identical to router.csv
+PASS hydration KB_H01-05 preJS 34 runtime 38 control 2 max runtime CLS 0.0244
+PASS assets/index-CmR8K6VY.js gzip 77635 <= 82785
+SHA256 contrast.csv f7d5980e7f97530ff50c42e51b52bc28aa213f4d066aa9bc05fe95d3f53222a4
+SHA256 coverage.csv 93357fdfa27ac30c3967d04eba5d67b47a586c4d2c860f82dc2fea48016268de
+SHA256 fallback.csv d8a2a4ccb39252316a7bd4aa016ba3972365df54061d9a460f87369d3fbea787
+SHA256 hydration-report.json 001a239b2214c8b160c1f2752975286e80885c87d8eb37fbc80b27481745e7d4
+SHA256 journey.txt af69ffbcb66ac23f042981af2a5f5330fbb9a5f39182389cd5f665f7208a450d
+SHA256 settings.csv c4db0106416c66c3800842fc0c180151cbebbef2b8b02fca23ee898707f91244
+SHA256 source.csv 806057f20c5d0d844bf29309fc46bfdb36f87a675e8811d2c8d7785ff481c11f
+SHA256 system.csv 6735019297d30f53f2df0bb6cba75ad092d9a8ac3b5c20ba7811dad7a360b008
+SHA256 targets.csv 9b0c996bc79759880b55fe45710062d77af9b3eb08833e414afd8bafc8963264
+SHA256 tests.txt f2a5e72d42edabd23fcf3676be0d5ae967f342ef5d7cd7329f07e4f7554ef751
+SHA256 verify-fix.mjs e5f1955fe3b0da4e4e6c0f3f654a69479b3188fd9029ae496255b4323a690349

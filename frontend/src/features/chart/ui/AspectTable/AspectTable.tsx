@@ -9,6 +9,9 @@ import type { GlyphLabel } from "../../model/labels";
 import { AspectBadge, PlanetGlyph } from "../ChartBadges";
 import {
   getTableCellPadding,
+  SECTION_HEADING_CLASSES,
+  TABLE_CONTAINER_CLASSES,
+  TABLE_HEADER_ROW_CLASSES,
   TABLE_NUMERIC_FONT,
   type TableDensity,
 } from "../tableStyles";
@@ -16,6 +19,7 @@ import {
 import { AspectFilterChip } from "./AspectFilterChip";
 
 export interface AspectTableProps {
+  id?: string;
   aspects: AspectVM[];
   layout?: "table" | "cards";
   density?: TableDensity;
@@ -33,6 +37,7 @@ export interface AspectTableProps {
 }
 
 export function AspectTable({
+  id,
   aspects,
   layout = "table",
   density = "comfortable",
@@ -71,12 +76,17 @@ export function AspectTable({
     : aspects;
 
   return (
-    <section aria-labelledby={headingId} className={className}>
+    <section
+      id={id}
+      aria-labelledby={headingId}
+      className={cn("scroll-mt-[var(--chart-scroll-offset,80px)]", className)}
+    >
       <h2
         id={headingId}
         ref={headingRef}
         tabIndex={-1}
-        className="mb-3 text-heading-sm font-semibold text-primary outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+        data-chart-section-heading={id}
+        className={cn("mb-3", SECTION_HEADING_CLASSES)}
       >
         Góc chiếu
       </h2>
@@ -95,19 +105,19 @@ export function AspectTable({
       {aspects.length === 0 ? (
         <EmptyState title="Không tìm thấy góc chiếu nào trong phạm vi orb hiện tại" />
       ) : displayedAspects.length === 0 ? (
-        <p className="py-6 text-center text-body-sm text-subtle italic">
+        <p className="rounded-lg border border-subtle bg-surface py-6 text-center text-body-md text-secondary italic">
           Không có góc chiếu nào của {resolvedFilterPlanet?.labelVi} trong dữ
           liệu
         </p>
       ) : layout === "table" ? (
-        <div className="overflow-x-auto">
-          <table className="w-full border-collapse text-left text-body-sm text-primary">
+        <div className={TABLE_CONTAINER_CLASSES}>
+          <table className="w-full border-collapse text-left text-body-md text-primary">
             <caption className="sr-only">
               Góc chiếu giữa các hành tinh — Natal Chart,{" "}
               {displayedAspects.length} hàng, sắp theo orb tăng dần
             </caption>
             <thead>
-              <tr className="text-body-xs border-b border-subtle font-medium text-subtle uppercase">
+              <tr className={TABLE_HEADER_ROW_CLASSES}>
                 <th scope="col" className={cn(cellPadding, "text-left")}>
                   Hành tinh A
                 </th>
@@ -125,7 +135,7 @@ export function AspectTable({
                 </th>
               </tr>
             </thead>
-            <tbody>
+            <tbody className="divide-y divide-subtle">
               {displayedAspects.map((aspect) => {
                 const isSelected = selectedKey === aspect.key;
                 const buttonLabel = `Chọn góc chiếu ${aspect.type.labelVi} giữa ${aspect.planetA.labelVi} và ${aspect.planetB.labelVi}`;
@@ -134,15 +144,18 @@ export function AspectTable({
                   <tr
                     key={aspect.key}
                     className={cn(
-                      "border-b border-subtle transition-colors motion-reduce:transition-none",
+                      "transition-colors motion-reduce:transition-none",
                       isSelected
-                        ? "bg-surface-raised font-semibold"
+                        ? "bg-surface-raised font-semibold shadow-[inset_3px_0_0_var(--color-accent-action)]"
                         : "hover:bg-surface-hover/50",
                     )}
                   >
                     <th
                       scope="row"
-                      className={cn(cellPadding, "font-medium text-primary")}
+                      className={cn(
+                        cellPadding,
+                        "py-1.5 font-medium text-primary",
+                      )}
                     >
                       {onSelect ? (
                         <button
@@ -167,7 +180,7 @@ export function AspectTable({
                           }
                           aria-label={buttonLabel}
                           className={cn(
-                            "rounded inline-flex items-center text-left transition-colors motion-reduce:transition-none",
+                            "rounded inline-flex min-h-[44px] min-w-[44px] items-center py-1 text-left transition-colors motion-reduce:transition-none",
                             "focus:outline-none focus-visible:ring-2 focus-visible:ring-focus",
                             isSelected && "font-semibold",
                           )}
@@ -219,7 +232,7 @@ export function AspectTable({
                 padding="sm"
                 className={cn(
                   "flex flex-col gap-3 transition-colors motion-reduce:transition-none",
-                  isSelected && "bg-surface-raised ring-2 ring-accent-primary",
+                  isSelected && "bg-surface-raised ring-2 ring-accent-action",
                 )}
               >
                 <div>
@@ -270,9 +283,9 @@ export function AspectTable({
                   )}
                 </div>
 
-                <dl className="grid grid-cols-2 gap-2 text-body-sm">
+                <dl className="grid grid-cols-2 gap-2 text-body-md">
                   <div>
-                    <dt className="text-body-xs text-subtle">Orb</dt>
+                    <dt className="text-label text-secondary">Orb</dt>
                     <dd
                       className={cn(
                         "mt-0.5 font-medium text-primary",
@@ -288,7 +301,7 @@ export function AspectTable({
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-body-xs text-subtle">Trạng thái</dt>
+                    <dt className="text-label text-secondary">Trạng thái</dt>
                     <dd className="mt-0.5 font-medium text-secondary">
                       {aspect.applyingLabelVi}
                     </dd>

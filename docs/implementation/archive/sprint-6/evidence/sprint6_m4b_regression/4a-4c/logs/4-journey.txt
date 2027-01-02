@@ -1,0 +1,22 @@
+2026-12-30T10:15:40.5400307+07:00 > npm run test:e2e -- e2e/birth-profile.spec.ts --reporter=list --retries=0
+
+> frontend@0.5.0 test:e2e
+> playwright test e2e/birth-profile.spec.ts --reporter=list --retries=0
+
+[WebServer] (node:19916) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:35744) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
+
+Running 4 tests using 1 worker
+
+(node:3452) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [chromium] › e2e\birth-profile.spec.ts:34:3 › Birth Profile CRUD Flow › 1. Go to profiles and see empty state (1.4s)
+  ok 2 [chromium] › e2e\birth-profile.spec.ts:42:3 › Birth Profile CRUD Flow › 2. Create a new birth profile (2.8s)
+  ok 3 [chromium] › e2e\birth-profile.spec.ts:90:3 › Birth Profile CRUD Flow › 3. Verify profile in list and edit it (2.6s)
+  ok 4 [chromium] › e2e\birth-profile.spec.ts:133:3 › Birth Profile CRUD Flow › 4. Delete the profile (315ms)
+
+  4 passed (19.9s)
+exit=0 2026-12-30T10:16:03.5983598+07:00

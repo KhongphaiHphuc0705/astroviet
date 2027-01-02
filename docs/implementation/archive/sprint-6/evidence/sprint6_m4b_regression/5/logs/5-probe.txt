@@ -1,0 +1,107 @@
+2026-12-30T15:42:56.4115743+07:00 > node node_modules/probe5.cjs
+The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
+Chromium 161.0.8219.4 synthetic, reduced motion, /charts?pageSize=12 and /birth-profiles?pageSize=100
+light data 1440 1136 6 horizontal 95.578125 44 [] true 0 80 18px 15px 240 1
+light data 375 343 6 stacked 95.578125 44 [] true 0 185 18px 15px 0 1
+light data 320 288 6 stacked 95.578125 44 [] true 0 185 18px 15px 0 1
+light data 768 704 6 two-tier 95.578125 44 [] true 0 118 18px 15px 0 1
+light data 1024 720 6 two-tier 95.578125 44 [] true 0 118 18px 15px 240 1
+light expanded 1280 976 6 two-tier 95.578125 44 [] true 0 118 18px 15px 240 1
+light collapsed 1280 1152 6 horizontal 95.578125 44 [] true 0 80 18px 15px 64 1
+light threshold 1440 639 6 stacked 95.578125 44 [] true 0 185 18px 15px 240 1
+light threshold 1440 640 6 two-tier 95.578125 44 [] true 0 118 18px 15px 240 1
+light threshold 1440 1023 6 two-tier 95.578125 44 [] true 0 118 18px 15px 240 1
+light threshold 1440 1024 6 horizontal 95.578125 44 [] true 0 80 18px 15px 240 1
+light reflow200 640 608 6 stacked 95.578125 44 [] true 0 185 18px 15px 0 1
+light zoom200 1280 336 6 stacked 191.140625 88 [] true 0 185 18px 15px 240 2
+light empty 1440 1200 0 - 126.328125 44 [] true 0 0 - - 240 1
+light empty 375 375 0 - 126.328125 44 [] true 0 0 - - 0 1
+light empty 320 320 0 - 126.328125 44 [] true 0 0 - - 0 1
+light loading 1440 1136 0 horizontal - - [] true 0 80 - - 240 1
+light loading 375 343 0 stacked - - [] true 0 142 - - 0 1
+light loading 320 288 0 stacked - - [] true 0 142 - - 0 1
+light error 1440 1200 0 - 75.09375 44 [] true 0 0 - - 240 1
+light error 375 375 0 - 75.09375 44 [] true 0 0 - - 0 1
+light error 320 320 0 - 75.09375 44 [] true 0 0 - - 0 1
+light one 1440 1136 1 horizontal 95.578125 44 [] true 0 80 18px 15px 240 1
+light one 375 343 1 stacked 95.578125 44 [] true 0 185 18px 15px 0 1
+light one 320 288 1 stacked 95.578125 44 [] true 0 185 18px 15px 0 1
+light twelve 1440 1136 12 horizontal 95.578125 44 [] true 0 80 18px 15px 240 1
+light twelve 375 343 12 stacked 95.578125 44 [] true 0 185 18px 15px 0 1
+light twelve 320 288 12 stacked 95.578125 44 [] true 0 185 18px 15px 0 1
+light unavailable 1440 1136 6 horizontal 95.578125 44 [] true 0 80 18px 15px 240 1
+light unavailable 375 343 6 stacked 95.578125 44 [] true 0 185 18px 15px 0 1
+light unavailable 320 288 6 stacked 95.578125 44 [] true 0 185 18px 15px 0 1
+light late 1440 1136 6 horizontal 95.578125 44 [] true 0 80 18px 15px 240 1
+light late 375 343 6 stacked 95.578125 44 [] true 0 185 18px 15px 0 1
+light late 320 288 6 stacked 95.578125 44 [] true 0 185 18px 15px 0 1
+light full 1440 1136 12 horizontal 57.109375 44 [] true 0 80 18px 15px 240 1
+light full 375 343 12 stacked 57.109375 44 [] true 0 185 18px 15px 0 1
+light full 320 288 12 stacked 57.109375 44 [] true 0 185 18px 15px 0 1
+light placeholder 375 343 12 stacked 57.109375 44 [] true 0 185 18px 15px 0 1
+light last 1440 1136 1 horizontal 57.109375 44 [] true 0 80 18px 15px 240 1
+light last 375 343 1 stacked 57.109375 44 [] true 0 185 18px 15px 0 1
+light last 320 288 1 stacked 57.109375 44 [] true 0 185 18px 15px 0 1
+light last 1280 976 1 two-tier 57.109375 44 [] true 0 118 18px 15px 240 1
+light last 1280 1152 1 horizontal 57.109375 44 [] true 0 80 18px 15px 64 1
+PASS 12+1 rows, placeholder/aria-busy, disabled boundaries, last page survives collapse
+light custom 375 343 2 stacked 57.109375 44 [] true 0 185 18px 15px 0 1
+light customLast 375 343 1 stacked 57.109375 44 [] true 0 185 18px 15px 0 1
+light range 320 320 0 - 117.046875 44 [] true 0 0 - - 0 1
+light pageError 320 320 0 - 75.09375 44 [] true 0 0 - - 0 1
+PASS server size 2, out of range -> last, page error -> first
+light cache 320 288 6 stacked 77.09375 44 [] true 0 185 18px 15px 0 1
+PASS cache retained, retry
+dark data 1440 1136 6 horizontal 95.578125 44 [] true 0 80 18px 15px 240 1
+dark data 375 343 6 stacked 95.578125 44 [] true 0 185 18px 15px 0 1
+dark data 320 288 6 stacked 95.578125 44 [] true 0 185 18px 15px 0 1
+dark data 768 704 6 two-tier 95.578125 44 [] true 0 118 18px 15px 0 1
+dark data 1024 720 6 two-tier 95.578125 44 [] true 0 118 18px 15px 240 1
+dark expanded 1280 976 6 two-tier 95.578125 44 [] true 0 118 18px 15px 240 1
+dark collapsed 1280 1152 6 horizontal 95.578125 44 [] true 0 80 18px 15px 64 1
+dark threshold 1440 639 6 stacked 95.578125 44 [] true 0 185 18px 15px 240 1
+dark threshold 1440 640 6 two-tier 95.578125 44 [] true 0 118 18px 15px 240 1
+dark threshold 1440 1023 6 two-tier 95.578125 44 [] true 0 118 18px 15px 240 1
+dark threshold 1440 1024 6 horizontal 95.578125 44 [] true 0 80 18px 15px 240 1
+dark reflow200 640 608 6 stacked 95.578125 44 [] true 0 185 18px 15px 0 1
+dark zoom200 1280 336 6 stacked 191.140625 88 [] true 0 185 18px 15px 240 2
+dark empty 1440 1200 0 - 126.328125 44 [] true 0 0 - - 240 1
+dark empty 375 375 0 - 126.328125 44 [] true 0 0 - - 0 1
+dark empty 320 320 0 - 126.328125 44 [] true 0 0 - - 0 1
+dark loading 1440 1136 0 horizontal - - [] true 0 80 - - 240 1
+dark loading 375 343 0 stacked - - [] true 0 142 - - 0 1
+dark loading 320 288 0 stacked - - [] true 0 142 - - 0 1
+dark error 1440 1200 0 - 75.09375 44 [] true 0 0 - - 240 1
+dark error 375 375 0 - 75.09375 44 [] true 0 0 - - 0 1
+dark error 320 320 0 - 75.09375 44 [] true 0 0 - - 0 1
+dark one 1440 1136 1 horizontal 95.578125 44 [] true 0 80 18px 15px 240 1
+dark one 375 343 1 stacked 95.578125 44 [] true 0 185 18px 15px 0 1
+dark one 320 288 1 stacked 95.578125 44 [] true 0 185 18px 15px 0 1
+dark twelve 1440 1136 12 horizontal 95.578125 44 [] true 0 80 18px 15px 240 1
+dark twelve 375 343 12 stacked 95.578125 44 [] true 0 185 18px 15px 0 1
+dark twelve 320 288 12 stacked 95.578125 44 [] true 0 185 18px 15px 0 1
+dark unavailable 1440 1136 6 horizontal 95.578125 44 [] true 0 80 18px 15px 240 1
+dark unavailable 375 343 6 stacked 95.578125 44 [] true 0 185 18px 15px 0 1
+dark unavailable 320 288 6 stacked 95.578125 44 [] true 0 185 18px 15px 0 1
+dark late 1440 1136 6 horizontal 95.578125 44 [] true 0 80 18px 15px 240 1
+dark late 375 343 6 stacked 95.578125 44 [] true 0 185 18px 15px 0 1
+dark late 320 288 6 stacked 95.578125 44 [] true 0 185 18px 15px 0 1
+dark full 1440 1136 12 horizontal 57.109375 44 [] true 0 80 18px 15px 240 1
+dark full 375 343 12 stacked 57.109375 44 [] true 0 185 18px 15px 0 1
+dark full 320 288 12 stacked 57.109375 44 [] true 0 185 18px 15px 0 1
+dark placeholder 375 343 12 stacked 57.109375 44 [] true 0 185 18px 15px 0 1
+dark last 1440 1136 1 horizontal 57.109375 44 [] true 0 80 18px 15px 240 1
+dark last 375 343 1 stacked 57.109375 44 [] true 0 185 18px 15px 0 1
+dark last 320 288 1 stacked 57.109375 44 [] true 0 185 18px 15px 0 1
+dark last 1280 976 1 two-tier 57.109375 44 [] true 0 118 18px 15px 240 1
+dark last 1280 1152 1 horizontal 57.109375 44 [] true 0 80 18px 15px 64 1
+PASS 12+1 rows, placeholder/aria-busy, disabled boundaries, last page survives collapse
+dark custom 375 343 2 stacked 57.109375 44 [] true 0 185 18px 15px 0 1
+dark customLast 375 343 1 stacked 57.109375 44 [] true 0 185 18px 15px 0 1
+dark range 320 320 0 - 117.046875 44 [] true 0 0 - - 0 1
+dark pageError 320 320 0 - 75.09375 44 [] true 0 0 - - 0 1
+PASS server size 2, out of range -> last, page error -> first
+dark cache 320 288 6 stacked 77.09375 44 [] true 0 185 18px 15px 0 1
+PASS cache retained, retry
+PASS 96
+exit=0 2026-12-30T15:46:16.9339778+07:00

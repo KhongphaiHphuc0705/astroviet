@@ -1,0 +1,66 @@
+b80f7f1586754ed4c8a5750f5353fd5a2d7d333f 2026-12-31T20:23:34.9318038+07:00 frontend> node probe-final.cjs
+light /knowledge {"655":"655px","656":"316px 316px","1007":"491.5px 491.5px","1008":"320px 320px 320px","theme":"light","width":1440,"scroll":1440,"h1":"36px/43.2px","grid":[1136,"362.656px 362.672px 362.656px","24px"],"card":[352.875,"24px",12,8],"date":["12px",54.296875],"minFilter":[60,44]}
+light /knowledge {"theme":"light","width":1024,"scroll":1024,"h1":"36px/43.2px","grid":[960,"468px 468px","24px"],"card":[352.875,"24px",12,8],"date":["12px",30],"minFilter":[60,44]}
+light /knowledge {"theme":"light","width":768,"scroll":768,"h1":"36px/43.2px","grid":[704,"340px 340px","24px"],"card":[352.875,"24px",12,8],"date":["12px",30],"minFilter":[60,44]}
+light /knowledge {"theme":"light","width":375,"scroll":375,"h1":"28px/35px","grid":[343,"343px","24px"],"card":[422.6875,"20px",12,8],"date":["12px",30],"minFilter":[60,44]}
+light /knowledge {"theme":"light","width":320,"scroll":320,"h1":"28px/35px","grid":[288,"288px","24px"],"card":[474.6875,"20px",12,8],"date":["12px",30],"minFilter":[60,44]}
+light /knowledge/how-to-read-a-natal-chart {"theme":"light","width":1440,"scroll":1440,"h1":"36px/43.2px","read":[560.625,"16px","27.2px"],"line":76,"arcs":[[160,279.6875,279.6875],[160,279.6875,279.6875],[160,279.6875,279.6875]]}
+light /knowledge/how-to-read-a-natal-chart {"theme":"light","width":1024,"scroll":1024,"h1":"36px/43.2px","read":[560.625,"16px","27.2px"],"line":76,"arcs":[[120,111.6875,111.6875],[120,111.6875,111.6875],[120,111.6875,111.6875]]}
+light /knowledge/how-to-read-a-natal-chart {"theme":"light","width":768,"scroll":768,"h1":"36px/43.2px","read":[560.625,"16px","27.2px"],"line":76,"arcs":[null,null,null]}
+light /knowledge/how-to-read-a-natal-chart {"theme":"light","width":375,"scroll":375,"h1":"28px/35px","read":[343,"16px","27.2px"],"line":46,"arcs":[null,null,null]}
+light /knowledge/how-to-read-a-natal-chart {"theme":"light","width":320,"scroll":320,"h1":"28px/35px","read":[288,"16px","27.2px"],"line":40,"arcs":[null,null,null]}
+light /privacy {"theme":"light","width":1440,"scroll":1440,"h1":"36px/43.2px","read":[720,"16px","27.2px"],"line":75,"arcs":[[160,200,200],[160,200,200],[160,200,200]]}
+light /privacy {"theme":"light","width":1024,"scroll":1024,"h1":"36px/43.2px","read":[720,"16px","27.2px"],"line":75,"arcs":[[120,32,32],[120,32,32],[120,32,32]]}
+light /privacy {"theme":"light","width":768,"scroll":768,"h1":"36px/43.2px","read":[704,"16px","27.2px"],"line":75,"arcs":[null,null,null]}
+light /privacy {"theme":"light","width":375,"scroll":375,"h1":"28px/35px","read":[343,"16px","27.2px"],"line":45,"arcs":[null,null,null]}
+light /privacy {"theme":"light","width":320,"scroll":320,"h1":"28px/35px","read":[288,"16px","27.2px"],"line":38,"arcs":[null,null,null]}
+light /terms {"theme":"light","width":1440,"scroll":1440,"h1":"36px/43.2px","read":[720,"16px","27.2px"],"line":80,"arcs":[[160,200,200],[160,200,200],[160,200,200]]}
+light /terms {"theme":"light","width":1024,"scroll":1024,"h1":"36px/43.2px","read":[720,"16px","27.2px"],"line":80,"arcs":[[120,32,32],[120,32,32],[120,32,32]]}
+light /terms {"theme":"light","width":768,"scroll":768,"h1":"36px/43.2px","read":[704,"16px","27.2px"],"line":80,"arcs":[null,null,null]}
+light /terms {"theme":"light","width":375,"scroll":375,"h1":"28px/35px","read":[343,"16px","27.2px"],"line":45,"arcs":[null,null,null]}
+light /terms {"theme":"light","width":320,"scroll":320,"h1":"28px/35px","read":[288,"16px","27.2px"],"line":38,"arcs":[null,null,null]}
+light /missing-qa {"theme":"light","width":1440,"scroll":1440,"h1":"72px/80px","read":[324.203125,"20px","30px"],"arcs":[[160,397.90625,397.890625],[160,397.90625,397.890625],[160,397.90625,397.890625]]}
+light /missing-qa {"theme":"light","width":1024,"scroll":1024,"h1":"72px/80px","read":[324.203125,"20px","30px"],"arcs":[[120,229.90625,229.890625],[120,229.90625,229.890625],[120,229.90625,229.890625]]}
+light /missing-qa {"theme":"light","width":768,"scroll":768,"h1":"72px/80px","read":[324.203125,"20px","30px"],"arcs":[null,null,null]}
+light /missing-qa {"theme":"light","width":375,"scroll":375,"h1":"48px/56px","read":[291.78125,"18px","27px"],"arcs":[null,null,null]}
+light /missing-qa {"theme":"light","width":320,"scroll":320,"h1":"48px/56px","read":[288,"18px","27px"],"line":29,"arcs":[null,null,null]}
+light 1366x768 {"sticky":"false","twoColumn":"true","leftHeight":793.5,"scrollWidth":1366,"innerWidth":1366}
+light 1440x1000 {"height":808.828125,"sticky":"true","top":"88px","expected":true}
+light 1440x999 {"height":808.828125,"sticky":"true","top":"88px","expected":true}
+light 1440x900 {"height":808.828125,"sticky":"false","top":"auto","expected":false}
+light 1440x921 {"height":808.828125,"sticky":"true","top":"88px","expected":true}
+light 1440x920 {"height":808.828125,"sticky":"false","top":"auto","expected":false}
+light viewer-boundaries {"983":["983px","24px"],"984":["480px 480px","24px"],"1009":["false","none"],"1010":["true","448px 538px"],"table":["14px",56.5],"firstLineCharacters":64,"body":["16px","25.6px","656.094px",531]}
+dark /knowledge {"655":"655px","656":"316px 316px","1007":"491.5px 491.5px","1008":"320px 320px 320px","theme":"dark","width":1440,"scroll":1440,"h1":"36px/43.2px","grid":[1136,"362.656px 362.672px 362.656px","24px"],"card":[352.875,"24px",12,8],"date":["12px",54.296875],"minFilter":[60,44]}
+dark /knowledge {"theme":"dark","width":1024,"scroll":1024,"h1":"36px/43.2px","grid":[960,"468px 468px","24px"],"card":[352.875,"24px",12,8],"date":["12px",30],"minFilter":[60,44]}
+dark /knowledge {"theme":"dark","width":768,"scroll":768,"h1":"36px/43.2px","grid":[704,"340px 340px","24px"],"card":[352.875,"24px",12,8],"date":["12px",30],"minFilter":[60,44]}
+dark /knowledge {"theme":"dark","width":375,"scroll":375,"h1":"28px/35px","grid":[343,"343px","24px"],"card":[422.6875,"20px",12,8],"date":["12px",30],"minFilter":[60,44]}
+dark /knowledge {"theme":"dark","width":320,"scroll":320,"h1":"28px/35px","grid":[288,"288px","24px"],"card":[474.6875,"20px",12,8],"date":["12px",30],"minFilter":[60,44]}
+dark /knowledge/how-to-read-a-natal-chart {"theme":"dark","width":1440,"scroll":1440,"h1":"36px/43.2px","read":[560.625,"16px","27.2px"],"line":76,"arcs":[[160,279.6875,279.6875],[160,279.6875,279.6875],[160,279.6875,279.6875]]}
+dark /knowledge/how-to-read-a-natal-chart {"theme":"dark","width":1024,"scroll":1024,"h1":"36px/43.2px","read":[560.625,"16px","27.2px"],"line":76,"arcs":[[120,111.6875,111.6875],[120,111.6875,111.6875],[120,111.6875,111.6875]]}
+dark /knowledge/how-to-read-a-natal-chart {"theme":"dark","width":768,"scroll":768,"h1":"36px/43.2px","read":[560.625,"16px","27.2px"],"line":76,"arcs":[null,null,null]}
+dark /knowledge/how-to-read-a-natal-chart {"theme":"dark","width":375,"scroll":375,"h1":"28px/35px","read":[343,"16px","27.2px"],"line":46,"arcs":[null,null,null]}
+dark /knowledge/how-to-read-a-natal-chart {"theme":"dark","width":320,"scroll":320,"h1":"28px/35px","read":[288,"16px","27.2px"],"line":40,"arcs":[null,null,null]}
+dark /privacy {"theme":"dark","width":1440,"scroll":1440,"h1":"36px/43.2px","read":[720,"16px","27.2px"],"line":75,"arcs":[[160,200,200],[160,200,200],[160,200,200]]}
+dark /privacy {"theme":"dark","width":1024,"scroll":1024,"h1":"36px/43.2px","read":[720,"16px","27.2px"],"line":75,"arcs":[[120,32,32],[120,32,32],[120,32,32]]}
+dark /privacy {"theme":"dark","width":768,"scroll":768,"h1":"36px/43.2px","read":[704,"16px","27.2px"],"line":75,"arcs":[null,null,null]}
+dark /privacy {"theme":"dark","width":375,"scroll":375,"h1":"28px/35px","read":[343,"16px","27.2px"],"line":45,"arcs":[null,null,null]}
+dark /privacy {"theme":"dark","width":320,"scroll":320,"h1":"28px/35px","read":[288,"16px","27.2px"],"line":38,"arcs":[null,null,null]}
+dark /terms {"theme":"dark","width":1440,"scroll":1440,"h1":"36px/43.2px","read":[720,"16px","27.2px"],"line":80,"arcs":[[160,200,200],[160,200,200],[160,200,200]]}
+dark /terms {"theme":"dark","width":1024,"scroll":1024,"h1":"36px/43.2px","read":[720,"16px","27.2px"],"line":80,"arcs":[[120,32,32],[120,32,32],[120,32,32]]}
+dark /terms {"theme":"dark","width":768,"scroll":768,"h1":"36px/43.2px","read":[704,"16px","27.2px"],"line":80,"arcs":[null,null,null]}
+dark /terms {"theme":"dark","width":375,"scroll":375,"h1":"28px/35px","read":[343,"16px","27.2px"],"line":45,"arcs":[null,null,null]}
+dark /terms {"theme":"dark","width":320,"scroll":320,"h1":"28px/35px","read":[288,"16px","27.2px"],"line":38,"arcs":[null,null,null]}
+dark /missing-qa {"theme":"dark","width":1440,"scroll":1440,"h1":"72px/80px","read":[324.203125,"20px","30px"],"arcs":[[160,397.90625,397.890625],[160,397.90625,397.890625],[160,397.90625,397.890625]]}
+dark /missing-qa {"theme":"dark","width":1024,"scroll":1024,"h1":"72px/80px","read":[324.203125,"20px","30px"],"arcs":[[120,229.90625,229.890625],[120,229.90625,229.890625],[120,229.90625,229.890625]]}
+dark /missing-qa {"theme":"dark","width":768,"scroll":768,"h1":"72px/80px","read":[324.203125,"20px","30px"],"arcs":[null,null,null]}
+dark /missing-qa {"theme":"dark","width":375,"scroll":375,"h1":"48px/56px","read":[291.78125,"18px","27px"],"arcs":[null,null,null]}
+dark /missing-qa {"theme":"dark","width":320,"scroll":320,"h1":"48px/56px","read":[288,"18px","27px"],"line":29,"arcs":[null,null,null]}
+dark 1366x768 {"sticky":"false","twoColumn":"true","leftHeight":793.5,"scrollWidth":1366,"innerWidth":1366}
+dark 1440x1000 {"height":808.828125,"sticky":"true","top":"88px","expected":true}
+dark 1440x999 {"height":808.828125,"sticky":"true","top":"88px","expected":true}
+dark 1440x900 {"height":808.828125,"sticky":"false","top":"auto","expected":false}
+dark 1440x921 {"height":808.828125,"sticky":"true","top":"88px","expected":true}
+dark 1440x920 {"height":808.828125,"sticky":"false","top":"auto","expected":false}
+dark viewer-boundaries {"983":["983px","24px"],"984":["480px 480px","24px"],"1009":["false","none"],"1010":["true","448px 538px"],"table":["14px",56.5],"firstLineCharacters":64,"body":["16px","25.6px","656.094px",531]}
+exit=0 2026-12-31T20:24:02.7786659+07:00

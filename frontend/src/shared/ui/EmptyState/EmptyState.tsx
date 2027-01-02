@@ -54,9 +54,7 @@ export function EmptyState({
         {title}
       </HeadingTag>
       {description && (
-        <p className="text-body-base mb-6 max-w-md text-subtle">
-          {description}
-        </p>
+        <p className="mb-6 max-w-md text-body-md text-subtle">{description}</p>
       )}
       {action && <div>{action}</div>}
     </div>

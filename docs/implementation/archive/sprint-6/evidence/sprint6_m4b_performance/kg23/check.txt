@@ -1,0 +1,28 @@
+Before Landing static JS sum gzip bytes 191271
+Static JS files 17
+Landing static JS incl. entry (router lazy targets excluded) assets/Button-BrTBpR87.js assets/Card-CL3-c4py.js assets/Container-aTtT8rIa.js assets/SkipLink-CMx_z1dl.js assets/constants-Ciw_9PsC.js assets/createLucideIcon-DO7nvOSv.js assets/env-NKGiyR-V.js assets/error-messages-Bpo7ptTq.js assets/index-mhttNpV_.js assets/jsx-runtime-gGIMCLGM.js assets/page-CYU_cXgt.js assets/report-error-Cg1XR6hx.js assets/responsiveMappings-Ci6d7TVA.js assets/retryer-kIa6Yh3O.js assets/rolldown-runtime-BLXQ4ufn.js assets/schemas-DdppeUnA.js assets/usePageMeta-B6aCA1iO.js
+Landing direct dynamic imports 0, chart and Interpretation absent from static closure
+Baseline files matching raw/gzip/hash 66
+After Landing static JS sum gzip bytes 188342
+Static JS files 25
+PASS deferred Auth and protected layouts, entry within B-05 + 2000 bytes
+Landing static JS incl. entry (router lazy targets excluded) assets/Button-CvWitLc5.js assets/Card-BM26xFLe.js assets/Container-Cae4WOai.js assets/SiteFooter-DK4iS5TG.js assets/SkipLink-DsJKLobR.js assets/Stack-Db6jA-TM.js assets/authStore-t5Whsnii.js assets/book-open-C0YFKt1b.js assets/chunk-RDDDY3DX-DgmyJr0Y.js assets/client-ClbGYMXK.js assets/cn-BPSamDoE.js assets/compass-CGGxW2bK.js assets/constants-Ciw_9PsC.js assets/createLucideIcon-E03ljb3T.js assets/env-ClhK4Eeq.js assets/index-BxFk3WaL.js assets/orbit-Ba2Guorp.js assets/page-CHcXKJuR.js assets/react-B88AfOhC.js assets/report-error-Cg1XR6hx.js assets/retryer-GQ9eKq6V.js assets/schemas-DDNgBnGx.js assets/uiStore-DLIAWkLz.js assets/usePageMeta-DN6rkgsd.js assets/x-CS8y7CPW.js
+Landing direct dynamic imports 0, chart and Interpretation absent from static closure
+Current files matching normal build 84
+LegalDraft.js 504 677 173 34.33
+chunk-RDDDY3DX.js - 30098 30098 new
+client.js - 23688 23688 new
+cn.js - 12789 12789 new
+index.css 14552 16311 1759 12.09
+index.html 80785 77609 -3176 -3.93
+knowledge-base.js 6847 8022 1175 17.16
+src/pages/app/charts/detail/page.tsx 1692 2012 320 18.91
+src/pages/app/page.tsx 301 2670 2369 787.04
+src/pages/app/profiles/edit/page.tsx 1125 1241 116 10.31
+src/pages/app/profiles/page.tsx 2251 2639 388 17.24
+src/pages/app/settings/page.tsx 1600 1872 272 17.00
+src/pages/errors/not-found-page.tsx 269 441 172 63.94
+src/pages/home/page.tsx 6911 6650 -261 -3.78
+src/pages/legal/terms/page.tsx 858 960 102 11.89
+CSS sum per file 14552 17633 3081
+PASS Markdown SHA-256 15/15, 17 KB HTML canonical, single h1 and no og:image, sitemap 17 unique paths, Landing OG and neutral index

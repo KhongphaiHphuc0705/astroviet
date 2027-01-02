@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { useBirthProfilesQuery } from "@features/birth-profile/hooks/useBirthProfilesQuery";
 import {
   ChartList,
+  ChartListSkeleton,
   type ChartProfileLookup,
   useChartsQuery,
 } from "@features/chart";
@@ -11,8 +12,9 @@ import { Alert } from "@shared/ui/Alert";
 import { Button } from "@shared/ui/Button";
 import { Container } from "@shared/ui/Container";
 import { EmptyState } from "@shared/ui/EmptyState";
-import { Skeleton } from "@shared/ui/Skeleton";
 
+const stateStyles =
+  "rounded-lg border border-subtle bg-surface [&>p]:text-secondary";
 const PAGE_SIZE = 12;
 const PROFILE_LOOKUP_PAGE_SIZE = 100;
 
@@ -64,27 +66,20 @@ export default function ChartListPage() {
   const renderContent = () => {
     // 1. Initial loading: exactly 6 skeleton cards
     if (chartsQuery.isLoading) {
-      return (
-        <div role="status" aria-busy="true">
-          <span className="sr-only">Đang tải danh sách lá số…</span>
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {Array.from({ length: 6 }).map((_, i) => (
-              <Skeleton key={i} className="h-40 w-full rounded-lg" />
-            ))}
-          </div>
-        </div>
-      );
+      return <ChartListSkeleton />;
     }
 
     // 2. Initial error (no cached data)
     if (chartsQuery.isError && !chartsQuery.data) {
       return (
         <EmptyState
+          headingLevel="h2"
+          className={stateStyles}
           variant="danger"
           title="Không thể tải danh sách lá số"
           description="Đã có lỗi xảy ra khi kết nối tới máy chủ. Vui lòng thử lại sau."
           action={
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center justify-center gap-2">
               <Button
                 onClick={() => chartsQuery.refetch()}
                 isLoading={chartsQuery.isFetching}
@@ -106,6 +101,8 @@ export default function ChartListPage() {
     if (chartsQuery.data && chartsQuery.data.total === 0) {
       return (
         <EmptyState
+          headingLevel="h2"
+          className={stateStyles}
           title="Bạn chưa có lá số nào"
           description="Tính lá số từ một hồ sơ sinh để lưu và xem lại tại đây."
           action={
@@ -132,6 +129,8 @@ export default function ChartListPage() {
       );
       return (
         <EmptyState
+          headingLevel="h2"
+          className={stateStyles}
           title="Không còn lá số ở trang này"
           description="Danh sách lá số có thể đã thay đổi. Vui lòng quay lại trang có dữ liệu."
           action={
@@ -156,11 +155,10 @@ export default function ChartListPage() {
               variant="warning"
               title="Không thể cập nhật danh sách"
               description="Đã xảy ra lỗi khi đồng bộ dữ liệu mới nhất. Bạn đang xem dữ liệu từ bộ nhớ tạm."
-              className="mb-6"
+              className="mb-6 bg-surface text-primary [&>div:first-child]:text-secondary"
               actions={
                 <Button
                   variant="secondary"
-                  size="sm"
                   onClick={() => chartsQuery.refetch()}
                   isLoading={chartsQuery.isFetching}
                 >
@@ -177,22 +175,23 @@ export default function ChartListPage() {
           {showPagination && (
             <nav
               aria-label="Phân trang danh sách lá số"
-              className="mt-8 flex items-center justify-between border-t border-subtle pt-6"
+              className="mt-6 flex flex-wrap items-center justify-center gap-2"
             >
               <Button
                 variant="secondary"
-                size="sm"
                 disabled={page === 1 || chartsQuery.isPlaceholderData}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
               >
                 Trước
               </Button>
-              <span className="text-body-sm text-secondary">
+              <span
+                aria-current="page"
+                className="text-body-sm font-medium text-primary"
+              >
                 Trang {page} / {totalPages}
               </span>
               <Button
                 variant="secondary"
-                size="sm"
                 disabled={page >= totalPages || chartsQuery.isPlaceholderData}
                 onClick={() => setPage((p) => p + 1)}
               >
@@ -208,8 +207,13 @@ export default function ChartListPage() {
   };
 
   return (
-    <Container className="py-8">
-      <h1 className="text-display-sm mb-6 font-semibold text-primary">
+    <Container
+      size="wide"
+      paddingX={false}
+      data-app-backdrop
+      className="wrap-anywhere"
+    >
+      <h1 className="mb-6 font-display text-heading-lg font-bold text-primary">
         Lá số của tôi
       </h1>
       {renderContent()}

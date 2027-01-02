@@ -1,0 +1,9 @@
+2026-12-31T21:10:37.827807+07:00 local, git archive HEAD + source.csv
+Base b80f7f1586754ed4c8a5750f5353fd5a2d7d333f
+PASS 3/3 workspace source files identical to tested files. source.csv sha256 a26b1ac9d8138c2287d11118e71fc55b946b0f25033fda3ced1fad6a8a8a1b15
+PASS 84/84 production assets SHA256 match kg23/bundles.csv. CSV sha256 6a4f6752b971366ecf367a275f4a8ed1d3ad16a3db7257f1c6d66a6d5d75f4d7
+PASS G-D v2 manifest.csv SHA256 f4b31b3b9467708f7ac782525dcb6622b4c631e189eabf8bc21d2e5a728b1752
+PASS hydration KB_H01..05 34 pre-JS, 38 runtime, 2 controls. Max CLS 0.0244. Report SHA256 1610c91e91f0186fb6369429d6ba056012f0ee2210090a47573175e8683579fb
+PASS DOM boxes and guarded route delivery 16/16. PNG hashes equal 11/16. Auth max 22 pixels per image, max channel delta 1.
+PASS E2E Default 97 + 1 after targeted rerun, Preview 1, router 30, coverage 191 files / 1683 tests.
+Initial timeout logs retained in coverage-initial.txt, e2e-default.txt. No CI run on uncommitted source.

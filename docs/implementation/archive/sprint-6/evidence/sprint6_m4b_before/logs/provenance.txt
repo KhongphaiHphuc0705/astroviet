@@ -1,0 +1,12 @@
+2026-12-27T21:55:11.2632157+07:00 · root · PowerShell 7.7.0 · Microsoft Windows NT 10.0.26300.0
+git rev-parse HEAD = aadd75108aaaf9d040bb372d75561ab1067fc5c6
+git rev-parse origin/dev = aadd75108aaaf9d040bb372d75561ab1067fc5c6
+git archive HEAD -o <sandbox>/src.tar -- frontend backend docs/frontend docs/implementation/archive/sprint-f5 .gitattributes .github
+PAX comment (offset 523, 40 bytes) = aadd75108aaaf9d040bb372d75561ab1067fc5c6
+tar -xf <sandbox>/src.tar -C <sandbox>
+frontend/package-lock.json SHA-256 = B0EF20B0F0F33E8015C3A26951F9222E51A9A268148188B040B81518B6ED94C7
+backend/package-lock.json SHA-256 = C635B3ED712F9DC1159F53C2BA4A9580A6A6C756A8A2A3DD6F8EF61F98BB6BFE
+Hydration report SHA-256 = C48BE8369FF2800E1400BD2F39A0103EC6AFBAAD01A8804EB0424FB9A2CF91F0
+Hydration: preJS=34, runtime=38, controls=2
+git diff --exit-code HEAD -- .
+exit=0

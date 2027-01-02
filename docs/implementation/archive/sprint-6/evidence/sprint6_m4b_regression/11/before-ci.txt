@@ -1,0 +1,24 @@
+SHA=aadd75108aaaf9d040bb372d75561ab1067fc5c6 cwd=frontend Windows Node v22.18.0 npm 10.9.3 CI=true (local)
+2026-12-31T15:07:44.7596962+07:00 > npm ci --prefer-offline --no-fund --no-audit
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'jsdom@31.3.0',
+npm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },
+npm warn EBADENGINE   current: { node: 'v22.18.0', npm: '10.9.3' }
+npm warn EBADENGINE }
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'undici@8.14.1',
+npm warn EBADENGINE   required: { node: '>=22.19.0' },
+npm warn EBADENGINE   current: { node: 'v22.18.0', npm: '10.9.3' }
+npm warn EBADENGINE }
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'w3c-xmlserializer@6.0.0',
+npm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },
+npm warn EBADENGINE   current: { node: 'v22.18.0', npm: '10.9.3' }
+npm warn EBADENGINE }
+
+> frontend@0.5.0 prepare
+> husky
+
+HUSKY=0 skip install
+added 667 packages in 30s
+exit=0 2026-12-31T15:08:15.6185651+07:00

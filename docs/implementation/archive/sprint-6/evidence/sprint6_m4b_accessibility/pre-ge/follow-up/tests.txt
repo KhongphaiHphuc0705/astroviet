@@ -1,0 +1,82 @@
+Windows · Node 22.18.0 · Chromium 161 · 2027-01-01 UTC+7
+dev 6e2b915 + source.csv · frontend · selected output, temporary paths omitted
+
+npm run test -- src/pages/app/settings src/app/router.test.tsx src/shared/ui/Spinner src/shared/ui/Input
+Test Files  4 passed (4)
+Tests  51 passed (51)
+Start at 16:05:41 · Duration 20.70s · exit=0
+
+npm run build
+[PASS] KB-P09: Layout OK: 17 files (knowledge.html + knowledge/index.html + 15 article flat files, 0 stale)
+[PASS] KB-P01: Unique <title> verified across 16 routes
+[PASS] KB-P02: Meta description verified on all HTML files
+[PASS] KB-P03: Canonical URLs verified (exact host, no trailing slash, no double slash)
+[PASS] KB-P04: Minimal OG tags verified with 0 duplicates and 0 og:image
+[PASS] LP-P01: Landing <title>, description, and canonical (http://localhost:5173/) verified
+[PASS] LP-P02: Landing Open Graph tags verified (type/title/description/url/image/width/height/alt, 0 duplicates, 0 twitter:*)
+[PASS] LP-P03: Landing HTML contains single <h1>, <main id="main-content">, real copy, and 0 "Coming soon"
+[PASS] LP-P04: Landing OG image verified (PNG 1200x630, 279076 B <= 307200 B)
+[PASS] LP-P05: Landing prerender marker (data-prerendered="1", data-prerender-route="/", data-prerender-version="1") verified
+[PASS] LP-P06: Neutral index.html shell and 0 og:image across 17 KB files verified
+[PASS] KB-P05: sitemap.xml verified (17 URLs: / + /knowledge + 15 articles, 0 duplicates)
+[PASS] KB-P06: robots.txt matches approved directives & Sitemap
+[PASS] KB-P07: All prerendered files contain single <h1> and real content (>= 200 chars per article)
+[PASS] KB-P08: Site URL valid (http://localhost:5173) with 0 placeholders
+[PASS] KB-P10: Prerender markers (data-prerendered, data-prerender-route, data-prerender-version="1") verified
+[PASS] KB-P11: PRERENDER_STRICT=false (non-strict local/CI mode)
+PRERENDER OK
+2027-01-01T16:06:19.5499066+07:00 build exit=0 2027-01-01T16:06:45.6393974+07:00
+
+npm exec -- vite build --manifest --outDir <temp>/dist-map
+2027-01-01T16:06:45.6739121+07:00 map exit=0 2027-01-01T16:06:55.8467465+07:00
+
+npm run typecheck
+2027-01-01T16:06:55.8625017+07:00 typecheck exit=0 2027-01-01T16:07:13.4972183+07:00
+
+npm run lint
+2027-01-01T16:07:13.5218857+07:00 lint exit=0 2027-01-01T16:08:15.8893898+07:00
+
+npm run format:check (overlapped hydration build)
+120 generated files in dist-hydration and dist-ssr-hydration during verify:hydration. See format-final.
+2027-01-01T16:08:15.9021865+07:00 format exit=1 2027-01-01T16:08:40.0420074+07:00
+
+npm run verify:hydration -- --report <evidence>/hydration-report.json
+[PASS] KB_H01
+[PASS] KB_H02
+[PASS] KB_H03
+[PASS] KB_H04
+[PASS] KB_H05
+HYDRATION GATE PASS
+2027-01-01T16:07:06.5205590+07:00 hydration exit=0 2027-01-01T16:09:32.8179583+07:00
+
+node <temp>/fix.mjs <frontend> <temp>
+2027-01-01T16:08:45.2766179+07:00 fix exit=0 2027-01-01T16:09:12.1618013+07:00
+
+npm run test:e2e -- account-delete.spec.ts legal.spec.ts landing-build-output.spec.ts --reporter=list --workers=1 --retries=0 --output <temp>/e2e-artifacts
+ok 1 [chromium] › e2e\account-delete.spec.ts:5:1 › deletes the current account and rejects login and refresh with its old credentials (11.8s)
+ok 2 [chromium] › e2e\landing-build-output.spec.ts:38:3 › Landing Build Output Verification (dist/) — M4 S6.4.6 › KG-S6-23: production entry stays within the M4b gzip budget (20ms)
+ok 3 [chromium] › e2e\landing-build-output.spec.ts:53:3 › Landing Build Output Verification (dist/) — M4 S6.4.6 › dist/landing.html has complete raw SEO/OG tags, display font preload, prerender marker, and real hero content (25ms)
+ok 4 [chromium] › e2e\landing-build-output.spec.ts:98:3 › Landing Build Output Verification (dist/) — M4 S6.4.6 › dist/index.html stays a neutral SPA shell and all 17 KB files contain 0 og:image (79ms)
+ok 5 [chromium] › e2e\landing-build-output.spec.ts:128:3 › Landing Build Output Verification (dist/) — M4 S6.4.6 › dist/sitemap.xml lists 17 unique URLs (root / first), robots.txt preserves /app/ disallow, and OG PNG is valid 1200x630 <= 300 KB (23ms)
+ok 6 [chromium] › e2e\legal.spec.ts:4:3 › opens both legal drafts directly with an absent session (3.1s)
+ok 7 [chromium] › e2e\legal.spec.ts:4:3 › opens both legal drafts directly with an active session (2.5s)
+ok 8 [chromium] › e2e\legal.spec.ts:53:1 › S6.4b.9: verifies W14/W15 corner arcs clearance, zero overflow at 320px, and W16 404 typography scale (2.7s)
+8 passed (26.8s)
+2027-01-01T16:09:12.1913239+07:00 e2e exit=0 2027-01-01T16:09:40.8491501+07:00
+
+npm run format:check
+All matched files use Prettier code style!
+2027-01-01T16:09:52.5398337+07:00 format-final exit=0 2027-01-01T16:10:09.6939593+07:00
+
+node <temp>/measure.mjs <frontend> <temp>
+Mars pressed=true | Sao Hỏa expanded=true focused=true viewport y=477.515625 height=44 | pageerrors=0 | 12/12 PASS
+Mars pressed=true | Sao Hỏa expanded=true focused=true viewport y=477.515625 height=44 | pageerrors=0 | 12/12 PASS
+2027-01-01T16:10:11.3107049+07:00 measure exit=0 2027-01-01T16:12:51.9189569+07:00
+
+npm run test -- --maxWorkers=3
+jsdom warnings: HTMLCanvasElement getContext, Window scrollTo.
+Test Files  191 passed (191)
+Tests  1684 passed (1684)
+Start at  16:10:14
+Duration  660.99s (transform 18.10s, setup 355.66s, import 333.41s, tests 256.98s, environment 911.53s)
+2027-01-01T16:10:09.7616224+07:00 vitest exit=0 2027-01-01T16:21:15.1785132+07:00

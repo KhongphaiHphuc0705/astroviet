@@ -1,0 +1,38 @@
+2027-01-01T10:55:02.174511+07:00 6e2b915e843658e82dce98da3cc20b859a85dee3
+PASS tracked src, manifests and public or prisma match isolated copy (LF normalization) frontend 481
+PASS tracked src, manifests and public or prisma match isolated copy (LF normalization) backend 201
+dist/index.html SHA256 d568537a5bdf2086206adb917942aa8a1cf89beb29b09bbc2ac9bf8d662c750b
+index-BxFk3WaL.js SHA256 2a7f0ad9d083099f7ee025f8581c92d1d0cf43267806a400fc041acdf05d22ba
+page-CoRQRY5V.js SHA256 c63e7033e4bf9ed1e5edfe8ba0eff109810e115ad2d6c2e6abda3ffbab0432a3
+PASS overflow 0 x 226 | targets 3032 | raw <44 x 1096 (includes inline text and stretched titles)
+PASS stretched links W11 150
+PASS stretched links W11-filter 30
+raw <44 wheel 100
+raw <44 footer 790
+raw <44 main 206
+PASS sampled contrast rows 1158 including 20 W16 router
+FAIL W10 targets Counter({('37', '35', '30', '18'): 10})
+FAIL W17 reduce Counter({('true', 'spin', '3s', 'infinite', 'true'): 10})
+PASS 375x812 end-to-end twice
+PASS samples/W16-router-dark-1440.webp a48505cbf96cd2c5dad216815fdb4ab22335526cadd9a3726ca8c38fb2bb6337 new PNG hash matches router.csv 95e69f8a6f561c71ad814662f3e2dd6dd4f11d3303bc244331d981f639e5ff94 local original compared True
+PASS samples/W16-router-dark-320.webp cb138c513f9c288dc53654e36db6d32fb212ee61e783347ae1ec33754df8a84e new PNG hash matches router.csv 113c0dd5b1033423baa7e5838710823f3a03ac6a54a73fe57e40c0ff25533279 local original compared True
+PASS samples/W16-router-dark-375.webp b23e6e00ae5f73531305815f6046cc30112dcbb1d412909c0191eebab642504f new PNG hash matches router.csv 5029cc4aebc3229db1b831b20b7595721d9dba2f999cfc740af1fbd859a5f55d local original compared True
+PASS samples/W16-router-light-1440.webp a78ccb962378d9f7b4b17741049260c9334b7abc706d3f4a7c742d747a8f3fc0 new PNG hash matches router.csv 609749ac603387bf9f76e44f1e72df70470ca499b62e31cc773dbf771a83d70c local original compared True
+PASS samples/W16-router-light-320.webp c04d85a9b39d34b71d7a2052142e05cd0a7a11ccdd74051acc39f2e79a3315f9 new PNG hash matches router.csv 42a9a9d75fb81c32561d90ab99bc846463c9957fa3bdbd0b7244cb3e762f2b2f local original compared True
+PASS samples/W16-router-light-375.webp 238fb39f6238b68b5abfeaed3b53b7ba940da19c6e8d6ccfea54c1b6b2f678e4 new PNG hash matches router.csv 32307094eaba3b27f9e17047520ccf7a22c6d2db5c187f0f089e11ee6e0cc304 local original compared True
+runtimeResults 38 max CLS 0.0244
+controlResults 2 max CLS 0.2144
+PASS hydration report re-read only 34 {'KB_H01': True, 'KB_H02': True, 'KB_H03': True, 'KB_H04': True, 'KB_H05': True}
+SHA256 hydration-report.json 1610c91e91f0186fb6369429d6ba056012f0ee2210090a47573175e8683579fb
+SHA256 router.csv da9739f4c2953c5d17d05e8a9f2b8831b159d09c03460c8c35d35f788d2b371e
+SHA256 reading.txt 3c12b4d78003f1232a190b1bbd4cac4925fd9b22093d07b6267088700437f234
+SHA256 cards.csv 07f0a4ea8f20842d4b3baa811106b17a7e76dca5cb0c0e8551aa4d77d923e8b7
+SHA256 contrast.csv 043f748a5cc101e39b3d5bb5f01a4d4c3f3f557e44ad9a16c2047040821e7686
+SHA256 coverage.csv a48a189c120fc6c89c32c144201ddc17a5d8fecdde53687f654fddc62a0edc27
+SHA256 fallback.csv 17a2566b1e340fb94073a95a5f6f2d30828eb99f63a30dcb02aaf43fcb9b3b43
+SHA256 settings.csv 0476dc16b48790c18d9229b4fc4310590ad003fde85118d8b42e4c553cded01c
+SHA256 system.csv fe36cefe7695564dd3b32e39a4ea37209580f008aaf813be0e73dd1fafea3ed4
+SHA256 targets.csv f4705bcd5947611d5a07c0a2eee2ae7519e5b0c54f0fb942fc872d89bb17c83d
+SHA256 journey.txt cb941ed935f4fe63ec248ba32793177f17aec7ba15b1856aa04de44dddc1513e
+SHA256 measure.mjs 3c03177c4d9d248426a327426f7767b2632aefe294e804919ff2df1306448dcc
+SHA256 verify-ui.mjs 530102e88c9310a2ec5e8e91ae3e6b3ca593cdd07a761338f516add9916214e7

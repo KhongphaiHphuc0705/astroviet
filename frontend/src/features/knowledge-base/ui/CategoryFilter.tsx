@@ -40,7 +40,7 @@ export function CategoryFilter({
     <div
       role="group"
       aria-labelledby={headingId}
-      className={cn("flex flex-col gap-2", className)}
+      className={cn("flex flex-col gap-3", className)}
     >
       <p id={headingId} className="text-label font-medium text-secondary">
         Lọc theo chủ đề
@@ -53,7 +53,11 @@ export function CategoryFilter({
           size="md"
           variant={selected === CATEGORY_FILTER_ALL ? "primary" : "secondary"}
           aria-pressed={selected === CATEGORY_FILTER_ALL}
-          className="min-h-[44px]"
+          className={cn(
+            "min-h-[44px] min-w-[44px]",
+            selected === CATEGORY_FILTER_ALL &&
+              "font-semibold shadow-level-1 ring-1 ring-accent-action",
+          )}
           onClick={() => onSelect(CATEGORY_FILTER_ALL)}
         >
           Tất cả
@@ -68,7 +72,11 @@ export function CategoryFilter({
               size="md"
               variant={isPressed ? "primary" : "secondary"}
               aria-pressed={isPressed}
-              className="min-h-[44px]"
+              className={cn(
+                "min-h-[44px] min-w-[44px]",
+                isPressed &&
+                  "font-semibold shadow-level-1 ring-1 ring-accent-action",
+              )}
               onClick={() => onSelect(category)}
             >
               {KNOWLEDGE_CATEGORY_LABELS[category]}

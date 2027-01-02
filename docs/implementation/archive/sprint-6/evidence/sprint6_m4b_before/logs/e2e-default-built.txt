@@ -1,0 +1,242 @@
+2026-12-27T21:45:41.2642153+07:00 frontend> npm.cmd run test:e2e -- --reporter=list
+
+> frontend@0.5.0 test:e2e
+> playwright test --reporter=list
+
+[WebServer] (node:16208) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:31120) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
+
+Running 89 tests using 1 worker
+
+(node:23144) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [chromium] › e2e\account-delete.spec.ts:5:1 › deletes the current account and rejects login and refresh with its old credentials (7.9s)
+  ok  2 [chromium] › e2e\auth.spec.ts:22:3 › Full Auth Flow › 1. Register a new user (3.4s)
+  ok  3 [chromium] › e2e\auth.spec.ts:44:3 › Full Auth Flow › 2. Login with the newly created user (1.7s)
+  ok  4 [chromium] › e2e\auth.spec.ts:60:3 › Full Auth Flow › 3. Logout from the app (1.4s)
+  ok  5 [chromium] › e2e\birth-profile.spec.ts:34:3 › Birth Profile CRUD Flow › 1. Go to profiles and see empty state (1.1s)
+  ok  6 [chromium] › e2e\birth-profile.spec.ts:42:3 › Birth Profile CRUD Flow › 2. Create a new birth profile (2.7s)
+  ok  7 [chromium] › e2e\birth-profile.spec.ts:90:3 › Birth Profile CRUD Flow › 3. Verify profile in list and edit it (2.3s)
+  ok  8 [chromium] › e2e\birth-profile.spec.ts:122:3 › Birth Profile CRUD Flow › 4. Delete the profile (233ms)
+  ok  9 [chromium] › e2e\chart-list.spec.ts:85:3 › Chart List Two-Account Isolation Flow › 1. User A registers and logs in (3.9s)
+  ok 10 [chromium] › e2e\chart-list.spec.ts:90:3 › Chart List Two-Account Isolation Flow › 2. User A creates birth profile 'Hồ sơ A' (4.4s)
+  ok 11 [chromium] › e2e\chart-list.spec.ts:95:3 › Chart List Two-Account Isolation Flow › 3. User A calculates natal chart from profile (403ms)
+  ok 12 [chromium] › e2e\chart-list.spec.ts:126:3 › Chart List Two-Account Isolation Flow › 4. User A navigates to 'Lá số của tôi' and verifies chart is listed (141ms)
+  ok 13 [chromium] › e2e\chart-list.spec.ts:166:3 › Chart List Two-Account Isolation Flow › 5. User A clicks 'Xem lá số' and returns to detail viewer (145ms)
+  ok 14 [chromium] › e2e\chart-list.spec.ts:175:3 › Chart List Two-Account Isolation Flow › 6. User B registers and logs in on isolated context (3.7s)
+  ok 15 [chromium] › e2e\chart-list.spec.ts:180:3 › Chart List Two-Account Isolation Flow › 7. User B opens /app/charts and sees empty state (no chart of User A) (644ms)
+  ok 16 [chromium] › e2e\chart-list.spec.ts:215:3 › Chart List Two-Account Isolation Flow › 8. User B direct URL access to User A's chart shows Not Found / Forbidden page (954ms)
+  ok 17 [chromium] › e2e\chart.spec.ts:169:3 › Primary E2E Scenario 1: Successful Natal Chart Journey › S1.1: Register and login to reach /app (3.7s)
+  ok 18 [chromium] › e2e\chart.spec.ts:174:3 › Primary E2E Scenario 1: Successful Natal Chart Journey › S1.2: Create birth profile with known birth time (3.7s)
+  ok 19 [chromium] › e2e\chart.spec.ts:184:3 › Primary E2E Scenario 1: Successful Natal Chart Journey › S1.3: Calculate natal chart and intercept contract response (564ms)
+  ok 20 [chromium] › e2e\chart.spec.ts:353:3 › Primary E2E Scenario 1: Successful Natal Chart Journey › S1.4: Inspect viewer contents (wheel and data tables) (24ms)
+  ok 21 [chromium] › e2e\chart.spec.ts:375:3 › Primary E2E Scenario 1: Successful Natal Chart Journey › S1.5: Select planet on wheel and verify cross-surface sync (163ms)
+  ok 22 [chromium] › e2e\chart.spec.ts:395:3 › Primary E2E Scenario 1: Successful Natal Chart Journey › S1.6: Press Escape to clear selection (48ms)
+  ok 23 [chromium] › e2e\chart.spec.ts:408:3 › Primary E2E Scenario 1: Successful Natal Chart Journey › S1.7: Select aspect from AspectTable and verify detail display (131ms)
+  ok 24 [chromium] › e2e\chart.spec.ts:423:3 › Primary E2E Scenario 1: Successful Natal Chart Journey › S1.8: Toggle aspect lines switch on wheel (283ms)
+  ok 25 [chromium] › e2e\chart.spec.ts:437:3 › Primary E2E Scenario 1: Successful Natal Chart Journey › S1.9: Navigate to saved charts, verify listing, and reopen chart (305ms)
+  ok 26 [chromium] › e2e\chart.spec.ts:466:3 › Primary E2E Scenario 1: Successful Natal Chart Journey › S1.10: Verify 0 unhandled errors throughout Scenario 1 (3ms)
+  ok 27 [chromium] › e2e\chart.spec.ts:486:3 › Primary E2E Scenario 2: Degraded / Unknown Birth Time Journey › S2.1: Register and login as new isolated user (3.7s)
+  ok 28 [chromium] › e2e\chart.spec.ts:491:3 › Primary E2E Scenario 2: Degraded / Unknown Birth Time Journey › S2.2: Create birth profile with unknown birth time and probe request (3.7s)
+  ok 29 [chromium] › e2e\chart.spec.ts:554:3 › Primary E2E Scenario 2: Degraded / Unknown Birth Time Journey › S2.3: Calculate chart and verify degraded Backend response (411ms)
+  ok 30 [chromium] › e2e\chart.spec.ts:664:3 › Primary E2E Scenario 2: Degraded / Unknown Birth Time Journey › S2.4: Verify degraded viewer notice and clean UI state (24ms)
+  ok 31 [chromium] › e2e\chart.spec.ts:679:3 › Primary E2E Scenario 2: Degraded / Unknown Birth Time Journey › S2.5: Verify PlanetTable rendered without houses and HouseTable absent (13ms)
+  ok 32 [chromium] › e2e\chart.spec.ts:691:3 › Primary E2E Scenario 2: Degraded / Unknown Birth Time Journey › S2.6: Verify selection interaction remains functional (166ms)
+  ok 33 [chromium] › e2e\chart.spec.ts:707:3 › Primary E2E Scenario 2: Degraded / Unknown Birth Time Journey › S2.7: Verify 0 unhandled errors throughout Scenario 2 (1ms)
+  ok 34 [chromium] › e2e\interpretation-responsive.spec.ts:71:1 › S6.2.10: disclaimer precedes detail content on mobile and desktop (2.4s)
+=== M6.1 Responsive Measurements ===
+[
+  {
+    viewport: 'Mobile nhỏ (320px)',
+    viewportSize: '320x640',
+    scrollVsClient: '320/320',
+    shellWidth: 288,
+    panelTopPx: 6524,
+    panelRatio: 10.19,
+    f4Mode: 'mobile-cards',
+    noOverflow: true
+  },
+  {
+    viewport: 'Mobile phổ biến (360px)',
+    viewportSize: '360x740',
+    scrollVsClient: '360/360',
+    shellWidth: 328,
+    panelTopPx: 6489,
+    panelRatio: 8.77,
+    f4Mode: 'mobile-cards',
+    noOverflow: true
+  },
+  {
+    viewport: 'Mobile chuẩn (375px)',
+    viewportSize: '375x667',
+    scrollVsClient: '375/375',
+    shellWidth: 343,
+    panelTopPx: 6490,
+    panelRatio: 9.73,
+    f4Mode: 'mobile-cards',
+    noOverflow: true
+  },
+  {
+    viewport: 'Mobile lớn (428px)',
+    viewportSize: '428x926',
+    scrollVsClient: '428/428',
+    shellWidth: 396,
+    panelTopPx: 6466,
+    panelRatio: 6.98,
+    f4Mode: 'mobile-cards',
+    noOverflow: true
+  },
+  {
+    viewport: 'Tablet một cột (768px)',
+    viewportSize: '768x1024',
+    scrollVsClient: '768/768',
+    shellWidth: 704,
+    panelTopPx: 3480,
+    panelRatio: 3.4,
+    f4Mode: '1-col (stacked)',
+    noOverflow: true
+  },
+  {
+    viewport: 'Gần breakpoint hẹp (1023px)',
+    viewportSize: '1023x768',
+    scrollVsClient: '1023/1023',
+    shellWidth: 959,
+    panelTopPx: 3465,
+    panelRatio: 4.51,
+    f4Mode: '1-col (stacked)',
+    noOverflow: true
+  },
+  {
+    viewport: 'Gần breakpoint rộng (1024px)',
+    viewportSize: '1024x768',
+    scrollVsClient: '1024/1024',
+    shellWidth: 720,
+    panelTopPx: 3480,
+    panelRatio: 4.53,
+    f4Mode: '1-col (stacked)',
+    noOverflow: true
+  },
+  {
+    viewport: 'Desktop chuẩn (1280px)',
+    viewportSize: '1280x720',
+    scrollVsClient: '1280/1280',
+    shellWidth: 976,
+    panelTopPx: 3465,
+    panelRatio: 4.81,
+    f4Mode: '1-col (stacked)',
+    noOverflow: true
+  },
+  {
+    viewport: 'Desktop rộng hai cột (1500px)',
+    viewportSize: '1500x900',
+    scrollVsClient: '1500/1500',
+    shellWidth: 1196,
+    panelTopPx: 2501,
+    panelRatio: 2.78,
+    f4Mode: '2-col (grid)',
+    noOverflow: true
+  },
+  {
+    viewport: 'Màn hình cao (H>=1000px)',
+    viewportSize: '1280x1024',
+    scrollVsClient: '1280/1280',
+    shellWidth: 976,
+    panelTopPx: 3465,
+    panelRatio: 3.38,
+    f4Mode: '1-col (stacked)',
+    noOverflow: true
+  },
+  {
+    viewport: 'Browser zoom 200% reflow (640px)',
+    viewportSize: '640x400',
+    scrollVsClient: '640/640',
+    shellWidth: 608,
+    panelTopPx: 3379,
+    panelRatio: 8.45,
+    f4Mode: '1-col (stacked)',
+    noOverflow: true
+  },
+  {
+    viewport: 'Browser zoom 400% reflow (320px)',
+    viewportSize: '320x300',
+    scrollVsClient: '320/320',
+    shellWidth: 288,
+    panelTopPx: 6524,
+    panelRatio: 21.75,
+    f4Mode: 'mobile-cards',
+    noOverflow: true
+  }
+]
+  ok 35 [chromium] › e2e\interpretation-responsive.spec.ts:183:3 › M6.1: Responsive Viewport Measurements and Overflow Checks › V1..V10: Measures viewports, verifies 0 horizontal overflow, and captures evidence (3.1s)
+  ok 36 [chromium] › e2e\interpretation-responsive.spec.ts:422:3 › M6.1: Responsive Viewport Measurements and Overflow Checks › V3 (S-05 Degraded State @ 375px): Verifies no-house chart layout and captures evidence (1.4s)
+§7.1 Panel Top Distance: 3465px (4.81 viewport heights)
+§7.1 Tab Stops to Interpretation Panel: 34
+  ok 37 [chromium] › e2e\interpretation-responsive.spec.ts:461:3 › M6.1: Responsive Viewport Measurements and Overflow Checks › M6-P01..P03 (§7.1 Position Metrics): Measures distance, tab stops, and discoverability (2.9s)
+  ok 38 [chromium] › e2e\interpretation-responsive.spec.ts:538:3 › M6.1: Responsive Viewport Measurements and Overflow Checks › M6-R10: Mobile Reading Order conforms to logical hierarchy (1.1s)
+  ok 39 [chromium] › e2e\interpretation-responsive.spec.ts:577:3 › M6.3 & M6.4: Reduced Motion, Readability, Touch Targets & Header Clearance › M6-R11 & M6-R12: Sticky header clearance and 320px long label overflow checks (2.1s)
+  ok 40 [chromium] › e2e\interpretation-responsive.spec.ts:631:3 › M6.3 & M6.4: Reduced Motion, Readability, Touch Targets & Header Clearance › M6-RM01..RM03: Reduced motion emulation disables transitions and animations (1.3s)
+=== M6-T01..T06 Desktop Typography Metrics ===
+{
+  "fontSize": "14px",
+  "lineHeight": "22.75px",
+  "dtColor": "rgb(75, 85, 99)",
+  "ddWidth": 490.546875,
+  "textLength": 310,
+  "estimatedCpl": 65
+}
+  ok 41 [chromium] › e2e\interpretation-responsive.spec.ts:691:3 › M6.3 & M6.4: Reduced Motion, Readability, Touch Targets & Header Clearance › M6-T01..T06: Readability line lengths, font metrics, and mobile touch targets (2.7s)
+  ok 42 [chromium] › e2e\interpretation-responsive.spec.ts:828:3 › M6.5: In-Page Navigation & Jump Links Clearance (M6-J01..J07) › M6-J01..J07: Overview jump links, Read Interpretation clearance, and View on Chart focus return (1.7s)
+  ok 43 [chromium] › e2e\interpretation-responsive.spec.ts:913:3 › M6.6: Comprehensive Keyboard Navigation (M6-K01..K13) › M6-K01..K13: Full keyboard traversal, Enter/Space toggling, Escape recovery, and no focus traps (2.6s)
+  ok 44 [chromium] › e2e\interpretation-responsive.spec.ts:1069:3 › M6.7: Accessibility Tree & Screen Reader Verification (M6-S01..S12) › M6-S01..S12: Accessibility tree snapshot, heading hierarchy, landmarks, and live region announcements (1.7s)
+  ok 45 [chromium] › e2e\interpretation-responsive.spec.ts:1137:3 › S6.3.5b: Signed-in Header Narrow Viewport & Touch Targets › verifies zero horizontal overflow, 44px controls, and full brand across signed-in routes at 320px and 375px (3.8s)
+  ok 46 [chromium] › e2e\interpretation.spec.ts:188:3 › Real Backend Scenario A: Successful Natal Chart Interpretation Journey › A1: Register and login isolated user (3.7s)
+  ok 47 [chromium] › e2e\interpretation.spec.ts:193:3 › Real Backend Scenario A: Successful Natal Chart Interpretation Journey › A2: Create birth profile with known birth time (3.7s)
+  ok 48 [chromium] › e2e\interpretation.spec.ts:203:3 › Real Backend Scenario A: Successful Natal Chart Interpretation Journey › A3: Calculate natal chart and intercept Real Backend contract with seed provenance (429ms)
+  ok 49 [chromium] › e2e\interpretation.spec.ts:303:3 › Real Backend Scenario A: Successful Natal Chart Interpretation Journey › A4: Select Mars on wheel, verify selection sync with Planet Table and live region (218ms)
+  ok 50 [chromium] › e2e\interpretation.spec.ts:339:3 › Real Backend Scenario A: Successful Natal Chart Interpretation Journey › A5: Verify Mars disclosure, text matching seed, 'Đọc diễn giải', 'Xem trên biểu đồ', and Escape recovery (521ms)
+  ok 51 [chromium] › e2e\interpretation.spec.ts:409:3 › Real Backend Scenario A: Successful Natal Chart Interpretation Journey › A6: Page reload persistence on GET /charts/:id and clean error observers (1.1s)
+  ok 52 [chromium] › e2e\interpretation.spec.ts:476:3 › Real Backend Scenario B: Degraded / Unknown Birth Time Journey › B1: Register and login as new isolated user (4.1s)
+  ok 53 [chromium] › e2e\interpretation.spec.ts:481:3 › Real Backend Scenario B: Degraded / Unknown Birth Time Journey › B2: Create birth profile with unknown birth time and probe request (3.8s)
+  ok 54 [chromium] › e2e\interpretation.spec.ts:544:3 › Real Backend Scenario B: Degraded / Unknown Birth Time Journey › B3: Calculate chart and verify degraded Real Backend response with seed provenance (642ms)
+  ok 55 [chromium] › e2e\interpretation.spec.ts:629:3 › Real Backend Scenario B: Degraded / Unknown Birth Time Journey › B4: Verify degraded Interpretation Panel UI, no House sections, and neutral notice (279ms)
+  ok 56 [chromium] › e2e\interpretation.spec.ts:683:3 › Real Backend Scenario B: Degraded / Unknown Birth Time Journey › B5: Verify F4 degraded state interoperability and clean UI state (414ms)
+  ok 57 [chromium] › e2e\interpretation.spec.ts:722:3 › Real Backend Scenario B: Degraded / Unknown Birth Time Journey › B6: Verify 0 unhandled errors throughout Scenario B (7ms)
+  ok 58 [chromium] › e2e\knowledge-base.spec.ts:27:3 › Knowledge Base Listing (/knowledge) › KB-E01 & KB-E03: Guest access, public layout, and article cards presence (2.1s)
+  ok 59 [chromium] › e2e\knowledge-base.spec.ts:89:3 › Knowledge Base Listing (/knowledge) › KB-E04 & KB-E05: Category filtering, count invariant (5 categories x 3), and reset to 15 (1.6s)
+  ok 60 [chromium] › e2e\knowledge-base.spec.ts:149:3 › Knowledge Base Listing (/knowledge) › KB-E12: Direct reload preserves listing and resets filter to 'Tất cả' (1.8s)
+  ok 61 [chromium] › e2e\knowledge-base.spec.ts:185:3 › Knowledge Base Listing (/knowledge) › KB-E11: Responsive layout column tracks and zero horizontal overflow (1.1s)
+  ok 62 [chromium] › e2e\knowledge-base.spec.ts:253:3 › Knowledge Base Article Detail (/knowledge/:slug) › Scenario A (KB-E02 & KB-E06): Listing -> Article detail SPA navigation, single h1, metadata, and back-link return (1.4s)
+  ok 63 [chromium] › e2e\knowledge-base.spec.ts:355:3 › Knowledge Base Article Detail (/knowledge/:slug) › Scenario B (KB-E02): Direct URL guest access to article detail page without login redirect (1.6s)
+  ok 64 [chromium] › e2e\knowledge-base.spec.ts:388:3 › Knowledge Base Article Detail (/knowledge/:slug) › Scenario C (KB-E08): Unknown article slug renders ArticleNotFound with noindex and navigates back to /knowledge (1.2s)
+  ok 65 [chromium] › e2e\knowledge-base.spec.ts:437:3 › Knowledge Base Article Detail (/knowledge/:slug) › Scenario F (KB-E13): Reading column 65ch probe verification, line length, and zero horizontal overflow across 5 viewports (2.0s)
+  ok 66 [chromium] › e2e\knowledge-base.spec.ts:557:3 › Knowledge Base Article Detail (/knowledge/:slug) › Scenario G (KB-AC-24): Keyboard focus traversal reaches back-link and Enter returns to /knowledge (1.9s)
+  ok 67 [chromium] › e2e\knowledge-base.spec.ts:604:3 › Knowledge Base Article Detail (/knowledge/:slug) › Scenario D (F6.6.6 T6.2, KB-AC-37): Data-driven detail check across all 15 manifest articles (12.3s)
+  ok 68 [chromium] › e2e\knowledge-base.spec.ts:681:3 › Knowledge Base Article Detail (/knowledge/:slug) › Scenario E (F6.6.6 T6.2/T6.5, KB-E07, KG-F6-16): Deep check on 3 diverse articles and cross-article SPA navigation (3.1s)
+  ok 69 [chromium] › e2e\knowledge-base.spec.ts:744:3 › Knowledge Base Article Detail (/knowledge/:slug) › Scenario H (F6.6.6 Scenario 5): DOM Markdown security scan across all 5 categories (3.9s)
+  ok 70 [chromium] › e2e\knowledge-base.spec.ts:835:3 › Knowledge Base Navigation (KB-E09, KB-AC-06, D-F6-N1) › KB-E09: Navigates to /knowledge from desktop navbar, mobile drawer, and footer (2.4s)
+  ok 71 [chromium] › e2e\landing-build-output.spec.ts:37:3 › Landing Build Output Verification (dist/) — M4 S6.4.6 › dist/landing.html has complete raw SEO/OG tags, display font preload, prerender marker, and real hero content (12ms)
+  ok 72 [chromium] › e2e\landing-build-output.spec.ts:82:3 › Landing Build Output Verification (dist/) — M4 S6.4.6 › dist/index.html stays a neutral SPA shell and all 17 KB files contain 0 og:image (35ms)
+  ok 73 [chromium] › e2e\landing-build-output.spec.ts:112:3 › Landing Build Output Verification (dist/) — M4 S6.4.6 › dist/sitemap.xml lists 17 unique URLs (root / first), robots.txt preserves /app/ disallow, and OG PNG is valid 1200x630 <= 300 KB (15ms)
+  ok 74 [chromium] › e2e\landing.spec.ts:10:3 › Landing Page (/) — M4 S6.4.6 › renders real 6-section landing without Coming soon stub, single h1/main, and visible disclaimer on scroll (1.0s)
+  ok 75 [chromium] › e2e\landing.spec.ts:38:3 › Landing Page (/) — M4 S6.4.6 › anonymous navigation & CTA journeys work cleanly with no duplicate Giới thiệu link (3.0s)
+  ok 76 [chromium] › e2e\landing.spec.ts:98:3 › Landing Page (/) — M4 S6.4.6 › authenticated user stays on / (no redirect loop) and sees /app CTAs (1.3s)
+  ok 77 [chromium] › e2e\landing.spec.ts:153:3 › Landing Page (/) — M4 S6.4.6 › responsive 1440/375/320px in Light and Dark themes have 0 horizontal overflow, >=44px header targets, and working mobile drawer (5.2s)
+  ok 78 [chromium] › e2e\landing.spec.ts:237:3 › Landing Page (/) — M4 S6.4.6 › keyboard Tab order reaches SkipLink, header, Hero CTA, and reduced motion disables animations (971ms)
+  ok 79 [chromium] › e2e\landing.spec.ts:286:3 › Landing Page (/) — M4 S6.4.6 › CSR metadata sets Landing OG tags and cleans up cleanly without leaking to /knowledge or /login (1.5s)
+  ok 80 [chromium] › e2e\layout.spec.ts:4:3 › Layout Foundations (M4) › AppLayout sidebar collapses on mobile (1.1s)
+  ok 81 [chromium] › e2e\layout.spec.ts:36:3 › Layout Foundations (M4) › SkipLink becomes visible on focus and focuses main content (707ms)
+  ok 82 [chromium] › e2e\layout.spec.ts:61:3 › Layout Foundations (M4) › S6.1.3: shared footer exposes AGPL source link and GeoNames attribution (669ms)
+  ok 83 [chromium] › e2e\legal.spec.ts:4:3 › opens both legal drafts directly with an absent session (1.7s)
+  ok 84 [chromium] › e2e\legal.spec.ts:4:3 › opens both legal drafts directly with an active session (1.9s)
+  -  85 [chromium] › e2e\registration-consent.spec.ts:5:1 › preview requires both affirmative choices before submitting registration
+  ok 86 [chromium] › e2e\Select.spec.ts:10:3 › Select Component Breakpoints › uses custom combobox on desktop (>= sm) (1.2s)
+  ok 87 [chromium] › e2e\Select.spec.ts:45:3 › Select Component Breakpoints › uses native select on mobile (< sm) (1.2s)
+  ok 88 [chromium] › e2e\smoke.spec.ts:3:1 › renders landing page without coming soon placeholder (1.1s)
+  ok 89 [chromium] › e2e\smoke.spec.ts:17:1 › renders style guide (1.2s)
+
+  1 skipped
+  88 passed (2.8m)
+exit=0 2026-12-27T21:48:32.8690452+07:00

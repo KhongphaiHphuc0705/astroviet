@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Preserve evidence CSV byte hashes across checkouts, including core.autocrlf=true.
+**/evidence/**/*.csv text eol=lf

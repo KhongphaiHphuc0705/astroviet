@@ -1,0 +1,11 @@
+base=b80f7f1586754ed4c8a5750f5353fd5a2d7d333f + KG-S6-23 source.csv cwd=backend Windows Node v22.18.0 npm 10.9.3 CI=true (local)
+2026-12-31T20:33:38.9152172+07:00 > npm ci --prefer-offline --no-audit --no-fund
+npm warn deprecated @types/yaml@1.9.7: This is a stub types definition. yaml provides its own type definitions, so you do not need this installed.
+npm warn deprecated text-encoding@0.6.4: no longer maintained
+
+> astroviet-backend@0.4.0 prepare
+> husky
+
+HUSKY=0 skip install
+added 603 packages in 24s
+exit=0 2026-12-31T20:34:03.3701832+07:00

@@ -1,0 +1,10 @@
+2026-12-27T21:38:49.8885893+07:00 backend> npm.cmd ci --prefer-offline --no-audit --no-fund --fetch-retries=1
+npm warn deprecated @types/yaml@1.9.7: This is a stub types definition. yaml provides its own type definitions, so you do not need this installed.
+npm warn deprecated text-encoding@0.6.4: no longer maintained
+
+> astroviet-backend@0.4.0 prepare
+> husky
+
+HUSKY=0 skip install
+added 603 packages in 27s
+exit=0 2026-12-27T21:39:17.5098317+07:00

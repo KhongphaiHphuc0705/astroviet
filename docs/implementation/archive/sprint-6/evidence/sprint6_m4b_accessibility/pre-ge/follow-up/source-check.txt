@@ -1,0 +1,11 @@
+2027-01-01T16:37:34.108072+07:00
+7fa0962da9f7afb872199ae6521192a456b95598
+Parent 6e2b915e843658e82dce98da3cc20b859a85dee3
+PASS git blob SHA256 (LF) c000aad69b5af705a2e7a04fd29dab7ab540041f8957f7e5b8e713f8451315e8 frontend/src/app/router.test.tsx
+PASS git blob SHA256 (LF) ecc197b90cc008e2e39e0ab145630aff0abc0fd047df0b1b4ecfded36df0dc82 frontend/src/app/router.tsx
+PASS git blob SHA256 (LF) 6f7fcdc41aaaeb2958800f0d7c0acfba83f6e15888ab059bdbc7913598b6e2c1 frontend/src/pages/app/settings/Settings.module.css
+PASS git blob SHA256 (LF) 5642c6745978a1d47265df5a05afe9823d82ab87d60f1af8bffbcb880021abe7 frontend/src/pages/app/settings/page.test.tsx
+PASS git blob SHA256 (LF) 95417256c5f17533483036fc636239d6a4a49aff519c88205a552b73e8fc1cbc frontend/src/pages/app/settings/page.tsx
+PASS hashes from follow-up/verification.txt including hydration-report.json and source.csv
+PASS G-E P0.1 local manifest SHA256 9e7b9c98665312ad09c0cdcf6cec6d9bdd89719bc9a6e65d93c16622baa5a8b4 and 32/32 PNG hashes & sizes, overflow=false in all rows
+Drive metadata 2027-01-01 file 17qCdY9UgGPsVlzbBiVZ8gbQ9gF4dBQz- shared=false size=9654626 sha256=4d88a6bf1cc9f2f904a452c72c015aa7dd6506748ae0953861bf2f5ec116a493 matches G-E/verification.txt

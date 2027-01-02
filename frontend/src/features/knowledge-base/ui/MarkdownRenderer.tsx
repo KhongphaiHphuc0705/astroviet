@@ -26,7 +26,7 @@ function createMarkdownComponents(
       return (
         <h2
           data-heading-normalized-from={norm.originalLevel}
-          className="mt-8 mb-4 text-heading-lg font-bold text-primary first:mt-0"
+          className="mt-10 mb-4 font-display text-heading-lg font-bold text-primary first:mt-0"
         >
           {children}
         </h2>
@@ -35,7 +35,7 @@ function createMarkdownComponents(
 
     h2({ children }) {
       return (
-        <h2 className="mt-8 mb-4 text-heading-lg font-bold text-primary first:mt-0">
+        <h2 className="mt-10 mb-4 font-display text-heading-lg font-bold text-primary first:mt-0">
           {children}
         </h2>
       );
@@ -43,7 +43,7 @@ function createMarkdownComponents(
 
     h3({ children }) {
       return (
-        <h3 className="mt-6 mb-3 text-heading-md font-semibold text-primary">
+        <h3 className="mt-7 mb-3 font-display text-heading-md font-semibold text-primary">
           {children}
         </h3>
       );
@@ -51,7 +51,7 @@ function createMarkdownComponents(
 
     h4({ children }) {
       return (
-        <h4 className="mt-4 mb-2 text-heading-sm font-medium text-primary">
+        <h4 className="mt-5 mb-2 font-display text-heading-sm font-medium text-primary">
           {children}
         </h4>
       );
@@ -62,7 +62,7 @@ function createMarkdownComponents(
       return (
         <h4
           data-heading-normalized-from={norm.originalLevel}
-          className="mt-4 mb-2 text-heading-sm font-medium text-primary"
+          className="mt-5 mb-2 font-display text-heading-sm font-medium text-primary"
         >
           {children}
         </h4>
@@ -74,7 +74,7 @@ function createMarkdownComponents(
       return (
         <h4
           data-heading-normalized-from={norm.originalLevel}
-          className="mt-4 mb-2 text-heading-sm font-medium text-primary"
+          className="mt-5 mb-2 font-display text-heading-sm font-medium text-primary"
         >
           {children}
         </h4>
@@ -82,12 +82,12 @@ function createMarkdownComponents(
     },
 
     p({ children }) {
-      return <p className="mb-4 leading-relaxed text-secondary">{children}</p>;
+      return <p className="mb-4 leading-[1.7] text-secondary">{children}</p>;
     },
 
     ul({ children }) {
       return (
-        <ul className="my-4 list-disc space-y-1 pl-6 text-secondary">
+        <ul className="my-4 list-disc space-y-1.5 pl-6 text-secondary">
           {children}
         </ul>
       );
@@ -95,26 +95,52 @@ function createMarkdownComponents(
 
     ol({ children }) {
       return (
-        <ol className="my-4 list-decimal space-y-1 pl-6 text-secondary">
+        <ol className="my-4 list-decimal space-y-1.5 pl-6 text-secondary">
           {children}
         </ol>
       );
     },
 
     li({ children }) {
-      return <li className="leading-relaxed">{children}</li>;
+      return <li className="leading-[1.7]">{children}</li>;
     },
 
     blockquote({ children }) {
       return (
-        <blockquote className="my-4 border-l-4 border-subtle pl-4 text-secondary italic">
+        <blockquote className="my-5 border-l-4 border-subtle pl-4 text-secondary italic">
           {children}
         </blockquote>
       );
     },
 
     hr() {
-      return <hr className="my-6 border-subtle" />;
+      return <hr className="my-7 border-subtle" />;
+    },
+
+    table({ children }) {
+      return (
+        <div className="my-5 overflow-x-auto rounded-lg border border-subtle bg-surface">
+          <table className="w-full border-collapse text-left text-[15px]">
+            {children}
+          </table>
+        </div>
+      );
+    },
+
+    th({ children }) {
+      return (
+        <th className="border-b border-subtle bg-surface-raised/60 px-3 py-2 text-label font-semibold text-primary">
+          {children}
+        </th>
+      );
+    },
+
+    td({ children }) {
+      return (
+        <td className="border-b border-subtle px-3 py-2 text-secondary">
+          {children}
+        </td>
+      );
     },
 
     pre({ children }) {

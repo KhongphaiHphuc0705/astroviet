@@ -1,0 +1,12 @@
+2026-12-29T16:24:36.4869122+07:00 frontend> npm run typecheck
+
+> frontend@0.5.0 typecheck
+> tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.node.json --noEmit
+
+src/app/styles/typography-utilities.test.ts(28,38): error TS2345: Argument of type 'string | NonSharedBuffer' is not assignable to parameter of type 'string'.
+  Type 'NonSharedBuffer' is not assignable to type 'string'.
+src/app/styles/typography-utilities.test.ts(28,70): error TS2345: Argument of type 'string | NonSharedBuffer' is not assignable to parameter of type 'string'.
+  Type 'NonSharedBuffer' is not assignable to type 'string'.
+src/app/styles/typography-utilities.test.ts(30,46): error TS2345: Argument of type 'string | NonSharedBuffer' is not assignable to parameter of type 'string'.
+  Type 'NonSharedBuffer' is not assignable to type 'string'.
+exit=2 2026-12-29T16:25:47.3626644+07:00

@@ -1,0 +1,93 @@
+S6.4b.1 · local · UTC+7 · PowerShell 7.7 · Node v22.18.0 · npm 10.9.3
+git archive dc6577c9e5726c15bb69790b0adb1546c238d966 -- frontend (tar extracted in <sandbox>)
+cwd=<sandbox>/frontend · NO_COLOR=1 · HUSKY=0 during install · VITE_API_BASE_URL=http://localhost:3000 · VITE_SITE_URL=http://localhost:5173
+Vitest excerpts include totals, failure and warning counts. Paths normalized.
+
+2026-12-28T08:42:37.6498281+07:00 frontend/ > npm ci --prefer-offline --no-audit --no-fund --fetch-retries=1
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'jsdom@31.3.0',
+npm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },
+npm warn EBADENGINE   current: { node: 'v22.18.0', npm: '10.9.3' }
+npm warn EBADENGINE }
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'undici@8.14.1',
+npm warn EBADENGINE   required: { node: '>=22.19.0' },
+npm warn EBADENGINE   current: { node: 'v22.18.0', npm: '10.9.3' }
+npm warn EBADENGINE }
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'w3c-xmlserializer@6.0.0',
+npm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },
+npm warn EBADENGINE   current: { node: 'v22.18.0', npm: '10.9.3' }
+npm warn EBADENGINE }
+
+> frontend@0.5.0 prepare
+> husky
+
+HUSKY=0 skip install
+added 667 packages in 25s
+exit=0 2026-12-28T08:43:03.3315701+07:00
+
+2026-12-28T08:43:03.3570934+07:00 frontend/ > npm run format:check
+
+> frontend@0.5.0 format:check
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+exit=0 2026-12-28T08:43:13.6723855+07:00
+
+2026-12-28T08:43:13.6870506+07:00 frontend/ > npm run lint
+
+> frontend@0.5.0 lint
+> eslint .
+
+exit=0 2026-12-28T08:43:34.3494204+07:00
+
+2026-12-28T08:43:34.3687513+07:00 frontend/ > npm run typecheck
+
+> frontend@0.5.0 typecheck
+> tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.node.json --noEmit
+
+exit=0 2026-12-28T08:43:50.9522831+07:00
+
+2026-12-28T08:43:50.9674002+07:00 frontend/ > npm test
+
+> frontend@0.5.0 test
+> vitest run --passWithNoTests
+
+jsdom getContext warnings: 97 / scrollTo warnings: 5
+
+ FAIL  src/features/chart/model/interpretation.contract.test.ts [ src/features/chart/model/interpretation.contract.test.ts ]
+Error: ENOENT: no such file or directory, open '<sandbox>\backend\prisma\content\interpretations.vi.json'
+ ❯ src/features/chart/model/interpretation.contract.test.ts:45:21
+     43|   : resolve(currentDir, "../../../../../backend/prisma/content");
+     44| const jsonPath = resolve(contentDir, "interpretations.vi.json");
+     45| const rawJsonText = readFileSync(jsonPath, "utf-8");
+       |                     ^
+     46| const jsonContent = JSON.parse(rawJsonText) as ContentJsonFile;
+     47|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 187 passed (188)
+      Tests  1615 passed (1615)
+   Start at  08:43:53
+   Duration  188.03s (transform 20.75s, setup 384.76s, import 329.63s, tests 284.14s, environment 905.19s)
+
+exit=1 2026-12-28T08:47:01.1674868+07:00
+
+Added backend/prisma/content via git archive dc6577c in the same sandbox. No frontend changes.
+2026-12-28T08:47:22.6930480+07:00 frontend/ > npm test
+
+> frontend@0.5.0 test
+> vitest run --passWithNoTests
+
+jsdom getContext warnings: 97 / scrollTo warnings: 5
+
+ Test Files  188 passed (188)
+      Tests  1626 passed (1626)
+   Start at  08:47:24
+   Duration  197.32s (transform 19.16s, setup 408.44s, import 346.41s, tests 278.03s, environment 969.58s)
+
+exit=0 2026-12-28T08:50:41.6887391+07:00

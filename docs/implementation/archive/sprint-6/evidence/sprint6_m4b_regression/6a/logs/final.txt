@@ -1,0 +1,47 @@
+node --experimental-strip-types <6a>/measure.cjs after <work>/after-w09-v2
+[Excerpt: Chromium, theme, width, state, frameY, wheelY, rows, scrollWidth, optional gradient, back height and metadata overflow]
+161.0.8219.4 after
+light 1440 not-found undefined undefined 0 1440 true 44 false
+light 1440 server undefined undefined 0 1440 true 44 false
+light 1440 loading undefined undefined 0 1440 true 44 false
+light 375 not-found undefined undefined 0 375 true 44 false
+light 375 server undefined undefined 0 375 true 44 false
+light 375 loading undefined undefined 0 375 true 44 false
+light 1440 ready 252.5 467.5 1 1440 true 44 false
+light 1280 ready 252.5 393 1 1280 true 44 false
+light 1024 ready 284.6875 425.1875 2 1024 true 44 false
+light 768 ready 284.6875 425.1875 2 768 true 44 false
+light 375 ready 311.1875 464.1875 3 375 true 44 false
+light 320 ready 329.375 501.875 3 320 true 44 false
+light 320 invalid-data undefined undefined 0 320 true 44 false
+light 320 not-found undefined undefined 0 320 true 44 false
+light 320 forbidden undefined undefined 0 320 true 44 false
+light 320 server undefined undefined 0 320 true 44 false
+light 320 connection undefined undefined 0 320 true 44 false
+light 320 long 420.3125 592.8125 3 320 true 44 false
+light 320 partial 444.375 616.875 3 320 true 44 false
+light 320 noHouses 329.375 501.875 3 320 true 44 false
+light 320 loading undefined undefined 0 320 true 44 false
+dark 1440 not-found undefined undefined 0 1440 true 44 false
+dark 1440 server undefined undefined 0 1440 true 44 false
+dark 1440 loading undefined undefined 0 1440 true 44 false
+dark 375 not-found undefined undefined 0 375 true 44 false
+dark 375 server undefined undefined 0 375 true 44 false
+dark 375 loading undefined undefined 0 375 true 44 false
+dark 1440 ready 252.5 467.5 1 1440 true 44 false
+dark 1280 ready 252.5 393 1 1280 true 44 false
+dark 1024 ready 284.6875 425.1875 2 1024 true 44 false
+dark 768 ready 284.6875 425.1875 2 768 true 44 false
+dark 375 ready 311.1875 464.1875 3 375 true 44 false
+dark 320 ready 329.375 501.875 3 320 true 44 false
+dark 320 invalid-data undefined undefined 0 320 true 44 false
+dark 320 not-found undefined undefined 0 320 true 44 false
+dark 320 forbidden undefined undefined 0 320 true 44 false
+dark 320 server undefined undefined 0 320 true 44 false
+dark 320 connection undefined undefined 0 320 true 44 false
+dark 320 long 420.3125 592.8125 3 320 true 44 false
+dark 320 partial 444.375 616.875 3 320 true 44 false
+dark 320 noHouses 329.375 501.875 3 320 true 44 false
+dark 320 loading undefined undefined 0 320 true 44 false
+PASS 42
+exit=0

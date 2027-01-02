@@ -1,0 +1,50 @@
+2026-12-27T21:39:38.5929633+07:00 backend> npm.cmd run prisma:deploy
+
+> astroviet-backend@0.4.0 prisma:deploy
+> prisma migrate deploy
+
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "astroviet_e2e", schemas "astrology, content, identity" at "127.0.0.1:55943"
+
+7 migrations found in prisma/migrations
+
+Applying migration `20260715000000_init_identity_module`
+Applying migration `20260724000000_init_birth_profile_module`
+Applying migration `20260830120000_init_house_system`
+Applying migration `20260831120000_init_chart_module`
+Applying migration `20261004120000_init_interpretation_content_bank`
+Applying migration `20261214000000_add_user_consents`
+Applying migration `20261215000000_add_user_consents_check_constraints`
+
+┌─────────────────────────────────────────────────────────┐
+│  Update available 7.10.1 -> 8.0.1                       │
+│                                                         │
+│  This is a major update - please follow the guide at    │
+│  https://pris.ly/d/major-version-upgrade                │
+│                                                         │
+│  Run the following to update                            │
+│    npm i --save-dev prisma@latest                       │
+│    npm i @prisma/client@latest                          │
+└─────────────────────────────────────────────────────────┘
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20260715000000_init_identity_module/
+    └─ migration.sql
+  └─ 20260724000000_init_birth_profile_module/
+    └─ migration.sql
+  └─ 20260830120000_init_house_system/
+    └─ migration.sql
+  └─ 20260831120000_init_chart_module/
+    └─ migration.sql
+  └─ 20261004120000_init_interpretation_content_bank/
+    └─ migration.sql
+  └─ 20261214000000_add_user_consents/
+    └─ migration.sql
+  └─ 20261215000000_add_user_consents_check_constraints/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+exit=0 2026-12-27T21:39:45.5338363+07:00

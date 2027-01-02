@@ -7,7 +7,7 @@ import { axe } from "vitest-axe";
 import { Button } from "./index";
 
 describe("Button", () => {
-  it("scopes solid action states to Auth and Marketing while preserving opacity elsewhere", () => {
+  it("scopes solid states to Auth, Marketing and App while preserving defaults", () => {
     render(<Button>Submit</Button>);
     expect(screen.getByRole("button")).toHaveClass(
       "bg-accent-action",
@@ -23,6 +23,11 @@ describe("Button", () => {
       "marketing:hover:bg-marketing-action-hover",
       "marketing:active:bg-marketing-action-pressed",
       "marketing:h-hit-area",
+      "app:hover:opacity-100",
+      "app:active:opacity-100",
+      "app:hover:bg-app-action-hover",
+      "app:active:bg-app-action-pressed",
+      "app:focus-visible:ring-offset-2",
     );
   });
 
@@ -43,12 +48,36 @@ describe("Button", () => {
       "marketing:hover:text-marketing-action-hover",
       "marketing:active:text-marketing-action-pressed",
       "marketing:focus-visible:underline",
+      "app:hover:text-app-action-hover",
+      "app:active:text-app-action-pressed",
     );
     expect(screen.getByRole("button")).toHaveClass(
       "bg-danger",
+      "app:hover:opacity-100",
+      "app:active:opacity-100",
       "hover:opacity-90",
       "active:opacity-80",
     );
+  });
+
+  it("keeps small controls unchanged outside App and scopes disabled colors", () => {
+    render(
+      <Button size="sm" disabled>
+        Save
+      </Button>,
+    );
+    const button = screen.getByRole("button");
+    expect(button.closest("[data-app-layout]")).toBeNull();
+    expect(button).toHaveClass(
+      "h-9",
+      "disabled:opacity-50",
+      "app:min-h-hit-area",
+      "app:min-w-hit-area",
+      "app:bg-surface-hover",
+      "app:text-secondary",
+    );
+    expect(button).not.toHaveClass("bg-surface-hover");
+    expect(button).not.toHaveClass("app:hover:bg-app-action-hover");
   });
 
   it("keeps the loading spinner on solid action color when also disabled", () => {
@@ -62,6 +91,8 @@ describe("Button", () => {
     );
     expect(button).toHaveClass("bg-accent-action", "auth:disabled:opacity-100");
     expect(button).not.toHaveClass("auth:bg-surface-hover");
+    expect(button).not.toHaveClass("app:bg-surface-hover");
+    expect(button).not.toHaveClass("app:hover:bg-app-action-hover");
     expect(button).not.toHaveClass("auth:hover:bg-auth-action-hover");
   });
 

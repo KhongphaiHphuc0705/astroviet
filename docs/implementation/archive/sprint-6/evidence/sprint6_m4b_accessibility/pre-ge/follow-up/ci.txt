@@ -1,0 +1,76 @@
+CI #620 success · push dev 7fa0962da9f7afb872199ae6521192a456b95598
+https://github.com/KhongphaiHphuc0705/astroviet/actions/runs/53120333389/job/164493899904
+GitHub Actions · job steps and selected log lines UTC (ANSI removed).
+1 Set up job: success
+2 Initialize containers: success
+3 Checkout repository: success
+4 Set up Node.js 22.x: success
+5 Install dependencies: success
+6 Security Audit (Production Dependencies — Warning Only): success
+7 Setup Database: success
+8 Lint and Format Check: success
+9 Generate OpenAPI: success
+10 Typecheck: success
+11 Run tests with coverage: success
+12 Build: success
+22 Post Set up Node.js 22.x: success
+23 Post Checkout repository: success
+24 Stop containers: success
+25 Complete job: success
+2027-01-01T09:37:50.0914426Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +7fa0962da9f7afb872199ae6521192a456b95598:refs/remotes/origin/dev
+2027-01-01T09:37:54.6137684Z  * [new ref]         7fa0962da9f7afb872199ae6521192a456b95598 -> origin/dev
+2027-01-01T09:37:54.6226291Z 7fa0962da9f7afb872199ae6521192a456b95598
+2027-01-01T09:37:55.2830087Z 7fa0962da9f7afb872199ae6521192a456b95598
+2027-01-01T09:38:08.2726333Z 7 vulnerabilities (3 moderate, 4 high)
+2027-01-01T09:38:08.3681199Z ##[group]Run if ! npm audit --omit=dev --audit-level=high; then
+2027-01-01T09:38:09.9226877Z 5 vulnerabilities (1 moderate, 4 high)
+2027-01-01T09:39:50.2402382Z  Test Files  114 passed (114)
+2027-01-01T09:39:50.2405719Z       Tests  809 passed (809)
+2027-01-01T09:39:50.2521311Z All files          |   95.09 |       90 |   97.18 |   95.65 |
+
+Frontend CI #593 success · push dev 7fa0962da9f7afb872199ae6521192a456b95598
+https://github.com/KhongphaiHphuc0705/astroviet/actions/runs/53120333382/job/164493900543
+GitHub Actions · job steps and selected log lines UTC (ANSI removed).
+1 Set up job: success
+2 Initialize containers: success
+3 Run actions/checkout@v7: success
+4 Use Node.js 22.x: success
+5 Install frontend dependencies: success
+6 Security Audit (Production Dependencies — Warning Only): success
+7 Setup frontend environment: success
+8 Check Formatting: success
+9 Lint: success
+10 Typecheck: success
+11 Test: success
+12 Build: success
+13 Install backend dependencies: success
+14 Setup backend environment: success
+15 Migrate database: success
+16 Seed interpretation content: success
+17 Build backend: success
+18 Start backend server: success
+19 Install Playwright Browsers: success
+20 Run E2E Tests (Default Contract): success
+21 Restart backend with registration consent preview enabled: success
+22 Run E2E Tests (Registration Consent Preview): success
+23 Upload backend log on failure: skipped
+24 Upload Playwright report on failure: skipped
+46 Post Use Node.js 22.x: success
+47 Post Run actions/checkout@v7: success
+48 Stop containers: success
+49 Complete job: success
+2027-01-01T09:37:53.4214271Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +7fa0962da9f7afb872199ae6521192a456b95598:refs/remotes/origin/dev
+2027-01-01T09:37:58.0285539Z  * [new ref]         7fa0962da9f7afb872199ae6521192a456b95598 -> origin/dev
+2027-01-01T09:37:58.0376176Z 7fa0962da9f7afb872199ae6521192a456b95598
+2027-01-01T09:37:58.6541383Z 7fa0962da9f7afb872199ae6521192a456b95598
+2027-01-01T09:38:15.4930384Z 4 vulnerabilities (3 moderate, 1 high)
+2027-01-01T09:38:15.5696874Z ##[group]Run if ! npm audit --omit=dev --audit-level=high; then
+2027-01-01T09:38:16.0059339Z found 0 vulnerabilities
+2027-01-01T09:41:04.1117718Z  Test Files  191 passed (191)
+2027-01-01T09:41:04.1127095Z       Tests  1684 passed (1684)
+2027-01-01T09:41:04.1293323Z All files          |    93.6 |    88.51 |   93.95 |   94.36 |
+2027-01-01T09:41:14.0522802Z dist/assets/index-CBSMr49f.js                            249.52 kB │ gzip: 78.44 kB
+2027-01-01T09:41:24.5166887Z 7 vulnerabilities (3 moderate, 4 high)
+2027-01-01T09:45:20.3483282Z   1 skipped
+2027-01-01T09:45:20.3483488Z   98 passed (3.4m)
+2027-01-01T09:45:31.1204289Z   1 passed (6.0s)

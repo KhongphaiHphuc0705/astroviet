@@ -148,7 +148,7 @@ frontend/
 │   │   ├── landing/
 │   │   ├── auth/                    # register-page.tsx, login-page.tsx
 │   │   ├── chart/                    # new-chart-page.tsx, chart-detail-page.tsx
-│   │   ├── app/                       # charts-dashboard-page.tsx, profiles-page.tsx, settings-page.tsx
+│   │   ├── app/                       # page.tsx (Dashboard), profiles/, charts/, settings/
 │   │   ├── knowledge/
 │   │   └── errors/                     # not-found-page.tsx, error-page.tsx
 │   │
@@ -249,6 +249,10 @@ features/<feature-name>/
 
 > Feature cho **Chart Generation/Viewer/Interpretation** (UI Spec §12) sẽ được thêm khi Backend Sprint 3 (Swiss Ephemeris Integration) đóng băng contract tương ứng — cấu trúc thư mục đã có chỗ dự phòng (mục 3.1) nhưng **không tạo module rỗng trước** (tránh dead code, đúng YAGNI).
 
+**M4b · Dashboard và Chart Viewer.** `pages/app/page.tsx` lấy displayName từ authStore sau ProtectedRoute. Page gọi hai hook danh sách hiện có với page 1, pageSize 3, giảm dần theo createdAt cho hồ sơ và calculatedAt cho lá số. `features/dashboard` nhận kết quả qua props và trình bày từng khối độc lập. Các khóa có tham số riêng, dùng chung cơ chế vô hiệu hóa theo tiền tố của danh sách.
+
+`features/chart/ui/ChartSectionNav` thuộc Chart Viewer. Dưới 1010px bề rộng vùng chứa, liên kết nhảy chuyển focus tới tiêu đề đích trong cùng trang và giữ trạng thái zoom, lựa chọn và disclosure. Ở hai cột, `useViewerSticky` chỉ ghim khi cả khối trái vừa chiều cao viewport trừ 88px phía trên và 24px phía dưới. Lưới kết thúc trước Diễn giải. Giữ ChartWheel và hợp đồng dữ liệu hiện có.
+
 ### 4.3. UI Primitives (`shared/ui`) và Entities (`entities/`)
 
 Ranh giới giữa 2 lớp này là điểm dễ nhầm nhất — quy tắc phân biệt:
@@ -265,17 +269,9 @@ Ranh giới giữa 2 lớp này là điểm dễ nhầm nhất — quy tắc ph�
 
 `widgets/` chứa 3 layout khung đã đặc tả UI ở UI Spec §11: `AppLayout` (Navbar + Sidebar + ContentContainer), `MarketingLayout` (Navbar + Footer), `AuthLayout`. Mỗi widget **compose** từ `shared/ui` + có thể đọc `shared/stores` (ví dụ `AppLayout` đọc `authStore` để hiện Avatar) nhưng **không tự gọi API** — nếu Navbar cần hiển thị tên người dùng, nó nhận qua `authStore` (đã được `features/auth` ghi vào sau khi login) chứ không tự fetch.
 
-### 4.5. Providers (`app/providers/`)
+### 4.5. Providers trong `app/App.tsx`
 
-| Provider                               | Trách nhiệm                                                                                 | Thứ tự lồng (ngoài → trong) |
-| -------------------------------------- | ------------------------------------------------------------------------------------------- | --------------------------- |
-| `ErrorBoundaryProvider`                | Bắt lỗi render cấp root (mục 10.3)                                                          | 1 (ngoài cùng)              |
-| `QueryClientProvider` (TanStack Query) | Cấu hình `QueryClient` toàn cục: `staleTime` mặc định, `retry`, global `onError` (mục 10.2) | 2                           |
-| `ThemeProvider`                        | Đọc `themeStore`, set `data-theme` (UI Spec §16.1)                                          | 3                           |
-| `I18nextProvider`                      | Cấu hình i18next instance, namespace loading (mục 15.3)                                     | 4                           |
-| `RouterProvider`                       | React Router (mục 6)                                                                        | 5 (trong cùng)              |
-
-Thứ tự này đảm bảo: lỗi ở bất kỳ tầng nào trong (Router, Theme, i18n) đều được `ErrorBoundaryProvider` bắt được; `QueryClient` sẵn sàng trước khi bất kỳ route nào cố gắng fetch.
+Ở M4b, `App` gọi `useSessionBootstrap` và lồng `ThemeProvider` → `QueryClientProvider` → `RouterProvider` trong `StrictMode`. Router dùng `RootErrorBoundary` tại route gốc (§6.6). `I18nextProvider` vẫn thuộc kế hoạch.
 
 ### 4.6. Utilities (`shared/lib`)
 
@@ -322,13 +318,13 @@ Kể từ Sprint F6 và mở rộng có kiểm soát tại Sprint 6 M4 (`O-M4-06
 
 ### 5.2. Lazy Loading & Route-level Code Splitting
 
-- Mọi component trong `pages/` được `React.lazy()` hóa tại nơi khai báo route (mục 6), **không** lazy hóa `widgets/` (layout cần sẵn sàng ngay để tránh layout shift) hay `entities/`/`shared/ui` (quá nhỏ để tách chunk, overhead HTTP request không đáng).
+- Các trang dùng `React.lazy` tại route. Từ bản sửa KG-S6-23 (`6e2b915`), `MarketingLayout` vẫn tải ngay cho prerender và hydration. Hai ngoại lệ ở cấp nhóm route là `AuthLayout` sau `GuestRoute` và `ProtectedLayout` sau `ProtectedRoute`. Chúng chỉ tải sau khi guard cho phép. Lần đầu mở nhóm có thể phải chờ thêm lượt tải trước khi trang con bắt đầu tải. Không tách riêng các thành phần nhỏ của `entities/` và `shared/ui`.
 - Ngưỡng lazy hóa bổ sung trong 1 page (không phải route-level): component **> 40KB gzip ước tính** hoặc phụ thuộc thư viện nặng dùng không thường xuyên — ứng viên rõ nhất là `ChartWheel` (SVG phức tạp + có thể kèm Framer Motion) nếu đo được vượt ngưỡng, tách lazy độc lập khỏi phần còn lại của `chart-viewer` feature.
-- `vite.config.ts` cấu hình `manualChunks` tách riêng: `vendor-react` (react/react-dom/react-router), `vendor-query` (TanStack Query), `vendor-charts` (Recharts khi tích hợp) — tránh 1 vendor chunk khổng lồ chứa mọi thư viện. _(Ghi chú Sprint F4: Recharts và Framer Motion chưa được cài đặt trong dependencies của F4 theo quy định chất lượng; các cấu hình chunk này phục vụ lộ trình tích hợp thư viện ở phase sau)_.
+- Vite tự chia chunk theo đồ thị import. Kiểm cả entry và tổng các tệp cần cho Landing theo [Matrix §14](../implementation/archive/sprint-6/Sprint_6_M4b_Exit_Criteria_Evidence_Matrix.md#14-hiệu-năng-preliminary).
 
 ### 5.3. Suspense
 
-- `React.lazy()` bắt buộc đi kèm `<Suspense>` ở **route level** (bọc trong `RouterProvider`/route element), fallback = `PageSkeleton` tương ứng (UI Spec §18.2) — không dùng `Spinner` chung chung làm fallback mặc định cho route.
+- Route dùng `SuspenseFallback` với `Spinner` (W17). Auth và App có boundary ngoài cho lần tải layout đầu tiên. Boundary quanh `Outlet` giữ layout khi trang con tải.
 - TanStack Query v5 hỗ trợ Suspense-mode (`useSuspenseQuery`) — **áp dụng có chọn lọc**: dùng cho data bắt buộc phải có trước khi render bất kỳ phần nào của page (ví dụ Chart data trong `ChartDetailPage`), **không** dùng cho data phụ trợ có thể hiện Skeleton cục bộ độc lập (ví dụ Pattern Card có thể loading riêng trong khi Planet Table đã render — mục 12.7 UI Spec, graceful degradation).
 - Suspense boundary lồng nhau (nested) theo đúng ranh giới "phần nào có thể fail/load độc lập" — không 1 Suspense boundary bọc toàn trang nếu trang có nhiều nguồn dữ liệu độc lập.
 
@@ -352,27 +348,13 @@ React Router v6+ (đã chốt trong stack), khai báo route dạng **object rout
 
 ### 6.2. Public Routes
 
-Route không yêu cầu authentication: `/`, `/register`, `/login`, `/chart/new`, `/chart/:chartId` (Guest xem được, mục 25 UI Spec — Open Question #4), `/knowledge`, `/knowledge/:slug`. Các route này **vẫn có thể** render khác nhau tùy trạng thái auth (ví dụ CTA "Lưu chart" chỉ hiện khi đã login) — "Public" nghĩa là route-level không chặn, không phải nội dung giống hệt nhau cho mọi người dùng.
+`MarketingLayout` phục vụ `/`, `/knowledge`, `/knowledge/:slug`, `/privacy` và `/terms` cho cả hai trạng thái phiên. `GuestRoute` bảo vệ `/login` và `/register`. Hai route public `/chart/new` và `/chart/:chartId` vẫn thuộc backlog.
 
 ### 6.3. Protected Routes
 
 Toàn bộ nhánh `/app/*` bọc bởi 1 route cha dùng **layout route pattern** của React Router (`<Route element={<ProtectedRoute />}>` chứa `<Outlet />`), không lặp lại logic guard ở từng route con.
 
-```tsx
-// Minh họa cấu trúc (không phải implementation đầy đủ — tài liệu này không viết code)
-{
-  path: '/app',
-  element: <ProtectedRoute />,   // kiểm tra auth, KHÔNG tự render layout
-  children: [
-    { element: <AppLayout />, children: [   // layout tách riêng khỏi guard
-      { index: true, element: <Navigate to="charts" /> },
-      { path: 'charts', lazy: () => import('@pages/app/charts-dashboard-page') },
-      { path: 'profiles', lazy: () => import('@pages/app/profiles-page') },
-      { path: 'settings', lazy: () => import('@pages/app/settings-page') },
-    ]},
-  ],
-}
-```
+Trong `app/router.tsx`, route chỉ mục của `/app` hiển thị `AppPage` (Dashboard). Các route con gồm `profiles`, `profiles/new`, `profiles/:id/edit`, `charts`, `charts/:chartId` và `settings`. `app/routing/ProtectedLayout.tsx` truyền `UserMenu` vào `headerActions` của `AppLayout`. Guard và quy tắc chuyển hướng ở bên ngoài layout, giữ nguyên khi tách chunk.
 
 Tách `ProtectedRoute` (logic guard) khỏi `AppLayout` (bố cục hiển thị) — 2 trách nhiệm khác nhau, không gộp vào 1 component để dễ test độc lập (guard logic test được mà không cần mount toàn bộ layout).
 
@@ -390,16 +372,13 @@ Trạng thái thứ 3 (`resolving`) là quyết định kiến trúc quan trọn
 
 ### 6.5. Nested Layouts
 
-Layout lồng nhau theo đúng cấu trúc UI Spec §11.2 (App Shell), triển khai bằng React Router `<Outlet />` lồng nhau — mỗi `widgets/*-layout` component chỉ render 1 cấp `<Outlet />`, không có widget nào tự quản lý route con của nó (routing luôn tập trung ở `router.tsx`, layout chỉ là "khung chứa" thụ động).
+`app/router.tsx` dùng chung `pageOutlet` chứa `Suspense` và `Outlet` bên trong từng layout. Điều hướng App dùng chung liên kết Dashboard có `end` tới `/app` cho sidebar và drawer. Xem [UI Spec §11.3](Frontend_UI_Specification.md#113-sidebar).
 
 ### 6.6. Error Routes
 
-Mỗi route entry có thể khai báo `errorElement` riêng (React Router built-in) — chiến lược 2 cấp:
+Router khai báo một `errorElement` ở gốc. Các trang tự xử lý trạng thái dữ liệu, kể cả lá số không tồn tại, trong layout của trang.
 
-1. **Route-level `errorElement`**: bắt lỗi loader/render cục bộ của riêng route đó (ví dụ `chart/:chartId` load thất bại do `chartId` không tồn tại → 404 cục bộ, không crash cả `/app`).
-2. **Root-level `errorElement`** (trên route gốc `/`): lưới an toàn cuối cùng cho lỗi không route nào bắt được.
-
-Route `*` (catch-all, không khớp path nào) render `NotFoundPage` — khác về bản chất với `errorElement` (404 là "route hợp lệ nhưng không tìm thấy nội dung", `errorElement` là "có lỗi khi render route").
+Route `*` hiển thị `NotFoundPage` độc lập. Slug KB không tồn tại giữ `MarketingLayout` với `ArticleNotFound`. Lỗi render ở gốc dùng `RootErrorBoundary` với thông báo chung và console.error. Khi lazy route đang tải, `SuspenseFallback` giữ Spinner với role status.
 
 ---
 
@@ -570,12 +549,9 @@ ApiError {
 
 `QueryClient` (mục 4.5) cấu hình `defaultOptions.mutations.onError`/`queries.onError` **mặc định** hiện `Toast variant="danger"` (UI Spec §9.4) với message dịch từ `errorCode` qua từ điển (mục 10.5) — đây là **fallback**, không phải hành vi duy nhất. Từng `useMutation`/`useQuery` cụ thể trong `features/*/hooks` có thể override `onError` khi cần xử lý khác (ví dụ lỗi Login hiện `Alert` inline thay vì Toast, mục 10.4 dưới đây — UI Spec §10.3 đã mô tả hành vi thị giác, ở đây là _nơi_ logic đó được đặt: trong hook của feature `auth`, không phải trong interceptor toàn cục).
 
-### 10.3. Error Boundary — 2 cấp, không phải 1
+### 10.3. Error Boundary và lỗi dữ liệu
 
-| Cấp             | Vị trí                                                                           | Bắt lỗi gì                                                               | Fallback UI                                                                        |
-| --------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------- |
-| **Root**        | `app/providers/ErrorBoundaryProvider` (mục 4.5), bọc ngoài cùng `RouterProvider` | Lỗi render không route nào lường trước (bug thật sự, không phải lỗi API) | `PageErrorState` toàn màn hình (UI Spec §18.4) + nút reload                        |
-| **Route-level** | `errorElement` của từng route (mục 6.6)                                          | Lỗi cục bộ trong 1 page (ví dụ `chartId` không hợp lệ khi parse param)   | `PageErrorState` trong `ContentContainer`, Navbar/Sidebar vẫn sống (UI Spec §11.7) |
+Lỗi render hoặc lỗi tải module qua `React.lazy` chuyển đến `RootErrorBoundary` (§6.6). W16 chỉ hiển thị thông báo chung. 404 và lỗi router không có liên kết thoát hay nút tải lại theo G1, xem [KG-S6-25](../implementation/archive/sprint-6/Sprint_6_Known_Gaps_Registry.md#kg-s6-25). Lỗi API thuộc trạng thái riêng của từng trang, có thể giữ thanh điều hướng.
 
 **Không** đặt Error Boundary ở cấp từng Feature component nhỏ lẻ (ví dụ quanh từng `InterpretationItem`) — các trường hợp dữ liệu bất thường hoặc thiếu mục được xử lý bằng **data-driven rendering và trạng thái model**, không dùng exception (diễn giải nằm trong `ChartResponse`, lỗi API chart hiển thị Error View của route; các trường hợp unmapped item được cô lập an toàn tại tầng parser domain và báo qua `reportError`, đúng UI Spec §12.6).
 
@@ -611,7 +587,11 @@ Memoization (`React.memo`, `useMemo`, `useCallback`) **không** áp dụng mặc
 
 ### 11.2. Bundle Splitting — trách nhiệm phân theo tầng
 
-Kế thừa mục 5.2 (route-level splitting) và bổ sung ở mức **thư viện**: `vite.config.ts` `manualChunks` tách vendor theo nhóm sử dụng (`vendor-charts` chỉ load khi vào page có `ChartWheel`/`ElementChart` — nhờ route-level lazy loading kéo theo, không cần cấu hình tách thủ công phức tạp nếu import đúng chỗ; _(Ghi chú Sprint F4: Recharts/Framer Motion chưa cài đặt ở F4)_). Nguyên tắc: **import thư viện nặng (Recharts, Framer Motion) chỉ trong file thực sự dùng nó** (`entities/astrology/chart-wheel`, không import lại ở `index.ts` barrel file của `entities/astrology` nếu barrel export khiến bundler không tree-shake được — xem 11.5).
+Vite tách mã theo import động của route (§6). Ở `7fa0962`, `vite.config.ts` không cấu hình `manualChunks`. Import thư viện nặng tại nơi sử dụng và kiểm đồ thị import tĩnh của Landing khi thay đổi cách chia chunk (§11.5).
+
+Sau khi guard cho phép, `AuthLayout` hoặc `ProtectedLayout` tải trước khi trang con được render. Nếu chưa có trong cache, request trang con có thể chờ layout. W17 có thể xuất hiện ngoài layout rồi trong layout. [S6.7.2a](../implementation/Sprint_6_Pre_Deploy_Hardening_Implementation_Plan.md#s672a) đo riêng hai khoảng chờ trên mạng chậm.
+
+**CSS Modules.** Năm module thuộc Dashboard, Profiles, Settings, ChartList và BirthProfileForm chỉ phục vụ các component sở hữu. Bản build M4b có một CSS chính và năm tệp CSS nhỏ, tổng gzip từng tệp 17 868 byte. Số tệp thực tải tùy đường dẫn và cache. Dùng manifest để xem CSS đi kèm từng chunk, tránh giả định một module luôn sinh đúng một request. [Coding Standards §7.6](Frontend_Coding_Standards.md#m4b-styles) giới hạn các ngoại lệ CSS Modules và utility cục bộ.
 
 ### 11.3. Asset Optimization
 

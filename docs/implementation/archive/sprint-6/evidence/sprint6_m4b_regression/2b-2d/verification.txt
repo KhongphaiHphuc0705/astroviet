@@ -1,0 +1,7 @@
+2026-12-30T08:32:10.7840135+07:00 | 2b-2d local verification | base e1182373bb4ad7832b58427274db2d2ce72d360a
+Source SHA-256: 11 files match the tested 2d copy.
+PNG SHA-256, bytes, IHDR dimensions: 8 passed.
+Recomputed sRGB ratios and checked thresholds: 108 passed.
+Responsive widths, h1, header height and control dimensions: 20 passed.
+Matrix links in 2b-2d: 57 resolved. git diff --check passed, index empty.
+M4b evidence before this verification note: 23301065 bytes. Budget 30000000 bytes.

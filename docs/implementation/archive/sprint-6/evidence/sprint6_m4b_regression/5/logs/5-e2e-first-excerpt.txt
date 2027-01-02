@@ -1,0 +1,18 @@
+2026-12-30T15:39:43.7720491+07:00 > npm run test:e2e -- --reporter=list --retries=0
+[excerpt]
+  ok  9 [chromium] › e2e\chart-list.spec.ts:85:3 › Chart List Two-Account Isolation Flow › 1. User A registers and logs in (5.1s)
+  ok 10 [chromium] › e2e\chart-list.spec.ts:90:3 › Chart List Two-Account Isolation Flow › 2. User A creates birth profile 'Hồ sơ A' (5.0s)
+  ok 11 [chromium] › e2e\chart-list.spec.ts:95:3 › Chart List Two-Account Isolation Flow › 3. User A calculates natal chart from profile (1.4s)
+  ok 12 [chromium] › e2e\chart-list.spec.ts:126:3 › Chart List Two-Account Isolation Flow › 4. User A navigates to 'Lá số của tôi' and verifies chart is listed (585ms)
+  ok 13 [chromium] › e2e\chart-list.spec.ts:179:3 › Chart List Two-Account Isolation Flow › 5. User A clicks 'Xem lá số' and returns to detail viewer (468ms)
+  ok 14 [chromium] › e2e\chart-list.spec.ts:188:3 › Chart List Two-Account Isolation Flow › 6. User B registers and logs in on isolated context (5.6s)
+  ok 15 [chromium] › e2e\chart-list.spec.ts:193:3 › Chart List Two-Account Isolation Flow › 7. User B opens /app/charts and sees empty state (no chart of User A) (1.7s)
+  ok 16 [chromium] › e2e\chart-list.spec.ts:228:3 › Chart List Two-Account Isolation Flow › 8. User B direct URL access to User A's chart shows Not Found / Forbidden page (1.6s)
+  x  68 [chromium] › e2e\knowledge-base.spec.ts:604:3 › Knowledge Base Article Detail (/knowledge/:slug) › Scenario D (F6.6.6 T6.2, KB-AC-37): Data-driven detail check across all 15 manifest articles (30.3s)
+    Test timeout of 30000ms exceeded.
+      - Test timeout of 30000ms exceeded.
+  1 failed
+    [chromium] › e2e\knowledge-base.spec.ts:604:3 › Knowledge Base Article Detail (/knowledge/:slug) › Scenario D (F6.6.6 T6.2, KB-AC-37): Data-driven detail check across all 15 manifest articles
+  1 skipped
+  90 passed (7.1m)
+exit=1 2026-12-30T15:46:56.0470912+07:00

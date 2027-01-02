@@ -1,0 +1,27 @@
+2026-12-30T10:03:23.8690691+07:00 > node node_modules/dash-final.cjs
+The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
+Chromium 161.0.8219.4 Vite test build, synthetic API fixtures
+light loading {"refresh":1,"birth-profiles":1,"charts":1}
+light empty {"refresh":1,"birth-profiles":1,"charts":1}
+light error {"refresh":1,"birth-profiles":1,"charts":1}
+light retry { refresh: 1, 'birth-profiles': 1, charts: 2 }
+light data {"refresh":1,"birth-profiles":1,"charts":1}
+light one {"refresh":1,"birth-profiles":1,"charts":1}
+light long {"refresh":1,"birth-profiles":1,"charts":1}
+light 401 {"refresh":2,"birth-profiles":1,"charts":2}
+light data {"refresh":1,"birth-profiles":1,"charts":1}
+light intro and two sections [ '_enter_1pjyq_24', '_enter_1pjyq_24', '_enter_1pjyq_24' ]
+light logout / login SPA different user: no old profile detected { login: 1, 'birth-profiles': 1, charts: 1 }
+dark loading {"refresh":1,"birth-profiles":1,"charts":1}
+dark empty {"refresh":1,"birth-profiles":1,"charts":1}
+dark error {"refresh":1,"birth-profiles":1,"charts":1}
+dark retry { refresh: 1, 'birth-profiles': 1, charts: 2 }
+dark data {"refresh":1,"birth-profiles":1,"charts":1}
+dark one {"refresh":1,"birth-profiles":1,"charts":1}
+dark long {"refresh":1,"birth-profiles":1,"charts":1}
+dark 401 {"refresh":2,"birth-profiles":1,"charts":2}
+dark data {"refresh":1,"birth-profiles":1,"charts":1}
+dark intro and two sections [ '_enter_1pjyq_24', '_enter_1pjyq_24', '_enter_1pjyq_24' ]
+dark logout / login SPA different user: no old profile detected { login: 1, 'birth-profiles': 1, charts: 1 }
+PASS 60 measurements: gradient on main, none on header, aside or footer
+exit=0 2026-12-30T10:04:03.8247224+07:00

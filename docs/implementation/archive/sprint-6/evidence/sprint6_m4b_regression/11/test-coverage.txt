@@ -1,0 +1,285 @@
+SHA=b80f7f1586754ed4c8a5750f5353fd5a2d7d333f cwd=frontend Windows Node v22.18.0 npm 10.9.3 CI=true (local)
+2026-12-31T15:09:35.7489721+07:00 > npm run test:coverage -- --maxWorkers=4
+
+> frontend@0.5.0 test:coverage
+> vitest run --coverage --passWithNoTests --maxWorkers=4
+
+The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
+
+ RUN  v4.1.12 <archive>/frontend
+      Coverage enabled with v8
+
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+
+ Test Files  191 passed (191)
+      Tests  1683 passed (1683)
+   Start at  15:09:42
+   Duration  491.97s (transform 15.48s, setup 352.00s, import 287.73s, tests 368.77s, environment 776.40s)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   93.55 |    88.43 |   93.73 |   94.35 |
+ app               |   80.19 |    64.06 |   76.92 |   78.16 |
+  hydrate.ts       |   72.13 |    64.51 |    62.5 |   72.13 | ...04,227,249-257
+  router.tsx       |    92.5 |       50 |   83.33 |    92.3 | 39,42
+ app/providers     |     100 |    91.66 |     100 |     100 |
+  ...eProvider.tsx |     100 |    91.66 |     100 |     100 | 25
+ ...rthProfileForm |      96 |    92.92 |     100 |   97.87 |
+  ...ofileForm.tsx |      95 |    94.11 |     100 |   94.73 | 75-76
+  ...archField.tsx |   96.07 |    90.56 |     100 |     100 | 110,144,217
+ ...hart/api/mocks |   88.46 |      100 |   88.88 |   89.47 |
+  handlers.ts      |   84.21 |      100 |   88.88 |   83.33 | 43-50
+ ...es/chart/model |   99.41 |    95.63 |     100 |   99.38 |
+  ...ctGeometry.ts |     100 |    98.11 |     100 |     100 | 283
+  geometry.ts      |   97.67 |    95.23 |     100 |   97.67 | 133
+  ...rpretation.ts |     100 |    95.12 |     100 |     100 | ...59,639,705,728
+  labelLayout.ts   |   98.26 |    91.52 |     100 |   98.14 | 209,265,680-682
+  ...etGeometry.ts |     100 |    85.36 |     100 |     100 | 160-195
+  selection.ts     |     100 |    94.31 |     100 |     100 | ...53,259,294,299
+  wheelGeometry.ts |   98.46 |    85.71 |     100 |   98.38 | 110
+ features/chart/ui |     100 |    66.66 |     100 |     100 |
+  tableStyles.ts   |     100 |    66.66 |     100 |     100 | 34
+ ...ui/AspectTable |   82.35 |    84.44 |      75 |   82.35 |
+  AspectTable.tsx  |      80 |    83.72 |   73.33 |      80 | 245-255
+ ...ateChartDialog |   97.05 |       92 |     100 |     100 |
+  ...artDialog.tsx |   97.05 |       92 |     100 |     100 | 68,79
+ ...ui/ChartBadges |     100 |    96.15 |     100 |     100 |
+  AspectBadge.tsx  |     100 |    85.71 |     100 |     100 | 42-43
+ ...hartSectionNav |   92.68 |    85.71 |     100 |    92.5 |
+  ...ectionNav.tsx |   88.88 |    85.71 |     100 |   88.88 | 71,84
+  sectionIds.ts    |   95.65 |    85.71 |     100 |   95.45 | 28
+ ...artViewerShell |    91.3 |       80 |   92.59 |    94.7 |
+  ...ewerShell.tsx |   93.79 |    79.71 |   92.85 |   97.39 | 211,244-245
+  ...hartObject.ts |     100 |    88.88 |     100 |     100 | 19,33
+  ...ewerSticky.ts |   80.39 |    72.22 |    87.5 |   85.41 | 85-89,98-100,111
+ .../ui/ChartWheel |   92.25 |    89.15 |    91.3 |    92.8 |
+  AspectLayer.tsx  |   73.91 |       75 |   66.66 |   73.91 | 106-128
+  ChartWheel.tsx   |   91.52 |    86.66 |   91.66 |   92.98 | 109-112,119
+  PlanetLayer.tsx  |     100 |    96.36 |     100 |     100 | 201,218
+  ZodiacLayer.tsx  |     100 |       75 |     100 |     100 | 55
+ .../ui/HouseTable |     100 |    80.76 |     100 |     100 |
+  HouseTable.tsx   |     100 |    80.76 |     100 |     100 | 107-170,222,266
+ ...pretationPanel |   95.34 |    94.44 |     100 |     100 |
+  ...tionPanel.tsx |   92.72 |    86.95 |     100 |     100 | ...,66,91,165-167
+ ...ui/PlanetTable |   85.18 |    83.67 |   84.61 |   85.18 |
+  PlanetTable.tsx  |   85.18 |    83.67 |   84.61 |   85.18 | 260-266
+ ...electionDetail |   96.77 |     92.3 |     100 |     100 |
+  ...ionDetail.tsx |   96.77 |     92.3 |     100 |     100 | 37,246
+ ...s/dashboard/ui |   69.69 |    88.23 |      75 |   79.31 |
+  Dashboard.tsx    |   69.69 |    88.23 |      75 |   79.31 | 75-81
+ ...dge-base/hooks |    87.5 |    92.85 |      75 |    87.5 |
+  query-keys.ts    |      50 |      100 |   33.33 |      50 | 2-3
+  ...dgeArticle.ts |     100 |       75 |     100 |     100 | 21
+ ...dge-base/model |   96.73 |    93.55 |      96 |   96.66 |
+  ...eViewState.ts |     100 |    91.66 |     100 |     100 | 84
+  contentFiles.ts  |     100 |     87.5 |     100 |     100 | 16
+  ...tIntegrity.ts |      95 |    85.71 |   71.42 |      95 | 120-123
+  ...downPolicy.ts |    88.4 |    90.14 |     100 |    88.4 | ...97,128,132,187
+  seo.ts           |     100 |     98.3 |     100 |     100 | 291
+  siteUrl.ts       |   97.56 |    96.11 |     100 |   97.33 | 53,115
+  ...teManifest.ts |   97.18 |    90.12 |     100 |   97.14 | 56,77
+ ...wledge-base/ui |   71.92 |    64.15 |   83.33 |   72.56 |
+  ...cleHeader.tsx |    92.3 |    83.33 |     100 |    92.3 | 46
+  ...eListView.tsx |   45.09 |    33.33 |      60 |      46 | ...76-116,124-125
+  ...nRenderer.tsx |   91.89 |      100 |   86.95 |   91.89 | 121-139
+ .../landing/model |   92.43 |    82.44 |     100 |   92.43 |
+  seo.ts           |     100 |    92.42 |     100 |     100 | 115,217,234-244
+  ...ingSiteUrl.ts |      80 |       50 |     100 |      80 | 36-37
+  ...rollReveal.ts |   85.41 |    76.36 |     100 |   85.41 | ...92,106,127-128
+ ...res/landing/ui |   97.56 |    88.88 |   93.75 |   97.56 |
+  ...ustration.tsx |    90.9 |       90 |      75 |    90.9 | 83
+  ValueCards.tsx   |     100 |       50 |     100 |     100 | 38
+ pages/app/charts  |   90.69 |    89.58 |   72.72 |   92.68 |
+  page.tsx         |   90.69 |    89.58 |   72.72 |   92.68 | 137,183,206
+ .../charts/detail |   93.87 |    91.54 |   85.71 |   95.65 |
+  page.tsx         |   93.87 |    91.54 |   85.71 |   95.65 | 50,165,190,257
+ ...s/app/profiles |   96.22 |    89.79 |     100 |     100 |
+  page.tsx         |   96.22 |    89.79 |     100 |     100 | 27,61,157,259,287
+ ...s/app/settings |   97.67 |    96.29 |     100 |     100 |
+  page.tsx         |   97.67 |    96.29 |     100 |     100 | 43
+ pages/auth/login  |     100 |    72.72 |     100 |     100 |
+  page.tsx         |     100 |    72.72 |     100 |     100 | 40-55,80
+ .../auth/register |   98.03 |    90.47 |     100 |   97.87 |
+  page.tsx         |   98.03 |    90.47 |     100 |   97.87 | 72
+ ...owledge/detail |   97.14 |     90.9 |     100 |   97.14 |
+  page.tsx         |   97.14 |     90.9 |     100 |   97.14 | 83
+ .../legal/privacy |     100 |       50 |     100 |     100 |
+  page.tsx         |     100 |       50 |     100 |     100 | 16
+ pages/legal/terms |     100 |       50 |     100 |     100 |
+  page.tsx         |     100 |       50 |     100 |     100 | 16
+ pages/verify      |   80.95 |     87.5 |      75 |   80.95 |
+  ...ationDemo.tsx |   80.95 |     87.5 |      75 |   80.95 | 101-102,108-109
+ prerender         |   88.69 |    79.37 |   94.28 |    88.6 |
+  entry-server.tsx |   85.71 |    81.81 |      80 |   85.71 | ...36,182,210,294
+  marker.ts        |     100 |    66.66 |     100 |     100 | 20-21,26-27
+  validate.ts      |   88.75 |    79.65 |   96.55 |   88.63 | ...8,949,952,1023
+ shared/api        |   98.87 |       90 |     100 |   98.85 |
+  ...oordinator.ts |   97.29 |    86.95 |     100 |   97.29 | 16
+  client.ts        |     100 |    91.89 |     100 |     100 | 48,77,110
+  queryClient.ts   |     100 |       90 |     100 |     100 | 16
+ shared/hooks      |   93.19 |    86.32 |   94.11 |   95.58 |
+  useFocusTrap.ts  |   86.66 |    75.55 |     100 |   89.28 | 43,53,71-72,79-80
+  useMediaQuery.ts |    87.5 |       90 |   71.42 |   93.33 | 28
+  usePageMeta.ts   |    97.4 |    95.55 |     100 |   98.66 | 235
+  usePosition.ts   |   94.11 |       75 |     100 |     100 | 5,21
+ shared/lib        |     100 |    89.65 |     100 |     100 |
+  formFields.ts    |     100 |       50 |     100 |     100 | 129
+  ...onsiveProp.ts |     100 |    85.71 |     100 |     100 | 18,26
+ shared/stores     |   95.45 |    66.66 |     100 |   94.73 |
+  ...renceStore.ts |    92.3 |    66.66 |     100 |    92.3 | 25
+ shared/ui/Avatar  |      80 |       80 |     100 |     100 |
+  index.tsx        |      80 |       80 |     100 |     100 | 15-22
+ shared/ui/Badge   |     100 |    60.71 |     100 |     100 |
+  index.tsx        |     100 |    60.71 |     100 |     100 | 53-55,64-76
+ shared/ui/Button  |      75 |    95.06 |     100 |      75 |
+  index.tsx        |      75 |    95.06 |     100 |      75 | 52-53
+ ...ed/ui/Checkbox |   96.29 |    88.88 |     100 |   96.29 |
+  index.tsx        |   96.29 |    88.88 |     100 |   96.29 | 70
+ shared/ui/Divider |     100 |    93.75 |     100 |     100 |
+  index.tsx        |     100 |    93.75 |     100 |     100 | 105
+ shared/ui/Input   |   85.71 |    95.77 |   33.33 |     100 |
+  index.tsx        |   85.71 |    95.77 |   33.33 |     100 | 120,139-141
+ shared/ui/Modal   |    90.9 |    96.77 |     100 |      90 |
+  index.tsx        |    90.9 |    96.77 |     100 |      90 | 74-75
+ shared/ui/Radio   |     100 |    81.03 |     100 |     100 |
+  index.tsx        |     100 |    81.03 |     100 |     100 | ...03,133,195-204
+ shared/ui/Select  |   68.86 |    64.22 |      76 |   68.42 |
+  index.tsx        |   68.86 |    64.22 |      76 |   68.42 | ...74,189,319-321
+ shared/ui/Switch  |     100 |    96.66 |     100 |     100 |
+  index.tsx        |     100 |    96.66 |     100 |     100 | 121
+ ...ed/ui/Textarea |   84.61 |    80.28 |   81.81 |   91.48 |
+  index.tsx        |   84.61 |    80.28 |   81.81 |   91.48 | 66,83-84,94
+ ...portCornerArcs |   78.57 |    83.33 |     100 |   78.57 |
+  ...ornerArcs.tsx |   78.57 |    83.33 |     100 |   78.57 | 30,67-69,74,79
+ ...ets/app-layout |    93.1 |     90.9 |      95 |   95.74 |
+  index.tsx        |    93.1 |     90.9 |      95 |   95.74 | 203-204
+ ...ts/auth-layout |      95 |    85.18 |     100 |     100 |
+  index.tsx        |   91.17 |    71.42 |     100 |     100 | 37-56
+ ...rketing-layout |   63.15 |    86.95 |   68.42 |      60 |
+  index.tsx        |   63.15 |    86.95 |   68.42 |      60 | 32-49,216,266-289
+ widgets/user-menu |      90 |    85.71 |     100 |   88.88 |
+  index.tsx        |      90 |    85.71 |     100 |   88.88 | 18
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 93.55% ( 4604/4921 )
+Branches     : 88.43% ( 3695/4178 )
+Functions    : 93.73% ( 958/1022 )
+Lines        : 94.35% ( 4414/4678 )
+================================================================================
+exit=0 2026-12-31T15:17:55.4466459+07:00

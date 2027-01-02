@@ -1,0 +1,6 @@
+2026-12-27T21:39:22.5351647+07:00 frontend> npm.cmd run lint
+
+> frontend@0.5.0 lint
+> eslint .
+
+exit=0 2026-12-27T21:39:46.1057471+07:00

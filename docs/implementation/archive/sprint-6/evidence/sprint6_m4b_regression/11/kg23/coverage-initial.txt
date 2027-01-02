@@ -1,0 +1,18 @@
+base=b80f7f1586754ed4c8a5750f5353fd5a2d7d333f + KG-S6-23 source.csv cwd=frontend Windows Node v22.18.0 npm 10.9.3 CI=true (local)
+2026-12-31T20:40:31.8159169+07:00 > npm run test:coverage -- --maxWorkers=4
+
+> frontend@0.5.0 test:coverage
+> vitest run --coverage --passWithNoTests --maxWorkers=4
+
+The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
+
+ RUN  v4.1.12 <archive>/kg23/final/frontend
+      Coverage enabled with v8
+       × KB-U-route-4: unknown article slug /knowledge/abc renders ArticleNotFound inside MarketingLayout (KB-AC-05) 7670ms
+ FAIL  src/app/router.test.tsx > Router Integration Tests > Knowledge Base Route (/knowledge) (KB-U-route, KB-AC-01, KB-AC-03) > KB-U-route-4: unknown article slug /knowledge/abc renders ArticleNotFound inside MarketingLayout (KB-AC-05)
+TestingLibraryElementError: Unable to find role="heading" and name "Không tìm thấy bài viết"
+    380|         await screen.findByRole(
+ Test Files  1 failed | 190 passed (191)
+      Tests  1 failed | 1682 passed (1683)
+   Duration  1014.18s (transform 45.08s, setup 711.65s, import 637.71s, tests 578.87s, environment 1791.38s)
+exit=1 2026-12-31T20:57:31.1044974+07:00

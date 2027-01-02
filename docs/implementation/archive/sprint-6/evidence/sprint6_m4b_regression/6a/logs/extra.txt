@@ -1,0 +1,17 @@
+node --experimental-strip-types <6a>/measure.cjs after <work>/extra states
+[Excerpt: Chromium, theme, width, state, frameY, wheelY, rows, scrollWidth, gradient, back height, overflow]
+161.0.8219.4 after
+light 1440 not-found undefined undefined 0 1440 true 44 false
+light 1440 server undefined undefined 0 1440 true 44 false
+light 1440 loading undefined undefined 0 1440 true 44 false
+light 375 not-found undefined undefined 0 375 true 44 false
+light 375 server undefined undefined 0 375 true 44 false
+light 375 loading undefined undefined 0 375 true 44 false
+dark 1440 not-found undefined undefined 0 1440 true 44 false
+dark 1440 server undefined undefined 0 1440 true 44 false
+dark 1440 loading undefined undefined 0 1440 true 44 false
+dark 375 not-found undefined undefined 0 375 true 44 false
+dark 375 server undefined undefined 0 375 true 44 false
+dark 375 loading undefined undefined 0 375 true 44 false
+PASS 12
+exit=0

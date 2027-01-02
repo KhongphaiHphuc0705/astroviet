@@ -1,0 +1,58 @@
+2026-12-30T15:37:43.2932976+07:00 > npm run test -- src/pages/app/charts/page.test.tsx src/features/chart/ui/ChartList --reporter=verbose
+
+> frontend@0.5.0 test
+> vitest run --passWithNoTests src/pages/app/charts/page.test.tsx src/features/chart/ui/ChartList --reporter=verbose
+
+The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
+
+ RUN  v4.1.12 <work>/frontend
+
+ ✓ src/features/chart/ui/ChartList/profileLabel.test.ts > profileLabel > A5: resolves profile label when present in Map 2ms
+ ✓ src/features/chart/ui/ChartList/profileLabel.test.ts > profileLabel > A6: returns deleted fallback when birthProfileId is null, undefined, or empty, even if lookup is loading or error 1ms
+ ✓ src/features/chart/ui/ChartList/profileLabel.test.ts > profileLabel > A7: returns deleted fallback when id is not in Map and lookup is complete 0ms
+ ✓ src/features/chart/ui/ChartList/profileLabel.test.ts > profileLabel > A8: returns unknown fallback when id is not in Map and lookup is incomplete (D-M11-3) 0ms
+ ✓ src/features/chart/ui/ChartList/profileLabel.test.ts > profileLabel > A9: returns loading kind and loading text when lookup is loading and id is non-null 1ms
+ ✓ src/features/chart/ui/ChartList/profileLabel.test.ts > profileLabel > A10: returns unavailable kind and unavailable text when lookup is in error 0ms
+ ✓ src/features/chart/ui/ChartList/profileLabel.test.ts > profileLabel > buildChartItemAriaLabel formats aria-label template correctly 0ms
+ ✓ src/features/chart/ui/ChartList/ChartList.test.tsx > ChartList > keeps duplicate long profile names readable and tabs only to each calculation's link in API order 187ms
+ ✓ src/features/chart/ui/ChartList/ChartList.test.tsx > ChartList > A1: renders 'Xem lá số' link pointing to /app/charts/{id} for each item 10ms
+ ✓ src/features/chart/ui/ChartList/ChartList.test.tsx > ChartList > A2: renders calculatedAt as semantic time element matching formatCalculatedAt and dateTime ISO 10ms
+ ✓ src/features/chart/ui/ChartList/ChartList.test.tsx > ChartList > A3: renders HouseSystem badge correctly for Placidus and WholeSign 7ms
+ ✓ src/features/chart/ui/ChartList/ChartList.test.tsx > ChartList > A4: renders raw string for unknown houseSystem or 'Không rõ' for empty, without defaulting to Placidus 9ms
+ ✓ src/features/chart/ui/ChartList/ChartList.test.tsx > ChartList > A5: resolves and displays profile name from Map 6ms
+ ✓ src/features/chart/ui/ChartList/ChartList.test.tsx > ChartList > A6: displays deleted fallback when birthProfileId is null, even when lookup is loading 5ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+ ✓ src/features/chart/ui/ChartList/ChartList.test.tsx > ChartList > A7: displays deleted fallback when birthProfileId is not in Map and lookup is complete 5ms
+ ✓ src/features/chart/ui/ChartList/ChartList.test.tsx > ChartList > A8: displays unknown fallback when birthProfileId is not in Map and lookup is incomplete (D-M11-3) 5ms
+ ✓ src/features/chart/ui/ChartList/ChartList.test.tsx > ChartList > A9: displays loading skeleton when lookup is loading and birthProfileId is not null, without showing deleted label 10ms
+ ✓ src/features/chart/ui/ChartList/ChartList.test.tsx > ChartList > A10: displays unavailable fallback when lookup has error, while action link remains functional 5ms
+ ✓ src/features/chart/ui/ChartList/ChartList.test.tsx > ChartList > A11: sets accessible aria-label matching template for each label branch 10ms
+ ✓ src/features/chart/ui/ChartList/ChartList.test.tsx > ChartList > A12: adheres to semantic structure (list, listitem, h2 per item, link role, no nested buttons) 16ms
+ ✓ src/features/chart/ui/ChartList/ChartList.test.tsx > ChartList > A13: passes axe accessibility audit without violations 87ms
+ ✓ src/features/chart/ui/ChartList/ChartList.test.tsx > ChartList > A14: does not expose forbidden internal metadata (chartType, isHouseDataAvailable, engine, raw IDs) 7ms
+ ✓ src/features/chart/ui/ChartList/ChartList.test.tsx > ChartList > A15: renders nothing when items array is empty 2ms
+ ✓ src/pages/app/charts/page.test.tsx > ChartListPage > B1: renders exactly 6 skeleton cards with role='status' when loading 161ms
+ ✓ src/pages/app/charts/page.test.tsx > ChartListPage > B2: renders error state on initial failure and retries when clicking 'Thử lại' 143ms
+ ✓ src/pages/app/charts/page.test.tsx > ChartListPage > B3: renders 'Về trang đầu' button when error occurs on page > 1 and returns to page 1 158ms
+ ✓ src/pages/app/charts/page.test.tsx > ChartListPage > B4: renders empty state when total === 0 and links to /app/profiles without waiting for profiles 20ms
+ ✓ src/pages/app/charts/page.test.tsx > ChartListPage > B5: renders all items in API order with h1 'Lá số của tôi' 45ms
+ ✓ src/pages/app/charts/page.test.tsx > ChartListPage > B6: requests charts with exact keys {page: 1, pageSize: 12} and no userId/birthProfileId/sortBy 29ms
+ ✓ src/pages/app/charts/page.test.tsx > ChartListPage > B7: requests birth profiles with page=1 and pageSize=100 32ms
+ ✓ src/pages/app/charts/page.test.tsx > ChartListPage > B8: shows pagination controls when total > pageSize (13) and hides when total <= pageSize (12) 92ms
+ ✓ src/pages/app/charts/page.test.tsx > ChartListPage > uses server page size for both visibility and page count, keeping Tab order 179ms
+ ✓ src/pages/app/charts/page.test.tsx > ChartListPage > B9 & B11: verifies pagination 'Trước' disabled on page 1, and clicking 'Sau' fetches page 2 95ms
+ ✓ src/pages/app/charts/page.test.tsx > ChartListPage > B10: disables pagination buttons while switching page (isPlaceholderData) 126ms
+ ✓ src/pages/app/charts/page.test.tsx > ChartListPage > B12: displays chart list with 'Không tải được tên hồ sơ' when birth profile query fails with 500 32ms
+ ✓ src/pages/app/charts/page.test.tsx > ChartListPage > B13: does not show 'đã xoá' for item with profileId while profile query is loading, but null profileId shows 'đã xoá' 31ms
+ ✓ src/pages/app/charts/page.test.tsx > ChartListPage > B14: displays fullName when present and label when fullName is null 16ms
+ ✓ src/pages/app/charts/page.test.tsx > ChartListPage > B15: preserves cached list and shows warning Alert when background refetch fails 130ms
+ ✓ src/pages/app/charts/page.test.tsx > ChartListPage > B16: renders out-of-range empty state with 'Về trang cuối' button when items=[] but total>0 and page>1 127ms
+ ✓ src/pages/app/charts/page.test.tsx > ChartListPage > B17: renders raw badge text for unusual houseSystem without breaking page 18ms
+ ✓ src/pages/app/charts/page.test.tsx > ChartListPage > B18: renders stable formatted date and time dateTime attribute across re-renders 22ms
+
+ Test Files  3 passed (3)
+      Tests  41 passed (41)
+   Start at  15:37:46
+   Duration  11.91s (transform 2.04s, setup 5.92s, import 6.22s, tests 1.86s, environment 12.43s)
+
+exit=0 2026-12-30T15:37:58.4432202+07:00

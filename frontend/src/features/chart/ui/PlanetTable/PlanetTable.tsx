@@ -9,11 +9,15 @@ import { RETROGRADE_GLYPH, type GlyphLabel } from "../../model/labels";
 import { HouseBadge, PlanetGlyph, SignGlyph } from "../ChartBadges";
 import {
   getTableCellPadding,
+  SECTION_HEADING_CLASSES,
+  TABLE_CONTAINER_CLASSES,
+  TABLE_HEADER_ROW_CLASSES,
   TABLE_NUMERIC_FONT,
   type TableDensity,
 } from "../tableStyles";
 
 export interface PlanetTableProps {
+  id?: string;
   planets: PlanetVM[];
   houseDataAvailable: boolean;
   layout?: "table" | "cards";
@@ -30,6 +34,7 @@ export interface PlanetTableProps {
 }
 
 export function PlanetTable({
+  id,
   planets,
   houseDataAvailable,
   layout = "table",
@@ -45,10 +50,16 @@ export function PlanetTable({
 
   if (planets.length === 0) {
     return (
-      <section aria-labelledby={headingId} className={className}>
+      <section
+        id={id}
+        aria-labelledby={headingId}
+        className={cn("scroll-mt-[var(--chart-scroll-offset,80px)]", className)}
+      >
         <h2
           id={headingId}
-          className="mb-3 text-heading-sm font-semibold text-primary"
+          tabIndex={-1}
+          data-chart-section-heading={id}
+          className={cn("mb-3", SECTION_HEADING_CLASSES)}
         >
           Vị trí hành tinh
         </h2>
@@ -58,22 +69,28 @@ export function PlanetTable({
   }
 
   return (
-    <section aria-labelledby={headingId} className={className}>
+    <section
+      id={id}
+      aria-labelledby={headingId}
+      className={cn("scroll-mt-[var(--chart-scroll-offset,80px)]", className)}
+    >
       <h2
         id={headingId}
-        className="mb-3 text-heading-sm font-semibold text-primary"
+        tabIndex={-1}
+        data-chart-section-heading={id}
+        className={cn("mb-3", SECTION_HEADING_CLASSES)}
       >
         Vị trí hành tinh
       </h2>
 
       {layout === "table" ? (
-        <div className="overflow-x-auto">
-          <table className="w-full border-collapse text-left text-body-sm text-primary">
+        <div className={TABLE_CONTAINER_CLASSES}>
+          <table className="w-full border-collapse text-left text-body-md text-primary">
             <caption className="sr-only">
               Vị trí hành tinh — Natal Chart, {planets.length} hàng
             </caption>
             <thead>
-              <tr className="text-body-xs border-b border-subtle font-medium text-subtle uppercase">
+              <tr className={TABLE_HEADER_ROW_CLASSES}>
                 <th scope="col" className={cn(cellPadding, "text-left")}>
                   Hành tinh
                 </th>
@@ -93,7 +110,7 @@ export function PlanetTable({
                 </th>
               </tr>
             </thead>
-            <tbody>
+            <tbody className="divide-y divide-subtle">
               {planets.map((planet, index) => {
                 const isSelected = selectedKey === planet.key;
                 const isRelated = Boolean(relatedKeys?.has(planet.key));
@@ -108,9 +125,9 @@ export function PlanetTable({
                   <tr
                     key={`${planet.key}#${index}`}
                     className={cn(
-                      "border-b border-subtle transition-colors motion-reduce:transition-none",
+                      "transition-colors motion-reduce:transition-none",
                       isSelected
-                        ? "bg-surface-raised font-semibold"
+                        ? "bg-surface-raised font-semibold shadow-[inset_3px_0_0_var(--color-accent-action)]"
                         : isRelated
                           ? "bg-surface-raised/40 font-medium"
                           : "hover:bg-surface-hover/50",
@@ -118,7 +135,10 @@ export function PlanetTable({
                   >
                     <th
                       scope="row"
-                      className={cn(cellPadding, "font-medium text-primary")}
+                      className={cn(
+                        cellPadding,
+                        "py-1.5 font-medium text-primary",
+                      )}
                     >
                       {onSelect ? (
                         <button
@@ -144,7 +164,7 @@ export function PlanetTable({
                           }
                           aria-label={`Chọn ${planet.nameVi}`}
                           className={cn(
-                            "rounded inline-flex items-center text-left transition-colors motion-reduce:transition-none",
+                            "rounded inline-flex min-h-[44px] min-w-[44px] items-center py-1 text-left transition-colors motion-reduce:transition-none",
                             "focus:outline-none focus-visible:ring-2 focus-visible:ring-focus",
                             isSelected && "font-semibold",
                           )}
@@ -182,14 +202,14 @@ export function PlanetTable({
                     )}
                     <td className={cellPadding}>
                       {planet.isRetrograde ? (
-                        <span className="inline-flex items-center gap-1 text-accent-primary">
+                        <span className="inline-flex items-center gap-1 font-medium text-accent-action">
                           <span aria-hidden="true" className="font-display">
                             {RETROGRADE_GLYPH}
                           </span>
                           <span>Nghịch hành</span>
                         </span>
                       ) : (
-                        <span>
+                        <span className="text-secondary">
                           <span aria-hidden="true">—</span>
                           <span className="sr-only">Không nghịch hành</span>
                         </span>
@@ -223,10 +243,10 @@ export function PlanetTable({
                 padding="sm"
                 className={cn(
                   "flex flex-col gap-3 transition-colors motion-reduce:transition-none",
-                  isSelected && "bg-surface-raised ring-2 ring-accent-primary",
+                  isSelected && "bg-surface-raised ring-2 ring-accent-action",
                   isRelated &&
                     !isSelected &&
-                    "bg-surface-raised/40 ring-1 ring-accent-primary/60",
+                    "bg-surface-raised/40 ring-1 ring-accent-action/60",
                 )}
               >
                 <div className="flex items-center justify-between">
@@ -262,15 +282,15 @@ export function PlanetTable({
                   )}
                 </div>
 
-                <dl className="grid grid-cols-2 gap-2 text-body-sm sm:grid-cols-4">
+                <dl className="grid grid-cols-2 gap-2 text-body-md sm:grid-cols-4">
                   <div>
-                    <dt className="text-body-xs text-subtle">Cung</dt>
+                    <dt className="text-label text-secondary">Cung</dt>
                     <dd className="mt-0.5 font-medium text-primary">
                       <SignGlyph sign={planet.sign} />
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-body-xs text-subtle">Độ</dt>
+                    <dt className="text-label text-secondary">Độ</dt>
                     <dd
                       className={cn(
                         "mt-0.5 font-medium text-primary",
@@ -287,7 +307,7 @@ export function PlanetTable({
                   </div>
                   {houseDataAvailable && (
                     <div>
-                      <dt className="text-body-xs text-subtle">Nhà</dt>
+                      <dt className="text-label text-secondary">Nhà</dt>
                       <dd className="mt-0.5 font-medium text-primary">
                         {planet.houseNumber !== null ? (
                           <HouseBadge house={planet.houseNumber} />
@@ -303,17 +323,17 @@ export function PlanetTable({
                     </div>
                   )}
                   <div>
-                    <dt className="text-body-xs text-subtle">Nghịch hành</dt>
+                    <dt className="text-label text-secondary">Nghịch hành</dt>
                     <dd className="mt-0.5 font-medium text-primary">
                       {planet.isRetrograde ? (
-                        <span className="inline-flex items-center gap-1 text-accent-primary">
+                        <span className="inline-flex items-center gap-1 text-accent-action">
                           <span aria-hidden="true" className="font-display">
                             {RETROGRADE_GLYPH}
                           </span>
                           <span>Nghịch hành</span>
                         </span>
                       ) : (
-                        <span>
+                        <span className="text-secondary">
                           <span aria-hidden="true">—</span>
                           <span className="sr-only">Không nghịch hành</span>
                         </span>

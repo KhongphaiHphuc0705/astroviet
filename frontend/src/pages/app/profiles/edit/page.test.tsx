@@ -21,6 +21,7 @@ import BirthProfileEditPage from "./page";
 const renderPage = (initialEntries = ["/app/profiles/test-id/edit"]) => {
   return renderWithProviders(
     <Routes>
+      <Route path="/app/profiles" element={<p>Danh sách</p>} />
       <Route path="/app/profiles/:id/edit" element={<BirthProfileEditPage />} />
     </Routes>,
     { initialEntries },

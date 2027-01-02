@@ -1,0 +1,24 @@
+b80f7f1586754ed4c8a5750f5353fd5a2d7d333f base=aadd75108aaaf9d040bb372d75561ab1067fc5c6 2026-12-31T20:15:21.4104940+07:00 frontend> node reading.cjs
+before light 1440 W11 {"firstY":342.875,"width":362.65625,"overflow":0}
+before light 375 W11 {"firstY":490.6875,"width":343,"overflow":0}
+before light 320 W11 {"firstY":490.6875,"width":288,"overflow":0}
+before dark 1440 W11 {"firstY":342.875,"width":362.65625,"overflow":0}
+before dark 375 W11 {"firstY":490.6875,"width":343,"overflow":0}
+before dark 320 W11 {"firstY":490.6875,"width":288,"overflow":0}
+after light 1440 W11 {"firstY":352.875,"width":362.65625,"overflow":0,"gaps":[32,8,24,12,16,20],"minSeparatorGap":16,"dateAligned":true}
+after light 375 W11 {"firstY":422.6875,"width":343,"overflow":0,"gaps":[32,8,24,12,16,20],"minSeparatorGap":16,"dateAligned":true}
+after light 320 W11 {"firstY":474.6875,"width":288,"overflow":0,"gaps":[32,8,24,12,16,20],"minSeparatorGap":16,"dateAligned":true}
+after light W12 {"raw":76,"visible":75,"endsWithBlank":true}
+after light W17 Đang tải trang...
+after light 1440 W16 {"heading":["48px","56px"],"body":["20px","30px"],"gap":16,"arcs":160,"overflow":0} W16-router-light-1440.png 29770 609749ac603387bf9f76e44f1e72df70470ca499b62e31cc773dbf771a83d70c
+after light 375 W16 {"heading":["36px","44px"],"body":["18px","27px"],"gap":16,"arcs":0,"overflow":0} W16-router-light-375.png 14441 32307094eaba3b27f9e17047520ccf7a22c6d2db5c187f0f089e11ee6e0cc304
+after light 320 W16 {"heading":["36px","44px"],"body":["18px","27px"],"gap":16,"arcs":0,"overflow":0} W16-router-light-320.png 14706 42a9a9d75fb81c32561d90ab99bc846463c9957fa3bdbd0b7244cb3e762f2b2f
+after dark 1440 W11 {"firstY":352.875,"width":362.65625,"overflow":0,"gaps":[32,8,24,12,16,20],"minSeparatorGap":16,"dateAligned":true}
+after dark 375 W11 {"firstY":422.6875,"width":343,"overflow":0,"gaps":[32,8,24,12,16,20],"minSeparatorGap":16,"dateAligned":true}
+after dark 320 W11 {"firstY":474.6875,"width":288,"overflow":0,"gaps":[32,8,24,12,16,20],"minSeparatorGap":16,"dateAligned":true}
+after dark W12 {"raw":76,"visible":75,"endsWithBlank":true}
+after dark W17 Đang tải trang...
+after dark 1440 W16 {"heading":["48px","56px"],"body":["20px","30px"],"gap":16,"arcs":160,"overflow":0} W16-router-dark-1440.png 30855 95e69f8a6f561c71ad814662f3e2dd6dd4f11d3303bc244331d981f639e5ff94
+after dark 375 W16 {"heading":["36px","44px"],"body":["18px","27px"],"gap":16,"arcs":0,"overflow":0} W16-router-dark-375.png 14654 5029cc4aebc3229db1b831b20b7595721d9dba2f999cfc740af1fbd859a5f55d
+after dark 320 W16 {"heading":["36px","44px"],"body":["18px","27px"],"gap":16,"arcs":0,"overflow":0} W16-router-dark-320.png 14639 113c0dd5b1033423baa7e5838710823f3a03ac6a54a73fe57e40c0ff25533279
+exit=0 2026-12-31T20:15:41.6089410+07:00

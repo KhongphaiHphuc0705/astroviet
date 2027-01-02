@@ -1,0 +1,11 @@
+theme,width,wrapperHeight,passwordHeight,eyeWidth,eyeHeight,after,before,inputWidth,overflow,ringWidth,ringColor,ringStyle,hideWidth,hideHeight
+"light",375,46,44,44,44,"none","none",255,0,"2px","rgb(59, 76, 140)","solid",44,44
+"light",320,46,44,44,44,"none","none",200,0,"2px","rgb(59, 76, 140)","solid",44,44
+"light",768,46,44,44,44,"none","none",608,0,"2px","rgb(59, 76, 140)","solid",44,44
+"light",1024,46,44,44,44,"none","none",624,0,"2px","rgb(59, 76, 140)","solid",44,44
+"light",1440,46,44,44,44,"none","none",624,0,"2px","rgb(59, 76, 140)","solid",44,44
+"dark",375,46,44,44,44,"none","none",255,0,"2px","rgb(168, 182, 232)","solid",44,44
+"dark",320,46,44,44,44,"none","none",200,0,"2px","rgb(168, 182, 232)","solid",44,44
+"dark",768,46,44,44,44,"none","none",608,0,"2px","rgb(168, 182, 232)","solid",44,44
+"dark",1024,46,44,44,44,"none","none",624,0,"2px","rgb(168, 182, 232)","solid",44,44
+"dark",1440,46,44,44,44,"none","none",624,0,"2px","rgb(168, 182, 232)","solid",44,44

@@ -1,0 +1,42 @@
+
+> frontend@0.5.0 test
+> vitest run --passWithNoTests src/app/styles/typography-utilities.test.ts
+
+The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
+
+ RUN  v4.1.12 <sandbox>/clean/frontend
+
+ ❯ src/app/styles/typography-utilities.test.ts (5 tests | 1 failed) 378ms
+     × uses configured font sizes in application sources 343ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/app/styles/typography-utilities.test.ts > Typography utilities > uses configured font sizes in application sources
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "typography-negative-probe.ts → text-heading-missing",
++   "typography-negative-probe.ts → text-h3",
++ ]
+
+ ❯ src/app/styles/typography-utilities.test.ts:39:20
+     37|       for (const name of unknownSizes(source)) issues.push(file + " → …
+     38|     }
+     39|     expect(issues).toEqual([]);
+       |                    ^
+     40|   });
+     41|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  20:40:16
+   Duration  7.47s (transform 172ms, setup 1.64s, import 89ms, tests 378ms, environment 4.32s)
+
+exit=1 2026-12-29T20:40:24.5749258+07:00

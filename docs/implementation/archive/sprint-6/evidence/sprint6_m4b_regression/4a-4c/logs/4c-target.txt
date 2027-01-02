@@ -1,0 +1,211 @@
+2026-12-30T10:13:22.3247869+07:00 > npm run test -- src/pages/app/profiles src/features/birth-profile/ui/BirthProfileForm src/features/chart/ui/CalculateChartDialog src/shared/ui/Modal src/widgets/app-layout --reporter=verbose
+
+> frontend@0.5.0 test
+> vitest run --passWithNoTests src/pages/app/profiles src/features/birth-profile/ui/BirthProfileForm src/features/chart/ui/CalculateChartDialog src/shared/ui/Modal src/widgets/app-layout --reporter=verbose
+
+The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
+
+ RUN  v4.1.12 <work>/frontend
+
+ ✓ src/widgets/app-layout/AppLayout.test.tsx > AppLayout > renders app layout and dual nav landmarks 340ms
+ ✓ src/widgets/app-layout/AppLayout.test.tsx > AppLayout > can toggle mobile drawer and close via overlay 127ms
+ ✓ src/widgets/app-layout/AppLayout.test.tsx > AppLayout > traps both Tab directions, restores focus and releases the scroll lock 332ms
+ ✓ src/widgets/app-layout/AppLayout.test.tsx > AppLayout > handles Escape only in the top portal, keeping the drawer open 605ms
+ ✓ src/widgets/app-layout/AppLayout.test.tsx > AppLayout > can toggle mobile drawer 44ms
+ ✓ src/widgets/app-layout/AppLayout.test.tsx > AppLayout > renders fallback header actions when no headerActions prop is provided 20ms
+ ✓ src/widgets/app-layout/AppLayout.test.tsx > AppLayout > renders provided headerActions and hides fallback 19ms
+ ✓ src/widgets/app-layout/AppLayout.test.tsx > AppLayout > renders Hồ sơ sinh link in desktop nav landmark 25ms
+ ✓ src/widgets/app-layout/AppLayout.test.tsx > AppLayout > renders Hồ sơ sinh link in mobile nav landmark 66ms
+ ✓ src/widgets/app-layout/AppLayout.test.tsx > AppLayout > navigates to /app/profiles when clicking desktop Hồ sơ sinh link 37ms
+ ✓ src/widgets/app-layout/AppLayout.test.tsx > AppLayout > navigates to /app/profiles and closes drawer when clicking mobile Hồ sơ sinh link 76ms
+ ✓ src/widgets/app-layout/AppLayout.test.tsx > AppLayout > marks only the matching branch at /app and names collapsed icons 150ms
+ ✓ src/widgets/app-layout/AppLayout.test.tsx > AppLayout > marks only the matching branch at /app/profiles and names collapsed icons 154ms
+ ✓ src/widgets/app-layout/AppLayout.test.tsx > AppLayout > marks only the matching branch at /app/profiles/new and names collapsed icons 141ms
+ ✓ src/widgets/app-layout/AppLayout.test.tsx > AppLayout > marks only the matching branch at /app/profiles/123/edit and names collapsed icons 147ms
+ ✓ src/widgets/app-layout/AppLayout.test.tsx > AppLayout > marks only the matching branch at /app/charts/123 and names collapsed icons 144ms
+ ✓ src/widgets/app-layout/AppLayout.test.tsx > AppLayout > marks only the matching branch at /app/settings and names collapsed icons 152ms
+ ✓ src/widgets/app-layout/AppLayout.test.tsx > AppLayout > L1: renders Lá số của tôi link in desktop nav landmark 27ms
+ ✓ src/widgets/app-layout/AppLayout.test.tsx > AppLayout > L2: renders Lá số của tôi link in mobile nav landmark 71ms
+ ✓ src/widgets/app-layout/AppLayout.test.tsx > AppLayout > L3: navigates to /app/charts when clicking desktop Lá số của tôi link 40ms
+ ✓ src/widgets/app-layout/AppLayout.test.tsx > AppLayout > L4: navigates to /app/charts and closes drawer when clicking mobile Lá số của tôi link 87ms
+ ✓ src/widgets/app-layout/AppLayout.test.tsx > AppLayout > L5: sets aria-current='page' and active styles on Lá số của tôi link at /app/charts 24ms
+ ✓ src/widgets/app-layout/AppLayout.test.tsx > AppLayout > L6: sets aria-current='page' on Lá số của tôi link at /app/charts/<uuid> due to prefix match 27ms
+ ✓ src/widgets/app-layout/AppLayout.test.tsx > AppLayout > L7: does not set aria-current on Lá số của tôi link when at /app/profiles 25ms
+ ✓ src/widgets/app-layout/AppLayout.test.tsx > AppLayout > S6.1.3: renders shared footer with AGPL source link and GeoNames attribution 30ms
+ ✓ src/widgets/app-layout/AppLayout.test.tsx > AppLayout > S6.3.5b: renders sticky 64px solid header with 44px Menu button, full static brand, and routes the KG-S6-12 dashboard link to /app 37ms
+ ✓ src/pages/app/profiles/new/page.test.tsx > BirthProfileCreatePage > handles successful creation, shows alert and navigates away 1097ms
+ ✓ src/pages/app/profiles/new/page.test.tsx > BirthProfileCreatePage > handles creation failure and shows error alert 502ms
+ ✓ src/pages/app/profiles/page.test.tsx > BirthProfilesPage > renders loading state initially 372ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+ ✓ src/pages/app/profiles/page.test.tsx > BirthProfilesPage > keeps all 1 profiles and action targets in order 265ms
+ ✓ src/features/chart/ui/CalculateChartDialog/CalculateChartDialog.test.tsx > CalculateChartDialog (F4-M3.1 / Group D) > D1: opens dialog with title, target displayName in description, and Placidus checked by default 313ms
+ ✓ src/features/chart/ui/CalculateChartDialog/CalculateChartDialog.test.tsx > CalculateChartDialog (F4-M3.1 / Group D) > D2: selecting Whole Sign checks Whole Sign and unchecks Placidus 189ms
+ ✓ src/features/chart/ui/CalculateChartDialog/CalculateChartDialog.test.tsx > CalculateChartDialog (F4-M3.1 / Group D) > D3: default submit sends POST with save=true, Placidus enum, profileId, and empty optional points 183ms
+ ✓ src/features/chart/ui/CalculateChartDialog/CalculateChartDialog.test.tsx > CalculateChartDialog (F4-M3.1 / Group D) > D4: selecting Whole Sign sends WholeSign enum in payload 141ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+ ✓ src/features/chart/ui/CalculateChartDialog/CalculateChartDialog.test.tsx > CalculateChartDialog (F4-M3.1 / Group D) > D5: pending state sets aria-busy on submit, shows live status, disables Hủy and prevents double submit 103ms
+ ✓ src/features/birth-profile/ui/BirthProfileForm/BirthProfileForm.test.tsx > BirthProfileForm Integration > announces both steps, preserves unknown time on back and focuses errors in field order 1188ms
+ ✓ src/features/chart/ui/CalculateChartDialog/CalculateChartDialog.test.tsx > CalculateChartDialog (F4-M3.1 / Group D) > D6: pending state ignores Escape key, overlay click, and close button 144ms
+ ✓ src/pages/app/profiles/page.test.tsx > BirthProfilesPage > keeps all 6 profiles and action targets in order 832ms
+ ✓ src/features/chart/ui/CalculateChartDialog/CalculateChartDialog.test.tsx > CalculateChartDialog (F4-M3.1 / Group D) > D7: renders notice when isBirthTimeKnown=false with 'có thể'; omits notice when true 137ms
+ ✓ src/features/chart/ui/CalculateChartDialog/CalculateChartDialog.test.tsx > CalculateChartDialog (F4-M3.1 / Group D) > D8: handles 422 INVALID_DATETIME showing mapped error, retaining WholeSign, changing button to 'Thử lại' 266ms
+ ✓ src/features/chart/ui/CalculateChartDialog/CalculateChartDialog.test.tsx > CalculateChartDialog (F4-M3.1 / Group D) > D9: retry after error succeeds and navigates to chart page 133ms
+stderr | src/features/chart/ui/CalculateChartDialog/CalculateChartDialog.test.tsx > CalculateChartDialog (F4-M3.1 / Group D) > keeps the selected system and retry on HTTP 0 or disconnect
+[reportError] (TanStack Query Mutation) ApiError: Network Error
+    at <work>/frontend/src/shared/api/client.ts:85:22
+    at async Axios.request (file:///<work>/frontend/node_modules/axios/lib/core/Axios.js:77:14)
+    at async createNatalChart (<work>/frontend/src/features/chart/api/createNatalChart.ts:9:20)
+    at Axios.request (file:///<work>/frontend/node_modules/axios/lib/core/Axios.js:83:43)
+    at async createNatalChart (<work>/frontend/src/features/chart/api/createNatalChart.ts:9:20) {
+  status: 500,
+  errorCode: 'UNKNOWN_ERROR',
+  title: 'Network Error',
+  detail: undefined,
+  fieldErrors: undefined,
+  retryAfter: undefined
+}
+
+stderr | src/features/chart/ui/CalculateChartDialog/CalculateChartDialog.test.tsx > CalculateChartDialog (F4-M3.1 / Group D) > keeps the selected system and retry on HTTP 0 or disconnect
+[reportError] (error-messages) Error: Unmapped errorCode: UNKNOWN_ERROR
+    at getErrorMessage (<work>/frontend/src/shared/lib/error-messages.ts:50:7)
+    at <work>/frontend/src/features/chart/ui/CalculateChartDialog/CalculateChartDialog.tsx:64:12
+    at updateMemo (<work>\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:9179:19)
+    at Object.useMemo (<work>\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:29154:18)
+    at process.env.NODE_ENV.exports.useMemo (<work>\frontend\node_modules\react\cjs\react.development.js:1297:34)
+    at CalculateChartDialog (<work>/frontend/src/features/chart/ui/CalculateChartDialog/CalculateChartDialog.tsx:59:24)
+    at Object.react_stack_bottom_frame (<work>\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:28571:20)
+    at renderWithHooks (<work>\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:8030:22)
+    at updateFunctionComponent (<work>\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:10569:19)
+    at beginWork (<work>\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:12205:18)
+
+ ✓ src/features/chart/ui/CalculateChartDialog/CalculateChartDialog.test.tsx > CalculateChartDialog (F4-M3.1 / Group D) > keeps the selected system and retry on HTTP 429 or disconnect 130ms
+stderr | src/features/chart/ui/CalculateChartDialog/CalculateChartDialog.test.tsx > CalculateChartDialog (F4-M3.1 / Group D) > D10: 500 INTERNAL_SERVER_ERROR displays generic fallback message without raw Backend error
+[reportError] (TanStack Query Mutation) ApiError: Request failed with status code 500
+    at <work>/frontend/src/shared/api/client.ts:85:22
+    at async Axios.request (file:///<work>/frontend/node_modules/axios/lib/core/Axios.js:77:14)
+    at async createNatalChart (<work>/frontend/src/features/chart/api/createNatalChart.ts:9:20)
+    at Axios.request (file:///<work>/frontend/node_modules/axios/lib/core/Axios.js:83:43)
+    at async createNatalChart (<work>/frontend/src/features/chart/api/createNatalChart.ts:9:20) {
+  status: 500,
+  errorCode: 'INTERNAL_SERVER_ERROR',
+  title: 'Request failed with status code 500',
+  detail: undefined,
+  fieldErrors: undefined,
+  retryAfter: undefined
+}
+
+stderr | src/features/chart/ui/CalculateChartDialog/CalculateChartDialog.test.tsx > CalculateChartDialog (F4-M3.1 / Group D) > D10: 500 INTERNAL_SERVER_ERROR displays generic fallback message without raw Backend error
+[reportError] (error-messages) Error: Unmapped errorCode: INTERNAL_SERVER_ERROR
+    at getErrorMessage (<work>/frontend/src/shared/lib/error-messages.ts:50:7)
+    at <work>/frontend/src/features/chart/ui/CalculateChartDialog/CalculateChartDialog.tsx:64:12
+    at updateMemo (<work>\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:9179:19)
+    at Object.useMemo (<work>\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:29154:18)
+    at process.env.NODE_ENV.exports.useMemo (<work>\frontend\node_modules\react\cjs\react.development.js:1297:34)
+    at CalculateChartDialog (<work>/frontend/src/features/chart/ui/CalculateChartDialog/CalculateChartDialog.tsx:59:24)
+    at Object.react_stack_bottom_frame (<work>\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:28571:20)
+    at renderWithHooks (<work>\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:8030:22)
+    at updateFunctionComponent (<work>\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:10569:19)
+    at beginWork (<work>\frontend\node_modules\react-dom\cjs\react-dom-client.development.js:12205:18)
+
+ ✓ src/features/chart/ui/CalculateChartDialog/CalculateChartDialog.test.tsx > CalculateChartDialog (F4-M3.1 / Group D) > keeps the selected system and retry on HTTP 0 or disconnect 140ms
+ ✓ src/features/chart/ui/CalculateChartDialog/CalculateChartDialog.test.tsx > CalculateChartDialog (F4-M3.1 / Group D) > D10: 500 INTERNAL_SERVER_ERROR displays generic fallback message without raw Backend error 80ms
+ ✓ src/features/chart/ui/CalculateChartDialog/CalculateChartDialog.test.tsx > CalculateChartDialog (F4-M3.1 / Group D) > D11: successful calculation navigates using chart.id from response (distinct from profile id) 48ms
+ ✓ src/features/chart/ui/CalculateChartDialog/CalculateChartDialog.test.tsx > CalculateChartDialog (F4-M3.1 / Group D) > D12: invalid chart id in response does not navigate, shows danger Alert, and calls reportError 93ms
+ ✓ src/features/chart/ui/CalculateChartDialog/CalculateChartDialog.test.tsx > CalculateChartDialog (F4-M3.1 / Group D) > D13: clicking Hủy when idle invokes onClose 48ms
+ ✓ src/features/birth-profile/ui/BirthProfileForm/BirthProfileForm.test.tsx > BirthProfileForm Integration > handles birth time toggle correctly (Case A and B) 1121ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+ ✓ src/features/chart/ui/CalculateChartDialog/CalculateChartDialog.test.tsx > CalculateChartDialog (F4-M3.1 / Group D) > D14: unmounting and remounting with a different profile resets selection and error 156ms
+ ✓ src/pages/app/profiles/page.test.tsx > BirthProfilesPage > keeps all 10 profiles and action targets in order 1376ms
+ ✓ src/pages/app/profiles/page.test.tsx > BirthProfilesPage > renders error state when fetch fails 78ms
+ ✓ src/features/chart/ui/CalculateChartDialog/CalculateChartDialog.test.tsx > CalculateChartDialog (F4-M3.1 / Group D) > D15: passes accessibility check with vitest-axe 301ms
+ ✓ src/pages/app/profiles/page.test.tsx > BirthProfilesPage > renders empty state if no profiles 61ms
+ ✓ src/features/birth-profile/ui/BirthProfileForm/BirthProfileForm.test.tsx > BirthProfileForm Integration > clears selected location when birthDate is changed (OQ-2) 523ms
+ ✓ src/pages/app/profiles/page.test.tsx > BirthProfilesPage > renders list of profiles and handles pagination 206ms
+ ✓ src/pages/app/profiles/page.test.tsx > BirthProfilesPage > handles deletion flow correctly and shows label in modal 267ms
+ ✓ src/features/birth-profile/ui/BirthProfileForm/BirthProfileForm.test.tsx > BirthProfileForm Integration > valid submit - correctly collects all fields 500ms
+ ✓ src/pages/app/profiles/page.test.tsx > BirthProfilesPage > handles deletion cancellation 213ms
+stderr | src/pages/app/profiles/page.test.tsx > BirthProfilesPage > prevents duplicate delete but preserves Escape while pending
+[reportError] (TanStack Query Mutation) ApiError: Request failed with status code 500
+    at <work>/frontend/src/shared/api/client.ts:85:22
+    at async Axios.request (file:///<work>/frontend/node_modules/axios/lib/core/Axios.js:77:14)
+    at async deleteBirthProfile (<work>/frontend/src/features/birth-profile/api/deleteBirthProfile.ts:4:3)
+    at Axios.request (file:///<work>/frontend/node_modules/axios/lib/core/Axios.js:83:43)
+    at async deleteBirthProfile (<work>/frontend/src/features/birth-profile/api/deleteBirthProfile.ts:4:3) {
+  status: 500,
+  errorCode: 'UNKNOWN_ERROR',
+  title: 'Request failed with status code 500',
+  detail: undefined,
+  fieldErrors: undefined,
+  retryAfter: undefined
+}
+
+ ✓ src/pages/app/profiles/page.test.tsx > BirthProfilesPage > prevents duplicate delete but preserves Escape while pending 456ms
+stderr | src/pages/app/profiles/page.test.tsx > BirthProfilesPage > handles deletion failure
+[reportError] (TanStack Query Mutation) ApiError: Request failed with status code 500
+    at <work>/frontend/src/shared/api/client.ts:85:22
+    at async Axios.request (file:///<work>/frontend/node_modules/axios/lib/core/Axios.js:77:14)
+    at async deleteBirthProfile (<work>/frontend/src/features/birth-profile/api/deleteBirthProfile.ts:4:3)
+    at Axios.request (file:///<work>/frontend/node_modules/axios/lib/core/Axios.js:83:43)
+    at async deleteBirthProfile (<work>/frontend/src/features/birth-profile/api/deleteBirthProfile.ts:4:3) {
+  status: 500,
+  errorCode: 'UNKNOWN_ERROR',
+  title: 'Request failed with status code 500',
+  detail: undefined,
+  fieldErrors: undefined,
+  retryAfter: undefined
+}
+
+ ✓ src/features/birth-profile/ui/BirthProfileForm/BirthProfileForm.test.tsx > BirthProfileForm Integration > displays field-level error messages for empty fields 855ms
+ ✓ src/pages/app/profiles/page.test.tsx > BirthProfilesPage > handles deletion failure 280ms
+ ✓ src/features/birth-profile/ui/BirthProfileForm/BirthProfileForm.test.tsx > BirthProfileForm Integration > initializes form correctly in edit mode (with defaultValues) 164ms
+ ✓ src/pages/app/profiles/page.test.tsx > BirthProfilesPage > automatically retreats to previous page if last item on current page is deleted 632ms
+ ✓ src/features/birth-profile/ui/BirthProfileForm/BirthProfileForm.test.tsx > BirthProfileForm Integration > retains input values when clicking Back from step 2 to step 1 595ms
+ ✓ src/pages/app/profiles/page.test.tsx > BirthProfilesPage > navigates to previous page when clicking Prev 221ms
+ ✓ src/pages/app/profiles/page.test.tsx > BirthProfilesPage > calls refetch when clicking Retry on list error 151ms
+ ✓ src/pages/app/profiles/page.test.tsx > BirthProfilesPage > navigates to new profile page when clicking Create in empty state 135ms
+ ✓ src/pages/app/profiles/page.test.tsx > BirthProfilesPage > Group P: Calculate Chart Action Integration (F4-M3.2) > P1: renders 'Tính lá số' button on each profile card 95ms
+ ✓ src/pages/app/profiles/page.test.tsx > BirthProfilesPage > Group P: Calculate Chart Action Integration (F4-M3.2) > P2: opens CalculateChartDialog with correct profile name when clicked 165ms
+ ✓ src/pages/app/profiles/page.test.tsx > BirthProfilesPage > Group P: Calculate Chart Action Integration (F4-M3.2) > P3: displays unknown time notice in dialog when profile has isBirthTimeKnown: false 128ms
+ ✓ src/pages/app/profiles/page.test.tsx > BirthProfilesPage > Group P: Calculate Chart Action Integration (F4-M3.2) > P4: preserves existing 'Sửa' and 'Xóa' actions functionality alongside new button 108ms
+ ✓ src/pages/app/profiles/page.test.tsx > BirthProfilesPage > Group P: Calculate Chart Action Integration (F4-M3.2) > P5: closes dialog on Cancel and resets to Placidus upon reopening 306ms
+ ✓ src/features/birth-profile/ui/BirthProfileForm/LocationSearchField.test.tsx > LocationSearchField > is disabled when birthDate is empty or invalid 271ms
+ ✓ src/features/birth-profile/ui/BirthProfileForm/LocationSearchField.test.tsx > LocationSearchField > is enabled when birthDate is valid 17ms
+ ✓ src/features/birth-profile/ui/BirthProfileForm/LocationSearchField.test.tsx > LocationSearchField > debounce search and show suggestions 274ms
+ ✓ src/features/birth-profile/ui/BirthProfileForm/LocationSearchField.test.tsx > LocationSearchField > shows empty state when no results found 99ms
+ ✓ src/features/birth-profile/ui/BirthProfileForm/LocationSearchField.test.tsx > LocationSearchField > selects a location and displays the read-only view 185ms
+ ✓ src/features/birth-profile/ui/BirthProfileForm/LocationSearchField.test.tsx > LocationSearchField > selects a location using keyboard navigation 203ms
+ ✓ src/features/birth-profile/ui/BirthProfileForm/LocationSearchField.test.tsx > LocationSearchField > displays error alert and allows retry 164ms
+ ✓ src/features/birth-profile/ui/BirthProfileForm/LocationSearchField.test.tsx > LocationSearchField > closes dropdown on click outside 144ms
+ ✓ src/features/birth-profile/ui/BirthProfileForm/LocationSearchField.test.tsx > LocationSearchField > resets to search mode when clicking Đổi địa điểm 251ms
+ ✓ src/shared/ui/Modal/Modal.test.tsx > Modal > mirrors only its caller's App scope into the shared portal 248ms
+ ✓ src/shared/ui/Modal/Modal.test.tsx > Modal > renders when isOpen is true 21ms
+ ✓ src/shared/ui/Modal/Modal.test.tsx > Modal > does not render when isOpen is false initially 6ms
+ ✓ src/shared/ui/Modal/Modal.test.tsx > Modal > calls onClose when overlay is clicked 20ms
+ ✓ src/shared/ui/Modal/Modal.test.tsx > Modal > does not call onClose on overlay click if closeOnOverlayClick is false 20ms
+ ✓ src/shared/ui/Modal/Modal.test.tsx > Modal > calls onClose when close button is clicked 13ms
+ ✓ src/shared/ui/Modal/Modal.test.tsx > Modal > calls onClose when Esc is pressed 19ms
+ ✓ src/shared/ui/Modal/Modal.test.tsx > Modal > delays unmount for exit animation 362ms
+ ✓ src/shared/ui/Modal/Modal.test.tsx > Modal > traps focus within the modal using Tab and Shift+Tab 248ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+ ✓ src/shared/ui/Modal/Modal.test.tsx > Modal > restores focus to previous active element on close 513ms
+ ✓ src/features/birth-profile/ui/BirthProfileForm/schema.test.ts > birthProfileFormSchema > passes with known birth time and valid time string 37ms
+ ✓ src/features/birth-profile/ui/BirthProfileForm/schema.test.ts > birthProfileFormSchema > passes with unknown birth time and null birthTime 6ms
+ ✓ src/features/birth-profile/ui/BirthProfileForm/schema.test.ts > birthProfileFormSchema > fails if fullName is missing 15ms
+ ✓ src/features/birth-profile/ui/BirthProfileForm/schema.test.ts > birthProfileFormSchema > fails if birthDate is invalid format 3ms
+ ✓ src/shared/ui/Modal/Modal.test.tsx > Modal > passes accessibility check 947ms
+ ✓ src/features/birth-profile/ui/BirthProfileForm/schema.test.ts > birthProfileFormSchema > fails INV-BP1: known birth time but missing time 6ms
+ ✓ src/features/birth-profile/ui/BirthProfileForm/schema.test.ts > birthProfileFormSchema > fails INV-BP1: unknown birth time but has time 4ms
+ ✓ src/features/birth-profile/ui/BirthProfileForm/schema.test.ts > birthProfileFormSchema > fails if birthLocation is missing 3ms
+ ✓ src/features/birth-profile/ui/BirthProfileForm/mapper.test.ts > mapper - toFormValues > maps flat BirthProfile into nested BirthProfileFormValues 12ms
+ ✓ src/features/birth-profile/ui/BirthProfileForm/mapper.test.ts > mapper - toFormValues > handles null fullName and birthTime 3ms
+ ✓ src/pages/app/profiles/edit/page.test.tsx > BirthProfileEditPage > shows skeleton while loading 151ms
+ ✓ src/pages/app/profiles/edit/page.test.tsx > BirthProfileEditPage > shows error state when profile fails to load 70ms
+ ✓ src/pages/app/profiles/edit/page.test.tsx > BirthProfileEditPage > populates form with data and handles successful update 366ms
+ ✓ src/pages/app/profiles/edit/page.test.tsx > BirthProfileEditPage > handles update failure and shows error alert 156ms
+
+ Test Files  10 passed (10)
+      Tests  105 passed (105)
+   Start at  10:13:24
+   Duration  37.66s (transform 6.44s, setup 29.84s, import 42.22s, tests 23.52s, environment 68.49s)
+
+exit=0 2026-12-30T10:14:02.6420794+07:00

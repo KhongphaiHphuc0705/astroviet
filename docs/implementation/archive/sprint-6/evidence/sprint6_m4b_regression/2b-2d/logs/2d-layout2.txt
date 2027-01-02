@@ -1,0 +1,23 @@
+2026-12-29T21:13:25.6131853+07:00 frontend> npm run test:e2e -- e2e/layout.spec.ts --reporter=list --retries=0
+
+> frontend@0.5.0 test:e2e
+> playwright test e2e/layout.spec.ts --reporter=list --retries=0
+
+[WebServer] (node:34796) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:22312) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
+
+Running 5 tests using 1 worker
+
+(node:29248) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [chromium] › e2e\layout.spec.ts:4:3 › Layout Foundations (M4) › AppLayout sidebar collapses on mobile (3.3s)
+  ok 2 [chromium] › e2e\layout.spec.ts:36:3 › Layout Foundations (M4) › SkipLink becomes visible on focus and focuses main content (2.2s)
+  ok 3 [chromium] › e2e\layout.spec.ts:61:3 › Layout Foundations (M4) › S6.1.3: shared footer exposes AGPL source link and GeoNames attribution (1.5s)
+  ok 4 [chromium] › e2e\layout.spec.ts:98:1 › S6.4b.2c dashboard link keeps the SPA document and exactly one active item (7.6s)
+  ok 5 [chromium] › e2e\layout.spec.ts:124:1 › S6.4b.2d drawer traps focus and restores Menu, route and desktop focus (8.1s)
+
+  5 passed (31.9s)
+exit=0 2026-12-29T21:14:01.2435183+07:00

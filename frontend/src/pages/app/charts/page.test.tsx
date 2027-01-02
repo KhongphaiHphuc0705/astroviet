@@ -314,6 +314,45 @@ describe("ChartListPage", () => {
     expect(screen.getByText("Trang 1 / 2")).toBeInTheDocument();
   });
 
+  it("uses server page size for both visibility and page count, keeping Tab order", async () => {
+    const user = userEvent.setup();
+    server.use(
+      mockListCharts(({ request }) => {
+        const page = Number(new URL(request.url).searchParams.get("page"));
+        const items =
+          page === 1
+            ? [createMockChart("a"), createMockChart("b")]
+            : [createMockChart("c")];
+        return HttpResponse.json({ items, total: 3, page, pageSize: 2 });
+      }),
+      mockListBirthProfiles(() =>
+        HttpResponse.json({ items: [], total: 0, page: 1, pageSize: 100 }),
+      ),
+    );
+    renderWithProviders(<ChartListPage />);
+    const next = await screen.findByRole("button", { name: "Sau" });
+    expect(screen.getByText("Trang 1 / 2")).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+    for (const link of screen.getAllByRole("link")) {
+      await user.tab();
+      expect(link).toHaveFocus();
+    }
+    await user.tab();
+    expect(next).toHaveFocus();
+    await user.keyboard("{Enter}");
+    await waitFor(() =>
+      expect(screen.getByRole("link")).toHaveAttribute("href", "/app/charts/c"),
+    );
+    expect(screen.getByText("Trang 2 / 2")).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+    expect(next).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Trước" })).toBeEnabled();
+  });
+
   it("B9 & B11: verifies pagination 'Trước' disabled on page 1, and clicking 'Sau' fetches page 2", async () => {
     server.use(
       mockListCharts(({ request }) => {
@@ -498,7 +537,7 @@ describe("ChartListPage", () => {
     server.use(
       mockListCharts(() => {
         fetchCount++;
-        if (fetchCount > 1) {
+        if (fetchCount === 2) {
           return new HttpResponse(null, { status: 500 });
         }
         return HttpResponse.json({
@@ -536,6 +575,15 @@ describe("ChartListPage", () => {
     ).toBeInTheDocument();
     // Verify cached items are still preserved
     expect(screen.getByText("Nguyễn Văn A")).toBeInTheDocument();
+    const user = userEvent.setup();
+    await user.tab();
+    expect(screen.getByRole("button", { name: "Thử lại" })).toHaveFocus();
+    await user.keyboard("{Enter}");
+    await waitFor(() =>
+      expect(screen.queryByRole("alert")).not.toBeInTheDocument(),
+    );
+    expect(fetchCount).toBe(3);
+    expect(screen.getByRole("link")).toHaveAttribute("href", "/app/charts/c-1");
   });
 
   it("B16: renders out-of-range empty state with 'Về trang cuối' button when items=[] but total>0 and page>1", async () => {

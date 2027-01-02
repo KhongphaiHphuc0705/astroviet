@@ -1,0 +1,11 @@
+theme,width,wrapperHeight,passwordHeight,eyeWidth,eyeHeight,after,before
+"light",375,37,35,30,18,"none","none"
+"light",320,37,35,30,18,"none","none"
+"light",768,37,35,30,18,"none","none"
+"light",1024,37,35,30,18,"none","none"
+"light",1440,37,35,30,18,"none","none"
+"dark",375,37,35,30,18,"none","none"
+"dark",320,37,35,30,18,"none","none"
+"dark",768,37,35,30,18,"none","none"
+"dark",1024,37,35,30,18,"none","none"
+"dark",1440,37,35,30,18,"none","none"

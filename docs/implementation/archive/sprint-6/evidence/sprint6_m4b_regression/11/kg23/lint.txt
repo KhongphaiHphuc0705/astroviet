@@ -1,0 +1,7 @@
+base=b80f7f1586754ed4c8a5750f5353fd5a2d7d333f + KG-S6-23 source.csv cwd=frontend Windows Node v22.18.0 npm 10.9.3 CI=true (local)
+2026-12-31T20:38:16.6652779+07:00 > npm run lint
+
+> frontend@0.5.0 lint
+> eslint .
+
+exit=0 2026-12-31T20:40:30.2335439+07:00

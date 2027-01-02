@@ -91,7 +91,18 @@ test.describe("Birth Profile CRUD Flow", () => {
     await expect(page.getByText("Hồ sơ E2E Test")).toBeVisible();
 
     // Click "Sửa" on the profile card
-    await page.getByRole("link", { name: "Sửa" }).first().click();
+    const calculate = page.getByRole("button", {
+      name: "Tính lá số cho hồ sơ Hồ sơ E2E Test",
+      exact: true,
+    });
+    await calculate.click();
+    const dialog = page.getByRole("dialog", { name: "Tính lá số" });
+    await expect(dialog).toContainText("Hồ sơ E2E Test");
+    await page.keyboard.press("Escape");
+    await expect(calculate).toBeFocused();
+    await page
+      .getByRole("link", { name: "Sửa hồ sơ Hồ sơ E2E Test", exact: true })
+      .click();
 
     await page.waitForURL("**/app/profiles/*/edit");
 
@@ -120,14 +131,26 @@ test.describe("Birth Profile CRUD Flow", () => {
   });
 
   test("4. Delete the profile", async () => {
-    await page.getByRole("button", { name: "Xóa" }).first().click();
+    const remove = page.getByRole("button", {
+      name: "Xóa hồ sơ Hồ sơ E2E Test (Đã sửa)",
+      exact: true,
+    });
+    await remove.click();
 
     // Confirm delete in modal — wait for the dialog itself, not #modal-root
     // (#modal-root is always in DOM but empty, so it's always "hidden" to Playwright)
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();
+    await expect(dialog).toContainText("Hồ sơ E2E Test (Đã sửa)");
+    await dialog.getByRole("button", { name: "Hủy" }).click();
+    await expect(remove).toBeFocused();
+    await remove.click();
 
+    await expect(dialog.getByRole("button", { name: "Hủy" })).toBeFocused();
     await dialog.getByRole("button", { name: "Xóa" }).click();
+    await expect(
+      page.getByRole("heading", { name: "Hồ sơ sinh của tôi" }),
+    ).toBeFocused();
 
     // Should be back to empty state
     await expect(page.getByText("Bạn chưa có hồ sơ sinh nào")).toBeVisible();

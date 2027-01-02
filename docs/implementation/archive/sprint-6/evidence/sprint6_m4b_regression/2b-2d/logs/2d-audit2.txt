@@ -1,0 +1,35 @@
+2026-12-29T21:16:56.8295949+07:00 frontend> node node_modules/audit.cjs
+The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
+Chromium 161.0.8219.4
+light profiles Hồ sơ sinh 44 223 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(148, 101, 31) 3px 0px 0px 0px inset
+capture light profiles /app/profiles,1440,900,1440
+light dashboard Bảng điều khiển 44 47 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(148, 101, 31) 3px 0px 0px 0px inset
+capture light dashboard /app,1440,900,1440
+light 375 header 64 menu 44 44
+capture light drawer-375 /app,375,812,375
+light 320 header 64 menu 44 44
+capture light drawer-320 /app,320,640,320
+light scroll restored 90
+light default #c08a3e 36 70
+light app #94651f 44 70
+light app focus rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 76, 140) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px
+light default-portal #c08a3e 36 70
+light app-portal #94651f 44 70
+light app-portal focus rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 76, 140) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px
+dark profiles Hồ sơ sinh 44 223 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(212, 160, 94) 3px 0px 0px 0px inset
+capture dark profiles /app/profiles,1440,900,1440
+dark dashboard Bảng điều khiển 44 47 rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(212, 160, 94) 3px 0px 0px 0px inset
+capture dark dashboard /app,1440,900,1440
+dark 375 header 64 menu 44 44
+capture dark drawer-375 /app,375,812,375
+dark 320 header 64 menu 44 44
+capture dark drawer-320 /app,320,640,320
+dark scroll restored 90
+dark default #d4a05e 36 70
+dark app #d4a05e 44 70
+dark app focus rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(22, 27, 46) 0px 0px 0px 2px, rgb(168, 182, 232) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px
+dark default-portal #d4a05e 36 70
+dark app-portal #d4a05e 44 70
+dark app-portal focus rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(22, 27, 46) 0px 0px 0px 2px, rgb(168, 182, 232) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px
+PASS contrast 108
+exit=0 2026-12-29T21:17:46.2084036+07:00

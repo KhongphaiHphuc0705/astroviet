@@ -10,10 +10,8 @@ import { GuestRoute } from "@app/routing/GuestRoute";
 import { ProtectedRoute } from "@app/routing/ProtectedRoute";
 import { PRIVACY_PATH, TERMS_PATH } from "@shared/config/constants";
 import { Spinner } from "@shared/ui/Spinner";
-import { AppLayout } from "@widgets/app-layout";
-import { AuthLayout } from "@widgets/auth-layout";
+import { ViewportCornerArcs } from "@shared/ui/ViewportCornerArcs";
 import { MarketingLayout } from "@widgets/marketing-layout";
-import { UserMenu } from "@widgets/user-menu";
 
 // Error Pages
 const NotFoundPage = lazy(() => import("@pages/errors/not-found-page"));
@@ -27,10 +25,16 @@ const PrivacyPage = lazy(() => import("@pages/legal/privacy/page"));
 const TermsPage = lazy(() => import("@pages/legal/terms/page"));
 
 // Auth Pages
+const AuthLayout = lazy(() =>
+  import("@widgets/auth-layout").then(({ AuthLayout }) => ({
+    default: AuthLayout,
+  })),
+);
 const LoginPage = lazy(() => import("@pages/auth/login/page"));
 const RegisterPage = lazy(() => import("@pages/auth/register/page"));
 
 // App Pages
+const ProtectedLayout = lazy(() => import("./routing/ProtectedLayout"));
 const AppPage = lazy(() => import("@pages/app/page"));
 const SettingsPage = lazy(() => import("@pages/app/settings/page"));
 const BirthProfilesPage = lazy(() => import("@pages/app/profiles/page"));
@@ -45,22 +49,36 @@ const ChartDetailPage = lazy(() => import("@pages/app/charts/detail/page"));
 
 export const SuspenseFallback = () => (
   <div className="flex min-h-[50vh] items-center justify-center">
-    <Spinner size="lg" label="Đang tải trang..." />
+    <Spinner
+      size="lg"
+      label="Đang tải trang..."
+      className="motion-reduce:[&>svg]:animate-none"
+    />
   </div>
 );
 
-const RootErrorBoundary = () => {
+// Keep the current layout mounted when only its nested page is loading.
+const pageOutlet = (
+  <Suspense fallback={<SuspenseFallback />}>
+    <Outlet />
+  </Suspense>
+);
+
+export const RootErrorBoundary = () => {
   const error = useRouteError();
   console.error("Router error:", error);
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-surface p-8 text-center">
-      <h1 className="text-display-sm font-semibold text-danger">
-        Đã có lỗi xảy ra
-      </h1>
-      <p className="text-body-base mt-4 text-subtle">
-        Không thể hiển thị trang này do lỗi nội bộ. Vui lòng thử lại sau.
-      </p>
-    </div>
+    <main className="relative flex min-h-screen flex-col items-center justify-center bg-surface px-4 py-12 text-center sm:px-6">
+      <ViewportCornerArcs animated={false} belowHeader={false} />
+      <div className="relative z-[1] flex max-w-[48ch] flex-col items-center">
+        <h1 className="font-display text-[2.25rem] leading-[2.75rem] font-semibold text-danger md:text-[3rem] md:leading-[3.5rem]">
+          Đã có lỗi xảy ra
+        </h1>
+        <p className="mt-4 font-ui text-[1.125rem] leading-[1.6875rem] text-secondary md:text-[1.25rem] md:leading-[1.875rem]">
+          Không thể hiển thị trang này do lỗi nội bộ. Vui lòng thử lại sau.
+        </p>
+      </div>
+    </main>
   );
 };
 
@@ -73,13 +91,7 @@ export const routesConfig = [
     children: [
       // 1. Marketing Layout (Public)
       {
-        element: (
-          <MarketingLayout>
-            <Suspense fallback={<SuspenseFallback />}>
-              <Outlet />
-            </Suspense>
-          </MarketingLayout>
-        ),
+        element: <MarketingLayout>{pageOutlet}</MarketingLayout>,
         children: [
           {
             index: true,
@@ -103,11 +115,9 @@ export const routesConfig = [
         children: [
           {
             element: (
-              <AuthLayout>
-                <Suspense fallback={<SuspenseFallback />}>
-                  <Outlet />
-                </Suspense>
-              </AuthLayout>
+              <Suspense fallback={<SuspenseFallback />}>
+                <AuthLayout>{pageOutlet}</AuthLayout>
+              </Suspense>
             ),
             children: [
               {
@@ -130,11 +140,9 @@ export const routesConfig = [
         children: [
           {
             element: (
-              <AppLayout headerActions={<UserMenu />}>
-                <Suspense fallback={<SuspenseFallback />}>
-                  <Outlet />
-                </Suspense>
-              </AppLayout>
+              <Suspense fallback={<SuspenseFallback />}>
+                <ProtectedLayout>{pageOutlet}</ProtectedLayout>
+              </Suspense>
             ),
             children: [
               {

@@ -1,0 +1,7 @@
+2026-12-30T08:49:44.5906785+07:00 > npm run test:e2e -- e2e/dashboard.spec.ts --reporter=json --retries=0
+Chromium, Default Contract. Real auth, profiles and charts. Place autocomplete stub only. GET lists in /app only, refresh cumulative across full navigations.
+["anonymous: lists=0, bootstrap=1"]
+["cold",["/api/v1/birth-profiles?page=1&pageSize=3&sortBy=createdAt&order=desc","/api/v1/charts?page=1&pageSize=3&sortBy=calculatedAt&order=desc"],"bootstrap (including register)=2"]
+["warm after create",["/api/v1/birth-profiles?page=1&pageSize=3&sortBy=createdAt&order=desc","/api/v1/charts?page=1&pageSize=3&sortBy=calculatedAt&order=desc"]]
+["warm after delete",["/api/v1/birth-profiles?page=1&pageSize=3&sortBy=createdAt&order=desc","/api/v1/charts?page=1&pageSize=3&sortBy=calculatedAt&order=desc"]]
+exit=0 2026-12-30T08:50:00.8459595+07:00

@@ -1,0 +1,25 @@
+base=b80f7f1586754ed4c8a5750f5353fd5a2d7d333f + KG-S6-23 source.csv cwd=frontend Windows Node v22.18.0 npm 10.9.3 CI=true (local)
+2026-12-31T20:58:38.8367626+07:00 > npm run test -- src/app/router.test.tsx
+
+> frontend@0.5.0 test
+> vitest run --passWithNoTests src/app/router.test.tsx
+
+The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
+
+ RUN  v4.1.12 <archive>/kg23/final/frontend
+
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+
+ Test Files  1 passed (1)
+      Tests  30 passed (30)
+   Start at  20:58:42
+   Duration  20.57s (transform 3.40s, setup 1.55s, import 6.05s, tests 7.63s, environment 4.64s)
+
+exit=0 2026-12-31T20:59:03.0659390+07:00

@@ -1,0 +1,7 @@
+SHA=b80f7f1586754ed4c8a5750f5353fd5a2d7d333f cwd=frontend Windows Node v22.18.0 npm 10.9.3 CI=true (local)
+2026-12-31T15:07:35.9656746+07:00 > npm run typecheck
+
+> frontend@0.5.0 typecheck
+> tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.node.json --noEmit
+
+exit=0 2026-12-31T15:07:59.6652235+07:00

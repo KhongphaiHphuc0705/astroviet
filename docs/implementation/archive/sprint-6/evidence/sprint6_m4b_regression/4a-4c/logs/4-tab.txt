@@ -1,0 +1,69 @@
+2026-12-30T10:21:53.2235733+07:00 > node node_modules/tab4.cjs
+The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
+10:22:02 AM [vite] (client) Re-optimizing dependencies because vite config has changed
+10:22:03 AM [vite] (client) [optimizer] scanning dependencies...
+Chromium 161.0.8219.4 synthetic fixtures, reduced motion
+10:22:13 AM [vite] (client) [optimizer] bundling dependencies...
+light CSS zoom 1 page rows 10 expanded inner/document/list/listScroll 1280 1280 976 976
+PASS CTA, Tab x 31 including pagination then Shift+Tab and sidebar
+light CSS zoom 1 page rows 10 collapsed inner/document/list/listScroll 1280 1280 1152 1152
+PASS CTA, Tab x 31 including pagination then Shift+Tab and sidebar
+light CSS zoom 1 page rows 1 expanded inner/document/list/listScroll 1280 1280 976 976
+PASS CTA, Tab x 4 including pagination then Shift+Tab and sidebar
+light CSS zoom 1 page rows 1 collapsed inner/document/list/listScroll 1280 1280 1152 1152
+PASS CTA, Tab x 4 including pagination then Shift+Tab and sidebar
+light CSS zoom 2 page rows 10 expanded inner/document/list/listScroll 1280 1280 336 336
+PASS CTA, Tab x 31 including pagination then Shift+Tab and sidebar
+light CSS zoom 2 page rows 10 collapsed inner/document/list/listScroll 1280 1280 512 512
+PASS CTA, Tab x 31 including pagination then Shift+Tab and sidebar
+light CSS zoom 2 page rows 1 expanded inner/document/list/listScroll 1280 1280 336 336
+PASS CTA, Tab x 4 including pagination then Shift+Tab and sidebar
+light CSS zoom 2 page rows 1 collapsed inner/document/list/listScroll 1280 1280 512 512
+PASS CTA, Tab x 4 including pagination then Shift+Tab and sidebar
+light Step [
+  [ 'SPAN', 'true', '', 'rgb(75, 85, 99)', 'rgb(148, 101, 31)' ],
+  [ 'SPAN', 'true', '', 'rgb(75, 85, 99)', 'rgb(148, 101, 31)' ],
+  [ 'SPAN', null, 'Quay lại', 'rgb(27, 32, 54)', 'rgba(0, 0, 0, 0)' ],
+  [
+    'SPAN',
+    null,
+    'Hoàn tất',
+    'rgb(255, 255, 255)',
+    'rgba(0, 0, 0, 0)'
+  ]
+]
+light new invalid CSS zoom 1 inner/document/form/formScroll 1280 1280 718 718
+light new invalid CSS zoom 2 inner/document/form/formScroll 1280 1280 334 334
+PASS Step 1 -> Enter -> Space -> Enter -> date focus -> Enter Back -> value retained
+dark CSS zoom 1 page rows 10 expanded inner/document/list/listScroll 1280 1280 976 976
+PASS CTA, Tab x 31 including pagination then Shift+Tab and sidebar
+dark CSS zoom 1 page rows 10 collapsed inner/document/list/listScroll 1280 1280 1152 1152
+PASS CTA, Tab x 31 including pagination then Shift+Tab and sidebar
+dark CSS zoom 1 page rows 1 expanded inner/document/list/listScroll 1280 1280 976 976
+PASS CTA, Tab x 4 including pagination then Shift+Tab and sidebar
+dark CSS zoom 1 page rows 1 collapsed inner/document/list/listScroll 1280 1280 1152 1152
+PASS CTA, Tab x 4 including pagination then Shift+Tab and sidebar
+dark CSS zoom 2 page rows 10 expanded inner/document/list/listScroll 1280 1280 336 336
+PASS CTA, Tab x 31 including pagination then Shift+Tab and sidebar
+dark CSS zoom 2 page rows 10 collapsed inner/document/list/listScroll 1280 1280 512 512
+PASS CTA, Tab x 31 including pagination then Shift+Tab and sidebar
+dark CSS zoom 2 page rows 1 expanded inner/document/list/listScroll 1280 1280 336 336
+PASS CTA, Tab x 4 including pagination then Shift+Tab and sidebar
+dark CSS zoom 2 page rows 1 collapsed inner/document/list/listScroll 1280 1280 512 512
+PASS CTA, Tab x 4 including pagination then Shift+Tab and sidebar
+dark Step [
+  [ 'SPAN', 'true', '', 'rgb(156, 163, 175)', 'rgb(212, 160, 94)' ],
+  [ 'SPAN', 'true', '', 'rgb(156, 163, 175)', 'rgb(212, 160, 94)' ],
+  [
+    'SPAN',
+    null,
+    'Quay lại',
+    'rgb(238, 240, 244)',
+    'rgba(0, 0, 0, 0)'
+  ],
+  [ 'SPAN', null, 'Hoàn tất', 'rgb(18, 20, 31)', 'rgba(0, 0, 0, 0)' ]
+]
+dark new invalid CSS zoom 1 inner/document/form/formScroll 1280 1280 718 718
+dark new invalid CSS zoom 2 inner/document/form/formScroll 1280 1280 334 334
+PASS Step 1 -> Enter -> Space -> Enter -> date focus -> Enter Back -> value retained
+exit=0 2026-12-30T10:22:52.9128461+07:00

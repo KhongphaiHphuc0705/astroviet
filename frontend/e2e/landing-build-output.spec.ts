@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { gzipSync } from "node:zlib";
 
 import { expect, test } from "@playwright/test";
 
@@ -34,6 +35,21 @@ function ensureBuildArtifactsOrSkip() {
 }
 
 test.describe("Landing Build Output Verification (dist/) — M4 S6.4.6", () => {
+  test("KG-S6-23: production entry stays within the M4b gzip budget", () => {
+    ensureBuildArtifactsOrSkip();
+
+    // B-05, Node gzipSync defaults. Check the entry Vite actually serves.
+    const baselineBytes = 80_785;
+    const html = fs.readFileSync(INDEX_HTML_PATH, "utf8");
+    const entry = html.match(
+      /<script\b[^>]*type="module"[^>]*src="(\/assets\/[^"]+\.js)"/,
+    )?.[1];
+    if (!entry) throw new Error("Missing Vite module entry in dist/index.html");
+
+    const bytes = gzipSync(fs.readFileSync(path.join(DIST_DIR, entry))).length;
+    expect(bytes, entry).toBeLessThanOrEqual(baselineBytes + 2_000);
+  });
+
   test("dist/landing.html has complete raw SEO/OG tags, display font preload, prerender marker, and real hero content", () => {
     ensureBuildArtifactsOrSkip();
 

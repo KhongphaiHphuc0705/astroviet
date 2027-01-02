@@ -8,11 +8,15 @@ import type { AngleVM, HouseVM } from "../../model/chartViewModel";
 import { HouseBadge, SignGlyph } from "../ChartBadges";
 import {
   getTableCellPadding,
+  SECTION_HEADING_CLASSES,
+  TABLE_CONTAINER_CLASSES,
+  TABLE_HEADER_ROW_CLASSES,
   TABLE_NUMERIC_FONT,
   type TableDensity,
 } from "../tableStyles";
 
 export interface HouseTableProps {
+  id?: string;
   houses: HouseVM[];
   angles: AngleVM[];
   houseDataAvailable: boolean;
@@ -25,6 +29,7 @@ export interface HouseTableProps {
 }
 
 export function HouseTable({
+  id,
   houses,
   angles,
   houseDataAvailable,
@@ -40,11 +45,20 @@ export function HouseTable({
   const showAngles = hasAngles && angles.length > 0;
 
   return (
-    <section aria-labelledby={headingId} className={cn("space-y-4", className)}>
-      <div className="flex items-center justify-between gap-2">
+    <section
+      id={id}
+      aria-labelledby={headingId}
+      className={cn(
+        "scroll-mt-[var(--chart-scroll-offset,80px)] space-y-4",
+        className,
+      )}
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <h2
           id={headingId}
-          className="text-heading-sm font-semibold text-primary"
+          tabIndex={-1}
+          data-chart-section-heading={id}
+          className={SECTION_HEADING_CLASSES}
         >
           Nhà và các góc
         </h2>
@@ -55,14 +69,14 @@ export function HouseTable({
 
       {houseDataAvailable ? (
         layout === "table" ? (
-          <div className="overflow-x-auto">
-            <table className="w-full border-collapse text-left text-body-sm text-primary">
+          <div className={TABLE_CONTAINER_CLASSES}>
+            <table className="w-full border-collapse text-left text-body-md text-primary">
               <caption className="sr-only">
                 Nhà theo hệ {houseSystemLabel} — Natal Chart, {houses.length}{" "}
                 hàng
               </caption>
               <thead>
-                <tr className="text-body-xs border-b border-subtle font-medium text-subtle uppercase">
+                <tr className={TABLE_HEADER_ROW_CLASSES}>
                   <th scope="col" className={cn(cellPadding, "text-left")}>
                     Nhà
                   </th>
@@ -74,11 +88,11 @@ export function HouseTable({
                   </th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="divide-y divide-subtle">
                 {houses.map((house) => (
                   <tr
                     key={house.number}
-                    className="border-b border-subtle transition-colors hover:bg-surface-hover/50 motion-reduce:transition-none"
+                    className="transition-colors hover:bg-surface-hover/50 motion-reduce:transition-none"
                   >
                     <th
                       scope="row"
@@ -124,9 +138,9 @@ export function HouseTable({
                     size="md"
                   />
                 </div>
-                <dl className="grid grid-cols-2 gap-2 text-body-sm">
+                <dl className="grid grid-cols-2 gap-2 text-body-md">
                   <div>
-                    <dt className="text-body-xs text-subtle">Cusp</dt>
+                    <dt className="text-label text-secondary">Cusp</dt>
                     <dd
                       className={cn(
                         "mt-0.5 font-medium text-primary",
@@ -142,7 +156,7 @@ export function HouseTable({
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-body-xs text-subtle">Cung</dt>
+                    <dt className="text-label text-secondary">Cung</dt>
                     <dd className="mt-0.5 font-medium text-primary">
                       <SignGlyph sign={house.sign} />
                     </dd>
@@ -158,17 +172,17 @@ export function HouseTable({
 
       {showAngles && (
         <div className="space-y-3 pt-2">
-          <h3 className="text-body-base font-semibold text-primary">
+          <h3 className="text-heading-sm font-semibold text-primary">
             Các góc chính
           </h3>
           {layout === "table" ? (
-            <div className="overflow-x-auto">
-              <table className="w-full border-collapse text-left text-body-sm text-primary">
+            <div className={TABLE_CONTAINER_CLASSES}>
+              <table className="w-full border-collapse text-left text-body-md text-primary">
                 <caption className="sr-only">
                   Các góc chính — Natal Chart, {angles.length} hàng
                 </caption>
                 <thead>
-                  <tr className="text-body-xs border-b border-subtle font-medium text-subtle uppercase">
+                  <tr className={TABLE_HEADER_ROW_CLASSES}>
                     <th scope="col" className={cn(cellPadding, "text-left")}>
                       Góc
                     </th>
@@ -180,11 +194,11 @@ export function HouseTable({
                     </th>
                   </tr>
                 </thead>
-                <tbody>
+                <tbody className="divide-y divide-subtle">
                   {angles.map((angle) => (
                     <tr
                       key={angle.key}
-                      className="border-b border-subtle transition-colors hover:bg-surface-hover/50 motion-reduce:transition-none"
+                      className="transition-colors hover:bg-surface-hover/50 motion-reduce:transition-none"
                     >
                       <th
                         scope="row"
@@ -226,7 +240,7 @@ export function HouseTable({
                   padding="sm"
                   className="flex flex-col gap-2"
                 >
-                  <div className="font-medium text-primary">
+                  <div className="text-body-md font-medium text-primary">
                     {angle.shortLabel && (
                       <span className="mr-1.5 font-bold">
                         {angle.shortLabel}
@@ -234,15 +248,15 @@ export function HouseTable({
                     )}
                     <span className="text-secondary">{angle.labelVi}</span>
                   </div>
-                  <dl className="grid grid-cols-2 gap-2 text-body-sm">
+                  <dl className="grid grid-cols-2 gap-2 text-body-md">
                     <div>
-                      <dt className="text-body-xs text-subtle">Cung</dt>
+                      <dt className="text-label text-secondary">Cung</dt>
                       <dd className="mt-0.5 font-medium text-primary">
                         <SignGlyph sign={angle.sign} />
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-body-xs text-subtle">Độ</dt>
+                      <dt className="text-label text-secondary">Độ</dt>
                       <dd
                         className={cn(
                           "mt-0.5 font-medium text-primary",

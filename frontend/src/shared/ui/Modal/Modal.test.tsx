@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
 import { axe } from "vitest-axe";
 
-import { Modal } from "./index";
+import { AppLayoutScope, Modal } from "./index";
 
 describe("Modal", () => {
   beforeEach(() => {
@@ -16,6 +16,23 @@ describe("Modal", () => {
     const root = document.getElementById("modal-root");
     if (root) document.body.removeChild(root);
     document.body.innerHTML = "";
+  });
+
+  it("mirrors only its caller's App scope into the shared portal", () => {
+    const dialog = <Modal isOpen onClose={vi.fn()} title="Test" />;
+    const { rerender } = render(
+      <AppLayoutScope.Provider value={true}>{dialog}</AppLayoutScope.Provider>,
+    );
+    const portal = document.getElementById("modal-root")!;
+    expect(portal).not.toHaveAttribute("data-app-layout");
+    expect(portal).toContainElement(
+      screen.getByRole("dialog").closest("[data-app-layout]"),
+    );
+    rerender(
+      <AppLayoutScope.Provider value={false}>{dialog}</AppLayoutScope.Provider>,
+    );
+    expect(screen.getByRole("dialog").closest("[data-app-layout]")).toBeNull();
+    expect(portal).not.toHaveAttribute("data-app-layout");
   });
 
   it("renders when isOpen is true", () => {

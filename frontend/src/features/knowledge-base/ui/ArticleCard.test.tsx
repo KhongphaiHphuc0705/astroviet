@@ -148,4 +148,34 @@ describe("ArticleCard (KB-U31a, D-F6.3-02, D-F6.3-04)", () => {
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });
+
+  it("renders decorative aria-hidden category icon for all 5 categories and bottom-aligned date divider (S6.4b.8a)", () => {
+    const categories = [
+      "fundamentals",
+      "planets",
+      "signs",
+      "houses",
+      "aspects",
+    ] as const;
+
+    for (const category of categories) {
+      const { container, unmount } = render(
+        <MemoryRouter>
+          <ArticleCard article={{ ...sampleArticle, category }} />
+        </MemoryRouter>,
+      );
+
+      const icon = container.querySelector("article svg");
+      expect(icon).toBeInTheDocument();
+      expect(icon).toHaveAttribute("aria-hidden", "true");
+
+      const links = screen.getAllByRole("link");
+      expect(links).toHaveLength(1);
+
+      const footer = container.querySelector("time")?.parentElement;
+      expect(footer?.className).toContain("mt-auto");
+      expect(footer?.className).toContain("border-t");
+      unmount();
+    }
+  });
 });

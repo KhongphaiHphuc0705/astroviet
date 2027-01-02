@@ -111,7 +111,10 @@ export default function KnowledgeArticlePage(): JSX.Element {
   }
 
   return (
-    <article className="mx-auto w-full max-w-[65ch] text-[16px] leading-relaxed [overflow-wrap:anywhere]">
+    <article
+      data-reading-backdrop=""
+      className="mx-auto w-full max-w-[65ch] text-[16px] leading-relaxed [overflow-wrap:anywhere]"
+    >
       <KnowledgeArticleHeader article={metadata} />
 
       {isPending ? (

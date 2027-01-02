@@ -195,7 +195,7 @@ Bất kỳ state nào có **hình dạng dữ liệu khác nhau tùy trạng th�
 
 ### 7.1. TailwindCSS — token là nguồn duy nhất
 
-Mọi class Tailwind sử dụng **class đã map tới Design Token** (mở rộng theme trong cấu hình Tailwind từ token registry — Design System Spec §2–§7), **cấm dùng Arbitrary Value** (`w-[17px]`, `text-[#C08A3E]`) trừ 1 ngoại lệ duy nhất: giá trị **tính toán động lúc runtime** không thể biết trước (ví dụ vị trí SVG trong `ChartWheel` phụ thuộc dữ liệu chart) — trường hợp này bắt buộc có comment giải thích tại sao token không áp dụng được.
+Ưu tiên utility đã ánh xạ tới token trong Design System §2–7. Không hardcode màu bằng utility như `text-[#C08A3E]`. Giá trị hình học phụ thuộc dữ liệu lúc chạy, chẳng hạn tọa độ SVG của ChartWheel, cần ghi chú vì sao token tĩnh không phù hợp. Với CSS Modules và giá trị tĩnh trong ngoặc vuông, chỉ áp dụng các ngoại lệ có phạm vi ở §7.6.
 
 ### 7.2. Utility Ordering
 
@@ -207,11 +207,32 @@ Luôn dùng helper `cn()` (`shared/lib`, tổ hợp `clsx` + `tailwind-merge` ho
 
 ### 7.4. CSS Variables
 
-Component **không** tự khai báo biến CSS mới (`--my-custom-color`) — mọi biến CSS đều bắt nguồn từ token registry (`app/styles/tokens.css`, UI Spec §2). Nếu 1 component cần 1 giá trị chưa có token tương ứng, đây là câu hỏi thuộc Design System Governance (Design System Spec §17), không phải quyết định tự phát trong lúc code 1 component.
+Màu, kiểu chữ và chuyển động lấy từ token registry. Có thể ánh xạ lại alias hiện có trong phạm vi component như BirthProfileForm. Biến hình học cục bộ như `--chart-scroll-offset` chỉ mô tả bố cục của component. Đề xuất token dùng chung theo Design System §17.
 
 ### 7.5. Tránh Inline Style
 
-`style={{ ... }}` **cấm** trong mọi trường hợp trừ giá trị hình học tính toán runtime không biểu diễn được bằng class tĩnh (vị trí/kích thước SVG trong `ChartWheel`, `ElementChart` — cùng ngoại lệ đã nêu ở mục 7.1). Mọi trường hợp còn lại (kể cả "chỉ 1 style nhỏ, viết class ra vẻ dài dòng") đều dùng class Tailwind — nhất quán giúp DevTools/Code Review luôn nhìn thấy toàn bộ style ở 1 chỗ (`className`), không phải tìm ở 2 nơi khác nhau.
+Chỉ dùng inline style cho giá trị hình học phụ thuộc runtime không biểu diễn được bằng class tĩnh. Phần còn lại dùng utility Tailwind hoặc class cục bộ theo §7.6.
+
+<a id="m4b-styles"></a>
+
+### 7.6. CSS Modules và giá trị cục bộ trong M4b
+
+Ở `7fa0962`, năm module sau có phạm vi riêng. Đặt `<Tên>.module.css` cạnh component, import trực tiếp vào file TSX sở hữu, ghép class bằng `cn()` khi cần. Không đưa selector toàn cục, reset hay bảng màu riêng vào module.
+
+| Module | Phạm vi |
+|---|---|
+| Dashboard | Hiệu ứng xuất hiện theo tùy chọn giảm chuyển động |
+| Profiles, ChartList | Bố cục thẻ theo chiều rộng container ở 640 và 1024px |
+| BirthProfileForm | Fieldset, nhãn, lựa chọn và focus trong form |
+| Settings | Ô mật khẩu và nút hiện/ẩn, dùng `--hit-area-min` |
+
+Ngoại lệ Tailwind tĩnh chỉ giữ tại các vị trí đã kiểm của M4b. Dùng utility theo token khi có sẵn. Không sao chép ngoại lệ sang trang khác mà chưa rà với Design System.
+
+- **W16.** Dùng Newsreader và các cặp cỡ chữ/chiều cao dòng trong [phụ lục G1](design/sprint6-m4b/G1_Amendment_W12_W14_W15_W16.md) cho tiêu đề. Tại gốc 16px, 404 dùng 48/56 rồi 72/80 từ `md`, lỗi router dùng 36/44 rồi 48/56. Mô tả cả hai dùng Inter 18/27 rồi 20/30. Ví dụ `text-[2.25rem] leading-[2.75rem]`. Chỉ áp dụng trên hai màn này.
+- **Bố cục và tương tác.** Giữ giới hạn form 45rem, vùng đọc 65ch, thông báo lỗi 48ch, chiều cao vùng chạm 44px, ghim Wheel 88px và offset cuộn theo header. Các kích thước cục bộ cho shell, skeleton, cung góc, chỉ báo chọn và chuyển động phải bám wireframe. Màu trong shadow dùng biến ngữ nghĩa.
+- **Nội dung.** W09, KB và Legal có các giá trị cỡ chữ và line-height cục bộ cho đoạn đọc, metadata và thẻ. Kiểm lại độ rộng, reflow và tương phản khi đổi. Giá trị lặp ở phạm vi mới cần được xem xét đưa vào token chung.
+
+Khi thêm hoặc sửa ngoại lệ, ghi component, lý do và số đo trong review. Kiểm Light/Dark, 320px, zoom 200%, focus và reduced motion khi liên quan. Với module mới, kiểm CSS do Vite tách ra và ngân sách gzip theo [Architecture §11.2](Frontend_Architecture_Specification.md#112-bundle-splitting--trách-nhiệm-phân-theo-tầng).
 
 ---
 
@@ -398,7 +419,7 @@ Nhóm theo thứ tự cố định, cách nhau 1 dòng trống, sort alphabet tr
 - [ ] **Build & Type-check**: `tsc --noEmit` sạch, không dùng `any`/`@ts-ignore` không giải thích (mục 6.1).
 - [ ] **Lint**: 0 lỗi ESLint, bao gồm `no-console` (mục 10.4), `react-hooks/exhaustive-deps` (mục 5.5), `import/order` (mục 14.5).
 - [ ] **Ranh giới tầng**: không import ngược hướng (mục 14.4), không import đào sâu qua barrel (mục 14.3).
-- [ ] **Token compliance**: không hardcode màu/spacing/radius/shadow, không Tailwind Arbitrary Value ngoài ngoại lệ đã nêu (mục 7.1).
+- [ ] **Token compliance** · Kiểm utility và CSS Modules theo §7.1, §7.4–7.6. Mọi ngoại lệ ngoài phạm vi đã ghi cần giải thích, số đo và review.
 - [ ] **Naming**: đúng quy ước mục 4 và UI Spec §22 (kiểm bằng mắt, chưa có lint rule cho toàn bộ).
 - [ ] **Accessibility**: đạt baseline mục 11 — test bàn phím thủ công cho bất kỳ phần tử tương tác mới nào; component mới trong `shared/ui`/`entities/astrology` có Accessibility Test (`vitest-axe`, Design System Spec §16.3).
 - [ ] **Test**: có Unit/Component Test tương ứng thay đổi (mục 13); không giảm coverage hiện có mà không giải thích.

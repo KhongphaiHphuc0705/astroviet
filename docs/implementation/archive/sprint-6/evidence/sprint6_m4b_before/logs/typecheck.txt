@@ -1,0 +1,6 @@
+2026-12-27T21:39:46.1254724+07:00 frontend> npm.cmd run typecheck
+
+> frontend@0.5.0 typecheck
+> tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.node.json --noEmit
+
+exit=0 2026-12-27T21:40:03.0723826+07:00

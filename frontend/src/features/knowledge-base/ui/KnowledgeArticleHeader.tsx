@@ -11,6 +11,8 @@ import {
   type KnowledgeArticleMetadata,
 } from "../model/types";
 
+import { KNOWLEDGE_CATEGORY_ICONS } from "./categoryIcons";
+
 export interface KnowledgeArticleHeaderProps {
   readonly article: Pick<
     KnowledgeArticleMetadata,
@@ -31,6 +33,7 @@ export function KnowledgeArticleHeader({
   article,
 }: KnowledgeArticleHeaderProps): JSX.Element {
   const categoryLabel = KNOWLEDGE_CATEGORY_LABELS[article.category];
+  const CategoryIcon = KNOWLEDGE_CATEGORY_ICONS[article.category];
   const formattedDate = formatKnowledgeDate(article.updatedAt);
   const reportedInvalidDateRef = useRef<string | null>(null);
 
@@ -55,28 +58,36 @@ export function KnowledgeArticleHeader({
     <>
       <Link
         to={KNOWLEDGE_LIST_PATH}
-        className="mb-6 inline-flex items-center gap-1.5 rounded-sm text-body-sm font-medium text-secondary transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-focus focus-visible:outline-none"
+        className="mb-4 inline-flex min-h-[44px] items-center gap-1.5 rounded-sm text-body-sm font-medium text-secondary transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-canvas focus-visible:outline-none motion-reduce:transition-none"
       >
         <span aria-hidden="true">←</span>
         <span>Tất cả bài viết</span>
       </Link>
 
-      <header className="mb-8 flex flex-col gap-3">
-        <div>
-          <Badge variant="outline" size="sm">
-            {categoryLabel}
+      <header className="mb-8 flex flex-col gap-3 border-b border-subtle pb-6">
+        <div className="flex flex-wrap items-center gap-3">
+          <Badge
+            variant="outline"
+            size="sm"
+            className="min-h-7 inline-flex h-auto items-center gap-1.5 px-3 py-1"
+          >
+            <CategoryIcon
+              aria-hidden="true"
+              className="h-3.5 w-3.5 shrink-0"
+              strokeWidth={1.75}
+            />
+            <span>{categoryLabel}</span>
           </Badge>
+          {formattedDate && (
+            <p className="text-body-sm text-secondary">
+              Cập nhật <time dateTime={article.updatedAt}>{formattedDate}</time>
+            </p>
+          )}
         </div>
 
-        <h1 className="text-heading-lg font-bold break-words text-primary md:text-display-lg">
+        <h1 className="font-display text-heading-lg font-bold break-words text-primary md:text-display-lg">
           {article.title}
         </h1>
-
-        {formattedDate && (
-          <p className="text-body-sm text-secondary">
-            Cập nhật <time dateTime={article.updatedAt}>{formattedDate}</time>
-          </p>
-        )}
       </header>
     </>
   );

@@ -1,0 +1,13 @@
+2026-12-27T21:50:28.2825907+07:00 frontend> node node_modules/extra.cjs
+The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
+browser 161.0.8219.4
+seeded profile and chart
+m4b_before_kb_empty_0_light_1440.png 44401 Kiến thức chiêm tinh
+m4b_before_kb_empty_0_light_375.png 34461 Kiến thức chiêm tinh
+m4b_before_kb_empty_0_dark_1440.png 44333 Kiến thức chiêm tinh
+m4b_before_kb_empty_0_dark_375.png 34259 Kiến thức chiêm tinh
+skip 1 Tab #main-content then Enter main-content
+probe CSS {"body-md":"16px","body-lg":"16px","body-sm":"13px","display-sm":"16px","heading-xs":"16px","h3":"16px","body-base":"16px","body-xs":"16px"}
+flow 10 actions to Viewer, location fixture, real profile and natal chart { wheelY: 596, headingY: 6965.890625 }
+after Mars + read { y: 7606, focus: 'BUTTON', inPanel: true, visible: true }
+exit=0 2026-12-27T21:50:49.3917464+07:00

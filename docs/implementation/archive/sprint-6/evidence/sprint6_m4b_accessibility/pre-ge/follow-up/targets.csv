@@ -1,0 +1,347 @@
+state,theme,width,area,kind,label,w,h,availability,size
+W09-Mars,light,375,wheel,button,"Chọn Mặt Trời, ở Thiên Yết, 1°09′, nhà 11",26.667,27,enabled,<44
+W09-Mars,light,375,wheel,button,"Chọn Mặt Trăng, ở Thiên Yết, 12°46′, nhà 11",26.667,27,enabled,<44
+W09-Mars,light,375,wheel,button,"Chọn Sao Thủy, ở Thiên Bình, 13°59′, nhà 10",26.667,27,enabled,<44
+W09-Mars,light,375,wheel,button,"Chọn Sao Kim, ở Thiên Yết, 18°20′, nhà 12",26.667,27,enabled,<44
+W09-Mars,light,375,wheel,button,"Chọn Sao Hỏa, ở Nhân Mã, 3°00′, nhà 12",26.667,27,enabled,<44
+W09-Mars,light,375,wheel,button,"Chọn Sao Mộc, ở Nhân Mã, 14°39′, nhà 1",26.667,27,enabled,<44
+W09-Mars,light,375,wheel,button,"Chọn Sao Thổ, nghịch hành, ở Song Ngư, 18°39′",26.667,27.167,enabled,<44
+W09-Mars,light,375,wheel,button,"Chọn Sao Thiên Vương, ở Ma Kết, 26°40′, nhà 2",26.667,27,enabled,<44
+W09-Mars,light,375,wheel,button,"Chọn Sao Hải Vương, ở Ma Kết, 22°53′, nhà 2",26.667,27,enabled,<44
+W09-Mars,light,375,wheel,button,"Chọn Sao Diêm Vương, ở Thiên Yết, 29°22′, nhà",26.667,27,enabled,<44
+W09-Mars,light,375,main,button,Chọn Mặt Trời,68.828,44,enabled,PASS
+W09-Mars,light,375,main,button,Chọn Mặt Trăng,76.563,44,enabled,PASS
+W09-Mars,light,375,main,button,Chọn Sao Thủy,70.281,44,enabled,PASS
+W09-Mars,light,375,main,button,Chọn Sao Kim,66.672,44,enabled,PASS
+W09-Mars,light,375,main,button,Chọn Sao Hỏa,69.609,44,enabled,PASS
+W09-Mars,light,375,main,button,Chọn Sao Mộc,70.625,44,enabled,PASS
+W09-Mars,light,375,main,button,Chọn Sao Thổ,63.563,44,enabled,PASS
+W09-Mars,light,375,main,button,Chọn Sao Thiên Vương,121.734,44,enabled,PASS
+W09-Mars,light,375,main,button,Chọn Sao Hải Vương,109.891,44,enabled,PASS
+W09-Mars,light,375,main,button,Chọn Sao Diêm Vương,118.328,44,enabled,PASS
+W09-Mars,light,320,wheel,button,"Chọn Mặt Trời, ở Thiên Yết, 1°09′, nhà 11",26.667,27,enabled,<44
+W09-Mars,light,320,wheel,button,"Chọn Mặt Trăng, ở Thiên Yết, 12°46′, nhà 11",26.667,27,enabled,<44
+W09-Mars,light,320,wheel,button,"Chọn Sao Thủy, ở Thiên Bình, 13°59′, nhà 10",26.667,27,enabled,<44
+W09-Mars,light,320,wheel,button,"Chọn Sao Kim, ở Thiên Yết, 18°20′, nhà 12",26.667,27,enabled,<44
+W09-Mars,light,320,wheel,button,"Chọn Sao Hỏa, ở Nhân Mã, 3°00′, nhà 12",26.667,27,enabled,<44
+W09-Mars,light,320,wheel,button,"Chọn Sao Mộc, ở Nhân Mã, 14°39′, nhà 1",26.667,27,enabled,<44
+W09-Mars,light,320,wheel,button,"Chọn Sao Thổ, nghịch hành, ở Song Ngư, 18°39′",26.667,27.167,enabled,<44
+W09-Mars,light,320,wheel,button,"Chọn Sao Thiên Vương, ở Ma Kết, 26°40′, nhà 2",26.667,27,enabled,<44
+W09-Mars,light,320,wheel,button,"Chọn Sao Hải Vương, ở Ma Kết, 22°53′, nhà 2",26.667,27,enabled,<44
+W09-Mars,light,320,wheel,button,"Chọn Sao Diêm Vương, ở Thiên Yết, 29°22′, nhà",26.667,27,enabled,<44
+W09-Mars,light,320,main,button,Chọn Mặt Trời,68.828,44,enabled,PASS
+W09-Mars,light,320,main,button,Chọn Mặt Trăng,76.563,44,enabled,PASS
+W09-Mars,light,320,main,button,Chọn Sao Thủy,70.281,44,enabled,PASS
+W09-Mars,light,320,main,button,Chọn Sao Kim,66.672,44,enabled,PASS
+W09-Mars,light,320,main,button,Chọn Sao Hỏa,69.609,44,enabled,PASS
+W09-Mars,light,320,main,button,Chọn Sao Mộc,70.625,44,enabled,PASS
+W09-Mars,light,320,main,button,Chọn Sao Thổ,63.563,44,enabled,PASS
+W09-Mars,light,320,main,button,Chọn Sao Thiên Vương,121.734,44,enabled,PASS
+W09-Mars,light,320,main,button,Chọn Sao Hải Vương,109.891,44,enabled,PASS
+W09-Mars,light,320,main,button,Chọn Sao Diêm Vương,118.328,44,enabled,PASS
+W09-Mars,light,768,wheel,button,"Chọn Mặt Trời, ở Thiên Yết, 1°09′, nhà 11",42.667,43,enabled,<44
+W09-Mars,light,768,wheel,button,"Chọn Mặt Trăng, ở Thiên Yết, 12°46′, nhà 11",42.667,43,enabled,<44
+W09-Mars,light,768,wheel,button,"Chọn Sao Thủy, ở Thiên Bình, 13°59′, nhà 10",42.667,43,enabled,<44
+W09-Mars,light,768,wheel,button,"Chọn Sao Kim, ở Thiên Yết, 18°20′, nhà 12",42.667,43,enabled,<44
+W09-Mars,light,768,wheel,button,"Chọn Sao Hỏa, ở Nhân Mã, 3°00′, nhà 12",42.667,43,enabled,<44
+W09-Mars,light,768,wheel,button,"Chọn Sao Mộc, ở Nhân Mã, 14°39′, nhà 1",42.667,43,enabled,<44
+W09-Mars,light,768,wheel,button,"Chọn Sao Thổ, nghịch hành, ở Song Ngư, 18°39′",42.667,43.467,enabled,<44
+W09-Mars,light,768,wheel,button,"Chọn Sao Thiên Vương, ở Ma Kết, 26°40′, nhà 2",42.667,43,enabled,<44
+W09-Mars,light,768,wheel,button,"Chọn Sao Hải Vương, ở Ma Kết, 22°53′, nhà 2",42.667,43,enabled,<44
+W09-Mars,light,768,wheel,button,"Chọn Sao Diêm Vương, ở Thiên Yết, 29°22′, nhà",42.667,43,enabled,<44
+W09-Mars,light,768,main,button,Chọn Mặt Trời,70.969,44,enabled,PASS
+W09-Mars,light,768,main,button,Chọn Mặt Trăng,78.844,44,enabled,PASS
+W09-Mars,light,768,main,button,Chọn Sao Thủy,72.016,44,enabled,PASS
+W09-Mars,light,768,main,button,Chọn Sao Kim,68.25,44,enabled,PASS
+W09-Mars,light,768,main,button,Chọn Sao Hỏa,69.609,44,enabled,PASS
+W09-Mars,light,768,main,button,Chọn Sao Mộc,71.813,44,enabled,PASS
+W09-Mars,light,768,main,button,Chọn Sao Thổ,64.875,44,enabled,PASS
+W09-Mars,light,768,main,button,Chọn Sao Thiên Vương,124.969,44,enabled,PASS
+W09-Mars,light,768,main,button,Chọn Sao Hải Vương,112.688,44,enabled,PASS
+W09-Mars,light,768,main,button,Chọn Sao Diêm Vương,121.266,44,enabled,PASS
+W09-Mars,light,1024,wheel,button,"Chọn Mặt Trời, ở Thiên Yết, 1°09′, nhà 11",42.667,43,enabled,<44
+W09-Mars,light,1024,wheel,button,"Chọn Mặt Trăng, ở Thiên Yết, 12°46′, nhà 11",42.667,43,enabled,<44
+W09-Mars,light,1024,wheel,button,"Chọn Sao Thủy, ở Thiên Bình, 13°59′, nhà 10",42.667,43,enabled,<44
+W09-Mars,light,1024,wheel,button,"Chọn Sao Kim, ở Thiên Yết, 18°20′, nhà 12",42.667,43,enabled,<44
+W09-Mars,light,1024,wheel,button,"Chọn Sao Hỏa, ở Nhân Mã, 3°00′, nhà 12",42.667,43,enabled,<44
+W09-Mars,light,1024,wheel,button,"Chọn Sao Mộc, ở Nhân Mã, 14°39′, nhà 1",42.667,43,enabled,<44
+W09-Mars,light,1024,wheel,button,"Chọn Sao Thổ, nghịch hành, ở Song Ngư, 18°39′",42.667,43.467,enabled,<44
+W09-Mars,light,1024,wheel,button,"Chọn Sao Thiên Vương, ở Ma Kết, 26°40′, nhà 2",42.667,43,enabled,<44
+W09-Mars,light,1024,wheel,button,"Chọn Sao Hải Vương, ở Ma Kết, 22°53′, nhà 2",42.667,43,enabled,<44
+W09-Mars,light,1024,wheel,button,"Chọn Sao Diêm Vương, ở Thiên Yết, 29°22′, nhà",42.667,43,enabled,<44
+W09-Mars,light,1024,main,button,Chọn Mặt Trời,70.969,44,enabled,PASS
+W09-Mars,light,1024,main,button,Chọn Mặt Trăng,78.844,44,enabled,PASS
+W09-Mars,light,1024,main,button,Chọn Sao Thủy,72.016,44,enabled,PASS
+W09-Mars,light,1024,main,button,Chọn Sao Kim,68.25,44,enabled,PASS
+W09-Mars,light,1024,main,button,Chọn Sao Hỏa,69.609,44,enabled,PASS
+W09-Mars,light,1024,main,button,Chọn Sao Mộc,71.813,44,enabled,PASS
+W09-Mars,light,1024,main,button,Chọn Sao Thổ,64.875,44,enabled,PASS
+W09-Mars,light,1024,main,button,Chọn Sao Thiên Vương,124.969,44,enabled,PASS
+W09-Mars,light,1024,main,button,Chọn Sao Hải Vương,112.688,44,enabled,PASS
+W09-Mars,light,1024,main,button,Chọn Sao Diêm Vương,121.266,44,enabled,PASS
+W09-Mars,light,1440,wheel,button,"Chọn Mặt Trời, ở Thiên Yết, 1°09′, nhà 11",28.622,28.966,enabled,<44
+W09-Mars,light,1440,wheel,button,"Chọn Mặt Trăng, ở Thiên Yết, 12°46′, nhà 11",28.622,28.966,enabled,<44
+W09-Mars,light,1440,wheel,button,"Chọn Sao Thủy, ở Thiên Bình, 13°59′, nhà 10",28.622,28.966,enabled,<44
+W09-Mars,light,1440,wheel,button,"Chọn Sao Kim, ở Thiên Yết, 18°20′, nhà 12",28.622,28.966,enabled,<44
+W09-Mars,light,1440,wheel,button,"Chọn Sao Hỏa, ở Nhân Mã, 3°00′, nhà 12",28.622,28.966,enabled,<44
+W09-Mars,light,1440,wheel,button,"Chọn Sao Mộc, ở Nhân Mã, 14°39′, nhà 1",28.622,28.966,enabled,<44
+W09-Mars,light,1440,wheel,button,"Chọn Sao Thổ, nghịch hành, ở Song Ngư, 18°39′",28.622,28.966,enabled,<44
+W09-Mars,light,1440,wheel,button,"Chọn Sao Thiên Vương, ở Ma Kết, 26°40′, nhà 2",28.622,28.966,enabled,<44
+W09-Mars,light,1440,wheel,button,"Chọn Sao Hải Vương, ở Ma Kết, 22°53′, nhà 2",28.622,28.966,enabled,<44
+W09-Mars,light,1440,wheel,button,"Chọn Sao Diêm Vương, ở Thiên Yết, 29°22′, nhà",28.622,28.966,enabled,<44
+W09-Mars,light,1440,main,button,Chọn Mặt Trời,70.969,44,enabled,PASS
+W09-Mars,light,1440,main,button,Chọn Mặt Trăng,78.844,44,enabled,PASS
+W09-Mars,light,1440,main,button,Chọn Sao Thủy,72.016,44,enabled,PASS
+W09-Mars,light,1440,main,button,Chọn Sao Kim,68.25,44,enabled,PASS
+W09-Mars,light,1440,main,button,Chọn Sao Hỏa,69.609,44,enabled,PASS
+W09-Mars,light,1440,main,button,Chọn Sao Mộc,71.813,44,enabled,PASS
+W09-Mars,light,1440,main,button,Chọn Sao Thổ,64.875,44,enabled,PASS
+W09-Mars,light,1440,main,button,Chọn Sao Thiên Vương,124.969,44,enabled,PASS
+W09-Mars,light,1440,main,button,Chọn Sao Hải Vương,112.688,44,enabled,PASS
+W09-Mars,light,1440,main,button,Chọn Sao Diêm Vương,121.266,44,enabled,PASS
+W09-Mars,dark,375,wheel,button,"Chọn Mặt Trời, ở Thiên Yết, 1°09′, nhà 11",26.667,27,enabled,<44
+W09-Mars,dark,375,wheel,button,"Chọn Mặt Trăng, ở Thiên Yết, 12°46′, nhà 11",26.667,27,enabled,<44
+W09-Mars,dark,375,wheel,button,"Chọn Sao Thủy, ở Thiên Bình, 13°59′, nhà 10",26.667,27,enabled,<44
+W09-Mars,dark,375,wheel,button,"Chọn Sao Kim, ở Thiên Yết, 18°20′, nhà 12",26.667,27,enabled,<44
+W09-Mars,dark,375,wheel,button,"Chọn Sao Hỏa, ở Nhân Mã, 3°00′, nhà 12",26.667,27,enabled,<44
+W09-Mars,dark,375,wheel,button,"Chọn Sao Mộc, ở Nhân Mã, 14°39′, nhà 1",26.667,27,enabled,<44
+W09-Mars,dark,375,wheel,button,"Chọn Sao Thổ, nghịch hành, ở Song Ngư, 18°39′",26.667,27.167,enabled,<44
+W09-Mars,dark,375,wheel,button,"Chọn Sao Thiên Vương, ở Ma Kết, 26°40′, nhà 2",26.667,27,enabled,<44
+W09-Mars,dark,375,wheel,button,"Chọn Sao Hải Vương, ở Ma Kết, 22°53′, nhà 2",26.667,27,enabled,<44
+W09-Mars,dark,375,wheel,button,"Chọn Sao Diêm Vương, ở Thiên Yết, 29°22′, nhà",26.667,27,enabled,<44
+W09-Mars,dark,375,main,button,Chọn Mặt Trời,68.828,44,enabled,PASS
+W09-Mars,dark,375,main,button,Chọn Mặt Trăng,76.563,44,enabled,PASS
+W09-Mars,dark,375,main,button,Chọn Sao Thủy,70.281,44,enabled,PASS
+W09-Mars,dark,375,main,button,Chọn Sao Kim,66.672,44,enabled,PASS
+W09-Mars,dark,375,main,button,Chọn Sao Hỏa,69.609,44,enabled,PASS
+W09-Mars,dark,375,main,button,Chọn Sao Mộc,70.625,44,enabled,PASS
+W09-Mars,dark,375,main,button,Chọn Sao Thổ,63.563,44,enabled,PASS
+W09-Mars,dark,375,main,button,Chọn Sao Thiên Vương,121.734,44,enabled,PASS
+W09-Mars,dark,375,main,button,Chọn Sao Hải Vương,109.891,44,enabled,PASS
+W09-Mars,dark,375,main,button,Chọn Sao Diêm Vương,118.328,44,enabled,PASS
+W09-Mars,dark,320,wheel,button,"Chọn Mặt Trời, ở Thiên Yết, 1°09′, nhà 11",26.667,27,enabled,<44
+W09-Mars,dark,320,wheel,button,"Chọn Mặt Trăng, ở Thiên Yết, 12°46′, nhà 11",26.667,27,enabled,<44
+W09-Mars,dark,320,wheel,button,"Chọn Sao Thủy, ở Thiên Bình, 13°59′, nhà 10",26.667,27,enabled,<44
+W09-Mars,dark,320,wheel,button,"Chọn Sao Kim, ở Thiên Yết, 18°20′, nhà 12",26.667,27,enabled,<44
+W09-Mars,dark,320,wheel,button,"Chọn Sao Hỏa, ở Nhân Mã, 3°00′, nhà 12",26.667,27,enabled,<44
+W09-Mars,dark,320,wheel,button,"Chọn Sao Mộc, ở Nhân Mã, 14°39′, nhà 1",26.667,27,enabled,<44
+W09-Mars,dark,320,wheel,button,"Chọn Sao Thổ, nghịch hành, ở Song Ngư, 18°39′",26.667,27.167,enabled,<44
+W09-Mars,dark,320,wheel,button,"Chọn Sao Thiên Vương, ở Ma Kết, 26°40′, nhà 2",26.667,27,enabled,<44
+W09-Mars,dark,320,wheel,button,"Chọn Sao Hải Vương, ở Ma Kết, 22°53′, nhà 2",26.667,27,enabled,<44
+W09-Mars,dark,320,wheel,button,"Chọn Sao Diêm Vương, ở Thiên Yết, 29°22′, nhà",26.667,27,enabled,<44
+W09-Mars,dark,320,main,button,Chọn Mặt Trời,68.828,44,enabled,PASS
+W09-Mars,dark,320,main,button,Chọn Mặt Trăng,76.563,44,enabled,PASS
+W09-Mars,dark,320,main,button,Chọn Sao Thủy,70.281,44,enabled,PASS
+W09-Mars,dark,320,main,button,Chọn Sao Kim,66.672,44,enabled,PASS
+W09-Mars,dark,320,main,button,Chọn Sao Hỏa,69.609,44,enabled,PASS
+W09-Mars,dark,320,main,button,Chọn Sao Mộc,70.625,44,enabled,PASS
+W09-Mars,dark,320,main,button,Chọn Sao Thổ,63.563,44,enabled,PASS
+W09-Mars,dark,320,main,button,Chọn Sao Thiên Vương,121.734,44,enabled,PASS
+W09-Mars,dark,320,main,button,Chọn Sao Hải Vương,109.891,44,enabled,PASS
+W09-Mars,dark,320,main,button,Chọn Sao Diêm Vương,118.328,44,enabled,PASS
+W09-Mars,dark,768,wheel,button,"Chọn Mặt Trời, ở Thiên Yết, 1°09′, nhà 11",42.667,43,enabled,<44
+W09-Mars,dark,768,wheel,button,"Chọn Mặt Trăng, ở Thiên Yết, 12°46′, nhà 11",42.667,43,enabled,<44
+W09-Mars,dark,768,wheel,button,"Chọn Sao Thủy, ở Thiên Bình, 13°59′, nhà 10",42.667,43,enabled,<44
+W09-Mars,dark,768,wheel,button,"Chọn Sao Kim, ở Thiên Yết, 18°20′, nhà 12",42.667,43,enabled,<44
+W09-Mars,dark,768,wheel,button,"Chọn Sao Hỏa, ở Nhân Mã, 3°00′, nhà 12",42.667,43,enabled,<44
+W09-Mars,dark,768,wheel,button,"Chọn Sao Mộc, ở Nhân Mã, 14°39′, nhà 1",42.667,43,enabled,<44
+W09-Mars,dark,768,wheel,button,"Chọn Sao Thổ, nghịch hành, ở Song Ngư, 18°39′",42.667,43.467,enabled,<44
+W09-Mars,dark,768,wheel,button,"Chọn Sao Thiên Vương, ở Ma Kết, 26°40′, nhà 2",42.667,43,enabled,<44
+W09-Mars,dark,768,wheel,button,"Chọn Sao Hải Vương, ở Ma Kết, 22°53′, nhà 2",42.667,43,enabled,<44
+W09-Mars,dark,768,wheel,button,"Chọn Sao Diêm Vương, ở Thiên Yết, 29°22′, nhà",42.667,43,enabled,<44
+W09-Mars,dark,768,main,button,Chọn Mặt Trời,70.969,44,enabled,PASS
+W09-Mars,dark,768,main,button,Chọn Mặt Trăng,78.844,44,enabled,PASS
+W09-Mars,dark,768,main,button,Chọn Sao Thủy,72.016,44,enabled,PASS
+W09-Mars,dark,768,main,button,Chọn Sao Kim,68.25,44,enabled,PASS
+W09-Mars,dark,768,main,button,Chọn Sao Hỏa,69.609,44,enabled,PASS
+W09-Mars,dark,768,main,button,Chọn Sao Mộc,71.813,44,enabled,PASS
+W09-Mars,dark,768,main,button,Chọn Sao Thổ,64.875,44,enabled,PASS
+W09-Mars,dark,768,main,button,Chọn Sao Thiên Vương,124.969,44,enabled,PASS
+W09-Mars,dark,768,main,button,Chọn Sao Hải Vương,112.688,44,enabled,PASS
+W09-Mars,dark,768,main,button,Chọn Sao Diêm Vương,121.266,44,enabled,PASS
+W09-Mars,dark,1024,wheel,button,"Chọn Mặt Trời, ở Thiên Yết, 1°09′, nhà 11",42.667,43,enabled,<44
+W09-Mars,dark,1024,wheel,button,"Chọn Mặt Trăng, ở Thiên Yết, 12°46′, nhà 11",42.667,43,enabled,<44
+W09-Mars,dark,1024,wheel,button,"Chọn Sao Thủy, ở Thiên Bình, 13°59′, nhà 10",42.667,43,enabled,<44
+W09-Mars,dark,1024,wheel,button,"Chọn Sao Kim, ở Thiên Yết, 18°20′, nhà 12",42.667,43,enabled,<44
+W09-Mars,dark,1024,wheel,button,"Chọn Sao Hỏa, ở Nhân Mã, 3°00′, nhà 12",42.667,43,enabled,<44
+W09-Mars,dark,1024,wheel,button,"Chọn Sao Mộc, ở Nhân Mã, 14°39′, nhà 1",42.667,43,enabled,<44
+W09-Mars,dark,1024,wheel,button,"Chọn Sao Thổ, nghịch hành, ở Song Ngư, 18°39′",42.667,43.467,enabled,<44
+W09-Mars,dark,1024,wheel,button,"Chọn Sao Thiên Vương, ở Ma Kết, 26°40′, nhà 2",42.667,43,enabled,<44
+W09-Mars,dark,1024,wheel,button,"Chọn Sao Hải Vương, ở Ma Kết, 22°53′, nhà 2",42.667,43,enabled,<44
+W09-Mars,dark,1024,wheel,button,"Chọn Sao Diêm Vương, ở Thiên Yết, 29°22′, nhà",42.667,43,enabled,<44
+W09-Mars,dark,1024,main,button,Chọn Mặt Trời,70.969,44,enabled,PASS
+W09-Mars,dark,1024,main,button,Chọn Mặt Trăng,78.844,44,enabled,PASS
+W09-Mars,dark,1024,main,button,Chọn Sao Thủy,72.016,44,enabled,PASS
+W09-Mars,dark,1024,main,button,Chọn Sao Kim,68.25,44,enabled,PASS
+W09-Mars,dark,1024,main,button,Chọn Sao Hỏa,69.609,44,enabled,PASS
+W09-Mars,dark,1024,main,button,Chọn Sao Mộc,71.813,44,enabled,PASS
+W09-Mars,dark,1024,main,button,Chọn Sao Thổ,64.875,44,enabled,PASS
+W09-Mars,dark,1024,main,button,Chọn Sao Thiên Vương,124.969,44,enabled,PASS
+W09-Mars,dark,1024,main,button,Chọn Sao Hải Vương,112.688,44,enabled,PASS
+W09-Mars,dark,1024,main,button,Chọn Sao Diêm Vương,121.266,44,enabled,PASS
+W09-Mars,dark,1440,wheel,button,"Chọn Mặt Trời, ở Thiên Yết, 1°09′, nhà 11",28.622,28.966,enabled,<44
+W09-Mars,dark,1440,wheel,button,"Chọn Mặt Trăng, ở Thiên Yết, 12°46′, nhà 11",28.622,28.966,enabled,<44
+W09-Mars,dark,1440,wheel,button,"Chọn Sao Thủy, ở Thiên Bình, 13°59′, nhà 10",28.622,28.966,enabled,<44
+W09-Mars,dark,1440,wheel,button,"Chọn Sao Kim, ở Thiên Yết, 18°20′, nhà 12",28.622,28.966,enabled,<44
+W09-Mars,dark,1440,wheel,button,"Chọn Sao Hỏa, ở Nhân Mã, 3°00′, nhà 12",28.622,28.966,enabled,<44
+W09-Mars,dark,1440,wheel,button,"Chọn Sao Mộc, ở Nhân Mã, 14°39′, nhà 1",28.622,28.966,enabled,<44
+W09-Mars,dark,1440,wheel,button,"Chọn Sao Thổ, nghịch hành, ở Song Ngư, 18°39′",28.622,28.966,enabled,<44
+W09-Mars,dark,1440,wheel,button,"Chọn Sao Thiên Vương, ở Ma Kết, 26°40′, nhà 2",28.622,28.966,enabled,<44
+W09-Mars,dark,1440,wheel,button,"Chọn Sao Hải Vương, ở Ma Kết, 22°53′, nhà 2",28.622,28.966,enabled,<44
+W09-Mars,dark,1440,wheel,button,"Chọn Sao Diêm Vương, ở Thiên Yết, 29°22′, nhà",28.622,28.966,enabled,<44
+W09-Mars,dark,1440,main,button,Chọn Mặt Trời,70.969,44,enabled,PASS
+W09-Mars,dark,1440,main,button,Chọn Mặt Trăng,78.844,44,enabled,PASS
+W09-Mars,dark,1440,main,button,Chọn Sao Thủy,72.016,44,enabled,PASS
+W09-Mars,dark,1440,main,button,Chọn Sao Kim,68.25,44,enabled,PASS
+W09-Mars,dark,1440,main,button,Chọn Sao Hỏa,69.609,44,enabled,PASS
+W09-Mars,dark,1440,main,button,Chọn Sao Mộc,71.813,44,enabled,PASS
+W09-Mars,dark,1440,main,button,Chọn Sao Thổ,64.875,44,enabled,PASS
+W09-Mars,dark,1440,main,button,Chọn Sao Thiên Vương,124.969,44,enabled,PASS
+W09-Mars,dark,1440,main,button,Chọn Sao Hải Vương,112.688,44,enabled,PASS
+W09-Mars,dark,1440,main,button,Chọn Sao Diêm Vương,121.266,44,enabled,PASS
+W10-confirm,light,375,shell,button,Menu,44,44,enabled,PASS
+W10-confirm,light,375,shell,switch,Giao diện tối,44,44,enabled,PASS
+W10-confirm,light,375,shell,a,Cài đặt,44,44,enabled,PASS
+W10-confirm,light,375,shell,button,Đăng xuất,44,44,enabled,PASS
+W10-confirm,light,375,main,password,Mật khẩu hiện tại *,255,44,enabled,PASS
+W10-confirm,light,375,main,button,Show password,44,44,enabled,PASS
+W10-confirm,light,375,main,checkbox,Tôi hiểu việc này không thể hoàn tác,44,44,enabled,PASS
+W10-confirm,light,375,main,button,Huỷ,59.594,44,enabled,PASS
+W10-confirm,light,375,main,submit,Xoá tài khoản vĩnh viễn,180.375,44,disabled,PASS
+W10-confirm,light,375,footer,a,Chính sách riêng tư,110.984,19.5,enabled,<44
+W10-confirm,light,375,footer,a,Điều khoản sử dụng,115.703,19.5,enabled,<44
+W10-confirm,light,375,footer,a,Mã nguồn,59.203,19.5,enabled,<44
+W10-confirm,light,375,footer,a,GeoNames,63.188,17,enabled,<44
+W10-confirm,light,320,shell,button,Menu,44,44,enabled,PASS
+W10-confirm,light,320,shell,switch,Giao diện tối,44,44,enabled,PASS
+W10-confirm,light,320,shell,a,Cài đặt,44,44,enabled,PASS
+W10-confirm,light,320,shell,button,Đăng xuất,44,44,enabled,PASS
+W10-confirm,light,320,main,password,Mật khẩu hiện tại *,200,44,enabled,PASS
+W10-confirm,light,320,main,button,Show password,44,44,enabled,PASS
+W10-confirm,light,320,main,checkbox,Tôi hiểu việc này không thể hoàn tác,44,44,enabled,PASS
+W10-confirm,light,320,main,button,Huỷ,59.594,44,enabled,PASS
+W10-confirm,light,320,main,submit,Xoá tài khoản vĩnh viễn,180.375,44,disabled,PASS
+W10-confirm,light,320,footer,a,Chính sách riêng tư,110.984,19.5,enabled,<44
+W10-confirm,light,320,footer,a,Điều khoản sử dụng,115.703,19.5,enabled,<44
+W10-confirm,light,320,footer,a,Mã nguồn,59.203,19.5,enabled,<44
+W10-confirm,light,320,footer,a,GeoNames,63.188,17,enabled,<44
+W10-confirm,light,768,shell,button,Menu,44,44,enabled,PASS
+W10-confirm,light,768,shell,switch,Giao diện tối,76,44,enabled,PASS
+W10-confirm,light,768,shell,a,Cài đặt,92.406,44,enabled,PASS
+W10-confirm,light,768,shell,button,Đăng xuất,89.359,44,enabled,PASS
+W10-confirm,light,768,main,password,Mật khẩu hiện tại *,608,44,enabled,PASS
+W10-confirm,light,768,main,button,Show password,44,44,enabled,PASS
+W10-confirm,light,768,main,checkbox,Tôi hiểu việc này không thể hoàn tác,44,44,enabled,PASS
+W10-confirm,light,768,main,button,Huỷ,59.594,44,enabled,PASS
+W10-confirm,light,768,main,submit,Xoá tài khoản vĩnh viễn,180.375,44,disabled,PASS
+W10-confirm,light,768,footer,a,Chính sách riêng tư,110.984,19.5,enabled,<44
+W10-confirm,light,768,footer,a,Điều khoản sử dụng,115.703,19.5,enabled,<44
+W10-confirm,light,768,footer,a,Mã nguồn,59.203,19.5,enabled,<44
+W10-confirm,light,768,footer,a,GeoNames,63.188,17,enabled,<44
+W10-confirm,light,1024,shell,switch,Giao diện tối,76,44,enabled,PASS
+W10-confirm,light,1024,shell,a,Cài đặt,92.406,44,enabled,PASS
+W10-confirm,light,1024,shell,button,Đăng xuất,89.359,44,enabled,PASS
+W10-confirm,light,1024,shell,a,Bảng điều khiển,223,44,enabled,PASS
+W10-confirm,light,1024,shell,a,Hồ sơ sinh,223,44,enabled,PASS
+W10-confirm,light,1024,shell,a,Lá số của tôi,223,44,enabled,PASS
+W10-confirm,light,1024,shell,a,Cài đặt,223,44,enabled,PASS
+W10-confirm,light,1024,shell,submit,Thu gọn sidebar,223,44,enabled,PASS
+W10-confirm,light,1024,main,password,Mật khẩu hiện tại *,624,44,enabled,PASS
+W10-confirm,light,1024,main,button,Show password,44,44,enabled,PASS
+W10-confirm,light,1024,main,checkbox,Tôi hiểu việc này không thể hoàn tác,44,44,enabled,PASS
+W10-confirm,light,1024,main,button,Huỷ,59.594,44,enabled,PASS
+W10-confirm,light,1024,main,submit,Xoá tài khoản vĩnh viễn,180.375,44,disabled,PASS
+W10-confirm,light,1024,footer,a,Chính sách riêng tư,110.984,19.5,enabled,<44
+W10-confirm,light,1024,footer,a,Điều khoản sử dụng,115.703,19.5,enabled,<44
+W10-confirm,light,1024,footer,a,Mã nguồn,59.203,19.5,enabled,<44
+W10-confirm,light,1024,footer,a,GeoNames,63.188,17,enabled,<44
+W10-confirm,light,1440,shell,switch,Giao diện tối,76,44,enabled,PASS
+W10-confirm,light,1440,shell,a,Cài đặt,92.406,44,enabled,PASS
+W10-confirm,light,1440,shell,button,Đăng xuất,89.359,44,enabled,PASS
+W10-confirm,light,1440,shell,a,Bảng điều khiển,223,44,enabled,PASS
+W10-confirm,light,1440,shell,a,Hồ sơ sinh,223,44,enabled,PASS
+W10-confirm,light,1440,shell,a,Lá số của tôi,223,44,enabled,PASS
+W10-confirm,light,1440,shell,a,Cài đặt,223,44,enabled,PASS
+W10-confirm,light,1440,shell,submit,Thu gọn sidebar,223,44,enabled,PASS
+W10-confirm,light,1440,main,password,Mật khẩu hiện tại *,624,44,enabled,PASS
+W10-confirm,light,1440,main,button,Show password,44,44,enabled,PASS
+W10-confirm,light,1440,main,checkbox,Tôi hiểu việc này không thể hoàn tác,44,44,enabled,PASS
+W10-confirm,light,1440,main,button,Huỷ,59.594,44,enabled,PASS
+W10-confirm,light,1440,main,submit,Xoá tài khoản vĩnh viễn,180.375,44,disabled,PASS
+W10-confirm,light,1440,footer,a,Chính sách riêng tư,110.984,19.5,enabled,<44
+W10-confirm,light,1440,footer,a,Điều khoản sử dụng,115.703,19.5,enabled,<44
+W10-confirm,light,1440,footer,a,Mã nguồn,59.203,19.5,enabled,<44
+W10-confirm,light,1440,footer,a,GeoNames,63.188,17,enabled,<44
+W10-confirm,dark,375,shell,button,Menu,44,44,enabled,PASS
+W10-confirm,dark,375,shell,switch,Giao diện tối,44,44,enabled,PASS
+W10-confirm,dark,375,shell,a,Cài đặt,44,44,enabled,PASS
+W10-confirm,dark,375,shell,button,Đăng xuất,44,44,enabled,PASS
+W10-confirm,dark,375,main,password,Mật khẩu hiện tại *,255,44,enabled,PASS
+W10-confirm,dark,375,main,button,Show password,44,44,enabled,PASS
+W10-confirm,dark,375,main,checkbox,Tôi hiểu việc này không thể hoàn tác,44,44,enabled,PASS
+W10-confirm,dark,375,main,button,Huỷ,59.594,44,enabled,PASS
+W10-confirm,dark,375,main,submit,Xoá tài khoản vĩnh viễn,180.375,44,disabled,PASS
+W10-confirm,dark,375,footer,a,Chính sách riêng tư,110.984,19.5,enabled,<44
+W10-confirm,dark,375,footer,a,Điều khoản sử dụng,115.703,19.5,enabled,<44
+W10-confirm,dark,375,footer,a,Mã nguồn,59.203,19.5,enabled,<44
+W10-confirm,dark,375,footer,a,GeoNames,63.188,17,enabled,<44
+W10-confirm,dark,320,shell,button,Menu,44,44,enabled,PASS
+W10-confirm,dark,320,shell,switch,Giao diện tối,44,44,enabled,PASS
+W10-confirm,dark,320,shell,a,Cài đặt,44,44,enabled,PASS
+W10-confirm,dark,320,shell,button,Đăng xuất,44,44,enabled,PASS
+W10-confirm,dark,320,main,password,Mật khẩu hiện tại *,200,44,enabled,PASS
+W10-confirm,dark,320,main,button,Show password,44,44,enabled,PASS
+W10-confirm,dark,320,main,checkbox,Tôi hiểu việc này không thể hoàn tác,44,44,enabled,PASS
+W10-confirm,dark,320,main,button,Huỷ,59.594,44,enabled,PASS
+W10-confirm,dark,320,main,submit,Xoá tài khoản vĩnh viễn,180.375,44,disabled,PASS
+W10-confirm,dark,320,footer,a,Chính sách riêng tư,110.984,19.5,enabled,<44
+W10-confirm,dark,320,footer,a,Điều khoản sử dụng,115.703,19.5,enabled,<44
+W10-confirm,dark,320,footer,a,Mã nguồn,59.203,19.5,enabled,<44
+W10-confirm,dark,320,footer,a,GeoNames,63.188,17,enabled,<44
+W10-confirm,dark,768,shell,button,Menu,44,44,enabled,PASS
+W10-confirm,dark,768,shell,switch,Giao diện tối,76,44,enabled,PASS
+W10-confirm,dark,768,shell,a,Cài đặt,92.406,44,enabled,PASS
+W10-confirm,dark,768,shell,button,Đăng xuất,89.359,44,enabled,PASS
+W10-confirm,dark,768,main,password,Mật khẩu hiện tại *,608,44,enabled,PASS
+W10-confirm,dark,768,main,button,Show password,44,44,enabled,PASS
+W10-confirm,dark,768,main,checkbox,Tôi hiểu việc này không thể hoàn tác,44,44,enabled,PASS
+W10-confirm,dark,768,main,button,Huỷ,59.594,44,enabled,PASS
+W10-confirm,dark,768,main,submit,Xoá tài khoản vĩnh viễn,180.375,44,disabled,PASS
+W10-confirm,dark,768,footer,a,Chính sách riêng tư,110.984,19.5,enabled,<44
+W10-confirm,dark,768,footer,a,Điều khoản sử dụng,115.703,19.5,enabled,<44
+W10-confirm,dark,768,footer,a,Mã nguồn,59.203,19.5,enabled,<44
+W10-confirm,dark,768,footer,a,GeoNames,63.188,17,enabled,<44
+W10-confirm,dark,1024,shell,switch,Giao diện tối,76,44,enabled,PASS
+W10-confirm,dark,1024,shell,a,Cài đặt,92.406,44,enabled,PASS
+W10-confirm,dark,1024,shell,button,Đăng xuất,89.359,44,enabled,PASS
+W10-confirm,dark,1024,shell,a,Bảng điều khiển,223,44,enabled,PASS
+W10-confirm,dark,1024,shell,a,Hồ sơ sinh,223,44,enabled,PASS
+W10-confirm,dark,1024,shell,a,Lá số của tôi,223,44,enabled,PASS
+W10-confirm,dark,1024,shell,a,Cài đặt,223,44,enabled,PASS
+W10-confirm,dark,1024,shell,submit,Thu gọn sidebar,223,44,enabled,PASS
+W10-confirm,dark,1024,main,password,Mật khẩu hiện tại *,624,44,enabled,PASS
+W10-confirm,dark,1024,main,button,Show password,44,44,enabled,PASS
+W10-confirm,dark,1024,main,checkbox,Tôi hiểu việc này không thể hoàn tác,44,44,enabled,PASS
+W10-confirm,dark,1024,main,button,Huỷ,59.594,44,enabled,PASS
+W10-confirm,dark,1024,main,submit,Xoá tài khoản vĩnh viễn,180.375,44,disabled,PASS
+W10-confirm,dark,1024,footer,a,Chính sách riêng tư,110.984,19.5,enabled,<44
+W10-confirm,dark,1024,footer,a,Điều khoản sử dụng,115.703,19.5,enabled,<44
+W10-confirm,dark,1024,footer,a,Mã nguồn,59.203,19.5,enabled,<44
+W10-confirm,dark,1024,footer,a,GeoNames,63.188,17,enabled,<44
+W10-confirm,dark,1440,shell,switch,Giao diện tối,76,44,enabled,PASS
+W10-confirm,dark,1440,shell,a,Cài đặt,92.406,44,enabled,PASS
+W10-confirm,dark,1440,shell,button,Đăng xuất,89.359,44,enabled,PASS
+W10-confirm,dark,1440,shell,a,Bảng điều khiển,223,44,enabled,PASS
+W10-confirm,dark,1440,shell,a,Hồ sơ sinh,223,44,enabled,PASS
+W10-confirm,dark,1440,shell,a,Lá số của tôi,223,44,enabled,PASS
+W10-confirm,dark,1440,shell,a,Cài đặt,223,44,enabled,PASS
+W10-confirm,dark,1440,shell,submit,Thu gọn sidebar,223,44,enabled,PASS
+W10-confirm,dark,1440,main,password,Mật khẩu hiện tại *,624,44,enabled,PASS
+W10-confirm,dark,1440,main,button,Show password,44,44,enabled,PASS
+W10-confirm,dark,1440,main,checkbox,Tôi hiểu việc này không thể hoàn tác,44,44,enabled,PASS
+W10-confirm,dark,1440,main,button,Huỷ,59.594,44,enabled,PASS
+W10-confirm,dark,1440,main,submit,Xoá tài khoản vĩnh viễn,180.375,44,disabled,PASS
+W10-confirm,dark,1440,footer,a,Chính sách riêng tư,110.984,19.5,enabled,<44
+W10-confirm,dark,1440,footer,a,Điều khoản sử dụng,115.703,19.5,enabled,<44
+W10-confirm,dark,1440,footer,a,Mã nguồn,59.203,19.5,enabled,<44
+W10-confirm,dark,1440,footer,a,GeoNames,63.188,17,enabled,<44

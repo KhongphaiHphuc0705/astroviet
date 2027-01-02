@@ -105,10 +105,10 @@ export function CalculateChartDialog({
       title="Tính lá số"
       description={`Chọn hệ nhà để tính lá số cho hồ sơ “${target.displayName}”.`}
       footer={
-        <div className="flex items-center justify-end gap-3">
+        <div className="flex w-full flex-col gap-3 sm:flex-row sm:justify-end">
           <Button
             type="button"
-            variant="ghost"
+            variant="secondary"
             onClick={handleClose}
             disabled={isPending}
           >
@@ -126,9 +126,10 @@ export function CalculateChartDialog({
         </div>
       }
     >
-      <Stack gap="4">
+      <Stack gap="4" className="[&_.text-muted]:text-secondary">
         {!target.isBirthTimeKnown && (
           <Alert
+            className="[&>div:last-child]:text-primary"
             variant="info"
             title="Hồ sơ này chưa có giờ sinh"
             description="Lá số vẫn được tính, nhưng Nhà và các góc (Cung Mọc, MC…) có thể không khả dụng, và vị trí của Mặt Trăng cùng một số điểm di chuyển nhanh có thể kém chắc chắn."
@@ -137,6 +138,8 @@ export function CalculateChartDialog({
 
         <RadioGroup
           label="Hệ nhà"
+          variant="card"
+          className="[&_input+div]:border-input-boundary [&_input:checked+div]:border-accent-action [&_input:checked+div]:bg-accent-action [&_label]:normal-case [&_label:has(:checked)]:border-accent-action [&_label:has(:checked)]:ring-accent-action"
           name="houseSystem"
           value={houseSystem}
           onChange={handleHouseSystemChange}
@@ -146,6 +149,7 @@ export function CalculateChartDialog({
 
         {isError && errorMessage && (
           <Alert
+            className="[&>div:last-child]:text-primary"
             variant="danger"
             title="Không thể tính lá số"
             description={errorMessage}

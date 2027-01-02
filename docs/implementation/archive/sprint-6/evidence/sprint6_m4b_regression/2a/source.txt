@@ -1,0 +1,24 @@
+Base 075ab2d7da1cece19e3bdf5bfff6ae2b7365e48a
+After = base + SHA256 of sorted changed frontend paths and LF-normalized content hashes 7c9d3e3bab406f2efa5ae629325fe4bca9b7071355b9348d8d197d6a8966f526
+Compared 426 source/config files with the working tree. 237 non-test paths scanned.
+Legacy references 0. Alias references 2. No ChartWheel diff.
+34 replacements. Verified 16 TSX files against migration map after normalizing whitespace and static class order.
+9fa47f09410a80098086c083247fe488cfc25eda52fb4a93c30d4c075c88f338  src/app/router.tsx
+bddd5ab1ab3897ea0bb9d7c147b91ee70f848b0b7977338f0549ac6689a73f7f  src/app/styles/typography-utilities.test.ts
+9bafb2988820cc6ff1062b4eb54628f1350bd4addc5957ad4cae7cb77cce7529  src/features/birth-profile/ui/BirthProfileForm/BirthProfileForm.tsx
+5d4baf2f0645de70a0ec255a78c5884775fcf781fac9b2170cf38a95c2eac297  src/features/chart/ui/AspectTable/AspectFilterChip.tsx
+0d1014f42b8d9bf3cec8868f41e20ed8357e2a840dbb71c65e26321f2e805511  src/features/chart/ui/AspectTable/AspectTable.tsx
+ce8c1cd602cbdec9349437d88dcd260130dd2b08f62e36eed85c16c2a1a35e5f  src/features/chart/ui/ChartViewerShell/ChartViewerShell.tsx
+c861687e2c835244d8e9ac557ad8287bcb169f30b1b91ba1f4de0db9b980c4a3  src/features/chart/ui/HouseTable/HouseTable.tsx
+a9ce8d885d923b3e2f21fd8d7018da60b1f7dc58ec1c8f6a36fdd47e7ea8d452  src/features/chart/ui/PlanetTable/PlanetTable.tsx
+250019a86ff47da23512ddea949f357d5fc713316027c37c325d6c94032d45f1  src/features/chart/ui/SelectionDetail/SelectionDetail.tsx
+b9bc2ec5ddb895ccc985663a4a0bcf511236d182b2e7afdaec4236ca4fc78c5a  src/pages/app/charts/detail/page.tsx
+f211092a9cb96e03c56b8816c897e69975a1a4ce15b191e5e70eb0e5924f0ae2  src/pages/app/charts/page.tsx
+6009a065d30d4113e86fe03c7549c77114cee978db11b9df8a874ec881a11b1b  src/pages/app/page.tsx
+d8aed61643a9a52d3ef1429f624fa412b7fab2f631af4316f85a0aadfb5bae31  src/pages/app/profiles/edit/page.tsx
+8def0a1b61c81a555c411b5e32627e38ce6026ac152b3ab43727ba3d570dc43f  src/pages/app/profiles/new/page.tsx
+5272ba0aac4e8de538b78ac03ab407c7c2dd32dc9df00a7400339d53d7a15284  src/pages/app/profiles/page.tsx
+5e0b3b1a1381e575dc4942308344badfac15ccf180868d682f60d41ffb46172d  src/pages/legal/LegalDraft.tsx
+a06400fe43083d5d2d4040e9d6fe28a24b0ca65ca2e49b37b6f0b9bf410f1d75  src/shared/lib/cn.ts
+04e58fcde86d9a91e5f0aa9290cf540b1dd9ba46d5ed4678bb803a2117bbc96d  src/shared/ui/EmptyState/EmptyState.tsx
+8227f47dd35d47b8021a8ec30dd9790ef2f51a3c22593859fdf5c5322d5e42d8  tailwind.config.ts

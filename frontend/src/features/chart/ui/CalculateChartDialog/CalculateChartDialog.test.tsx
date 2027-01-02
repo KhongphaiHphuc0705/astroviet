@@ -315,6 +315,28 @@ describe("CalculateChartDialog (F4-M3.1 / Group D)", () => {
     expect(getCapturedChartId()).toBe(chartFull.id);
   });
 
+  it.each([429, 0])(
+    "keeps the selected system and retry on HTTP %i or disconnect",
+    async (status) => {
+      server.use(
+        mockCreateNatalChart(() =>
+          status
+            ? problemDetails(429, "RATE_LIMIT_EXCEEDED")
+            : HttpResponse.error(),
+        ),
+      );
+      const user = userEvent.setup();
+      renderDialog();
+      const whole = screen.getAllByRole("radio")[1]!;
+      await user.click(whole);
+      await user.click(screen.getByRole("button", { name: "Tính lá số" }));
+      const alert = await screen.findByRole("alert");
+      if (status) expect(alert).toHaveTextContent("quá nhiều yêu cầu");
+      expect(whole).toBeChecked();
+      expect(screen.getByRole("button", { name: "Thử lại" })).toBeEnabled();
+    },
+  );
+
   it("D10: 500 INTERNAL_SERVER_ERROR displays generic fallback message without raw Backend error", async () => {
     server.use(
       mockCreateNatalChart(() => problemDetails(500, "INTERNAL_SERVER_ERROR")),

@@ -1,0 +1,12 @@
+2026-12-27T21:39:33.8477375+07:00 backend> npm.cmd run prisma:generate
+
+> astroviet-backend@0.4.0 prisma:generate
+> prisma generate
+
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+
+✔ Generated Prisma Client (7.10.1) to .\src\shared\prisma\generated in 287ms
+
+exit=0 2026-12-27T21:39:38.5579503+07:00

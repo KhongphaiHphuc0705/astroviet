@@ -1,0 +1,15 @@
+SHA=b80f7f1586754ed4c8a5750f5353fd5a2d7d333f cwd=frontend Windows Node v22.18.0 npm 10.9.3 CI=true (local)
+2026-12-31T15:08:01.4390006+07:00 > npm run build
+
+> frontend@0.5.0 build
+> tsc -p tsconfig.app.json --noEmit && vite build && npm run build:prerender
+
+The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
+error during build:
+  Error: Found another Vite build process for this project (PID 8524).
+  Pass --bypass-lock to bypass this check.
+      at scanCommandLocks (file:///<archive>/frontend/node_modules/vite/dist/node/cli.js:751:9)
+      at async Object.publish (file:///<archive>/frontend/node_modules/vite/dist/node/cli.js:818:4)
+      at async createCommandLock (file:///<archive>/frontend/node_modules/vite/dist/node/cli.js:856:2)
+      at async CAC.<anonymous> (file:///<archive>/frontend/node_modules/vite/dist/node/cli.js:1044:28)
+exit=1 2026-12-31T15:08:27.3543447+07:00

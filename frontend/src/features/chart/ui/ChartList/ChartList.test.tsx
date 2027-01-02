@@ -1,3 +1,4 @@
+import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { axe } from "vitest-axe";
 
@@ -39,6 +40,28 @@ describe("ChartList", () => {
   };
 
   const sampleItems: ChartSummary[] = [item1, item2];
+
+  it("keeps duplicate long profile names readable and tabs only to each calculation's link in API order", async () => {
+    const user = userEvent.setup();
+    const name = "Nguyễn Hoàng Minh Ánh – Hồ sơ cá nhân có tên dài";
+    const items = [item1, { ...item2, birthProfileId: "profile-1" }];
+    renderWithProviders(
+      <ChartList
+        items={items}
+        lookup={{ ...readyLookup, labelsById: new Map([["profile-1", name]]) }}
+      />,
+    );
+
+    expect(screen.getAllByRole("heading", { level: 2, name })).toHaveLength(2);
+    for (const item of items) {
+      await user.tab();
+      const link = screen.getByRole("link", {
+        name: `Xem lá số: ${name}, tính lúc ${formatCalculatedAt(item.calculatedAt)}`,
+      });
+      expect(link).toHaveFocus();
+      expect(link).toHaveAttribute("href", `/app/charts/${item.id}`);
+    }
+  });
 
   it("A1: renders 'Xem lá số' link pointing to /app/charts/{id} for each item", () => {
     renderWithProviders(<ChartList items={sampleItems} lookup={readyLookup} />);
@@ -187,6 +210,14 @@ describe("ChartList", () => {
     expect(
       screen.getByText(PROFILE_LABEL_FALLBACKS.loading),
     ).toBeInTheDocument();
+    expect(screen.getByText("Placidus")).toBeVisible();
+    expect(
+      screen.getByText(formatCalculatedAt(item1.calculatedAt)),
+    ).toBeVisible();
+    expect(screen.getByRole("link")).toHaveAttribute(
+      "href",
+      `/app/charts/${item1.id}`,
+    );
     expect(
       screen.queryByText(PROFILE_LABEL_FALLBACKS.deleted),
     ).not.toBeInTheDocument();

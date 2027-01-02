@@ -1,0 +1,6 @@
+2026-12-27T21:39:48.1412689+07:00 backend> npm.cmd run build
+
+> astroviet-backend@0.4.0 build
+> node ./node_modules/typescript7/bin/tsc -p tsconfig.json
+
+exit=0 2026-12-27T21:39:50.7769892+07:00

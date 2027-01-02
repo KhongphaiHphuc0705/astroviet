@@ -551,6 +551,15 @@ Các quy ước as-built sau đây đã được xác minh trên cả Light và 
    - Áp dụng §17.2 (Additive over Mutative), M4 bổ sung scope `[data-marketing-layout]` trong `frontend/src/app/styles/tokens.css` với `--color-marketing-action` (`#94651F` Light / `#D4A05E` Dark), `--color-marketing-action-hover` (`#865A1C` / `#DFAE74`), `--color-marketing-action-pressed` (`#754B15` / `#C58F4D`), và `--color-marketing-instrument-line` (`#CBD2E0` / `#2F3A5E`), cùng biến thể Tailwind `marketing:` song song `auth:` trên `Button` (API props không đổi; nút ngoài hai scope giữ nguyên token cũ, khoá bằng `tokens.test.ts` và `Button.test.tsx`).
    - Toàn bộ chuyển động của Landing được khoanh vùng trong `[data-landing-page]`: chỉ dùng one-shot entrance, micro-interactions và `IntersectionObserver` scroll reveal (`≤ 600 ms`, `0` animation vô hạn, `0` dependency mới), tắt hoàn toàn dưới `prefers-reduced-motion: reduce`.
 
+### 17.5. Quy ước M4b trên b80f7f1
+
+- `[data-app-layout]` ánh xạ `--color-accent-action` sang `--color-marketing-action`. Hai biến `--color-app-action-hover` và `--color-app-action-pressed` dùng màu đặc tương ứng của Marketing. Button dùng biến thể `app:`. Viền nhập liệu kế thừa Auth, hint dùng text-secondary. Modal chỉ truyền scope vào portal mở từ App.
+- Thang tiêu đề trong tokens.css dùng `--text-display-xl/lg` 48/36px và `--text-heading-lg/md/sm` 28/22/18px ở gốc 16px. Theo D-M4B-17, `frontend/tailwind.config.ts` ánh xạ `heading-xs` tới `heading-sm` (18px) để giữ nguyên ChartZoomControls. Thân bài Diễn giải dùng text-body-lg 16px, line-height 1,6. W16 dùng thang riêng tại [UI Spec §13](Frontend_UI_Specification.md#13-page-specification).
+- Gradient `--auth-backdrop-gradient` chỉ phủ main của các trang App và trang đọc đã chọn. Nội dung đọc trực tiếp trên gradient cần kiểm cả hai theme. Việc đo màu nền CSS đặc chưa đại diện cho mọi điểm trên gradient. W12, W14 và W15 có cung trang trí sau nội dung, ẩn dưới 1024px. Cung tĩnh khi giảm chuyển động và ở W16. Hai màn W16 độc lập có một main và một h1, không có thanh điều hướng hoặc SkipLink (D-M4B-14).
+- Bổ sung trên `7fa0962`. W10 dùng `--hit-area-min` cho chiều cao tối thiểu của ô mật khẩu và hai chiều của nút hiện/ẩn. W17 dừng hiệu ứng quay khi bật giảm chuyển động, giữ thông báo trạng thái trong lúc chờ tải.
+- [Frontend Coding Standards §7.6](Frontend_Coding_Standards.md#m4b-styles) liệt kê năm CSS Modules và các ngoại lệ cục bộ cho M4b, gồm cỡ chữ W16. Giữ thang chữ chung ở §4 và token hiện tại.
+- Quyết định KG-M6-08 chỉ áp dụng cho nét góc chiếu căng thẳng. Giữ màu gốc ChartWheel. Không dùng ngoại lệ này để chọn màu chữ hoặc CTA.
+
 ---
 
 ## 18. Future Extensibility

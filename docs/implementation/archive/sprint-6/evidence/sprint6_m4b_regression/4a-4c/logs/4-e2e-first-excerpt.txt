@@ -1,0 +1,12 @@
+2026-12-30T10:19:47.7457589+07:00 > npm run test:e2e -- --reporter=list
+[excerpt]
+    Locator: getByLabel('Giờ sinh *')
+    Expected: disabled
+    Error: element(s) not found
+  2 failed
+    [chromium] › e2e\chart.spec.ts:491:3 › Primary E2E Scenario 2: Degraded / Unknown Birth Time Journey › S2.2: Create birth profile with unknown birth time and probe request
+    [chromium] › e2e\interpretation.spec.ts:481:3 › Real Backend Scenario B: Degraded / Unknown Birth Time Journey › B2: Create birth profile with unknown birth time and probe request
+  1 skipped
+  9 did not run
+  80 passed (9.3m)
+exit=1 2026-12-30T10:29:09.0443621+07:00

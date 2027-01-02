@@ -1,0 +1,9 @@
+base=b80f7f1586754ed4c8a5750f5353fd5a2d7d333f + KG-S6-23 source.csv cwd=frontend Windows Node v22.18.0 npm 10.9.3 CI=true (local)
+2026-12-31T20:37:09.4796050+07:00 > npm run format:check
+
+> frontend@0.5.0 format:check
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+exit=0 2026-12-31T20:37:32.7192856+07:00

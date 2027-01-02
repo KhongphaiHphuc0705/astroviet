@@ -37,7 +37,10 @@ export default function TermsPage() {
         <h2>Dữ liệu cá nhân</h2>
         <p>
           Xem{" "}
-          <Link to={PRIVACY_PATH} className="text-accent-primary underline">
+          <Link
+            to={PRIVACY_PATH}
+            className="rounded-sm font-medium text-accent-secondary underline underline-offset-4 transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-canvas focus-visible:outline-none motion-reduce:transition-none"
+          >
             Chính sách riêng tư
           </Link>{" "}
           để biết dữ liệu dùng vào mục đích gì, cách dùng cookie và các quyền

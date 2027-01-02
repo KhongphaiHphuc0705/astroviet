@@ -81,6 +81,26 @@ it("opens inline, focuses the password, requires both inputs, and restores focus
   expect(await axe(form())).toHaveNoViolations();
 });
 
+it("keeps password and visibility controls reachable without submitting the deletion form", async () => {
+  const user = userEvent.setup();
+  renderSettings();
+  await user.click(
+    await screen.findByRole("button", { name: "Xoá tài khoản" }),
+  );
+  const password = passwordField();
+  const toggle = within(form()).getByRole("button", { name: "Show password" });
+  await user.type(password, "test");
+  await user.tab();
+  expect(toggle).toHaveFocus();
+  await user.keyboard(" ");
+  expect(password).toHaveAttribute("type", "text");
+  expect(toggle).toHaveAccessibleName("Hide password");
+  await user.keyboard("{Enter}");
+  expect(password).toHaveAttribute("type", "password");
+  expect(password).toHaveValue("test");
+  expect(confirmButton()).toBeDisabled();
+});
+
 it.each([
   [403, "PASSWORD_CONFIRMATION_FAILED", "Mật khẩu hiện tại không đúng."],
   [
@@ -158,4 +178,24 @@ it("blocks duplicate submissions, clears caches and session, and renders the log
   await act(() => router.navigate("/app/settings"));
   await waitFor(() => expect(router.state.location.pathname).toBe("/login"));
   expect(screen.queryByRole("heading", { name: "Cài đặt" })).toBeNull();
+});
+
+it("renders the Tài khoản and Vùng nguy hiểm hierarchy in a left-aligned 45rem column with 44px touch targets (S6.4b.7)", async () => {
+  const { container } = renderSettings();
+  const h1 = await screen.findByRole("heading", { level: 1, name: "Cài đặt" });
+  expect(h1).toBeVisible();
+  expect(
+    screen.getByRole("heading", { level: 2, name: "Tài khoản" }),
+  ).toBeVisible();
+  expect(screen.getByText("Vùng nguy hiểm")).toBeVisible();
+  expect(
+    screen.getByRole("heading", { level: 3, name: "Xoá tài khoản" }),
+  ).toBeVisible();
+
+  const wrapper = h1.closest("div.max-w-\\[45rem\\]");
+  expect(wrapper).not.toBeNull();
+  expect(wrapper?.className).not.toContain("mx-auto");
+
+  expect(trigger().className).toContain("min-h-[44px]");
+  expect(await axe(container)).toHaveNoViolations();
 });

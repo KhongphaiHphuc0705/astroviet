@@ -1,5 +1,5 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 
 import { usePreferenceStore } from "@shared/stores/preferenceStore";
@@ -32,6 +32,21 @@ describe("ChartViewerShell", () => {
       viewport.restore();
       viewport = null;
     }
+  });
+
+  it("keeps the full engine version and the original order of overview fields", () => {
+    const engineVersion = "engine-".repeat(30);
+    const vm = toChartViewModel({ ...chartFull, engineVersion });
+    render(<ChartViewerShell vm={vm} />);
+    const summary = screen.getByText(engineVersion).closest("dl");
+    expect(summary).not.toBeNull();
+    expect(
+      Array.from(summary!.querySelectorAll("dt"), (item) => item.textContent),
+    ).toEqual(["Hệ nhà", "Tính lúc", "Phiên bản engine"]);
+    expect(summary?.querySelector("time")).toHaveAttribute(
+      "datetime",
+      chartFull.calculatedAt,
+    );
   });
 
   it("renders metadata, engine version, and visualization placeholder cleanly for chartFull", () => {
@@ -90,6 +105,11 @@ describe("ChartViewerShell", () => {
   });
 
   describe("Integration Tests (nhóm S)", () => {
+    const getContentLists = () =>
+      screen
+        .queryAllByRole("list")
+        .filter((el) => !el.closest('[data-testid="chart-section-nav"]'));
+
     it("S1: renders 4 tables and no cards when matchMedia >= 640px", () => {
       controller = installMatchMedia(true);
       const vm = toChartViewModel(chartFull);
@@ -100,7 +120,7 @@ describe("ChartViewerShell", () => {
       const tables = screen.getAllByRole("table");
       expect(tables).toHaveLength(4);
       // Only AspectLegend list is present on desktop (when aspect lines are on); no card data lists
-      const lists = screen.queryAllByRole("list");
+      const lists = getContentLists();
       expect(lists).toHaveLength(1);
       expect(lists[0]).toHaveAttribute(
         "aria-label",
@@ -115,7 +135,7 @@ describe("ChartViewerShell", () => {
       render(<ChartViewerShell vm={vm} />);
 
       expect(screen.queryByRole("table")).not.toBeInTheDocument();
-      const lists = screen.getAllByRole("list");
+      const lists = getContentLists();
       expect(lists).toHaveLength(4);
     });
 
@@ -126,7 +146,7 @@ describe("ChartViewerShell", () => {
       render(<ChartViewerShell vm={vm} />);
 
       expect(screen.queryByRole("table")).not.toBeInTheDocument();
-      expect(screen.getAllByRole("list")).toHaveLength(4);
+      expect(getContentLists()).toHaveLength(4);
       expect(screen.getAllByText("Mặt Trời").length).toBeGreaterThan(0);
 
       // Viewport increases to desktop
@@ -135,7 +155,7 @@ describe("ChartViewerShell", () => {
       });
 
       expect(screen.getAllByRole("table")).toHaveLength(4);
-      expect(screen.queryByRole("list")).not.toBeInTheDocument();
+      expect(getContentLists()).toHaveLength(0);
       expect(screen.getAllByText("Mặt Trời").length).toBeGreaterThan(0);
     });
 
@@ -873,14 +893,11 @@ describe("ChartViewerShell", () => {
         "[@container(min-width:1010px)]:gap-6",
       );
 
-      // Sticky left column with height clamp and container query scope
-      const stickyCol = container.querySelector(
-        '[class*="[@media(min-height:1000px)]:sticky"]',
-      );
-      expect(stickyCol).toBeInTheDocument();
-      expect(stickyCol).toHaveClass(
-        "[@container(min-width:1010px)]:[@media(min-height:1000px)]:top-[88px]",
-      );
+      // Sticky left column uses dynamic height-checked state (G1 Amendment W09 §A)
+      const leftCol = screen.getByTestId("chart-viewer-left-column");
+      expect(leftCol).toBeInTheDocument();
+      expect(leftCol).toHaveAttribute("data-two-column");
+      expect(leftCol).toHaveAttribute("data-sticky-active");
 
       // Right column tables container with min-w-0 and stable id
       const rightCol = container.querySelector("#chart-data-tables");
@@ -893,20 +910,18 @@ describe("ChartViewerShell", () => {
       const vm = toChartViewModel(chartFull);
       const { container } = render(<ChartViewerShell vm={vm} />);
 
-      const stickyCol = container.querySelector(
-        '[class*="[@media(min-height:1000px)]:sticky"]',
-      );
+      const leftCol = screen.getByTestId("chart-viewer-left-column");
       const rightCol = container.querySelector("#chart-data-tables");
-      expect(stickyCol).toBeInTheDocument();
+      expect(leftCol).toBeInTheDocument();
       expect(rightCol).toBeInTheDocument();
 
-      // Ensure stickyCol precedes rightCol in DOM tree
-      expect(stickyCol!.compareDocumentPosition(rightCol!)).toBe(
+      // Ensure leftCol precedes rightCol in DOM tree
+      expect(leftCol.compareDocumentPosition(rightCol!)).toBe(
         Node.DOCUMENT_POSITION_FOLLOWING,
       );
 
       // Ensure neither column nor grid items use visual reordering classes
-      expect(stickyCol?.className).not.toMatch(/\border-/);
+      expect(leftCol.className).not.toMatch(/\border-/);
       expect(rightCol?.className).not.toMatch(/\border-/);
     });
 
@@ -1127,16 +1142,105 @@ describe("ChartViewerShell", () => {
         "[@container(min-width:1010px)]:grid-cols-[minmax(448px,5fr)_minmax(0,7fr)]",
       );
 
-      const stickyCol = container.querySelector(
-        '[class*="[@media(min-height:1000px)]:sticky"]',
-      );
-      expect(stickyCol).toBeInTheDocument();
-      expect(stickyCol).toHaveClass(
-        "[@container(min-width:1010px)]:[@media(min-height:1000px)]:top-[88px]",
-      );
+      const leftCol = screen.getByTestId("chart-viewer-left-column");
+      expect(leftCol).toBeInTheDocument();
+      expect(leftCol).toHaveAttribute("data-two-column");
+      expect(leftCol).toHaveAttribute("data-sticky-active");
 
       const tablesCol = container.querySelector("#chart-data-tables");
       expect(tablesCol).toHaveClass("min-w-0");
+    });
+
+    it("M4b-6c: places AspectLegend directly after ChartWheel and before SelectionDetail in wrapper DOM", () => {
+      controller = installMatchMedia(true);
+      const vm = toChartViewModel(chartFull);
+      const { container } = render(<ChartViewerShell vm={vm} />);
+
+      const toggle = screen.getByRole("switch", {
+        name: "Hiện đường góc chiếu",
+      });
+      const wheel = screen.getByTestId("chart-wheel");
+      const legend = screen.getByRole("list", {
+        name: "Chú giải kiểu đường góc chiếu",
+      });
+      const selection = screen.getByRole("region", {
+        name: "Chi tiết đang chọn",
+      });
+
+      // Exact G1 Amendment W09 §B order: Switch -> ChartWheel -> AspectLegend -> SelectionDetail
+      expect(toggle.compareDocumentPosition(wheel)).toBe(
+        Node.DOCUMENT_POSITION_FOLLOWING,
+      );
+      expect(wheel.compareDocumentPosition(legend)).toBe(
+        Node.DOCUMENT_POSITION_FOLLOWING,
+      );
+      expect(legend.compareDocumentPosition(selection)).toBe(
+        Node.DOCUMENT_POSITION_FOLLOWING,
+      );
+
+      // Toggling switch off hides legend cleanly
+      fireEvent.click(toggle);
+      expect(
+        screen.queryByRole("list", { name: "Chú giải kiểu đường góc chiếu" }),
+      ).not.toBeInTheDocument();
+      expect(
+        container.querySelector("#chart-section-wheel"),
+      ).toBeInTheDocument();
+    });
+
+    it("M4b-6b: section jump nav preserves zoom and selection while focusing target heading and handles missing hash fallback", () => {
+      controller = installMatchMedia(false);
+      const onFallbackFocus = vi.fn();
+      const vm = toChartViewModel(chartFull);
+      render(<ChartViewerShell vm={vm} onFallbackFocus={onFallbackFocus} />);
+
+      // 1. Modify zoom and select Sun
+      fireEvent.click(screen.getByRole("button", { name: "Phóng to biểu đồ" }));
+      expect(screen.getByLabelText("Mức thu phóng")).toHaveTextContent("150%");
+      fireEvent.click(screen.getByRole("button", { name: "Chọn Mặt Trời" }));
+      expect(
+        screen.getByRole("button", { name: "Chọn Mặt Trời" }),
+      ).toHaveAttribute("aria-pressed", "true");
+
+      // 2. Jump to Góc chiếu via ChartSectionNav
+      const nav = screen.getByTestId("chart-section-nav");
+      const aspectsLink = within(nav).getByRole("link", { name: "Góc chiếu" });
+      fireEvent.click(aspectsLink);
+
+      // Focus moves to Góc chiếu heading while zoom and selection stay intact
+      expect(document.activeElement).toBe(
+        screen.getByRole("heading", { name: "Góc chiếu", level: 2 }),
+      );
+      expect(screen.getByLabelText("Mức thu phóng")).toHaveTextContent("150%");
+      expect(
+        screen.getByRole("button", { name: "Chọn Mặt Trời" }),
+      ).toHaveAttribute("aria-pressed", "true");
+
+      // 3. Negative test: hashchange to invalid/missing section calls onFallbackFocus
+      window.history.replaceState(null, "", "#chart-section-missing");
+      window.dispatchEvent(new HashChangeEvent("hashchange"));
+      expect(onFallbackFocus).toHaveBeenCalledTimes(1);
+
+      window.history.replaceState(null, "", window.location.pathname);
+    });
+
+    it("M4b-6d: desktop selectable planet and aspect row buttons meet 44px minimum hit area and >=14px table body text", () => {
+      controller = installMatchMedia(true);
+      const vm = toChartViewModel(chartFull);
+      const { container } = render(<ChartViewerShell vm={vm} />);
+
+      const tables = Array.from(container.querySelectorAll("table"));
+      expect(tables.length).toBeGreaterThanOrEqual(3);
+      for (const table of tables) {
+        expect(table.className).toContain("text-body-md");
+      }
+
+      const sunBtn = screen.getByRole("button", { name: "Chọn Mặt Trời" });
+      expect(sunBtn.className).toContain("min-h-[44px]");
+      const firstAspectBtn = screen.getAllByRole("button", {
+        name: /^Chọn góc chiếu/,
+      })[0]!;
+      expect(firstAspectBtn.className).toContain("min-h-[44px]");
     });
 
     it("RS9 & RS10: aspect switch defaults and interaction across viewports", () => {

@@ -24,6 +24,7 @@ export interface InterpretationPanelHandle {
 }
 
 export interface InterpretationPanelProps {
+  id?: string;
   vm: ChartViewModel;
   model: InterpretationModel;
   selectedPlanetKey?: PlanetKey | null;
@@ -57,7 +58,7 @@ export const InterpretationPanel = forwardRef<
   InterpretationPanelHandle,
   InterpretationPanelProps
 >(function InterpretationPanel(
-  { vm, model, selectedPlanetKey, onViewOnChart },
+  { id, vm, model, selectedPlanetKey, onViewOnChart },
   ref,
 ) {
   const [expandedIds, setExpandedIds] = useState<ReadonlySet<string>>(
@@ -114,10 +115,17 @@ export const InterpretationPanel = forwardRef<
   );
 
   return (
-    <Card as="section" aria-labelledby="interpretation-panel-title">
+    <Card
+      as="section"
+      id={id}
+      aria-labelledby="interpretation-panel-title"
+      className="scroll-mt-[var(--chart-scroll-offset,80px)]"
+    >
       <h2
         id="interpretation-panel-title"
-        className="mb-4 text-heading-md font-semibold"
+        tabIndex={-1}
+        data-chart-section-heading={id}
+        className="mb-4 w-fit max-w-full scroll-mt-[var(--chart-scroll-offset,80px)] font-display text-heading-md font-semibold text-primary outline-none focus:outline-none focus-visible:underline focus-visible:decoration-focus focus-visible:decoration-2 focus-visible:underline-offset-4"
       >
         {INTERPRETATION_COPY.panelTitle}
       </h2>
@@ -138,7 +146,7 @@ export const InterpretationPanel = forwardRef<
             houseDataAvailable={model.houseDataAvailable}
             onGroupLinkClick={focusGroup}
           />
-          <div className="mt-5 grid gap-5">
+          <div className="mt-5 grid gap-6">
             {model.groups.map((group) => (
               <div key={group.id}>
                 <h3
@@ -147,7 +155,7 @@ export const InterpretationPanel = forwardRef<
                   ref={(node) => {
                     headings.current[group.id] = node;
                   }}
-                  className="mb-2 scroll-mt-20 rounded-sm text-heading-sm font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+                  className="mb-2 scroll-mt-[var(--chart-scroll-offset,80px)] rounded-sm font-display text-heading-sm font-semibold text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-focus"
                 >
                   {INTERPRETATION_COPY.groups[group.id]}
                 </h3>
