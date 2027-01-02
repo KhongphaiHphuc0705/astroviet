@@ -551,7 +551,7 @@ ApiError {
 
 ### 10.3. Error Boundary và lỗi dữ liệu
 
-Lỗi render hoặc lỗi tải module qua `React.lazy` chuyển đến `RootErrorBoundary` (§6.6). W16 chỉ hiển thị thông báo chung, không có nút tải lại. Lỗi API thuộc trạng thái riêng của từng trang, có thể giữ thanh điều hướng.
+Lỗi render hoặc lỗi tải module qua `React.lazy` chuyển đến `RootErrorBoundary` (§6.6). W16 chỉ hiển thị thông báo chung. 404 và lỗi router không có liên kết thoát hay nút tải lại theo G1, xem [KG-S6-25](../implementation/archive/sprint-6/Sprint_6_Known_Gaps_Registry.md#kg-s6-25). Lỗi API thuộc trạng thái riêng của từng trang, có thể giữ thanh điều hướng.
 
 **Không** đặt Error Boundary ở cấp từng Feature component nhỏ lẻ (ví dụ quanh từng `InterpretationItem`) — các trường hợp dữ liệu bất thường hoặc thiếu mục được xử lý bằng **data-driven rendering và trạng thái model**, không dùng exception (diễn giải nằm trong `ChartResponse`, lỗi API chart hiển thị Error View của route; các trường hợp unmapped item được cô lập an toàn tại tầng parser domain và báo qua `reportError`, đúng UI Spec §12.6).
 
@@ -587,7 +587,11 @@ Memoization (`React.memo`, `useMemo`, `useCallback`) **không** áp dụng mặc
 
 ### 11.2. Bundle Splitting — trách nhiệm phân theo tầng
 
-Kế thừa mục 5.2 (route-level splitting) và bổ sung ở mức **thư viện**: `vite.config.ts` `manualChunks` tách vendor theo nhóm sử dụng (`vendor-charts` chỉ load khi vào page có `ChartWheel`/`ElementChart` — nhờ route-level lazy loading kéo theo, không cần cấu hình tách thủ công phức tạp nếu import đúng chỗ; _(Ghi chú Sprint F4: Recharts/Framer Motion chưa cài đặt ở F4)_). Nguyên tắc: **import thư viện nặng (Recharts, Framer Motion) chỉ trong file thực sự dùng nó** (`entities/astrology/chart-wheel`, không import lại ở `index.ts` barrel file của `entities/astrology` nếu barrel export khiến bundler không tree-shake được — xem 11.5).
+Vite tách mã theo import động của route (§6). Ở `7fa0962`, `vite.config.ts` không cấu hình `manualChunks`. Import thư viện nặng tại nơi sử dụng và kiểm đồ thị import tĩnh của Landing khi thay đổi cách chia chunk (§11.5).
+
+Sau khi guard cho phép, `AuthLayout` hoặc `ProtectedLayout` tải trước khi trang con được render. Nếu chưa có trong cache, request trang con có thể chờ layout. W17 có thể xuất hiện ngoài layout rồi trong layout. [S6.7.2a](../implementation/Sprint_6_Pre_Deploy_Hardening_Implementation_Plan.md#s672a) đo riêng hai khoảng chờ trên mạng chậm.
+
+**CSS Modules.** Năm module thuộc Dashboard, Profiles, Settings, ChartList và BirthProfileForm chỉ phục vụ các component sở hữu. Bản build M4b có một CSS chính và năm tệp CSS nhỏ, tổng gzip từng tệp 17 868 byte. Số tệp thực tải tùy đường dẫn và cache. Dùng manifest để xem CSS đi kèm từng chunk, tránh giả định một module luôn sinh đúng một request. [Coding Standards §7.6](Frontend_Coding_Standards.md#m4b-styles) giới hạn các ngoại lệ CSS Modules và utility cục bộ.
 
 ### 11.3. Asset Optimization
 

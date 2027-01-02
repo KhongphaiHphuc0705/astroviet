@@ -5,14 +5,14 @@
 | Trường | Giá trị |
 |---|---|
 | Tiêu đề | Sprint 6 — M4b: Remaining Pages UI Redesign & UX Consistency |
-| Phiên bản | v1.5 · phương án B · [G1 Amendment W09](../frontend/design/sprint6-m4b/G1_Amendment_W09.md) · [G1 Amendment W03/W08](../frontend/design/sprint6-m4b/G1_Amendment_W03_W08.md) · [G1 Amendment W11](../frontend/design/sprint6-m4b/G1_Amendment_W11.md) · [G1 Amendment W12/W14–16](../frontend/design/sprint6-m4b/G1_Amendment_W12_W14_W15_W16.md) |
-| Ngày | 2026-12-27 · cập nhật W09, W03/W08, W11 và W12/W14–16 ngày 2026-12-28 |
-| Trạng thái | **S6.4b.1 — Owner đã duyệt G1 và các phụ lục W09, W03/W08, W11 và W12/W14–16 ngày 2026-12-28**. Đủ điều kiện bắt đầu 2a. Xem [Evidence Matrix](archive/sprint-6/Sprint_6_M4b_Exit_Criteria_Evidence_Matrix.md). |
+| Phiên bản | v1.6 · phương án B · [G1 Amendment W09](../frontend/design/sprint6-m4b/G1_Amendment_W09.md) · [G1 Amendment W03/W08](../frontend/design/sprint6-m4b/G1_Amendment_W03_W08.md) · [G1 Amendment W11](../frontend/design/sprint6-m4b/G1_Amendment_W11.md) · [G1 Amendment W12/W14–16](../frontend/design/sprint6-m4b/G1_Amendment_W12_W14_W15_W16.md) |
+| Ngày | 2026-12-27 · cập nhật W09, W03/W08, W11 và W12/W14–16 ngày 2026-12-28 · đóng M4b ngày 2027-01-02 |
+| Trạng thái | **Đã đóng · PASS WITH KNOWN GAPS**. Owner xác nhận G-E ngày 2027-01-02. Xem [Evidence Matrix §17–18](archive/sprint-6/Sprint_6_M4b_Exit_Criteria_Evidence_Matrix.md#17-ec-s6-09b). |
 | Đường dẫn đích trong repo | `docs/implementation/Sprint_6_M4b_Remaining_Pages_UI_Redesign_Plan.md` (file bàn giao qua chat cùng tên) |
-| Parent Plan | `docs/implementation/Sprint_6_Pre_Deploy_Hardening_Implementation_Plan.md` v1.5 (M4b **chưa tồn tại**; đề xuất tích hợp ở §3) |
+| Parent Plan | [Sprint 6 v1.7](Sprint_6_Pre_Deploy_Hardening_Implementation_Plan.md) · M4b được tích hợp từ v1.6. |
 | Baseline thực tế | nhánh `dev`, HEAD **`aadd751`** (khớp mốc giao việc), trước audit chỉ có plan này untracked, đồng bộ `origin/dev`; `c60b06f` có trong lịch sử; plan tạm M4 đã xoá đúng quy trình; M5 chưa bắt đầu |
-| Exit Criterion đề xuất | **EC-S6-09B** (xem §3.4) |
-| ID dùng trong plan | Task `S6.4b.x`; Decision `D-M4B-xx`; Open Question `O-M4B-xx`; Known Gap mới (nếu phát sinh) bắt đầu từ `KG-S6-23` (registry hiện cao nhất `KG-S6-22`, đã kiểm) |
+| Exit Criterion | **EC-S6-09B** (xem §3.4) |
+| ID dùng trong plan | Task `S6.4b.x`; Decision `D-M4B-xx`; Open Question `O-M4B-xx`; Known Gap mới trong M4b từ `KG-S6-23` đến `KG-S6-26` |
 | Vòng đời file | **Tạm thời**: xoá bằng commit riêng **sau** Owner sign-off (§17). Giữ nguyên mọi bằng chứng lịch sử |
 
 **Nhãn bằng chứng (áp dụng cho mọi nhận định):**
@@ -122,7 +122,7 @@ Thêm route; đổi API/DB/backend/auth/session; business logic; Chart Wheel geo
 ### 3.3 Phụ thuộc và trình tự
 Thứ tự đề xuất: `M1 → M2 → M3 → M4 → M4b → M5 → M6 → M7`. **Không có phụ thuộc kỹ thuật** giữa M4b và nghiên cứu Hosting; M5 research có thể song song (Parent Plan §3), Owner chỉ ưu tiên hoàn tất M4b trước khi *chính thức* triển khai M5. M6 (hạ tầng) và M7 (đo Lighthouse trên domain thật, Go/No-Go) chạy trên UI đã ổn định.
 
-### 3.4 Exit Criterion đề xuất — **EC-S6-09B**
+### 3.4 Exit Criterion — **EC-S6-09B**
 > Các trang nghiệp vụ còn lại được redesign theo design direction đã Owner duyệt; không hồi quy chức năng, bảo mật, a11y, SEO/prerender/hydration đã nghiệm thu (M1–M4); Light/Dark đạt contrast; không thêm route/API/dependency; Owner duyệt thị giác; CI xanh đúng SHA. Xác nhận bởi: CI + Owner.
 
 ID kiểm tra: Parent Plan hiện có `EC-S6-01…17` (và `EC-S6-M2-R/L`); dùng `EC-S6-09B` để **không đánh lại số** M5–M7.
@@ -469,7 +469,7 @@ Quy tắc: giữ nội dung Markdown, metadata, canonical, `KB-P01..P11`, `shoul
 #### S6.4b.9b — 404, RootErrorBoundary, SuspenseFallback
 2. Trạng thái hệ thống nhất quán, thông báo dễ đọc. 3. Dep: 2a, 2b. 5. Current: F-07. 7. Modify: `pages/errors/not-found-page.tsx`, `router.tsx` (định nghĩa `RootErrorBoundary`, `SuspenseFallback`), `router.test.tsx`/test mới. 8. Preserve: định tuyến, catch-all, hành vi lỗi router.
 9. Theo [W16](../frontend/design/sprint6-m4b/Wireframes.md#w16-system), dùng bố cục độc lập, chỉ sửa trình bày. Giữ hành vi router và `console.error`. Cỡ chữ/chiều cao dòng desktop → mobile (px) cho “404” là 72/80 → 48/56, “Đã có lỗi xảy ra” 48/56 → 36/44 và mô tả 20/30 → 18/27. Giữ toàn màn tĩnh, gồm cả cung. W17 giữ `Spinner`, `role=status` và min-height ổn định. 12. Thử viewport thấp, zoom 200% và Dark theme. 13. Test component cho boundary và fallback, E2E với URL lạ.
-16. **AC 9b.** [ ] Cả hai lỗi đúng văn bản, một main và một h1, không lộ chi tiết kỹ thuật. [ ] Cung theo §10.1, không animation. Chữ theo §5.2, đạt tương phản và không cắt dấu. [ ] W17 giữ status. [ ] Không thêm route, CTA, link hoặc reload. Ghi phạm vi hành vi theo O-M4B-14 ở Matrix.
+16. **AC 9b.** [ ] Cả hai lỗi đúng văn bản, một main và một h1, không lộ chi tiết kỹ thuật. [ ] Cung theo §10.1, không animation. Chữ theo §5.2, đạt tương phản và không cắt dấu. [ ] W17 giữ status. [ ] Theo [G1 W16](../frontend/design/sprint6-m4b/G1_Amendment_W12_W14_W15_W16.md) và O-M4B-14, kiểm riêng 404 và lỗi router đều đứng ngoài layout, không có header/footer, CTA, liên kết về trang chủ hoặc nút tải lại. Không thêm route. Ghi giới hạn khôi phục [KG-S6-25](archive/sprint-6/Sprint_6_Known_Gaps_Registry.md#kg-s6-25) trong Matrix. Trạng thái slug KB không tồn tại thuộc W13.
 18. `[feat] redesign not found, router error and loading states`. 19. **2,0h**. 20. Stop: **G-D**.
 
 ### S6.4b.10 — Accessibility, responsive and visual QA `[FE][DOC]`
@@ -564,7 +564,7 @@ Baseline lịch sử (§1.1 B-03) **không** là kết quả M4b. Mục tiêu: s
 | 14 | Legal pages | 9a | `e2e/legal.spec.ts`, `LegalDraft.test.tsx` | Unit + E2E | CI |
 | 15 | Landing CTA theo auth | — | `e2e/landing.spec.ts`, `HomePage` test | Unit + E2E | CI |
 | 16 | SEO + hydration | 8, 11 | `KB-P01..P11`, `LP-P01..P06`, `hydrate.test.tsx`, `verify:hydration` | Build + script | CI (build)/Owner (hydration) |
-| 17 | Error recovery | 9b | `router.test.tsx` (lỗi), E2E route lạ | Unit + E2E | CI |
+| 17 | W16 thông báo lỗi độc lập, W17 trạng thái tải | 9b | `router.test.tsx` kiểm boundary và fallback, E2E URL lạ. Rà 04A–D và giới hạn KG-S6-25 | Unit + E2E + Owner | CI và biên bản |
 | 18 | Keyboard accessibility | 2d, 6b, 10 | axe + E2E keyboard | Unit + E2E + manual | Owner |
 
 ### 9.3 Quy tắc test
@@ -599,7 +599,11 @@ Phân biệt trong Matrix: *targeted* (từng task) · *group-level* · *full re
 - Mức 4. Hồi quy Landing, Login, Register và header đã đăng nhập ở 1440/375/320, hai theme (24 ảnh mỗi phase, có thể tham chiếu crop từ ảnh route tương ứng).
 - Kế hoạch trước loại trùng: 112 ảnh nền mỗi phase gồm 84 + 4 + 24. Cộng trạng thái khả dụng, tối đa 172 before và 190 after. Manifest theo từng ảnh là nguồn kiểm đếm. Ghi phase/route/state/step/theme/width/height, fixture, SHA, path, bytes, SHA-256, scrollWidth và innerWidth. Tên `m4b_<phase>_<route>_<state>_<step>_<theme>_<width>.png`. Không thay ảnh thiếu bằng ảnh khác. Chỉ dùng dữ liệu giả, không lưu token, credential, hồ sơ thật.
 
-**D-M4B-20 sửa đổi ngày 2026-12-31 · Owner duyệt Git + Google Drive.** Thay mặc định giữ tập chính trong Git dưới trần 30 MB. Mốc 30 MB dùng để so với baseline cũ. Không cấp thêm ngân sách cho bộ PNG đầy đủ trong Git. Giữ nguyên file, đường dẫn tương đối và lịch sử M3, M4, M4b đã commit. Không áp dụng cho M5–M7.
+**D-M4B-20 · Giới hạn lưu trữ M4b từ 2027-01-02.** Tối đa **40 000 000 byte** cho toàn bộ tệp Git tại `docs/implementation/archive/sprint-6/evidence/sprint6_m4b_*/`. Tính theo kích thước blob của từng đường dẫn tại commit kiểm tra, gồm ảnh cũ, manifest, log và script. Trước commit tính theo index. Tối đa **6 ảnh WebP lossless trong samples/ mỗi gate G-A đến G-E**, gộp mọi task và phiên bản cùng gate. Tính 6a vào G-C, after vào G-D, 11/W16 vào G-E. Ảnh trước chính sách nằm ngoài samples/ vẫn tính vào tổng byte. Xem [Matrix §7](archive/sprint-6/Sprint_6_M4b_Exit_Criteria_Evidence_Matrix.md#storage-m4b) để kiểm số liệu và cách đếm.
+
+Nếu vượt một trong hai trần, giữ bộ đầy đủ ngoài Git, chọn lại mẫu **chưa commit** hoặc trình Owner duyệt thay đổi ngân sách. Không xóa bằng chứng đã duyệt hoặc giảm số ca kiểm. CSV trong evidence dùng LF theo `.gitattributes`, so hash với byte thực của manifest lưu trong ZIP. Không viết lại gói cũ.
+
+**Quyết định gốc ngày 2026-12-31 · Owner duyệt Git + Google Drive.** Thay mặc định giữ tập chính trong Git dưới trần 30 MB. Mốc 30 MB dùng để so với baseline cũ. Không cấp thêm ngân sách cho bộ PNG đầy đủ trong Git. Giữ nguyên file, đường dẫn tương đối và lịch sử M3, M4, M4b đã commit. Không áp dụng cho M5–M7.
 
 1. Git giữ Matrix, log, manifest, script tái tạo và một số ảnh đại diện trong `samples/`. Chỉ ignore `originals/` bên dưới `docs/implementation/archive/sprint-6/evidence/sprint6_m4b_*/`. Các thư mục `images/` vẫn được Git nhận diện. Không thêm ZIP vào Git, không dọn bản local.
 2. Theo từng gate, đóng gói đủ PNG gốc và manifest theo task, kèm `manifest.csv` tổng hợp ở gốc ZIP. Đối chiếu số ảnh, tên duy nhất, byte và SHA-256 với manifest gốc. Định danh bản chụp bằng gate, SHA nguồn và hash manifest. Ghi rõ cách chuẩn hóa xuống dòng CSV để hash ổn định. Không ghi đè gói đã duyệt.
@@ -643,7 +647,7 @@ Phân biệt trong Matrix: *targeted* (từng task) · *group-level* · *full re
 **File:** `docs/implementation/archive/sprint-6/Sprint_6_M4b_Exit_Criteria_Evidence_Matrix.md` (tạo khi bắt đầu S6.4b.0).
 **Thư mục:** `docs/implementation/archive/sprint-6/evidence/` với `sprint6_m4b_before/`, `sprint6_m4b_design/`, `sprint6_m4b_after/`, `sprint6_m4b_accessibility/`, `sprint6_m4b_regression/`, `sprint6_m4b_performance/`.
 
-**Biên bản gate theo D-M4B-20.** Tại Matrix §7 ghi folder ID cố định, quyền thực tế, file ID, tên và SHA-256 ZIP, SHA-256 manifest tổng hợp và từng task, số ảnh kỳ vọng/thực tế, đường dẫn và ngày sao lưu, kết quả tải lại và kiểm bản sao. Đính kèm `verification.txt` sinh từ lệnh, script kiểm và script chụp khi có. Ghi giới hạn khi môi trường hoặc pixel khác nhau. §18 ghi rõ phạm vi, ngày và SHA-256 manifest được Owner duyệt. Không suy diễn việc duyệt task thành phê duyệt hash mới. §19 liệt kê phần chưa xác minh. Không lưu URL có token hoặc credential.
+**Biên bản gate theo D-M4B-20.** Ghi số byte tracked, số mẫu theo gate và mức trần §10.1 tại mỗi đợt thêm bằng chứng. Tại Matrix §7 ghi folder ID cố định, quyền thực tế, file ID, tên và SHA-256 ZIP, SHA-256 manifest tổng hợp và từng task, số ảnh kỳ vọng/thực tế, đường dẫn và ngày sao lưu, kết quả tải lại và kiểm bản sao. Đính kèm `verification.txt` sinh từ lệnh, script kiểm và script chụp khi có. Ghi giới hạn khi môi trường hoặc pixel khác nhau. §18 ghi rõ phạm vi, ngày và SHA-256 manifest được Owner duyệt. Không suy diễn việc duyệt task thành phê duyệt hash mới. §19 liệt kê phần chưa xác minh. Không lưu URL có token hoặc credential.
 
 **Cấu trúc 19 mục:** (1) Baseline, SHA, môi trường · (2) Lệnh và log thực chạy · (3) AC theo từng task · (4) Route/UI coverage · (5) Phê duyệt design direction (G1) · (6) Phê duyệt thị giác của Owner (G-A…G-D) · (7) Ảnh before/after · (8) Đo responsive · (9) Đo contrast · (10) Bàn phím và accessibility · (11) Hồi quy chức năng · (12) Hồi quy riêng Chart · (13) SEO, prerender, hydration · (14) So sánh hiệu năng · (15) Known Gaps disposition · (16) CI URL ↔ SHA · (17) Checklist EC-S6-09B · (18) Owner sign-off · (19) Rủi ro còn lại và bàn giao.
 
@@ -669,23 +673,27 @@ Mỗi log theo schema ở §7.0 (mục 17). Chỉ dùng bốn trạng thái chu�
 
 ## §12. Acceptance Criteria & Definition of Done
 
-### 12.1 EC-S6-09B (đề xuất) — checklist
-- [ ] Mọi route §4.1 trong phạm vi được redesign hoặc có ghi nhận ngoại lệ có Owner duyệt.
-- [ ] Dashboard không còn placeholder; chỉ dùng route và dữ liệu hiện có; không số liệu giả.
-- [ ] Utility class chết = 0 và có test bảo vệ.
-- [ ] Mục điều hướng "Bảng điều khiển" đúng và drawer đạt focus management.
-- [ ] Chart Viewer: `git diff` không chạm `ChartWheel/*`; thao tác/khoảng cuộn tới Interpretation đạt ngưỡng đã duyệt; state `zoom`/chọn hành tinh/mục mở được bảo toàn. Kiểm ghim và nhả đúng, bố cục từng mục mở và số đo §10.3.
-- [ ] Contrast, overflow, zoom 200%, focus, vùng chạm đạt §10.2 ở cả hai theme (trừ ngoại lệ ghi `ACCEPTED GAP` có Owner duyệt).
-- [ ] KB: `KB-P01..P11` PASS, 17 file KB không `og:image`, sitemap 17 URL, hydration PASS (Owner).
-- [ ] Legal: diff văn bản = 0, banner và `noindex` còn.
-- [ ] M2: consent preview mặc định tắt, xoá tài khoản giữ nguyên, `EC-S6-05` vẫn `NOT VERIFIED`.
-- [ ] M3/M4: Auth, header đã đăng nhập, Landing không hồi quy (ảnh + test).
-- [ ] Số test không thấp hơn baseline S6.4b.0; CI Frontend + Backend xanh **đúng SHA**.
-- [ ] Không route/API/dependency mới; `package.json`, lockfile, `.github/**`, backend không đổi (diff rỗng).
-- [ ] Evidence Matrix đầy đủ; Known Gaps có disposition; Owner sign-off.
+### 12.1 EC-S6-09B — đối chiếu khi ký G-E
+- [x] Mọi route §4.1 trong phạm vi được redesign hoặc có ghi nhận ngoại lệ có Owner duyệt.
+- [x] Dashboard không còn placeholder; chỉ dùng route và dữ liệu hiện có; không số liệu giả.
+- [x] Utility class chết = 0 và có test bảo vệ.
+- [x] Mục điều hướng "Bảng điều khiển" đúng và drawer đạt quản lý focus trên Chrome. Safari iOS còn mở theo KG-S6-26.
+- [x] Chart Viewer: `git diff` không chạm `ChartWheel/*`; thao tác/khoảng cuộn tới Interpretation đạt ngưỡng đã duyệt; state `zoom`/chọn hành tinh/mục mở được bảo toàn. Kiểm ghim và nhả đúng, bố cục từng mục mở và số đo §10.3.
+- [x] Contrast, overflow, zoom 200%, focus, vùng chạm đạt §10.2 ở cả hai theme (trừ ngoại lệ ghi `ACCEPTED GAP` có Owner duyệt).
+- [x] KB: `KB-P01..P11` PASS, 17 file KB không `og:image`, sitemap 17 URL, hydration PASS (Owner).
+- [x] Legal: diff văn bản = 0, banner và `noindex` còn.
+- [x] M2: consent preview mặc định tắt, xoá tài khoản giữ nguyên, `EC-S6-05` vẫn `NOT VERIFIED`.
+- [x] M3/M4: Auth, header đã đăng nhập, Landing không hồi quy (ảnh + test).
+- [x] Số test không thấp hơn baseline S6.4b.0; CI Frontend + Backend xanh **đúng SHA mã nguồn 7fa0962**.
+- [x] Không route/API/dependency mới; `package.json`, lockfile, `.github/**`, backend không đổi (diff rỗng).
+- [x] Evidence Matrix đầy đủ; Known Gaps có disposition; Owner xác nhận G-E. NVDA/VoiceOver và hydration trong CI còn mở theo Matrix §17.
+
+**2027-01-02 · Owner xác nhận G-E · PASS WITH KNOWN GAPS.** [Matrix §16–18](archive/sprint-6/Sprint_6_M4b_Exit_Criteria_Evidence_Matrix.md#16-ci-url-và-sha) ghi CI cho mã nguồn `7fa0962` và evidence `87cb9a4`, các giới hạn nghiệm thu và phần việc chuyển sang M6/M7. Các dấu kiểm trên chỉ áp dụng trong phạm vi này.
 
 ### 12.2 Guardrail hiệu năng (đề xuất; đo PRELIMINARY; Lighthouse chính thức ở M7)
 Baseline B-05 theo Matrix §14, so sánh cùng `gzipDefault`. Ngưỡng đề xuất **không** copy từ Landing: entry JS +≤2 KB gz; CSS +≤4 KB gz; chunk chart/KB/page đổi: tăng ≤10% hoặc có giải thích; không thêm chunk >10 KB gz không cần thiết; Landing **không** import `chart`/Interpretation (kiểm bằng phân tích chunk); không thêm dependency; không animation vô hạn mới. Lỗi vượt ngưỡng → ghi Known Gap, không cắt bớt xác minh.
+
+Owner duyệt riêng chunk KB tại `7fa0962` ngày 2027-01-02, 6 847 → 8 024 byte gzip (+17,19%). Xem Matrix §14 và §18. Giữ ngưỡng chung 10% và yêu cầu giải thích. Đo lại KB cùng luồng tải layout tại S6.7.2a.
 
 ### 12.3 Definition of Done (mỗi subtask)
 Commit nhỏ; group commands xanh; test liên quan cập nhật/giữ; ảnh/biên bản/log theo §11; không chạm mục Preserve; Owner đã xem ở cổng tương ứng (không tự đánh dấu APPROVED).
@@ -791,9 +799,11 @@ Theo yêu cầu Owner chốt blocking decisions khả thi theo B. D-M4B-xx kế 
 | D-M4B-15 | RESOLVED | Bổ sung hiệu ứng một lần cho cung W12/W14/W15 theo §5.3. W16 luôn tĩnh. |
 | D-M4B-17 | RESOLVED | Theo §5 và 2a–2b, gồm alias tương thích Wheel, kiểm CSS variable, scope App và portal. |
 | D-M4B-18 | RESOLVED | Dùng §10.2–10.3, ngoại lệ phải duyệt riêng. |
-| D-M4B-20 | RESOLVED | Owner sửa đổi 2026-12-31 theo §10.1 và §11. Git + Drive theo gate, bản sao độc lập, mẫu WebP lossless, giữ lịch sử, chạy cô lập. |
+| D-M4B-20 | RESOLVED | Git + Drive từ 2026-12-31. Bổ sung 2027-01-02 theo §10.1 và §11, tối đa 40 MB M4b và 6 WebP mẫu mỗi gate. |
 
-**Bổ sung G1 ngày 2026-12-28.** Owner đã duyệt toàn bộ [Design Direction và biên bản §6](../frontend/design/sprint6-m4b/Design_Direction.md#6-biên-bản-g1--s64b1c) cùng [Wireframes W01–17](../frontend/design/sprint6-m4b/Wireframes.md). D-M4B-04/07/08/10/12/13/14/15/16/22/24 chuyển sang RESOLVED theo B. D-M4B-14 chỉ cho phép thay đổi trình bày. D-M4B-16 không bắt buộc Stitch/Figma. D-M4B-17 dùng alias 18px. D-M4B-24 áp dụng §14.5, không tự cắt scope. Còn PROPOSED là O-M4B-19 trước 11 và O-M4B-21/23 trước 12. Dừng cho Owner duyệt sau 2a.
+**Bổ sung G1 ngày 2026-12-28.** Owner đã duyệt toàn bộ [Design Direction và biên bản §6](../frontend/design/sprint6-m4b/Design_Direction.md#6-biên-bản-g1--s64b1c) cùng [Wireframes W01–17](../frontend/design/sprint6-m4b/Wireframes.md). D-M4B-04/07/08/10/12/13/14/15/16/22/24 chuyển sang RESOLVED theo B. D-M4B-14 chỉ cho phép thay đổi trình bày. D-M4B-16 không bắt buộc Stitch/Figma. D-M4B-17 dùng alias 18px. D-M4B-24 áp dụng §14.5, không tự cắt scope. Tại G1 còn O-M4B-19 trước 11 và O-M4B-21/23 trước 12.
+
+**Kết quả tại G-E ngày 2027-01-02.** O-M4B-19 áp dụng ngân sách §12.2, ngoại lệ KB được duyệt tại Matrix §18. O-M4B-21 giữ quyền đóng KG cho Owner. O-M4B-23 dùng EC-S6-09B trong Parent Plan từ v1.6.
 
 | ID | Question | Context / evidence | Options | Lựa chọn gốc (kết luận ở trên) | Trade-offs | Blocking ban đầu? | Tasks | Deadline |
 |---|---|---|---|---|---|---|---|---|
@@ -816,7 +826,7 @@ Theo yêu cầu Owner chốt blocking decisions khả thi theo B. D-M4B-xx kế 
 | O-M4B-17 | Phạm vi token/primitive (utility chết; scope `app`; đổi mặc định Button) | F-01, F-02 | migrate vs thêm token; scope `app` vs đổi global | Migrate sang token có sẵn; scope `[data-app-layout]`; **không** đổi global | cần ảnh trước/sau | **Có** | 2a, 2b | G1 |
 | O-M4B-18 | Tiêu chí a11y/đo hiệu quả | §10 | ngưỡng §10.3 / khác | Ngưỡng đề xuất | đã chốt D-M4B-18 | **Có** | 10 | G1 |
 | O-M4B-19 | Ngân sách hiệu năng | §12.2 | ngưỡng đề xuất / khác | Ngưỡng đề xuất | PRELIMINARY | Không | 11 | trước 11 |
-| O-M4B-20 | Chiến lược ảnh và evidence | §10.1, §11 | Git + Drive thay mặc định ≤30 MB | D-M4B-20 sửa đổi, chỉ Git lưu mẫu mới và hồ sơ kiểm chứng, Drive lưu đủ PNG | Mất bản sao hoặc sai hash | **Đã chốt** | mọi gate M4b | 2026-12-31 |
+| O-M4B-20 | Chiến lược ảnh và evidence | §10.1, §11 | Git + Drive thay mặc định ≤30 MB | D-M4B-20 §10.1, tối đa 40 MB M4b và 6 WebP mẫu mỗi gate, Drive lưu đủ PNG | Mất bản sao hoặc sai hash | **Đã chốt** | mọi gate M4b | 2026-12-31 |
 | O-M4B-21 | Chính sách đóng Known Gap (gồm `KG-F6-21` hydration ngoài CI) | §6.5 | Owner đóng tay / đề xuất đóng khi đủ bằng chứng | Chỉ Owner đóng; M4b chỉ đề xuất | — | Không | 12 | trước 12 |
 | O-M4B-22 | Cổng Owner approval | §14.5 | G1, G-C, G-A, G-B, G-D, G-E | Như đề xuất | nhiều điểm dừng | Không | tất cả | G1 |
 | O-M4B-23 | Tích hợp Parent Plan và EC ID | §3 | `EC-S6-09B` / đánh lại số | `EC-S6-09B` | — | Không | 12 | trước 12 |
@@ -854,8 +864,8 @@ Theo yêu cầu Owner chốt blocking decisions khả thi theo B. D-M4B-xx kế 
 | A-04 | Điều hướng "Bảng điều khiển" kỳ vọng tới `/app` | `href="/"` | `KG-S6-12` | O-M4B-05 → 2c | `widgets/app-layout/index.tsx` |
 | A-05 | Drawer kỳ vọng focus management (UI Spec §17.3 DoD) | `TODO(Core)`, không trap/Escape | `KG-S6-13` | O-M4B-06 → 2d | cùng file |
 | A-06 | Dashboard là trang người dùng | Hiển thị chữ nội bộ cho người dùng cuối | Trải nghiệm | S6.4b.3 | ảnh M3 |
-| A-07 | `RootErrorBoundary` nên có lối khôi phục | Không có; `console.error` ở production | UX/ghi log | S6.4b.9b, O-M4B-14 | `router.tsx` |
-| A-08 | Parent Plan v1.5 chưa có M4b | Owner đã quyết định M4b | Tài liệu tổng chưa đồng bộ | §3 | Parent Plan |
+| A-07 | `RootErrorBoundary` nên có lối khôi phục | Không có; `console.error` ở production | UX/ghi log | O-M4B-14 đã chốt cho 9b. KG-S6-25 theo dõi giới hạn UX | `router.tsx` |
+| A-08 | Parent Plan v1.5 chưa có M4b | Owner đã quyết định M4b | Đã tích hợp từ v1.6, đóng tại v1.7 | §3 | Parent Plan |
 
 ## Phụ lục B — Route inventory
 Xem §4.1 (16 hàng, gồm regression-only).

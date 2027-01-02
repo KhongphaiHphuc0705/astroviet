@@ -2,6 +2,8 @@
 
 Sprint 6 · M4b · S6.4b.1a và 1c · Bản đã duyệt G1 ngày 2026-12-28 (UTC+7)
 
+> **Nghiệm thu 2027-01-02.** Owner xác nhận G-E và đóng M4b với trạng thái **PASS WITH KNOWN GAPS**. Các mốc chờ duyệt và quyết định trong biên bản dưới đây phản ánh thời điểm G1. Xem [Matrix §17–18](../../../implementation/archive/sprint-6/Sprint_6_M4b_Exit_Criteria_Evidence_Matrix.md#17-ec-s6-09b) cho kết luận và [§7](../../../implementation/archive/sprint-6/Sprint_6_M4b_Exit_Criteria_Evidence_Matrix.md#storage-m4b) cho giới hạn lưu trữ thay thế mốc 30 MB.
+
 Owner đã xác nhận baseline S6.4b.0. Owner đã duyệt G1 cho tài liệu này, [Wireframes](Wireframes.md) và các quyết định đến hạn tại §6. Đây là đặc tả cho bước triển khai sau G1. Mốc mã ứng dụng `aadd751`, commit lưu baseline `dc6577c`. Xem [Evidence Matrix](../../../implementation/archive/sprint-6/Sprint_6_M4b_Exit_Criteria_Evidence_Matrix.md).
 
 ## 1. Một hệ thống, năm ngữ cảnh
